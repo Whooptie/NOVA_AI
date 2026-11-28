@@ -161,8 +161,13 @@ class Kleding:
         return best
 
     def drempel_bonus(self, zone: str) -> float:
-        """Extra prikkeldrempel zolang er iets over die plek zit."""
-        return DREMPEL_BONUS if self.demping(zone) > 0 else 0.0
+        """Extra prikkeldrempel, gelijk aan de demping van wat erover zit.
+
+        Een hoodie dempt dus meer dan een topje. Let op: op een dik stuk
+        kan de drempel boven 1.0 gaan, en dan wordt die zone nooit meer
+        overweldigend. Dat is de bedoeling, maar hoor het live.
+        """
+        return self.demping(zone)
 
     def _bedekt(self, zone: str) -> list:
         return [i for i in self._zones.get(zone, ()) if self.staat(i) != "uit"]
@@ -175,7 +180,7 @@ class Kleding:
             if item not in items:
                 continue
             for ander in items:
-                if ander == item or self.staat(ander) == "uit":
+                if ander == item or self.staat(ander) in ("uit", "los"):
                     continue
                 if self._items[ander]["laag"] < eigen_laag:
                     blokkerend.add(ander)
@@ -237,6 +242,8 @@ class Kleding:
 
         if actie in ("los", "uit"):
             self._bekeken_bonus()
+        if actie == "verschoven":
+            self._bloos_duwtje()
 
         return self._publiceer(tekst, self._zone_van(item))
 
@@ -256,6 +263,17 @@ class Kleding:
         if bekeken is None or not bekeken.is_actief():
             return
         bekeken.verhoog(bonus / bekeken_module.STIJGING)
+
+    def _bloos_duwtje(self) -> None:
+        """Iets opzij schuiven is een handeling op haar lichaam, geen aanraking.
+
+        Klein duwtje: het is een tussenstap, geen prikkel.
+        """
+        for naam in ("body_state", "body"):
+            body = getattr(self.event_bus, "modules", {}).get(naam)
+            if body is not None:
+                body.verhoog_bloos(0.05)
+                return
 
     # ---------------- slapen ----------------
     def on_slaap(self, data=None, event_type=None):

@@ -121,6 +121,7 @@ class EventBus:
             pass                                  # loggen mag nooit zelf crashen
 
     def publish(self, event_type, data):
+        self.tracer.publicatie(event_type)
         with self.tracer.keten(event_type, data):
             self._publish_intern(event_type, data)
 

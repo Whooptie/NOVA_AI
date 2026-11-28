@@ -4230,13 +4230,30 @@ Nieuw hulpbestand modules/diagnose/controles.py. Nieuwe controles: back-up (leef
 - Live bevestigd (28 nov 2026): startdatum noteren, `cyclus overzicht`, `help fleur`, vruchtbaarheidsmelding aan.
 - Open: meldingen komen met de Brugse stijl en emoji op de gsm; zakelijke versie rechtstreeks via ntfy is mogelijk. Meer Fleur-onderdelen komen als sectie in `fleur.py`.
 
-## 28 nov 2026 — Punt 79: live brein-weergave, concepten-eiland en toestandsgloed
+## 28 nov 2026 — Punt 79: live brein-weergave (modules, functies, bestanden, toestand, concepten)
 
-- **Tracer:** wie roept wie aan (`van`), lijnen tussen modules; objecten verstopt in modules (`tone_engine`, `behavior_modifiers`, `state_store`, `thresholds`) worden automatisch omhuld; `begrip()` met eigen luisteraars voor concepten (alleen een nummer, niet in het logboek).
-- **`core/trace_bestanden.py`:** alle `.json`/`.jsonl`-bestanden worden elke 2 seconden gecontroleerd (alleen grootte en tijd), gele vierkantjes die flitsen; eigenaar en `bouw_bandenkaart` zijn een gok op de broncode.
-- **`core/trace_toestand.py`:** toestand van de identity-modules als ring (alleen getallen en ja/nee).
-- **`core/trace_concepten.py`:** concepten-eiland (graaf, groepen, haakjes op ConceptStore en engines, nieuwe concepten live); namen alleen op verzoek via `/begrip` met token.
-- **`brein_stream.py`:** `_StilleServer` tegen `ConnectionResetError`-ruis; `bouw_topologie` met `eiland` en `bruggen`.
-- **`brein_pagina.html`:** krachtenmodel zoals de concepten-graph, concepten-eiland met paarse bruggen, zoomen naar de cursor, draaien om het midden, verschuiven, dubbel tikken als draaipunt, toetsen `c` en `o`.
-- Tests: `tests/test_brein_verbindingen.py`, `tests/test_trace_toestand.py`, `tests/test_brein_eiland.py` erbij; in de sandbox 4 bestaande fouten door ontbrekende databestanden (`test_brugs_sjablonen` ×2, `test_self_uiterlijk` ×2), niet bij Kevin.
-- Nog open: zie punt 79 in `nova_state.md`.
+Kevins wens: in de live graaf zien hoe Nova's modules en functies werken, als een sciencefictionfilm. Gebouwd en getest op één dag. Puur symbolisch (tellen, tijd meten, doorgeven), geen ML.
+
+**Gemeten voor het ontwerp (27 november):** met `handlers debug`: 121 unieke handlers in 147 abonnementen op 100 events, 5 handlers op `*`, 68 geladen modules, 47 bestanden met minstens 1 handler (de drukste: `chat` 24, `chess_engine` 8, `case_herinnering` 7). **In rust** doet Nova ongeveer 40 stappen per minuut (vooral Kevins pc-activiteit die wordt opgeslagen), bij een vraag meer dan 100: Nova is gewoon reactief (zie punt 80).
+
+**Server en kern:**
+- `core/tracer.py`: uit-knop, keten per antwoord op Kevin (fel) tegenover achtergrondwerk (zacht), eigen tijd per stap, "van" (wie riep wie aan, per thread), `sub_modules`, `begrip()` (aangeraakt concept, alleen een nummer, niet in het logboek) en `bekeken()` (een bestand gelezen of een module gecontroleerd).
+- `core/trace_punten.py`: lijst `TRACE_PUNTEN` met functies die niet via de bus lopen (achtergrondlussen in `main.py`, threads van modules, router) plus alle `_stap_*` van de zelftest.
+- `core/trace_router.py`: omhult automatisch alle publieke functies van alle geladen modules, ook modules die alleen bij de bus geregistreerd zijn (`personality`, `emotion`) en objecten die in een module verstopt zitten (`tone_engine`, `behavior_modifiers`, `state_store`, `thresholds`). Nieuwe modules doen na een herstart vanzelf mee.
+- `core/trace_bestanden.py`: alle `.json`- en `.jsonl`-bestanden onder het project (zonder uitzonderingen) worden elke 2 seconden gecontroleerd op grootte of tijd (nooit de inhoud) en krijgen een geel vierkantje dat flitst. Eigenaar van een bestand (een GOK): module die de naam het vaakst noemt; anders een module uit dezelfde map; vaste regel: alles in `backups/` hoort bij `memory` (`core/memory.py`, `backup_data()`). Ook `bouw_bandenkaart` (modules die elkaar bij naam noemen).
+- `core/trace_toestand.py`: de toestand van `emotion` en `personality` als langzame ring (alleen getallen en ja/nee en veldnamen, nooit tekst of tijdstippen); een module kan zelf kiezen via `brein_toestand()`.
+- `core/trace_concepten.py`: het concepten-eiland. De graaf en de groepen komen van dezelfde functies als de 3D-graph (`graph_data`); er gaat alleen een NUMMER per concept naar de pagina. Haakjes op de ConceptStore en de engines in `semantic` (`sense_engine`, `relation_engine`, `reasoning_engine`, `teach_engine`) melden elke aanraking; nieuwe concepten en relaties verschijnen elke 5 seconden live.
+- `modules/network/brein_stream.py`: live kanaal (gewone SSE, token, poort 8770, tracer alleen aan zolang iemand kijkt), `/topologie` (modules, events, functies, bestanden, banden, eiland, bruggen), `/begrip?i=` (naam van een concept, alleen na tikken, met token), `_StilleServer` (verbroken browserverbindingen geven geen foutmelding meer in de console).
+- `modules/diagnose/zelftest.py`: `check_data(project_root, bij_bestand=None)` en `_meld_bekeken()`; de zelftest laat zien welke bestanden hij leest en welke modules hij vergelijkt.
+- Commando's: `trace aan|uit|status|leeg|laatste|antwoord`, `handlers dekking`, `brein status|link`.
+
+**Pagina (`modules/network/brein_pagina.html`):**
+- 3D, krachtenmodel zoals de concepten-graph (afstoten, gemeten aanroepen trekken sterk, gok-lijnen zwak, bestand bij zijn module); bolletjes vast te pakken en te verslepen.
+- Elke module een kleine wolk van zijn functies (zonder namen), direct vol bij het openen; flits per functie, fel bij een antwoord op Kevin.
+- Gele vierkantjes voor bestanden, toestandsring voor identity-modules, paarse bruggen naar het concepten-eiland, lichtstraal van module naar aangeraakt concept, buren lichten zwak mee (versiering, niet gemeten).
+- Zoomen naar de cursor, draaien om het midden tussen de twee eilanden, shift+sleep of rechtermuisknop om te verschuiven, dubbel tikken op een bolletje om daaromheen te draaien, tikken op een concept toont de naam.
+- Toetsen: `l` luisteraars, `m` lijnen tussen modules, `b` bestanden, `g` gok-lijnen, `t` toestand, `c` concepten, `n` namen, `r` autodraaien, `o` terug, `f` scherm, `h` verbergen.
+
+**Tests:** `tests/test_tracer.py`, `tests/test_trace_punten.py` (ook: elke aanroep in de lussen van `main.py` en elke zelftest-stap staat in de lijst), `tests/test_trace_router.py`, `tests/test_brein_stream.py`, `tests/test_brein_verbindingen.py`, `tests/test_trace_toestand.py`, `tests/test_brein_eiland.py`, `tests/test_zelftest_bekeken.py`. Volledige suite op de server na de laatste bestanden (28 november 2026): 5905 geslaagd, 1 overgeslagen, 0 mislukt.
+
+**Eerlijke grenzen:** zie punt 79 in `nova_state.md`.

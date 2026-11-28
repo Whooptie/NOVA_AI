@@ -334,6 +334,16 @@ class ClientBridge:
         except Exception:
             pass
 
+    def _meld_binnengekomen(self, bericht_type):
+        """Laat de breinpagina zien dat de laptop iets stuurde (module licht kort op). Doet niets als de tracer
+        uit staat; faalt nooit. Dit is geen event op de bus, alleen een melding aan de tracer."""
+        try:
+            tracer = getattr(self.event_bus, "tracer", None)
+            if tracer is not None and tracer.aan and bericht_type:
+                tracer.bekeken("module", "client_bridge")
+        except Exception:
+            pass
+
     def _verwerk_bericht(self, ruwe_boodschap):
         """
         Parseert 1 JSON-bericht en slaat het op in de juiste
@@ -350,6 +360,7 @@ class ClientBridge:
 
         bericht_type = data.get("type")
         nu = time.time()
+        self._meld_binnengekomen(bericht_type)
 
         onbekende_melding_data = None
 

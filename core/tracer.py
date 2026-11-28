@@ -32,6 +32,7 @@
 #
 # PUUR SYMBOLISCH: tellen, tijd meten, namen onthouden. Geen ML.
 
+import sys
 import threading
 import time
 from collections import Counter, deque
@@ -56,6 +57,7 @@ class Tracer:
         # kleine getters per minuut) mag ze niet uit self.log duwen.
         self.keten_log = deque(maxlen=max_records)
         self._luisteraars = []
+        self._publicatie_luisteraars = []         # krijgen (module, event, keten) als een module iets op de bus zet
         self._bekeken_luisteraars = []            # krijgen (soort, naam) als iets wordt bekeken: een bestand of een module
         self._begrip_luisteraars = []             # krijgen (module, index, keten) als een concept wordt aangeraakt
         self._klok = klok
@@ -106,6 +108,43 @@ class Tracer:
     def verwijder_begrip(self, functie):
         if functie in self._begrip_luisteraars:
             self._begrip_luisteraars.remove(functie)
+
+    def voeg_publicatie_toe(self, functie):
+        if functie not in self._publicatie_luisteraars:
+            self._publicatie_luisteraars.append(functie)
+
+    def verwijder_publicatie(self, functie):
+        if functie in self._publicatie_luisteraars:
+            self._publicatie_luisteraars.remove(functie)
+
+    def publicatie(self, event_type):
+        """
+        Wordt door EventBus.publish() aangeroepen: een module zet een event op de bus. De afzender is de module
+        waarin de aanroepende code staat (gevonden via de aanroepstapel), dus ook als dat vanuit een eigen thread
+        gebeurt (bv. client_bridge). Gaat niet in het logboek; alleen de luisteraars krijgen (module, event, keten).
+        Alleen de naam van het event, nooit de inhoud (data) van het bericht.
+        """
+        if not self.aan or not self._publicatie_luisteraars:
+            return
+        van = None
+        try:
+            frame = sys._getframe(2)
+            for _ in range(8):                    # een paar niveaus omhoog: omhullingen en de bus zelf overslaan
+                if frame is None:
+                    break
+                naam = frame.f_globals.get("__name__", "")
+                if naam not in ("core.event_bus", "core.tracer", "core.trace_router", "core.trace_punten", "functools"):
+                    van = _korte_module(naam if naam != "__main__" else "main")
+                    break
+                frame = frame.f_back
+        except Exception:
+            van = None
+        keten = self.keten_id()
+        for functie in list(self._publicatie_luisteraars):
+            try:
+                functie(van, str(event_type), keten)
+            except Exception:
+                pass
 
     def voeg_bekeken_toe(self, functie):
         if functie not in self._bekeken_luisteraars:

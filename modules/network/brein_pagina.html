@@ -30,7 +30,7 @@
 <div id="hud"><span class="punt" id="punt"></span><span id="status">verbinden…</span>
   <div><span id="tempo">0</span> signalen/s <span class="antwoord" id="antwoord"> · antwoord</span></div></div>
 <div id="paneel"></div>
-<div id="hint">sleep = draaien (of een bolletje verplaatsen) · wiel/knijp = zoomen naar waar je wijst · shift+sleep = verschuiven · dubbel tik op een bolletje = daaromheen draaien · o = terug · tik op een module: wie luistert waarop · l luisteraars · m lijnen tussen modules · b bestanden · g gok-lijnen (modules die elkaar noemen) · t toestand · c concepten · n namen · r autodraaien · f scherm · h verbergen</div>
+<div id="hint">sleep = draaien (of een bolletje verplaatsen) · wiel/knijp = zoomen naar waar je wijst · shift+sleep = verschuiven · dubbel tik op een bolletje = daaromheen draaien · o = terug · tik op een module: wie luistert waarop · l luisteraars · m lijnen tussen modules · b bestanden · g gok-lijnen (modules die elkaar noemen) · t toestand · c concepten · e events · n namen · r autodraaien · f scherm · h verbergen</div>
 
 <script>
 "use strict";
@@ -49,6 +49,7 @@
   // ---- toestand ----
   var nodes = {};          // naam -> node (met 3D-positie px,py,pz op een bol met straal ~1)
   var alias = {};          // bestandsnaam of naam -> node
+  var uitLijnen = [];      // pulsen van een module naar de bus (een module zet een event op de bus)
   var lijnen = [];         // korte lichtpulsen van de hub naar een module (EventBus-handlers)
   var verbindingen = {};   // "a>b" -> {a, b, aantal, glow}: module a riep module b aan
   var ringen = [];         // uitdijende ringen bij een treffer
@@ -59,6 +60,10 @@
   var eilandHub = null;    // het "concepten"-knooppunt in de grote wolk: daaraan hangen de bruggen van de modules
   var begripLijnen = [];   // lichtstralen van een module naar een aangeraakt concept
   var gekozenConcept = -1;
+  var toonEvents = true;   // de eventwolk rond de EventBus (standaard aan, toets e zet hem uit)
+  var events = {};         // eventnaam -> { naam, luisteraars: [modulenamen], glow, ux, uy, uz, r }
+  var gekozenEvent = null;
+  var hubS = { x: 0, y: 0, s: 1 };                                       // waar de EventBus (het midden van de modules) op het scherm staat
   var ESCH = 1.6;          // grootte van het eiland in dezelfde eenheden als de modules
   var statisch = [];       // modules die elkaar bij naam noemen in hun code (een gok): zwakke trekkracht
   var simAlpha = 0.6;      // hoe levendig de bolletjes zich nog verplaatsen (zakt vanzelf naar een lage waarde)
@@ -150,6 +155,17 @@
     return null;
   }
 
+  function maakFunctie(n, naam) {                                       // een bubbel per functie, zonder naam te tonen
+    var f = n.funcs[naam];
+    if (!f) {
+      var i = n.aantal++;
+      var u = Math.random() * 2 - 1, ph = Math.random() * 6.2832, sq = Math.sqrt(1 - u * u);    // een eigen plek in een kleine wolk om de module
+      f = n.funcs[naam] = { ux: Math.cos(ph) * sq, uy: u, uz: Math.sin(ph) * sq, r: (0.05 + 0.03 * Math.sqrt(i)) * (0.7 + 0.6 * Math.random()),
+                            fase: Math.random() * 6.28, glow: 0 };
+    }
+    return f;
+  }
+
   function maakNode(naam, bestand, groep, luistert) {
     var n = nodes[naam];
     if (!n) {
@@ -183,7 +199,7 @@
         b = lijst[j];
         var dx = b.px - a.px, dy = b.py - a.py, dz = b.pz - a.pz;
         var d2 = dx * dx + dy * dy + dz * dz + 0.003;
-        var f = 0.0032 * a.massa * b.massa / d2;
+        var f = 0.0016 * a.massa * b.massa / d2;
         if (f > 0.8) f = 0.8;
         var d = Math.sqrt(d2);
         var ux = dx / d * f, uy = dy / d * f, uz = dz / d * f;
@@ -191,7 +207,7 @@
         b.fx += ux; b.fy += uy; b.fz += uz;
       }
     }
-    statisch.forEach(function (s) { veer(s.a, s.b, 0.3, 0.014 * Math.min(4, Math.sqrt(s.n))); });   // zwak: een gok
+    statisch.forEach(function (s) { veer(s.a, s.b, 0.2, 0.02 * Math.min(4, Math.sqrt(s.n))); });   // zwak: een gok
     Object.keys(verbindingen).forEach(function (k) {                    // gemeten aanroepen: hoe vaker, hoe sterker
       var v = verbindingen[k];
       var brug = v.brug === true;                                       // een brug naar het eiland: blijft op afstand
@@ -234,6 +250,16 @@
 
   // ---- projectie: draai de bol en teken met perspectief ----
   var S = 400, cx = 0, cy = 0;
+  var cam = { kk: 1, cyw: 1, syw: 0, cp: 1, sp: 0 };                    // de huidige draaiing, voor losse punten (functies)
+  var puntUit = { x: 0, y: 0, s: 1, d: 1 };
+  function projecteerPunt(wx, wy, wz) {                                 // een punt in de wereld naar het scherm (zelfde draaiing als de modules)
+    var x = (wx - piv.x) * cam.kk, y = (wy - piv.y) * cam.kk, z = (wz - piv.z) * cam.kk;
+    var x2 = x * cam.cyw - z * cam.syw, z2 = x * cam.syw + z * cam.cyw;
+    var y2 = y * cam.cp - z2 * cam.sp; z2 = y * cam.sp + z2 * cam.cp;
+    var s = CAMERA / (CAMERA + z2);
+    puntUit.x = cx + x2 * s * S; puntUit.y = cy + y2 * s * S; puntUit.s = s; puntUit.d = Math.max(0, Math.min(1, 0.5 - z2 / 2));
+    return puntUit;
+  }
   function projecteer() {
     S = Math.min(W, H) * 0.40 * zoom;
     var doel = pivNode ? pivNode : (eilandHub ? { px: eilandHub.px / 2, py: eilandHub.py / 2, pz: eilandHub.pz / 2 } : { px: 0, py: 0, pz: 0 });
@@ -241,6 +267,7 @@
     cx = W / 2 + panX; cy = H / 2 + panY;
     var kk = 1 / Math.max(0.7, straalGlad);                             // de wolk altijd even groot in beeld
     var cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    cam.kk = kk; cam.cyw = cyw; cam.syw = syw; cam.cp = cp; cam.sp = sp;
     Object.keys(nodes).forEach(function (k) {
       var n = nodes[k];
       var px = (n.px - piv.x) * kk, py = (n.py - piv.y) * kk, pz = (n.pz - piv.z) * kk;
@@ -252,6 +279,8 @@
       n.sx = cx + x * sc * S; n.sy = cy + y * sc * S; n.sz = z; n.sc = sc;
       n.diepte = Math.max(0, Math.min(1, 0.5 - z / 2));       // 1 = vooraan, 0 = achteraan
     });
+    var hp = projecteerPunt(0, 0, 0);                                   // de EventBus staat in het midden van de modules, niet in het draaipunt
+    hubS.x = hp.x; hubS.y = hp.y; hubS.s = hp.s;
     if (eiland && eilandHub) {                                          // de concepten draaien mee rond hun hub
       var hx = eilandHub.px, hy = eilandHub.py, hz = eilandHub.pz;
       for (var i = 0; i < eiland.n; i++) {
@@ -282,6 +311,23 @@
 
   function ontvangTopologie(t) {
     (t.modules || []).forEach(function (m) { maakNode(m.n, m.a, m.g, m.l); });
+    events = {};                                                        // de events en wie erop luistert (komt uit het abonnementenlijstje van de bus)
+    (t.modules || []).forEach(function (m) {
+      (m.l || []).forEach(function (ev) {
+        if (ev === "*") return;
+        var e = events[ev];
+        if (!e) {
+          var u = Math.random() * 2 - 1, ph = Math.random() * 6.2832, sq = Math.sqrt(1 - u * u);
+          e = events[ev] = { naam: ev, luisteraars: [], glow: 0, ux: Math.cos(ph) * sq, uy: u, uz: Math.sin(ph) * sq, r: 0.16 + 0.10 * Math.random(), sx: 0, sy: 0, d: 1 };
+        }
+        e.luisteraars.push(m.n);
+      });
+    });
+    var fl = t.functies || {};                                          // alle functies die gezien kunnen worden: de ringen staan meteen vol
+    Object.keys(fl).forEach(function (mn) {
+      var nm = nodes[mn];
+      if (nm) fl[mn].forEach(function (fnaam) { maakFunctie(nm, fnaam); });
+    });
     (t.bestanden || []).forEach(function (b) { maakBestand(b.b, b.o || []); });
     indeling();
     statisch = [];
@@ -475,6 +521,7 @@
     if (r.s === "k0") { alert = 1; return; }
     if (r.s === "k1") { return; }
     if (r.s === "b") { bestandVeranderd(r); return; }
+    if (r.s === "p") { publicatieOntvangen(r); return; }
     if (r.s === "mb") { var mb = alias[r.v]; if (mb && mb.soort !== "bestand") mb.glow = Math.max(mb.glow, 0.5); return; }   // bekeken door de zelftest
     if (r.s === "st") { toestandOntvangen(r.st); return; }
     if (r.s === "c") { begripAangeraakt(r); return; }
@@ -486,11 +533,7 @@
     if (wildcard) sterkte = 0.24;                                       // memory/logger e.d.: zachte gloed
     n.glow = Math.max(n.glow, sterkte);
 
-    var f = n.funcs[r.f];                                               // bubbel per functie, zonder naam
-    if (!f) {
-      var i = n.aantal++;
-      f = n.funcs[r.f] = { hoek: i * 2.399963, ring: i % 2, straal: 9 + 3.0 * Math.sqrt(i), glow: 0 };
-    }
+    var f = maakFunctie(n, r.f);                                        // bubbel per functie, zonder naam
     f.glow = Math.max(f.glow, sterkte);
 
     if (r.v && !wildcard) {                                            // module a riep module b aan
@@ -501,7 +544,8 @@
         vb.aantal++; vb.glow = 1;
       }
     }
-    if (r.s === "h" && !wildcard) lijnen.push({ n: n, leven: 1, sterkte: sterkte });
+    if (r.s === "h" && !wildcard) lijnen.push({ n: n, leven: 1, sterkte: sterkte, ev: r.ev });
+    if (r.ev && events[r.ev]) events[r.ev].glow = Math.max(events[r.ev].glow, sterkte);   // dit event werd aangeroepen
     if (r.tr) ringen.push({ n: n, leven: 1 });
   }
 
@@ -561,13 +605,52 @@
   function tekenHub(nu) {
     var puls = 0.5 + 0.5 * Math.sin(nu / 900);
     var r = 7 + alert * 6 + puls * 1.5;
-    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 6);
+    var g = ctx.createRadialGradient(hubS.x, hubS.y, 0, hubS.x, hubS.y, r * 6);
     g.addColorStop(0, hsla(45, 100, 70, 0.30 + 0.5 * alert));
     g.addColorStop(1, hsla(45, 100, 60, 0));
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(cx, cy, r * 6, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(hubS.x, hubS.y, r * 6, 0, 7); ctx.fill();
     ctx.fillStyle = hsla(45, 100, 78, 0.85);
-    ctx.beginPath(); ctx.arc(cx, cy, r * 0.55, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(hubS.x, hubS.y, r * 0.55, 0, 7); ctx.fill();
+  }
+
+  function tekenEvents(nu) {                                            // de eventwolk rond de EventBus
+    var namen = Object.keys(events), i, e, pt;
+    for (i = 0; i < namen.length; i++) {
+      e = events[namen[i]];
+      var wob = e.r * (1 + 0.08 * Math.sin(nu / 2900 + i));
+      pt = projecteerPunt(e.ux * wob, e.uy * wob, e.uz * wob);
+      e.sx = pt.x; e.sy = pt.y; e.s = pt.s; e.d = pt.d;
+    }
+    for (i = 0; i < namen.length; i++) {                                // dunne lijnen: bus naar event, event naar zijn luisteraars
+      e = events[namen[i]];
+      var gekozenE = gekozenEvent === e.naam;
+      var aanwezig = e.glow > 0.05 || gekozenE;
+      ctx.strokeStyle = hsla(45, 80, 70, (0.05 + 0.5 * e.glow) * (0.4 + 0.6 * e.d)); ctx.lineWidth = 0.5;
+      ctx.beginPath(); ctx.moveTo(hubS.x, hubS.y); ctx.lineTo(e.sx, e.sy); ctx.stroke();
+      ctx.strokeStyle = gekozenE ? "rgba(255,230,150,0.55)" : hsla(45, 70, 70, aanwezig ? 0.30 : 0.035);
+      ctx.lineWidth = gekozenE ? 1.2 : 0.5;
+      ctx.beginPath();
+      for (var q = 0; q < e.luisteraars.length; q++) {
+        var m = alias[e.luisteraars[q]];
+        if (!m || m.soort === "bestand") continue;
+        ctx.moveTo(e.sx, e.sy); ctx.lineTo(m.sx, m.sy);
+      }
+      ctx.stroke();
+    }
+    for (i = 0; i < namen.length; i++) {
+      e = events[namen[i]];
+      e.glow *= 0.93;
+      var a = (0.35 + 0.65 * Math.min(1, e.glow)) * (0.4 + 0.6 * e.d);
+      if (e.glow > 0.03) {
+        var fr = (8 + 14 * e.glow) * e.s, fg = ctx.createRadialGradient(e.sx, e.sy, 0, e.sx, e.sy, fr);
+        fg.addColorStop(0, hsla(45, 100, 78, 0.8 * e.glow)); fg.addColorStop(1, hsla(45, 100, 70, 0));
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(e.sx, e.sy, fr, 0, 7); ctx.fill();
+      }
+      ctx.fillStyle = hsla(45, 90, 78, a);
+      ctx.beginPath(); ctx.arc(e.sx, e.sy, (1.8 + 1.6 * e.glow) * e.s, 0, 7); ctx.fill();
+      if (gekozenEvent === e.naam) { ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(e.sx, e.sy, 6, 0, 7); ctx.stroke(); }
+    }
   }
 
   function tekenLuisteraars() {
@@ -579,7 +662,7 @@
       var gekozenNode = gekozen && nodes[gekozen] === n;
       ctx.strokeStyle = hsla(n.tint, 60, 60, gekozenNode ? 0.55 : a);
       ctx.lineWidth = gekozenNode ? 1.6 : 0.6 + Math.min(1.4, aantal / 25);
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(n.sx, n.sy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(hubS.x, hubS.y); ctx.lineTo(n.sx, n.sy); ctx.stroke();
     });
   }
 
@@ -673,7 +756,7 @@
       var basis = (0.14 + Math.min(0.26, groei * 0.09)) * (0.4 + 0.6 * diepte);
       var alpha = Math.min(1, basis + 0.75 * v.glow) + (gekozenLijn ? 0.25 : 0);
       var mx = (v.a.sx + v.b.sx) / 2, my = (v.a.sy + v.b.sy) / 2;
-      var kx = mx + (cx - mx) * 0.35, ky = my + (cy - my) * 0.35;      // een lichte bocht richting het midden
+      var kx = mx + (hubS.x - mx) * 0.35, ky = my + (hubS.y - my) * 0.35;      // een lichte bocht richting het midden
       ctx.strokeStyle = v.brug ? hsla(285, 80, 70, alpha) : hsla(172, 85, 68, alpha);   // bruggen naar het eiland: paars
       ctx.lineWidth = 0.8 + Math.min(2.4, groei) + 1.6 * v.glow;
       ctx.beginPath(); ctx.moveTo(v.a.sx, v.a.sy); ctx.quadraticCurveTo(kx, ky, v.b.sx, v.b.sy); ctx.stroke();
@@ -748,12 +831,14 @@
       Object.keys(n.funcs).forEach(function (fk) {                       // per functie een bubbel
         var f = n.funcs[fk];
         f.glow *= 0.92;
-        var hoek = f.hoek + nu / 9000 * (f.ring % 2 ? 1 : -1);
-        var straal = f.straal * n.sc;
-        var x = n.sx + Math.cos(hoek) * straal, y = n.sy + Math.sin(hoek) * straal;
-        var fa = (0.24 + 0.76 * Math.min(1, f.glow)) * d;
+        var wob = f.r * (1 + 0.10 * Math.sin(nu / 2600 + f.fase));      // een zacht ademende wolk
+        var pt = projecteerPunt(n.px + f.ux * wob, n.py + f.uy * wob, n.pz + f.uz * wob);
+        var x = pt.x, y = pt.y;
+        var fa = (0.30 + 0.70 * Math.min(1, f.glow)) * (0.35 + 0.65 * pt.d);
+        ctx.strokeStyle = hsla(n.tint, 70, 70, (0.12 + 0.5 * f.glow) * (0.4 + 0.6 * pt.d)); ctx.lineWidth = 0.5;   // dun draadje naar de module
+        ctx.beginPath(); ctx.moveTo(n.sx, n.sy); ctx.lineTo(x, y); ctx.stroke();
         if (f.glow > 0.03) {
-          var fr = (9 + 15 * f.glow) * n.sc;
+          var fr = (9 + 15 * f.glow) * pt.s;
           var fg = ctx.createRadialGradient(x, y, 0, x, y, fr);
           fg.addColorStop(0, hsla(n.tint, 95, 75, 0.70 * f.glow * d));
           fg.addColorStop(1, hsla(n.tint, 95, 70, 0));
@@ -761,7 +846,7 @@
           ctx.beginPath(); ctx.arc(x, y, fr, 0, 7); ctx.fill();
         }
         ctx.fillStyle = hsla(n.tint, 80, 78, fa);
-        ctx.beginPath(); ctx.arc(x, y, (1.6 + f.glow * 1.4) * n.sc, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, (1.9 + f.glow * 1.5) * pt.s, 0, 7); ctx.fill();
       });
 
       if (toonNamen || (gekozen && nodes[gekozen] === n)) {
@@ -772,16 +857,50 @@
     });
   }
 
+  function publicatieOntvangen(r) {                                     // een module zet een event op de bus
+    var n = alias[r.m];
+    if (!n || n.soort === "bestand") return;
+    var sterkte = (r.k !== null && r.k !== undefined) ? 1.0 : 0.55;
+    n.glow = Math.max(n.glow, 0.3 * sterkte);
+    if (r.ev && events[r.ev]) events[r.ev].glow = Math.max(events[r.ev].glow, sterkte);
+    if (uitLijnen.length < 200) uitLijnen.push({ n: n, leven: 1, sterkte: sterkte, ev: r.ev });
+  }
+
   function tekenLijnen() {
+    for (var u = uitLijnen.length - 1; u >= 0; u--) {                   // een puls van de module naar de bus (via het event)
+      var ul = uitLijnen[u];
+      ul.leven -= 0.08;
+      if (ul.leven <= 0) { uitLijnen.splice(u, 1); continue; }
+      var up = 1 - ul.leven, uev = toonEvents && ul.ev ? events[ul.ev] : null;
+      ctx.strokeStyle = hsla(48, 100, 80, 0.7 * ul.leven * ul.sterkte);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(ul.n.sx, ul.n.sy);
+      if (uev && uev.sx !== undefined) {
+        if (up <= 0.5) { var w1 = up * 2; ctx.lineTo(ul.n.sx + (uev.sx - ul.n.sx) * w1, ul.n.sy + (uev.sy - ul.n.sy) * w1); }
+        else { var w2 = (up - 0.5) * 2; ctx.lineTo(uev.sx, uev.sy); ctx.lineTo(uev.sx + (hubS.x - uev.sx) * w2, uev.sy + (hubS.y - uev.sy) * w2); }
+      } else {
+        ctx.lineTo(ul.n.sx + (hubS.x - ul.n.sx) * up, ul.n.sy + (hubS.y - ul.n.sy) * up);
+      }
+      ctx.stroke();
+    }
     for (var i = lijnen.length - 1; i >= 0; i--) {
       var l = lijnen[i];
       l.leven -= 0.09;
       if (l.leven <= 0) { lijnen.splice(i, 1); continue; }
       var p = 1 - l.leven;                                              // de puls reist van hub naar module
-      var x = cx + (l.n.sx - cx) * p, y = cy + (l.n.sy - cy) * p;
+      var ev = toonEvents && l.ev ? events[l.ev] : null;                // met de eventwolk aan: hub, event, module
       ctx.strokeStyle = hsla(l.n.tint, 90, 70, 0.60 * l.leven * l.sterkte);
       ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+      ctx.beginPath();
+      if (ev && ev.sx !== undefined) {
+        ctx.moveTo(hubS.x, hubS.y);
+        if (p <= 0.5) { var q1 = p * 2; ctx.lineTo(hubS.x + (ev.sx - hubS.x) * q1, hubS.y + (ev.sy - hubS.y) * q1); }
+        else { var q2 = (p - 0.5) * 2; ctx.lineTo(ev.sx, ev.sy); ctx.lineTo(ev.sx + (l.n.sx - ev.sx) * q2, ev.sy + (l.n.sy - ev.sy) * q2); }
+      } else {
+        ctx.moveTo(hubS.x, hubS.y); ctx.lineTo(hubS.x + (l.n.sx - hubS.x) * p, hubS.y + (l.n.sy - hubS.y) * p);
+      }
+      ctx.stroke();
     }
     for (var j = ringen.length - 1; j >= 0; j--) {
       var r = ringen[j];
@@ -821,6 +940,7 @@
     }
     ctx.globalCompositeOperation = "lighter";
     if (toonLuisteraars) tekenLuisteraars();
+    if (toonEvents) tekenEvents(nu);
     if (toonGokLijnen) tekenGokLijnen();
     if (toonBestanden) tekenBestandBanden();
     if (toonConcepten) tekenEiland();
@@ -1014,8 +1134,39 @@
     }).catch(function () { /* niet gelukt: niets tonen */ });
   }
 
+  function zoekEvent(x, y) {                                            // het dichtstbijzijnde eventbolletje (binnen 9 beeldpunten)
+    if (!toonEvents) return null;
+    var beste = null, d2 = 81;
+    Object.keys(events).forEach(function (k) {
+      var e = events[k], dx = e.sx - x, dy = e.sy - y, d = dx * dx + dy * dy;
+      if (d < d2) { d2 = d; beste = k; }
+    });
+    return beste;
+  }
+
+  function toonEventInfo(naam) {
+    var e = events[naam];
+    elPaneel.textContent = "";
+    var kop = document.createElement("b");
+    kop.textContent = naam;                                             // altijd als tekst, nooit als HTML
+    elPaneel.appendChild(kop);
+    elPaneel.appendChild(document.createElement("br"));
+    elPaneel.appendChild(document.createTextNode("event · " + e.luisteraars.length + " luisteraars"));
+    var wie = document.createElement("div");
+    wie.className = "ev";
+    wie.textContent = e.luisteraars.join(", ");
+    elPaneel.appendChild(wie);
+    elPaneel.style.display = "block";
+  }
+
   function kies(x, y) {
     var beste = zoekNode(x, y);
+    if (!beste) {
+      var en = zoekEvent(x, y);
+      if (en && en !== gekozenEvent) { gekozenEvent = en; gekozen = null; gekozenConcept = -1; toonEventInfo(en); return; }
+      if (en) { gekozenEvent = null; paneel(null); return; }
+    }
+    gekozenEvent = null;
     if (!beste) {
       var ci = zoekConcept(x, y);
       if (ci >= 0 && ci !== gekozenConcept) { gekozenConcept = ci; gekozen = null; toonConceptInfo(ci); return; }
@@ -1041,6 +1192,7 @@
     else if (e.key === "g") toonGokLijnen = !toonGokLijnen;
     else if (e.key === "t") toonToestand = !toonToestand;
     else if (e.key === "c") toonConcepten = !toonConcepten;
+    else if (e.key === "e") { toonEvents = !toonEvents; if (!toonEvents) gekozenEvent = null; }
     else if (e.key === "f") volScherm();
     else if (e.key === "h") {
       toonHud = !toonHud;

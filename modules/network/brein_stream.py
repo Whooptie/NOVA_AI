@@ -191,7 +191,8 @@ def bouw_topologie(event_bus, root=None, eiland=None):
      "bestanden": [{"b": pad, "o": [modulenamen die het bestand noemen]}],
      "banden": [[naam_a, naam_b, aantal]],   # modules die elkaar bij naam noemen (een gok op de broncode)
      "eiland": {"n": aantal, "g": [groep per nummer], "e": [i,j,i,j,...]} of None,   # concepten: alleen nummers
-     "bruggen": [modulenamen die de concepten noemen (een gok op de broncode)]}
+     "bruggen": [modulenamen die de concepten noemen (een gok op de broncode)],
+     "functies": {modulenaam: [functienamen die de tracer kan zien]}}   # alleen namen van code, voor de bolletjes
     Ook objecten die in een module verstopt zitten (tone_engine, behavior_modifiers) komen erbij
     (tracer.sub_modules). Met root=<map> staan ook alle json-bestanden in de lijst.
     """
@@ -206,6 +207,7 @@ def bouw_topologie(event_bus, root=None, eiland=None):
         op_alias.setdefault(a, naam)
 
     luistert = {naam: set() for naam in modules}
+    functies = {naam: set() for naam in modules}
     for event, handlers in list(getattr(event_bus, "_subscribers", {}).items()):
         for handler in list(handlers):
             eigenaar = getattr(handler, "__self__", None)
@@ -214,6 +216,14 @@ def bouw_topologie(event_bus, root=None, eiland=None):
                 naam = op_alias.get(_korte_naam(getattr(handler, "__module__", None)))
             if naam is not None:
                 luistert[naam].add(str(event))
+                functies[naam].add(str(getattr(handler, "__qualname__", None) or repr(handler)))
+    for naam, inst in modules.items():                                    # omhulde functies (trace_router en trace_punten)
+        try:
+            for attr, waarde in list(vars(inst).items()):
+                if getattr(waarde, "_getraceerd", False):
+                    functies[naam].add(f"{naam}.{attr}")
+        except TypeError:
+            continue                                                      # een object zonder eigen attributen
 
     uit = {
         "modules": [
@@ -225,6 +235,7 @@ def bouw_topologie(event_bus, root=None, eiland=None):
         "banden": [],
         "eiland": None,
         "bruggen": [],
+        "functies": {naam: sorted(namen) for naam, namen in functies.items() if namen},
     }
     if eiland is not None:
         try:
@@ -382,6 +393,7 @@ class BreinStream:
             self._we_zetten_aan = not tracer.aan
             tracer.zet(True)
             tracer.voeg_toe(self._op_record)
+            tracer.voeg_publicatie_toe(self._op_publicatie)
             self._start_eiland()
             self._start_bewaker()
             self._start_toestand()
@@ -501,6 +513,25 @@ class BreinStream:
         except Exception:
             pass
 
+    def _op_publicatie(self, van, event, keten):
+        """Een module zette een event op de bus: alleen de naam van het event gaat naar de pagina, nooit de inhoud."""
+        try:
+            if not van:
+                return
+            if keten is None:
+                nu = time.time()
+                sleutel = ("p", van, event)
+                if nu - self._laatst.get(sleutel, 0.0) < 0.15:
+                    return
+                if len(self._laatst) > 5000:
+                    self._laatst.clear()
+                self._laatst[sleutel] = nu
+            item = {"s": "p", "m": _korte_naam(van), "ev": event, "k": keten}
+            for kijker in list(self._kijkers):
+                kijker.zet(item)
+        except Exception:
+            pass
+
     def _op_bekeken(self, soort, naam):
         """Iets werd bekeken (zelftest): een bestand of een module krijgt een korte flits op de pagina."""
         try:
@@ -533,6 +564,7 @@ class BreinStream:
             return
         try:
             tracer.verwijder(self._op_record)
+            tracer.verwijder_publicatie(self._op_publicatie)
         except Exception:
             pass
         if self._we_zetten_aan:

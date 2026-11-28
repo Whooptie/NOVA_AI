@@ -175,7 +175,49 @@ def bouw_bestandskaart(bestandspaden, modules, max_eigenaars=4):
                 scores.append((-n, naam))
         scores.sort()
         uit[pad] = [naam for _, naam in scores[:max_eigenaars]]
+        if not uit[pad]:                          # niemand noemt de naam: eerst de vaste regels, dan de map
+            vast = _vaste_eigenaar(pad, modules)
+            uit[pad] = [vast] if vast else _buren_in_map(pad, modules)[:max_eigenaars]
     return uit
+
+
+# Bestanden waarvan de naam in de code uit stukjes wordt opgebouwd (bv. f"interactions_{tijd}.jsonl"), dus
+# nergens als geheel voorkomt. Vaste regels, door Kevin bevestigd: core/memory.py maakt de back-ups
+# (data/backups/interactions_<tijd>.db en .jsonl, zie backup_data()).
+VASTE_EIGENAARS = (
+    (re.compile(r"(^|/)backups/"), "memory"),
+)
+
+
+def _vaste_eigenaar(pad, modules):
+    for patroon, module in VASTE_EIGENAARS:
+        if patroon.search(pad) and module in (modules or {}):
+            return module
+    return None
+
+
+def _buren_in_map(pad, modules):
+    """
+    Een bestand dat in geen enkele module bij naam staat (bv. een logbestand dat een tool schrijft), hoort
+    waarschijnlijk bij een module uit dezelfde map. Dat is een gok op een gok: een bestand in
+    identity/personality/ gaat naar een module in identity/personality/. Staan er meer modules in die map,
+    dan komt de module die de meeste woorden met de bestandsnaam deelt eerst, daarna alfabetisch.
+    """
+    map_van_pad = pad.rsplit("/", 1)[0] if "/" in pad else ""
+    if not map_van_pad:
+        return []
+    stam = pad.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower().split("_")
+    kandidaten = []
+    for naam, instantie in (modules or {}).items():
+        bron = _bron_van(instantie)
+        if bron is None:
+            continue
+        map_van_bron = bron.parent.as_posix()
+        if map_van_bron == map_van_pad or map_van_bron.endswith("/" + map_van_pad):
+            gedeeld = len(set(stam) & set(naam.lower().split("_")))
+            kandidaten.append((-gedeeld, naam))
+    kandidaten.sort()
+    return [naam for _, naam in kandidaten]
 
 
 # ----------------------------------------------------------------------

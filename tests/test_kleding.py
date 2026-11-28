@@ -70,6 +70,14 @@ class NepBekeken:
         self.verhogingen.append(factor)
 
 
+class NepBody:
+    def __init__(self):
+        self.bloos = []
+
+    def verhoog_bloos(self, waarde):
+        self.bloos.append(waarde)
+
+
 @pytest.fixture
 def k(tmp_path):
     fake = clock.FakeClock(80_000.0)
@@ -348,6 +356,30 @@ def test_standaardstanden_overschrijven_niets(k, tmp_path):
     kl2 = Kleding(NepBus(), store=StateStore(tmp_path / "state.json"), data=copy.deepcopy(DATA))
 
     assert kl2.staat("short") == "uit"
+
+
+# ---------------- drempel en duwtjes ----------------
+def test_bonus_volgt_de_demping(k):
+    kl, _, _, _ = k
+    kl.on_intent({"item": "hoodie", "actie": "aan"})
+    assert kl.drempel_bonus("torso") == pytest.approx(0.20)
+
+
+def test_los_blokkeert_niets_meer(k):
+    kl, _, _, _ = k
+    kl.on_intent({"item": "hoodie", "actie": "aan"})
+    kl.on_intent({"item": "hoodie", "actie": "los"})
+    assert kl.staat("hoodie") == "verschoven"
+
+
+def test_verschoven_duwt_bloos(k):
+    kl, bus, _, _ = k
+    nep = NepBody()
+    bus.modules["body_state"] = nep
+
+    kl.on_intent({"item": "shirt", "actie": "verschoven"})
+
+    assert nep.bloos == [0.05]
 
 
 # ---------------- validatie ----------------

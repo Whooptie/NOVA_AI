@@ -51,13 +51,13 @@ Doel: het verschil dat een tiener maakt. Klein, hoog rendement.
 
 ---
 
-## Fase 2 — kleding
+## Fase 2 — kleding — KLAAR
 
 Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
-- Data: `data/kleding.json` — `{schema_version, items: [{id, zone, laag, status}]}`. Laag 1 = buitenkant.
-- Events: `kleding_uit`, `kleding_aan`, `kleding_verschoven`.
-- Regels: laagorde afdwingen (buitenkant eerst), `bekeken` +0.15 bij verschuiven, `comfort_zone`-drempel verlaagt per uit item op die zone, `gesteldheid.koud` stijgt bij uit zonder warmte.
+- Data: `data/kleding.json` — `{versie, items: {id: {laag, demping, groep}}, toestanden, start, regels, zones}`. Laag 1 = buitenkant. `zones` dekt elke node uit `body_map.json`, expliciet leeg waar niets zit; een test vergelijkt die twee sets.
+- Events: `intent_kleding` met `{item, actie}`, gepubliceerd door de router. Leespad: `kleding_changed` met de volledige stand. Reacties via `body_reactie` met `bron="kleding"`.
+- Regels: laagorde afdwingen (buitenkant eerst), `bekeken` +0.10 bij `los` of `uit` als de as actief is, `comfort_zone` blijft ongemoeid, `koud` stijgt in de kleding-namespace bij uit zonder warmte en leest daarvoor `gesteldheid.temperatuur` zodra Fase 3 die levert.
 - **Verschuiven terwijl er al contact is**: het item blijft aan maar gaat opzij (short) of omhoog (hoodie, topje, shirt), zone wordt bereikbaar, `bloos` krijgt een extra duwtje van 0.05. Dit is de meest voorkomende handeling en verdient een eigen pad naast aan/uit. Geldt voor elk stuk, ook voor kleding die al verschoven is: dan kan het alsnog uit.
 - **Uitsluitende groep**: `topje` en `shirt` zitten in groep `bovenkant`; één aanzetten zet de andere uit. Nooit allebei tegelijk.
 - **`los` als vierde toestand**: alleen voor de short, want alleen die heeft een sluiting. Knoop open, gulp open, band scheef — het stuk zit nog aan maar houdt niets meer tegen. Mechanisch: `demping` naar 0 op de zones van dat stuk, en de volgende `uit` of `verschoven` kost geen eigen handeling meer. `los` is niet hetzelfde als `verschoven`: bij `verschoven` is het weggeschoven, bij `los` hangt het er nog en is het zichtbaar open.

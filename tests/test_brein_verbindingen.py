@@ -346,3 +346,120 @@ def test_bandenkaart_zonder_bronbestand_geeft_een_lege_lijst():
 def test_topologie_bevat_altijd_een_banden_lijst():
     bus = EventBus()
     assert bouw_topologie(bus)["banden"] == []
+
+
+# ----------------------------------------------------------------------
+# Een afgebroken verbinding is normaal en mag geen foutmelding in de console geven
+# ----------------------------------------------------------------------
+
+def test_afgebroken_verbinding_geeft_geen_foutmelding(capsys):
+    import socket
+    import struct
+
+    bus = EventBus()
+    stream = BreinStream(bus, poort=0, token="t", host="127.0.0.1")
+    try:
+        poort = stream._server.server_address[1]
+        for _ in range(3):
+            s = socket.create_connection(("127.0.0.1", poort), timeout=2)
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))   # sluiten = harde reset
+            s.close()
+        time.sleep(0.4)
+        # de server doet daarna gewoon zijn werk
+        c = http.client.HTTPConnection("127.0.0.1", poort, timeout=2)
+        c.request("GET", "/")
+        assert c.getresponse().status == 200
+        c.close()
+    finally:
+        stream.shutdown()
+    uit = capsys.readouterr()
+    assert "Traceback" not in uit.err and "ConnectionResetError" not in uit.err
+
+
+def test_echte_fouten_blijven_wel_zichtbaar(capsys):
+    server = bs._StilleServer(("127.0.0.1", 0), bs.BaseHTTPRequestHandler)
+    try:
+        try:
+            raise ValueError("echte fout")
+        except ValueError:
+            server.handle_error(None, ("127.0.0.1", 1))
+    finally:
+        server.server_close()
+    assert "ValueError" in capsys.readouterr().err
+
+
+def test_topologie_bevat_functies_die_de_tracer_kan_zien():
+    from core.trace_punten import installeer as installeer_punten
+
+    class Weer:
+        def check_nu(self):
+            return 1
+
+        def on_vraag(self, data):
+            return 2
+
+    bus = EventBus()
+    weer = Weer()
+    bus.register_module("weer", weer)
+    bus.subscribe("vraag", weer.on_vraag)
+    installeer_punten(bus, {"weer": weer}, {"weer": ["check_nu"]})
+    top = bouw_topologie(bus)
+    assert "weer.check_nu" in top["functies"]["weer"]
+    assert any(n.endswith("Weer.on_vraag") for n in top["functies"]["weer"])
+    # de namen zijn code, geen data van Kevin
+    assert all(isinstance(n, str) for namen in top["functies"].values() for n in namen)
+
+
+def test_topologie_functies_zonder_eigen_attributen_crasht_niet():
+    class Slots:
+        __slots__ = ()
+
+    bus = EventBus()
+    bus.register_module("slots", Slots())
+    assert bouw_topologie(bus)["functies"] == {}
+
+
+def test_bestand_zonder_naamtreffer_gaat_naar_module_in_dezelfde_map(tmp_path):
+    from core.trace_bestanden import bouw_bestandskaart
+
+    (tmp_path / "identity" / "personality").mkdir(parents=True)
+    bron = tmp_path / "identity" / "personality" / "personality_engine.py"
+    bron.write_text("x = 1\n")
+    ander = tmp_path / "modules"
+    ander.mkdir()
+    (ander / "weer.py").write_text("y = 2\n")
+
+    class Mod:
+        pass
+
+    import sys
+    import types
+    for naam, pad in (("personality_mod", bron), ("weer_mod", ander / "weer.py")):
+        m = types.ModuleType(naam)
+        m.__file__ = str(pad)
+        sys.modules[naam] = m
+    A = type("A", (), {"__module__": "personality_mod"})
+    B = type("B", (), {"__module__": "weer_mod"})
+    kaart = bouw_bestandskaart(["identity/personality/training_log.jsonl", "tests/benchmark/x.json"],
+                               {"personality": A(), "weer": B()})
+    assert kaart["identity/personality/training_log.jsonl"] == ["personality"]
+    assert kaart["tests/benchmark/x.json"] == []          # geen module in die map: blijft los
+
+
+def test_buren_in_map_zonder_modules_geeft_leeg(tmp_path):
+    from core.trace_bestanden import _buren_in_map
+    assert _buren_in_map("data/x.json", {}) == []
+    assert _buren_in_map("x.json", {}) == []
+
+
+def test_backups_horen_bij_memory_ook_zonder_naamtreffer():
+    from core.trace_bestanden import bouw_bestandskaart
+    kaart = bouw_bestandskaart(["data/backups/interactions_20261128.jsonl", "data/andere/x.json"],
+                               {"memory": object(), "weer": object()})
+    assert kaart["data/backups/interactions_20261128.jsonl"] == ["memory"]
+    assert kaart["data/andere/x.json"] == []
+
+
+def test_vaste_regel_zonder_die_module_doet_niets():
+    from core.trace_bestanden import _vaste_eigenaar
+    assert _vaste_eigenaar("data/backups/x.json", {"weer": object()}) is None
