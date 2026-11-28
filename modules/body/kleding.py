@@ -44,6 +44,10 @@ WARMTE_GRENS = 18.0
 VERSCHOVEN_DEMPING = 0.5
 DREMPEL_BONUS = 0.15
 
+# Slapen komt uit detect_activity(): die publiceert de activiteit in de
+# event-naam zelf. Zo hoeft de router niets extra te weten over kleding.
+SLAAP_EVENTS = ("activity_started:slapen", "activity_started:naar bed")
+
 _STORES = {}
 
 
@@ -110,6 +114,8 @@ class Kleding:
 
         event_bus.subscribe("intent_kleding", self.on_intent)
         event_bus.subscribe("intent_slaap", self.on_slaap)
+        for naam in SLAAP_EVENTS:
+            event_bus.subscribe(naam, self.on_slaap)
 
     # ---------------- state ----------------
     def staat(self, item: str) -> str:

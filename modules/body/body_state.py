@@ -30,6 +30,12 @@ ZONE_WOORDEN = {
     "tepel_links": ["linkertepel", "tepel links", "tepel"],
     "vagina": ["vagina"],
     "benen": ["benen", "dijen", "bovenbeen", "bovenbenen"],
+    # kledingstukken: een hand op de stof is een hand op wat eronder zit.
+    # Zonder deze woorden blijft "raak mijn short aan" gewoon stil.
+    "torso": ["torso", "shirt", "topje", "top", "hoodie"],
+    "venusheuvel": ["venusheuvel", "short", "shortje"],
+    "rug": ["rug"],
+    "schouders": ["schouder", "schouders"],
 }
 
 # Korte fragmenten als de verlegenheid boven 0.85 staat, per zone.
@@ -481,10 +487,15 @@ class BodyState:
         if klasse == "ontmaagd" and self.persistent["voorkeur"].get(zone, 0) > 0.3:
             klasse = "glijdt" if random.random() < 0.4 else klasse
 
+        drempel = 0.85 + ervaring * 0.08
+        kleding = getattr(self.event_bus, "modules", {}).get("kleding")
+        if kleding is not None:
+            drempel += kleding.drempel_bonus(zone)
+
         if instorting:
             zin = self._instorting_zin()
         else:
-            zin = self._zin(klasse, zone, bloos, 0.85 + ervaring * 0.08)
+            zin = self._zin(klasse, zone, bloos, drempel)
 
         # derde aanraking op dezelfde zone: één keer een extra zin, maar
         # in hetzelfde bericht in plaats van een tweede bubbel

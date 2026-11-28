@@ -346,7 +346,7 @@ def parse_radon(json_tekst, returncode, te_laat=False):
     return res
 
 
-def check_data(project_root):
+def check_data(project_root, bij_bestand=None):
     """
     Zijn alle data/*.json nog geldige JSON, en is de databank (interactions.db) in orde?
     De databank wordt ALLEEN-LEZEN geopend, dus Nova's eigen schrijven wordt niet gehinderd.
@@ -362,6 +362,8 @@ def check_data(project_root):
                 with open(p, encoding="utf-8") as f:
                     json.load(f)
                 res["json_gecontroleerd"] += 1
+                if bij_bestand is not None:
+                    bij_bestand(p)
             except Exception as e:
                 res["json_stuk"].append(f"{p.name} ({type(e).__name__})")
 
@@ -841,7 +843,7 @@ class Zelftest:
         return parse_radon(uit, rc, te_laat)
 
     def _stap_data(self):
-        return check_data(self.root)
+        return check_data(self.root, bij_bestand=lambda p: self._meld_bekeken("bestand", p))
 
     def _stap_log(self):
         pad = self._logbestand
@@ -895,7 +897,25 @@ class Zelftest:
         return controles.check_schijf(self.root)
 
     def _stap_modules(self):
-        return controles.check_modules(self.event_bus, self.root)
+        res = controles.check_modules(self.event_bus, self.root)
+        for naam in list(getattr(self.event_bus, "modules", None) or {}):       # elke geladen module is nu vergeleken met schijf
+            self._meld_bekeken("module", naam)
+        return res
+
+    def _meld_bekeken(self, soort, naam):
+        """Laat de breinpagina zien wat de zelftest bekijkt. Doet niets als de tracer uit staat; faalt nooit."""
+        try:
+            tracer = getattr(self.event_bus, "tracer", None)
+            if tracer is None or not tracer.aan:
+                return
+            if soort == "bestand":
+                try:
+                    naam = Path(naam).resolve().relative_to(Path(self.root).resolve()).as_posix()
+                except ValueError:
+                    return
+            tracer.bekeken(soort, naam)
+        except Exception:
+            pass
 
     def _stap_consistentie(self):
         return controles.check_consistentie(self.root)

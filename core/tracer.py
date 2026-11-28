@@ -15,6 +15,12 @@
 #   Werk zonder keten-nummer is achtergrondwerk. Beperking: een handler die zelf een
 #   nieuwe thread start, valt buiten de keten (de keten hoort bij een thread).
 #
+# WIE ROEPT WIE AAN ("van"):
+#   Per thread staat een stapel met de modulenaam van elke lopende aanroep. Start module B terwijl
+#   een functie van module A nog loopt, dan is A de "van" van B. Zo zie je ook de directe aanroepen
+#   tussen modules (emotion_engine -> personality_engine) en wie een event stuurde. Beperking: een
+#   aanroep via een andere thread heeft geen "van" (de stapel hoort bij een thread).
+#
 # PRIVACY:
 #   Er wordt NOOIT tekst van Kevin of de inhoud van een event bewaard of
 #   doorgegeven. Alleen namen, tijden en nummers.
@@ -50,6 +56,8 @@ class Tracer:
         # kleine getters per minuut) mag ze niet uit self.log duwen.
         self.keten_log = deque(maxlen=max_records)
         self._luisteraars = []
+        self._bekeken_luisteraars = []            # krijgen (soort, naam) als iets wordt bekeken: een bestand of een module
+        self._begrip_luisteraars = []             # krijgen (module, index, keten) als een concept wordt aangeraakt
         self._klok = klok
         self._tijd = tijd
         self._lokaal = threading.local()          # keten-nummer per thread
@@ -59,6 +67,7 @@ class Tracer:
         self.totaal = 0                           # alle records sinds het aanzetten
         self.per_module = Counter()               # korte modulenaam -> aantal records
         self.paden = set()                        # volledige modulepaden die we zagen
+        self.sub_modules = {}                     # verstopte objecten die trace_router omhulde (naam -> instantie)
 
     # ---------- aan / uit / luisteraars ----------
     def zet(self, aan):
@@ -88,6 +97,54 @@ class Tracer:
     def verwijder(self, functie):
         if functie in self._luisteraars:
             self._luisteraars.remove(functie)
+
+    # ---------- concepten (alleen een nummer, nooit het woord) ----------
+    def voeg_begrip_toe(self, functie):
+        if functie not in self._begrip_luisteraars:
+            self._begrip_luisteraars.append(functie)
+
+    def verwijder_begrip(self, functie):
+        if functie in self._begrip_luisteraars:
+            self._begrip_luisteraars.remove(functie)
+
+    def voeg_bekeken_toe(self, functie):
+        if functie not in self._bekeken_luisteraars:
+            self._bekeken_luisteraars.append(functie)
+
+    def verwijder_bekeken(self, functie):
+        if functie in self._bekeken_luisteraars:
+            self._bekeken_luisteraars.remove(functie)
+
+    def bekeken(self, soort, naam):
+        """
+        Iets werd bekeken zonder dat het zelf iets deed: een bestand dat gelezen werd (soort "bestand", naam =
+        pad vanaf de projectmap) of een module die gecontroleerd werd (soort "module"). Bijvoorbeeld door de
+        zelftest. Gaat niet in het logboek; alleen de luisteraars krijgen het.
+        """
+        if not self.aan or not self._bekeken_luisteraars:
+            return
+        for functie in list(self._bekeken_luisteraars):
+            try:
+                functie(soort, naam)
+            except Exception:
+                pass
+
+    def begrip(self, index):
+        """
+        Een module raakte concept nummer `index` aan (opzoeken, leren, een relatie). Het gaat NIET in het
+        logboek: dat zijn er duizenden en het zou je antwoorden eruit duwen. Alleen de luisteraars krijgen
+        (module, index, keten). Het woord zelf komt hier nooit langs, alleen het nummer in de lijst.
+        """
+        if not self.aan or not self._begrip_luisteraars:
+            return
+        namen = self._namen()
+        van = namen[-1] if namen else None
+        keten = self.keten_id()
+        for functie in list(self._begrip_luisteraars):
+            try:
+                functie(van, index, keten)
+            except Exception:
+                pass
 
     # ---------- keten ----------
     def keten_id(self):
@@ -121,23 +178,47 @@ class Tracer:
             stapel = self._lokaal.stapel = []
         return stapel
 
+    def _namen(self):
+        """Per thread: de modulenaam van elke lopende aanroep (naast _stapel()). Zo weten we wie wie aanriep."""
+        namen = getattr(self._lokaal, "namen", None)
+        if namen is None:
+            namen = self._lokaal.namen = []
+        return namen
+
     def _sluit_af(self, duur):
-        """Haalt de lopende aanroep van de stapel; geeft de tijd van zijn kinderen terug."""
+        """
+        Haalt de lopende aanroep van de stapels. Geeft (kinderen_ms, van) terug:
+        kinderen_ms = de tijd van de omhulde kinderen; van = de module die deze aanroep deed
+        (de naam die nu bovenaan de stapel staat), of None als hij vanuit een lus of thread kwam.
+        """
         stapel = self._stapel()
+        namen = self._namen()
         kinderen = stapel.pop() if stapel else 0.0
+        if namen:
+            namen.pop()
         if stapel:
             stapel[-1] += duur
-        return kinderen
+        van = namen[-1] if namen else None
+        return kinderen, van
 
-    def begin(self):
-        """Start een meting (handler of omhulde functie). Hoort bij eind() of trace(naam, start)."""
+    @staticmethod
+    def module_van(handler):
+        """Korte modulenaam van een handler: 'modules.activity.session_watcher' -> 'session_watcher'."""
+        return _korte_module(getattr(handler, "__module__", None))
+
+    def begin(self, module=None):
+        """
+        Start een meting (handler of omhulde functie). Hoort bij eind() of trace(naam, start).
+        module = korte naam van de module die nu gaat werken; zo kan de aanroeper erna "van" tonen.
+        """
         self._stapel().append(0.0)
+        self._namen().append(module)
         return self._klok()
 
     def eind(self, handler, event_type, start):
         try:
             duur = (self._klok() - start) * 1000.0
-            kinderen = self._sluit_af(duur)
+            kinderen, van = self._sluit_af(duur)
             module = getattr(handler, "__module__", None) or "?"
             naam = getattr(handler, "__qualname__", None) or repr(handler)
             self._uitzenden({
@@ -145,6 +226,7 @@ class Tracer:
                 "handler": naam, "event": event_type,
                 "duur_ms": round(duur, 3), "keten": self.keten_id(),
                 "treffer": None, "eigen_ms": round(max(0.0, duur - kinderen), 3),
+                "van": van,
             })
         except Exception:
             pass                                  # de tracer mag nooit iets stoppen
@@ -153,10 +235,11 @@ class Tracer:
     def trace(self, naam, start=None, treffer=None, eigen_ms=None):
         """tracer.trace("session_watcher.check_pauze"): een signaal vanuit een lus."""
         duur = None
+        van = None
         if start is not None:                     # altijd van de stapel halen, ook als de tracer net uit ging
             try:
                 duur = (self._klok() - start) * 1000.0
-                kinderen = self._sluit_af(duur)
+                kinderen, van = self._sluit_af(duur)
                 if eigen_ms is None:
                     eigen_ms = round(max(0.0, duur - kinderen), 3)
             except Exception:
@@ -165,12 +248,18 @@ class Tracer:
             return
         try:
             module = str(naam).split(".", 1)[0]
+            if start is None:                     # een los signaal uit een lus: de lopende aanroep (als die er is) is de "van"
+                namen = self._namen()
+                van = namen[-1] if namen else None
             self._uitzenden({
                 "soort": "trace", "module": module, "pad": module,
                 "handler": str(naam), "event": None,
-                "treffer": treffer, "eigen_ms": eigen_ms,
                 "duur_ms": None if duur is None else round(duur, 3),
                 "keten": self.keten_id(),
+                # treffer: True/False bij een detect_*() (vond hij het antwoord?), anders None
+                # eigen_ms: de duur zonder de omhulde functies die hij zelf aanriep
+                "treffer": treffer, "eigen_ms": eigen_ms,
+                "van": van,
             })
         except Exception:
             pass

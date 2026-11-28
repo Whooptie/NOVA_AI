@@ -237,3 +237,22 @@ def test_router_roept_response_engine_generate_aan_en_dat_staat_in_de_lijst():
 def test_main_installeert_de_trace_punten():
     bron = (ROOT / "main.py").read_text(encoding="utf-8")
     assert "installeer_trace_punten(bus, loader.loaded_modules)" in bron
+
+
+def test_elke_zelftest_stap_staat_in_de_lijst():
+    """Komt er later een stap bij in zelftest.py, dan moet die ook een eigen flits krijgen."""
+    from modules.diagnose.zelftest import _STAPPEN
+    ontbreekt = [f"_stap_{sleutel}" for sleutel, _ in _STAPPEN if f"_stap_{sleutel}" not in TRACE_PUNTEN["zelftest"]]
+    assert ontbreekt == [], f"Zet deze in core/trace_punten.py (TRACE_PUNTEN['zelftest']): {ontbreekt}"
+
+
+def test_zelftest_stappen_melden_zich_bij_de_tracer(tmp_path):
+    """Een echte Zelftest-instantie: elke stap die draait geeft een record met zijn eigen label."""
+    from modules.diagnose.zelftest import Zelftest
+    bus = EventBus()
+    zt = Zelftest(bus, project_root=tmp_path, historie_pad=tmp_path / "h.json", logbestand=tmp_path / "l.log")
+    installeer(bus, {"zelftest": zt})
+    bus.tracer.zet(True)
+    zt._veilig(zt._stap_schijf, "schijf")
+    labels = [r["handler"] for r in bus.tracer.log if r["soort"] == "trace"]
+    assert labels == ["zelftest._stap_schijf"]

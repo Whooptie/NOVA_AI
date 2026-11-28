@@ -73,7 +73,7 @@ class EventBus:
         if not tracer.aan:
             self._roep_aan_intern(handler, data, event_type)
             return
-        start = tracer.begin()
+        start = tracer.begin(tracer.module_van(handler))
         try:
             self._roep_aan_intern(handler, data, event_type)
         finally:

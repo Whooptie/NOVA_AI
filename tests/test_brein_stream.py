@@ -29,6 +29,9 @@ def rustig(tmp_path, monkeypatch):
     monkeypatch.setattr(eb, "_LOGBESTAND", tmp_path / "logs" / "handler_fouten.log")
     monkeypatch.setattr(bs, "load_dotenv", None)            # lees nooit de echte .env
     monkeypatch.setattr(bs, "BATCH_SECONDEN", 0.02)
+    leeg_project = tmp_path / "leeg_project"                # de bestandsbewaker kijkt nooit in het echte project
+    leeg_project.mkdir()
+    monkeypatch.setattr(bs, "PROJECT_ROOT", leeg_project)
 
 
 class Dummy:

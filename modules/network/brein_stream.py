@@ -37,12 +37,17 @@ import json
 import os
 import select
 import socket
+import sys
 import threading
 import time
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
+
+from core.trace_bestanden import BestandsBewaker, bouw_bandenkaart, bouw_bestandskaart, scan_bestanden
+from core.trace_concepten import ConceptenEiland
+from core.trace_toestand import ToestandBewaker
 
 try:                                              # zelfde aanpak als client_bridge.py
     from dotenv import load_dotenv
@@ -58,12 +63,20 @@ HARTSLAG_SECONDEN = 15                            # een lege regel om de verbind
 ACHTERGROND_MIN_INTERVAL = 0.25                   # dezelfde achtergrondfunctie hooguit 4x per seconde
 WACHTRIJ_MAX = 1500                               # per kijker; bij traagheid vallen oudste records weg
 PAGINA_BESTAND = Path(__file__).with_name("brein_pagina.html")
+BEGRIP_MIN_INTERVAL = 0.3                              # seconden tussen twee meldingen van hetzelfde concept door dezelfde module
+PROJECT_ROOT = Path(__file__).resolve().parents[2]     # waar de json-bestanden worden bewaakt
 
 # Exact deze velden gaan naar de pagina (kort, om de stream klein te houden):
 #   s soort (h handler, t trace, k0 begin antwoord, k1 einde antwoord)
 #   m module   f functie/handler   ev event   d duur ms   e eigen ms
 #   k keten (nummer van het antwoord, of None)   tr treffer   w wildcard-luisteraar
-PAGINA_VELDEN = ("s", "m", "f", "ev", "d", "e", "k", "tr", "w")
+#   v van (de module die deze aanriep, of None)
+#   Bij een json-bestand (s = "b"): b pad van het bestand   a veranderingen in de laatste minuut
+#   nw True als het bestand nieuw is
+#   Bij de toestand van een module (s = "st"): st {modulenaam: {veldnaam: getal}}, ALLEEN getallen
+#   Concepten-eiland (alleen NUMMERS, nooit een woord): s = "c": v module, ci nummer van het aangeraakte concept,
+#   k keten. s = "ce" (nieuwe concepten): cn eerste nieuwe nummer, cg hun groepen, cl nieuwe lijnen [i,j,i,j,...]
+PAGINA_VELDEN = ("s", "m", "f", "ev", "d", "e", "k", "tr", "w", "v", "b", "a", "nw", "st", "ci", "cn", "cg", "cl")
 
 
 # ----------------------------------------------------------------------
@@ -128,9 +141,35 @@ def maak_record_voor_pagina(record, wildcards=()):
             "k": record.get("keten"),
             "tr": record.get("treffer"),
             "w": soort == "handler" and handler in wildcards,
+            "v": _korte_naam(record.get("van")) if record.get("van") else None,
         }
     else:
         return None
+    return {veld: uit[veld] for veld in PAGINA_VELDEN if veld in uit}
+
+
+def maak_bestand_item(melding):
+    """Een melding van de BestandsBewaker omzetten naar het formaat voor de pagina (alleen pad en aantallen)."""
+    uit = {"s": "b", "b": str(melding.get("pad")), "a": int(melding.get("aantal_minuut") or 1),
+           "nw": bool(melding.get("nieuw"))}
+    return {veld: uit[veld] for veld in PAGINA_VELDEN if veld in uit}
+
+
+def maak_toestand_item(veranderd):
+    """De toestand van modules (alleen getallen, zie core/trace_toestand.py) omzetten naar het formaat voor de pagina."""
+    uit = {"s": "st", "st": veranderd}
+    return {veld: uit[veld] for veld in PAGINA_VELDEN if veld in uit}
+
+
+def maak_begrip_item(van, index, keten):
+    """Een aangeraakt concept voor de pagina: de module en het NUMMER van het concept (nooit het woord)."""
+    uit = {"s": "c", "v": _korte_naam(van) if van else None, "ci": int(index), "k": keten}
+    return {veld: uit[veld] for veld in PAGINA_VELDEN if veld in uit}
+
+
+def maak_nieuw_item(update):
+    """Nieuwe concepten en lijnen (alleen nummers) voor de pagina."""
+    uit = {"s": "ce", "cn": update["van"], "cg": list(update["g"]), "cl": list(update["e"])}
     return {veld: uit[veld] for veld in PAGINA_VELDEN if veld in uit}
 
 
@@ -138,19 +177,28 @@ def groep_van(instantie):
     """'modules.network.client_bridge' -> 'network'; 'core.memory' -> 'core'; anders 'overig'."""
     pad = str(getattr(type(instantie), "__module__", "") or "")
     delen = pad.split(".")
-    if delen[0] == "core":
-        return "core"
+    if delen[0] in ("core", "identity", "engines", "tools"):
+        return delen[0]
     if delen[0] == "modules" and len(delen) >= 3:
         return delen[1]
     return "overig"
 
 
-def bouw_topologie(event_bus):
+def bouw_topologie(event_bus, root=None, eiland=None):
     """
     Welke modules zijn er en op welke events luistert elke module? Alleen namen.
-    {"modules": [{"n": naam, "a": bestandsnaam, "g": groep, "l": [events]}], "wildcard": [namen]}
+    {"modules": [{"n": naam, "a": bestandsnaam, "g": groep, "l": [events]}], "wildcard": [namen],
+     "bestanden": [{"b": pad, "o": [modulenamen die het bestand noemen]}],
+     "banden": [[naam_a, naam_b, aantal]],   # modules die elkaar bij naam noemen (een gok op de broncode)
+     "eiland": {"n": aantal, "g": [groep per nummer], "e": [i,j,i,j,...]} of None,   # concepten: alleen nummers
+     "bruggen": [modulenamen die de concepten noemen (een gok op de broncode)]}
+    Ook objecten die in een module verstopt zitten (tone_engine, behavior_modifiers) komen erbij
+    (tracer.sub_modules). Met root=<map> staan ook alle json-bestanden in de lijst.
     """
     modules = dict(getattr(event_bus, "modules", {}) or {})
+    for naam, inst in dict(getattr(getattr(event_bus, "tracer", None), "sub_modules", {}) or {}).items():
+        if naam not in modules and all(inst is not m for m in modules.values()):
+            modules[naam] = inst
     op_id = {id(inst): naam for naam, inst in modules.items()}
     alias = {naam: _korte_naam(getattr(type(inst), "__module__", naam)) for naam, inst in modules.items()}
     op_alias = {}
@@ -167,13 +215,35 @@ def bouw_topologie(event_bus):
             if naam is not None:
                 luistert[naam].add(str(event))
 
-    return {
+    uit = {
         "modules": [
             {"n": naam, "a": alias[naam], "g": groep_van(inst), "l": sorted(luistert[naam])}
             for naam, inst in sorted(modules.items())
         ],
         "wildcard": sorted(wildcard_namen(event_bus)),
+        "bestanden": [],
+        "banden": [],
+        "eiland": None,
+        "bruggen": [],
     }
+    if eiland is not None:
+        try:
+            uit["eiland"] = eiland.topologie()
+            uit["bruggen"] = eiland.bruggen(modules)
+        except Exception:
+            uit["eiland"], uit["bruggen"] = None, []
+    try:
+        uit["banden"] = bouw_bandenkaart(modules)
+    except Exception:
+        uit["banden"] = []
+    if root is not None:
+        try:
+            paden = sorted(scan_bestanden(root))
+            kaart = bouw_bestandskaart(paden, modules)
+            uit["bestanden"] = [{"b": pad, "o": kaart.get(pad, [])} for pad in paden]
+        except Exception:
+            uit["bestanden"] = []
+    return uit
 
 
 # ----------------------------------------------------------------------
@@ -208,9 +278,34 @@ class _Kijker:
             return items
 
 
+class _StilleServer(ThreadingHTTPServer):
+    """
+    Een browser of telefoon die een verbinding opent en meteen weer afbreekt (een ververs, een tabblad dat
+    dicht gaat, een wisselend netwerk, vooraf geopende reserve-verbindingen) is NORMAAL. De standaardserver
+    print daar elke keer een lange foutmelding van. Dat laten we weg; echte fouten blijven wel zichtbaar.
+    """
+
+    def handle_error(self, request, client_address):
+        if isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError)):      # reset, afgebroken, gebroken pijp
+            return
+        super().handle_error(request, client_address)
+
+
 class BreinStream:
-    def __init__(self, event_bus, poort=LUISTER_POORT, token="__uit_env__", start=True, host="0.0.0.0"):
+    def __init__(self, event_bus, poort=LUISTER_POORT, token="__uit_env__", start=True, host="0.0.0.0",
+                 root=None, bewaker_interval=2.0, toestand_interval=1.0, eiland_interval=5.0):
         self.event_bus = event_bus
+        self._root = PROJECT_ROOT if root is None else Path(root)
+        self._bewaker_interval = bewaker_interval
+        self._toestand_interval = toestand_interval
+        self._eiland_interval = eiland_interval
+        self._bewaker = None
+        self._toestand = None
+        self._toestand_nu = {}                    # de laatst bekende toestand, voor een kijker die later binnenkomt
+        self._eiland = None                       # het concepten-eiland (alleen zolang iemand kijkt)
+        self._eiland_stop = threading.Event()
+        self._eiland_thread = None
+        self._begrip_laatst = {}                  # (module, nummer) -> laatste keer, om de stroom af te remmen
         self.poort = poort
         self._host = host
         self._token = haal_token() if token == "__uit_env__" else token
@@ -234,7 +329,7 @@ class BreinStream:
             print("[BREIN] Deze EventBus heeft geen tracer: de breinpagina staat UIT.")
             return
         try:
-            self._server = ThreadingHTTPServer((self._host, self.poort), self._maak_handler())
+            self._server = _StilleServer((self._host, self.poort), self._maak_handler())
             self._server.daemon_threads = True
             self.poort = self._server.server_address[1]
         except OSError as e:
@@ -287,6 +382,9 @@ class BreinStream:
             self._we_zetten_aan = not tracer.aan
             tracer.zet(True)
             tracer.voeg_toe(self._op_record)
+            self._start_eiland()
+            self._start_bewaker()
+            self._start_toestand()
         return True
 
     def _meld_af(self, kijker):
@@ -298,7 +396,138 @@ class BreinStream:
         if laatste:
             self._zet_tracer_terug()
 
+    def _start_eiland(self):
+        """De concepten als eiland: de graaf bouwen, haakjes op de ConceptStore zetten en nieuwe concepten volgen."""
+        try:
+            eiland = ConceptenEiland(self.event_bus)
+            if not eiland.bouw():
+                return
+            eiland.zet_haakjes()
+            tracer = self.event_bus.tracer
+            tracer.voeg_begrip_toe(self._op_begrip)
+            self._eiland = eiland
+            self._eiland_stop.clear()
+            self._eiland_thread = threading.Thread(target=self._eiland_lus, name="brein_eiland", daemon=True)
+            self._eiland_thread.start()
+        except Exception:
+            self._eiland = None
+
+    def _stop_eiland(self):
+        eiland, self._eiland = self._eiland, None
+        self._eiland_stop.set()
+        thread, self._eiland_thread = self._eiland_thread, None
+        if thread is not None and thread is not threading.current_thread():
+            thread.join(timeout=1.0)
+        if eiland is not None:
+            try:
+                self.event_bus.tracer.verwijder_begrip(self._op_begrip)
+                eiland.haal_haakjes_weg()
+            except Exception:
+                pass
+
+    def _eiland_lus(self):
+        while not self._eiland_stop.wait(self._eiland_interval):
+            try:
+                eiland = self._eiland
+                update = eiland.ververs() if eiland is not None else None
+                if update:
+                    item = maak_nieuw_item(update)
+                    for kijker in list(self._kijkers):
+                        kijker.zet(item)
+            except Exception:
+                pass
+
+    def _op_begrip(self, van, index, keten):
+        """Een module raakte een concept aan. Alleen het nummer gaat naar de pagina; sterk afgeremd."""
+        try:
+            nu = time.time()
+            sleutel = (van, index)
+            if nu - self._begrip_laatst.get(sleutel, 0.0) < BEGRIP_MIN_INTERVAL:
+                return
+            if len(self._begrip_laatst) > 5000:
+                self._begrip_laatst.clear()
+            self._begrip_laatst[sleutel] = nu
+            item = maak_begrip_item(van, index, keten)
+            for kijker in list(self._kijkers):
+                kijker.zet(item)
+        except Exception:
+            pass
+
+    def _start_bewaker(self):
+        """De json-bestanden bewaken zolang er iemand kijkt (kijkt niemand, dan kost het niets)."""
+        try:
+            if self._bewaker is None:
+                self._bewaker = BestandsBewaker(self._root, self._op_bestand, interval=self._bewaker_interval)
+            self._bewaker.start()
+            self.event_bus.tracer.voeg_bekeken_toe(self._op_bekeken)
+        except Exception:
+            pass
+
+    def _stop_bewaker(self):
+        try:
+            self.event_bus.tracer.verwijder_bekeken(self._op_bekeken)
+        except Exception:
+            pass
+        bewaker, self._bewaker = self._bewaker, None
+        if bewaker is not None:
+            try:
+                bewaker.stop()
+            except Exception:
+                pass
+
+    def _start_toestand(self):
+        try:
+            if self._toestand is None:
+                self._toestand = ToestandBewaker(self.event_bus, self._op_toestand, interval=self._toestand_interval)
+            self._toestand.start()
+        except Exception:
+            pass
+
+    def _stop_toestand(self):
+        bewaker, self._toestand = self._toestand, None
+        if bewaker is not None:
+            try:
+                bewaker.stop()
+            except Exception:
+                pass
+
+    def _op_toestand(self, veranderd):
+        try:
+            for naam, waarden in veranderd.items():
+                self._toestand_nu[naam] = waarden
+            item = maak_toestand_item(veranderd)
+            for kijker in list(self._kijkers):
+                kijker.zet(item)
+        except Exception:
+            pass
+
+    def _op_bekeken(self, soort, naam):
+        """Iets werd bekeken (zelftest): een bestand of een module krijgt een korte flits op de pagina."""
+        try:
+            if soort == "bestand":
+                item = maak_bestand_item({"pad": naam, "aantal_minuut": 1, "nieuw": False})
+            elif soort == "module":
+                item = {"s": "mb", "v": _korte_naam(naam)}
+            else:
+                return
+            for kijker in list(self._kijkers):
+                kijker.zet(item)
+        except Exception:
+            pass
+
+    def _op_bestand(self, melding):
+        try:
+            item = maak_bestand_item(melding)
+            for kijker in list(self._kijkers):
+                kijker.zet(item)
+        except Exception:
+            pass
+
     def _zet_tracer_terug(self):
+        self._stop_eiland()
+        self._stop_bewaker()
+        self._stop_toestand()
+        self._toestand_nu = {}
         tracer = getattr(self.event_bus, "tracer", None)
         if tracer is None:
             return
@@ -374,8 +603,20 @@ class BreinStream:
                         self._stuur(200, "text/html; charset=utf-8", body)
                     elif url.path == "/topologie":
                         if self._token_ok(query):
-                            body = json.dumps(bouw_topologie(stream.event_bus)).encode("utf-8")
+                            body = json.dumps(bouw_topologie(stream.event_bus, stream._root, stream._eiland)).encode("utf-8")
                             self._stuur(200, "application/json; charset=utf-8", body)
+                    elif url.path == "/begrip":                       # de NAAM van een concept: alleen na tikken, alleen met token
+                        if self._token_ok(query):
+                            try:
+                                nummer = int((query.get("i") or [""])[0])
+                            except ValueError:
+                                nummer = -1
+                            eiland = stream._eiland
+                            info = eiland.naam_van(nummer) if eiland is not None else None
+                            if info is None:
+                                self._stuur(404, "text/plain; charset=utf-8", b"Onbekend.\n")
+                            else:
+                                self._stuur(200, "application/json; charset=utf-8", json.dumps(info).encode("utf-8"))
                     elif url.path == "/stream":
                         if self._token_ok(query):
                             self._stream()
@@ -418,7 +659,10 @@ class BreinStream:
                     self.end_headers()
                     self._schrijf("retry: 2000\n"
                                   "event: topologie\ndata: "
-                                  + json.dumps(bouw_topologie(stream.event_bus)) + "\n\n")
+                                  + json.dumps(bouw_topologie(stream.event_bus, stream._root, stream._eiland)) + "\n\n")
+                    if stream._toestand_nu:                          # de toestand die al bekend is, meteen meegeven
+                        self._schrijf("event: batch\ndata: "
+                                      + json.dumps([maak_toestand_item(dict(stream._toestand_nu))]) + "\n\n")
                     laatste_teken = time.time()
                     while kijker.open and stream._server is not None:
                         if self._verbinding_weg():

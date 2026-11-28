@@ -402,3 +402,19 @@ def test_los_op_uit_stuk_zegt_dat_ze_het_niet_aan_heeft(k):
 
     assert kl.staat("short") == "uit"
     assert bus.van("body_reactie")
+
+
+def test_slapen_luistert_naar_de_activiteit(k):
+    kl, bus, _, _ = k
+    assert bus.subs["activity_started:slapen"] == kl.on_slaap
+    assert bus.subs["activity_started:naar bed"] == kl.on_slaap
+
+
+def test_naar_bed_gaat_ook_via_het_event(k):
+    kl, bus, _, _ = k
+    kl.on_intent({"item": "hoodie", "actie": "aan"})
+
+    kl.on_slaap({})
+
+    assert kl.staat("short") == "uit"
+    assert kl.staat("hoodie") == "uit"

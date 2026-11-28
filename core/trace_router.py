@@ -23,6 +23,15 @@
 #   tijd mee in "duur_ms". "eigen_ms" is de tijd zonder die kinderen, zodat de pagina niet de
 #   verkeerde module als traag aanwijst. De stapel daarvoor zit in core/tracer.py.
 #
+# OBJECTEN DIE NERGENS ALS MODULE STAAN:
+#   Sommige onderdelen leven verstopt in een andere module: ToneEngine zit in response_pipeline,
+#   BehaviorModifiers in personality_engine. Ze zijn geen "geladen module" en bleven dus
+#   onzichtbaar. Daarom wordt ook wat in het attribuut van een module zit (een niveau diep)
+#   omhuld, als de klasse uit je eigen project komt (identity., modules., core., engines.).
+#   De naam is de bestandsnaam van de klasse (tone_engine, behavior_modifiers). Ze komen in
+#   tracer.sub_modules zodat de pagina er een bolletje voor kan maken. Ook modules die alleen
+#   bij de EventBus geregistreerd zijn (personality, emotion) doen nu mee.
+#
 # VEILIGHEID:
 #   - Staat de tracer uit, dan roept de omhulling direct de echte functie aan.
 #   - Uitkomst en fouten van de echte functie gaan ongewijzigd door.
@@ -37,8 +46,11 @@
 import functools
 import inspect
 
+# klassen uit deze delen van het project tellen als "eigen onderdelen" (voor verstopte objecten)
+PROJECT_PREFIXEN = ("identity.", "modules.", "core.", "engines.")
+
 # modules die we bewust NIET omhullen (bv. omdat ze zelf elke regel loggen)
-UITGESLOTEN_MODULES = {"logger", "brein_stream"}
+UITGESLOTEN_MODULES = {"logger", "brein_stream", "module_loader"}
 
 # privé-functies van de router die wel meedoen
 ROUTER_NAAM = "intent_router"
@@ -50,7 +62,8 @@ def _maak_omhulling(tracer, label, origineel, met_treffer):
     def omhulling(*args, **kwargs):
         if not tracer.aan:
             return origineel(*args, **kwargs)
-        start = tracer.begin()
+        module = label.split(".", 1)[0]
+        start = tracer.begin(module)
         treffer = None
         try:
             resultaat = origineel(*args, **kwargs)
@@ -85,19 +98,76 @@ def _functienamen(instantie, is_router):
     return namen
 
 
-def installeer_auto(event_bus, modules, uitgesloten=None):
+def _eigen_klasse(obj, prefixen):
+    """True als obj een instantie is van een klasse uit ons eigen project (geen module, functie, getal, ...)."""
+    if obj is None or inspect.ismodule(obj) or inspect.isclass(obj) or inspect.isroutine(obj):
+        return False
+    pad = str(getattr(type(obj), "__module__", "") or "")
+    return pad.startswith(prefixen)
+
+
+def _vind_verborgen(doelen, prefixen, negeer=()):
+    """
+    {naam: instantie} van objecten die in een attribuut van een module zitten (een niveau diep),
+    nog geen module zijn en uit ons eigen project komen. Naam = bestandsnaam van de klasse.
+    """
+    bekend = {id(inst) for inst in doelen.values()} | {id(x) for x in negeer if x is not None}
+    gevonden = {}
+    for _modulenaam, instantie in sorted(doelen.items()):
+        try:
+            attributen = list(vars(instantie).items())
+        except TypeError:
+            continue
+        for _attr, waarde in attributen:
+            try:
+                if id(waarde) in bekend or not _eigen_klasse(waarde, prefixen):
+                    continue
+                naam = str(type(waarde).__module__).rsplit(".", 1)[-1]
+                if naam in doelen or naam in gevonden:
+                    continue
+                bekend.add(id(waarde))
+                gevonden[naam] = waarde
+            except Exception:
+                continue
+    return gevonden
+
+
+def installeer_auto(event_bus, modules, uitgesloten=None, prefixen=PROJECT_PREFIXEN):
     """
     Omhult de publieke functies van alle geladen modules (en de detect_*/_route_* van de
-    router). Geeft {"omhuld": aantal, "per_module": {naam: aantal}, "overgeslagen": [(label, reden)]}.
+    router), de modules die alleen bij de bus geregistreerd zijn en de objecten die in een
+    module verstopt zitten. Geeft {"omhuld": aantal, "per_module": {naam: aantal},
+    "verborgen": [namen], "overgeslagen": [(label, reden)]}.
     """
-    resultaat = {"omhuld": 0, "per_module": {}, "overgeslagen": []}
+    resultaat = {"omhuld": 0, "per_module": {}, "verborgen": [], "overgeslagen": []}
     tracer = getattr(event_bus, "tracer", None)
     if tracer is None:
         resultaat["overgeslagen"].append(("*", "bus heeft geen tracer"))
         return resultaat
     uitgesloten = UITGESLOTEN_MODULES if uitgesloten is None else uitgesloten
 
-    for modulenaam, instantie in sorted((modules or {}).items()):
+    doelen = dict(modules or {})
+    bekend = {id(inst) for inst in doelen.values()}
+    for naam, inst in dict(getattr(event_bus, "modules", None) or {}).items():   # alleen bij de bus geregistreerd
+        if inst is not None and id(inst) not in bekend and naam not in doelen:
+            doelen[naam] = inst
+            bekend.add(id(inst))
+    doelen = {n: i for n, i in doelen.items() if i is not None and n not in uitgesloten and not inspect.ismodule(i)}
+    try:
+        verborgen = _vind_verborgen(doelen, prefixen, negeer=(event_bus, tracer))   # de bus zelf is geen module
+    except Exception as e:
+        verborgen = {}
+        resultaat["overgeslagen"].append(("*", f"verborgen objecten zoeken mislukt: {type(e).__name__}"))
+    verborgen = {n: i for n, i in verborgen.items() if n not in uitgesloten}
+    for naam, inst in verborgen.items():
+        doelen[naam] = inst
+    resultaat["verborgen"] = sorted(verborgen)
+    try:
+        tracer.sub_modules = dict(verborgen)              # de pagina maakt hier bolletjes van
+    except Exception:
+        pass
+
+    for modulenaam, instantie in sorted(doelen.items()):
         if instantie is None or modulenaam in uitgesloten or inspect.ismodule(instantie):
             continue
         is_router = modulenaam == ROUTER_NAAM

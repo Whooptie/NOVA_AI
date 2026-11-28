@@ -4229,3 +4229,14 @@ Nieuw hulpbestand modules/diagnose/controles.py. Nieuwe controles: back-up (leef
 - Tests: `test_cyclus.py` (101), `test_cyclus_router.py` (11), `test_help_fleur.py` (20, controleert dat elk voorbeeldcommando echt herkend wordt). Suite op de server: 5655 geslaagd, 1 overgeslagen.
 - Live bevestigd (28 nov 2026): startdatum noteren, `cyclus overzicht`, `help fleur`, vruchtbaarheidsmelding aan.
 - Open: meldingen komen met de Brugse stijl en emoji op de gsm; zakelijke versie rechtstreeks via ntfy is mogelijk. Meer Fleur-onderdelen komen als sectie in `fleur.py`.
+
+## 28 nov 2026 — Punt 79: live brein-weergave, concepten-eiland en toestandsgloed
+
+- **Tracer:** wie roept wie aan (`van`), lijnen tussen modules; objecten verstopt in modules (`tone_engine`, `behavior_modifiers`, `state_store`, `thresholds`) worden automatisch omhuld; `begrip()` met eigen luisteraars voor concepten (alleen een nummer, niet in het logboek).
+- **`core/trace_bestanden.py`:** alle `.json`/`.jsonl`-bestanden worden elke 2 seconden gecontroleerd (alleen grootte en tijd), gele vierkantjes die flitsen; eigenaar en `bouw_bandenkaart` zijn een gok op de broncode.
+- **`core/trace_toestand.py`:** toestand van de identity-modules als ring (alleen getallen en ja/nee).
+- **`core/trace_concepten.py`:** concepten-eiland (graaf, groepen, haakjes op ConceptStore en engines, nieuwe concepten live); namen alleen op verzoek via `/begrip` met token.
+- **`brein_stream.py`:** `_StilleServer` tegen `ConnectionResetError`-ruis; `bouw_topologie` met `eiland` en `bruggen`.
+- **`brein_pagina.html`:** krachtenmodel zoals de concepten-graph, concepten-eiland met paarse bruggen, zoomen naar de cursor, draaien om het midden, verschuiven, dubbel tikken als draaipunt, toetsen `c` en `o`.
+- Tests: `tests/test_brein_verbindingen.py`, `tests/test_trace_toestand.py`, `tests/test_brein_eiland.py` erbij; in de sandbox 4 bestaande fouten door ontbrekende databestanden (`test_brugs_sjablonen` ×2, `test_self_uiterlijk` ×2), niet bij Kevin.
+- Nog open: zie punt 79 in `nova_state.md`.

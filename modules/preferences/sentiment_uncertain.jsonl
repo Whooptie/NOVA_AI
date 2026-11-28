@@ -107,3 +107,7 @@
 {"text": "al een week", "categorie": "neutraal_gemengd", "marge": 0.0551, "grof_sentiment_regex": null, "tijdstip": "2026-11-28T10:42:00.526430"}
 {"text": "trek mijn short uit", "categorie": "positief", "marge": 0.0841, "grof_sentiment_regex": null, "tijdstip": "2026-11-28T14:30:38.654393"}
 {"text": "blablabla", "categorie": "neutraal_gemengd", "marge": 0.0356, "grof_sentiment_regex": null, "tijdstip": "2026-11-28T14:44:48.134970"}
+{"text": "zoek gelijkenissen", "categorie": "neutraal_gemengd", "marge": 0.0356, "grof_sentiment_regex": null, "tijdstip": "2026-11-28T19:35:01.352822"}
+{"text": "overloop gelijkenissen", "categorie": "neutraal_gemengd", "marge": 0.0356, "grof_sentiment_regex": null, "tijdstip": "2026-11-28T19:35:14.354982"}
+{"text": "bord", "categorie": "neutraal_gemengd", "marge": 0.0356, "grof_sentiment_regex": null, "tijdstip": "2026-11-28T19:52:21.266216"}
+{"text": "overloop gelijkenissen", "categorie": "neutraal_gemengd", "marge": 0.0356, "grof_sentiment_regex": null, "tijdstip": "2026-11-28T21:27:19.846772"}
