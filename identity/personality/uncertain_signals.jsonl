@@ -2921,3 +2921,83 @@
 {"text": "wat is een hond", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0979, "bron": "model_fallback", "tijdstip": "2026-11-29T20:21:26.963010"}
 {"text": "wat is een kat", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0979, "bron": "model_fallback", "tijdstip": "2026-11-29T20:21:36.430322"}
 {"text": "wat is een hamer", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0979, "bron": "model_fallback", "tijdstip": "2026-11-29T20:21:43.710883"}
+{"text": "teach wegen verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:27:41.014571"}
+{"text": "teach kammen verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:27:46.664089"}
+{"text": "teach tekenen verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:27:52.775052"}
+{"text": "teach dweilen verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:27:57.388378"}
+{"text": "teach bakken verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:28:05.102148"}
+{"text": "teach vegen verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:28:11.312339"}
+{"text": "teach zagen verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:28:21.148327"}
+{"text": "teach boren verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:28:29.243499"}
+{"text": "teach meten verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:28:34.260611"}
+{"text": "teach mixen verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:28:39.225629"}
+{"text": "teach typen verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:28:45.536851"}
+{"text": "teach strijken verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:28:52.111062"}
+{"text": "teach knippen verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:28:57.953675"}
+{"text": "teach plakken verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:29:04.957466"}
+{"text": "teach gieten verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:29:19.448665"}
+{"text": "teach sluiten verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:29:25.608329"}
+{"text": "teach klimmen verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:29:30.379874"}
+{"text": "teach koelen verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:29:35.138616"}
+{"text": "teach binden verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:29:41.533604"}
+{"text": "teach printen verb", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-29T20:29:46.849155"}
+{"text": "teach wegen Wegen is bepalen hoe zwaar iets is.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0061, "bron": "model_fallback", "tijdstip": "2026-11-29T20:29:54.983300"}
+{"text": "example wegen Ze gaat de pakketjes wegen op de weegschaal.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0062, "bron": "model_fallback", "tijdstip": "2026-11-29T20:30:00.663077"}
+{"text": "example wegen De slager moet het vlees wegen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0092, "bron": "model_fallback", "tijdstip": "2026-11-29T20:30:05.455684"}
+{"text": "teach kammen Kammen is haren ordenen en ontwarren met een kam.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0538, "bron": "model_fallback", "tijdstip": "2026-11-29T20:30:11.248030"}
+{"text": "example kammen Ze gaat haar haar kammen voor de spiegel.", "signaal": "waardering", "model_signaal": "waardering", "marge": 0.0167, "bron": "model_fallback", "tijdstip": "2026-11-29T20:30:46.479031"}
+{"text": "example kammen Na het douchen moet ik mijn haar kammen.", "signaal": "focus", "model_signaal": "focus", "marge": 0.0234, "bron": "model_fallback", "tijdstip": "2026-11-29T20:30:51.875503"}
+{"text": "teach tekenen Tekenen is met een potlood of pen een afbeelding maken.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0443, "bron": "model_fallback", "tijdstip": "2026-11-29T20:30:57.064536"}
+{"text": "example tekenen Ze gaat een huis tekenen op papier.", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0082, "bron": "model_fallback", "tijdstip": "2026-11-29T20:31:02.191840"}
+{"text": "example tekenen Kinderen vinden tekenen leuk.", "signaal": "interesse", "model_signaal": "neutraal", "marge": 0.007, "bron": "woordenlijst", "tijdstip": "2026-11-29T20:31:06.926318"}
+{"text": "teach dweilen Dweilen is de vloer schoonmaken met een natte dweil.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0583, "bron": "model_fallback", "tijdstip": "2026-11-29T20:31:19.164239"}
+{"text": "example dweilen Hij moet de gang dweilen na de regen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0179, "bron": "model_fallback", "tijdstip": "2026-11-29T20:31:23.879849"}
+{"text": "example dweilen Na het koken ga ik de keuken dweilen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0434, "bron": "model_fallback", "tijdstip": "2026-11-29T20:31:28.297173"}
+{"text": "teach bakken Bakken is eten garen in een pan of oven.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0401, "bron": "model_fallback", "tijdstip": "2026-11-29T20:31:32.426348"}
+{"text": "example bakken Ze gaat pannenkoeken bakken.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0072, "bron": "model_fallback", "tijdstip": "2026-11-29T20:31:36.799152"}
+{"text": "example bakken Hij wil een taart bakken voor de verjaardag.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.004, "bron": "model_fallback", "tijdstip": "2026-11-29T20:31:41.250543"}
+{"text": "teach vegen Vegen is vuil of kruimels met een bezem bij elkaar schuiven.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0367, "bron": "model_fallback", "tijdstip": "2026-11-29T20:31:45.811207"}
+{"text": "example vegen Ik moet de stoep vegen.", "signaal": "focus", "model_signaal": "focus", "marge": 0.0489, "bron": "model_fallback", "tijdstip": "2026-11-29T20:31:49.848795"}
+{"text": "example vegen Na het eten moet je de vloer vegen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.02, "bron": "model_fallback", "tijdstip": "2026-11-29T20:31:55.843671"}
+{"text": "teach zagen Zagen is hout of ander materiaal doorsnijden met een zaag.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0538, "bron": "model_fallback", "tijdstip": "2026-11-29T20:32:01.125623"}
+{"text": "example zagen Hij gaat een plank zagen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0036, "bron": "model_fallback", "tijdstip": "2026-11-29T20:32:07.347207"}
+{"text": "example zagen Het is moeilijk om een dikke tak te zagen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0278, "bron": "model_fallback", "tijdstip": "2026-11-29T20:32:15.638606"}
+{"text": "teach boren Boren is met een boor een gat maken.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0443, "bron": "model_fallback", "tijdstip": "2026-11-29T20:32:22.613349"}
+{"text": "example boren Ze moet een gat in de muur boren.", "signaal": "focus", "model_signaal": "focus", "marge": 0.0053, "bron": "model_fallback", "tijdstip": "2026-11-29T20:32:28.881150"}
+{"text": "example boren Hij gaat vandaag de planken boren.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0287, "bron": "model_fallback", "tijdstip": "2026-11-29T20:32:35.698914"}
+{"text": "teach meten Meten is de grootte of hoeveelheid van iets bepalen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.045, "bron": "model_fallback", "tijdstip": "2026-11-29T20:32:40.264453"}
+{"text": "example meten Ze moet de lengte van de tafel meten.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0222, "bron": "model_fallback", "tijdstip": "2026-11-29T20:32:45.000032"}
+{"text": "example meten Met een liniaal kun je een lijn meten.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0331, "bron": "model_fallback", "tijdstip": "2026-11-29T20:32:49.219398"}
+{"text": "teach mixen Mixen is dingen door elkaar draaien met een mixer of blender.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0385, "bron": "model_fallback", "tijdstip": "2026-11-29T20:32:53.831178"}
+{"text": "example mixen Ze gaat de ingrediënten mixen tot een gladde soep.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0246, "bron": "model_fallback", "tijdstip": "2026-11-29T20:32:58.145308"}
+{"text": "example mixen Hij wil fruit mixen voor een smoothie.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0209, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:02.028454"}
+{"text": "teach typen Typen is tekst schrijven met een toetsenbord.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0538, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:11.603487"}
+{"text": "example typen Ze moet een brief typen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0364, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:15.846844"}
+{"text": "example typen Hij leert snel typen zonder te kijken.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:19.780672"}
+{"text": "teach strijken Strijken is kleding glad maken met een strijkijzer.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0538, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:23.875066"}
+{"text": "example strijken Ze gaat de overhemden strijken.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0091, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:28.048447"}
+{"text": "example strijken Hij moet zijn overhemd strijken voor het feest.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0391, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:32.222179"}
+{"text": "teach knippen Knippen is iets doorsnijden met een schaar.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0538, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:36.397737"}
+{"text": "example knippen Ze gaat papier knippen voor de knutselles.", "signaal": "waardering", "model_signaal": "waardering", "marge": 0.0167, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:41.049805"}
+{"text": "example knippen Hij laat zijn haar knippen bij de kapper.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0087, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:45.260613"}
+{"text": "teach plakken Plakken is iets vastmaken met lijm of tape.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.035, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:51.325318"}
+{"text": "example plakken Ze gaat een foto in het album plakken.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0144, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:55.507623"}
+{"text": "example plakken Hij moet een pleister op de wond plakken.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0187, "bron": "model_fallback", "tijdstip": "2026-11-29T20:33:59.579685"}
+{"text": "teach gieten Gieten is een vloeistof uit een kan of pak laten stromen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0617, "bron": "model_fallback", "tijdstip": "2026-11-29T20:34:03.913711"}
+{"text": "example gieten Ze gaat water in het glas gieten.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0195, "bron": "model_fallback", "tijdstip": "2026-11-29T20:34:09.435793"}
+{"text": "example gieten Hij moet de melk in de kom gieten.", "signaal": "focus", "model_signaal": "focus", "marge": 0.0096, "bron": "model_fallback", "tijdstip": "2026-11-29T20:34:18.920401"}
+{"text": "teach sluiten Sluiten is iets dichtdoen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.035, "bron": "model_fallback", "tijdstip": "2026-11-29T20:34:23.553747"}
+{"text": "example sluiten Vergeet niet de deur te sluiten.", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0206, "bron": "model_fallback", "tijdstip": "2026-11-29T20:34:33.312844"}
+{"text": "example sluiten De winkel gaat om zes uur sluiten.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0165, "bron": "model_fallback", "tijdstip": "2026-11-29T20:34:37.624715"}
+{"text": "teach klimmen Klimmen is jezelf omhoog trekken of duwen met je handen en voeten.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0046, "bron": "model_fallback", "tijdstip": "2026-11-29T20:34:42.471410"}
+{"text": "example klimmen Ze wil in de boom klimmen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.005, "bron": "model_fallback", "tijdstip": "2026-11-29T20:34:46.793231"}
+{"text": "example klimmen Hij gaat de berg op klimmen.", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0026, "bron": "model_fallback", "tijdstip": "2026-11-29T20:34:50.917141"}
+{"text": "teach koelen Koelen is iets minder warm maken.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.035, "bron": "model_fallback", "tijdstip": "2026-11-29T20:34:56.837386"}
+{"text": "example koelen Ze zet de taart in de koelkast om te koelen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-11-29T20:35:01.789950"}
+{"text": "example koelen Je kunt de soep koelen door er ijs in te doen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0187, "bron": "model_fallback", "tijdstip": "2026-11-29T20:35:07.364874"}
+{"text": "teach binden Binden is iets met touw of een band vastmaken.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0538, "bron": "model_fallback", "tijdstip": "2026-11-29T20:35:13.403219"}
+{"text": "example binden Ze gaat een lint om het pakje binden.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0165, "bron": "model_fallback", "tijdstip": "2026-11-29T20:35:17.660479"}
+{"text": "example binden Hij moet zijn veters binden.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0382, "bron": "model_fallback", "tijdstip": "2026-11-29T20:35:21.552370"}
+{"text": "teach printen Printen is tekst of een afbeelding op papier afdrukken met een printer.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0296, "bron": "model_fallback", "tijdstip": "2026-11-29T20:35:26.379642"}
+{"text": "example printen Ze gaat het verslag printen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.016, "bron": "model_fallback", "tijdstip": "2026-11-29T20:35:31.054676"}
+{"text": "example printen Hij wil de foto printen.example printen Hij wil de foto printen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0225, "bron": "model_fallback", "tijdstip": "2026-11-29T20:35:38.281927"}

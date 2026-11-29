@@ -26,7 +26,7 @@
       "last_shift_direction": null
     },
     "curiosity": {
-      "positive_count": 2,
+      "positive_count": 3,
       "negative_count": 0,
       "total_shifts": 1,
       "last_shift": "2026-08-05T20:18:06.379341",
@@ -61,7 +61,7 @@
       "last_shift_direction": null
     },
     "associative_thinking": {
-      "positive_count": 2,
+      "positive_count": 3,
       "negative_count": 0,
       "total_shifts": 1,
       "last_shift": "2026-08-05T20:18:06.383272",
@@ -96,14 +96,14 @@
       "last_shift_direction": "negatief"
     },
     "energy_level": {
-      "positive_count": 3,
+      "positive_count": 4,
       "negative_count": 0,
       "total_shifts": 2,
       "last_shift": "2026-08-05T20:10:50.428757",
       "last_shift_direction": "positief"
     },
     "dramatic_flair": {
-      "positive_count": 3,
+      "positive_count": 4,
       "negative_count": 0,
       "total_shifts": 2,
       "last_shift": "2026-08-05T20:10:50.430818",

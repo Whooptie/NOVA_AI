@@ -124307,28 +124307,35 @@
     "senses": [
       {
         "sense_id": "zagen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Zagen is hout of ander materiaal doorsnijden met een zaag.",
+        "pos": "verb",
+        "examples": [
+          "Hij gaat een plank zagen.",
+          "Het is moeilijk om een dikke tak te zagen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:25:03.293136",
-      "updated_at": "2026-11-17T19:25:03.293459",
+      "updated_at": "2026-11-29T19:32:15.649682",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:25:03.293459",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:32:01.135263",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:25:03.293459",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:32:01.135263",
+          "confidence": 1.0
         }
       ]
     },
@@ -124348,6 +124355,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:25:03.293456"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "zagen#1",
+        "old_value": "unknown",
+        "new_value": "Zagen is hout of ander materiaal doorsnijden met een zaag.",
+        "timestamp": "2026-11-29T19:32:01.135257"
       }
     ]
   },
@@ -124461,28 +124476,35 @@
     "senses": [
       {
         "sense_id": "knippen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Knippen is iets doorsnijden met een schaar.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat papier knippen voor de knutselles.",
+          "Hij laat zijn haar knippen bij de kapper."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:25:10.174833",
-      "updated_at": "2026-11-17T19:25:10.175332",
+      "updated_at": "2026-11-29T19:33:45.270407",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:25:10.175332",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:33:36.406993",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:25:10.175332",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:33:36.406993",
+          "confidence": 1.0
         }
       ]
     },
@@ -124502,6 +124524,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:25:10.175330"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "knippen#1",
+        "old_value": "unknown",
+        "new_value": "Knippen is iets doorsnijden met een schaar.",
+        "timestamp": "2026-11-29T19:33:36.406987"
       }
     ]
   },
@@ -124923,28 +124953,35 @@
     "senses": [
       {
         "sense_id": "boren#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Boren is met een boor een gat maken.",
+        "pos": "verb",
+        "examples": [
+          "Ze moet een gat in de muur boren.",
+          "Hij gaat vandaag de planken boren."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:25:34.804789",
-      "updated_at": "2026-11-17T19:25:34.805135",
+      "updated_at": "2026-11-29T19:32:35.709501",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:25:34.805135",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:32:22.623499",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:25:34.805135",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:32:22.623499",
+          "confidence": 1.0
         }
       ]
     },
@@ -124964,6 +125001,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:25:34.805133"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "boren#1",
+        "old_value": "unknown",
+        "new_value": "Boren is met een boor een gat maken.",
+        "timestamp": "2026-11-29T19:32:22.623491"
       }
     ]
   },
@@ -125982,28 +126027,35 @@
     "senses": [
       {
         "sense_id": "wegen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Wegen is bepalen hoe zwaar iets is.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de pakketjes wegen op de weegschaal.",
+          "De slager moet het vlees wegen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:26:47.270539",
-      "updated_at": "2026-11-17T19:26:47.270901",
+      "updated_at": "2026-11-29T19:30:05.464890",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:26:47.270901",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:29:54.993672",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:26:47.270901",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:29:54.993672",
+          "confidence": 1.0
         }
       ]
     },
@@ -126023,6 +126075,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:26:47.270898"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "wegen#1",
+        "old_value": "unknown",
+        "new_value": "Wegen is bepalen hoe zwaar iets is.",
+        "timestamp": "2026-11-29T19:29:54.993666"
       }
     ]
   },
@@ -127573,28 +127633,35 @@
     "senses": [
       {
         "sense_id": "meten#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Meten is de grootte of hoeveelheid van iets bepalen.",
+        "pos": "verb",
+        "examples": [
+          "Ze moet de lengte van de tafel meten.",
+          "Met een liniaal kun je een lijn meten."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:30:12.723605",
-      "updated_at": "2026-11-17T19:30:12.723876",
+      "updated_at": "2026-11-29T19:32:49.228583",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:30:12.723876",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:32:40.273691",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:30:12.723876",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:32:40.273691",
+          "confidence": 1.0
         }
       ]
     },
@@ -127614,6 +127681,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:30:12.723874"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "meten#1",
+        "old_value": "unknown",
+        "new_value": "Meten is de grootte of hoeveelheid van iets bepalen.",
+        "timestamp": "2026-11-29T19:32:40.273685"
       }
     ]
   },
@@ -127756,28 +127831,35 @@
     "senses": [
       {
         "sense_id": "koelen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Koelen is iets minder warm maken.",
+        "pos": "verb",
+        "examples": [
+          "Ze zet de taart in de koelkast om te koelen.",
+          "Je kunt de soep koelen door er ijs in te doen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:34:20.154692",
-      "updated_at": "2026-11-17T19:34:20.154941",
+      "updated_at": "2026-11-29T19:35:07.374136",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:34:20.154941",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:34:56.849606",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:34:20.154941",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:34:56.849606",
+          "confidence": 1.0
         }
       ]
     },
@@ -127797,6 +127879,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:34:20.154940"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "koelen#1",
+        "old_value": "unknown",
+        "new_value": "Koelen is iets minder warm maken.",
+        "timestamp": "2026-11-29T19:34:56.849601"
       }
     ]
   },
@@ -128226,28 +128316,44 @@
     "senses": [
       {
         "sense_id": "gieten#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
-        "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "definition": "Gieten is een vloeistof uit een kan of pak laten stromen.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat water in het glas gieten.",
+          "Hij moet de melk in de kom gieten."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "vloeistof",
+            "confidence": 0.9,
+            "source": "auto_extract",
+            "status": "unverified",
+            "created_at": "2026-11-29T19:34:04.017945"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:34:57.839406",
-      "updated_at": "2026-11-17T19:34:57.839631",
+      "updated_at": "2026-11-29T19:34:18.930662",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:34:57.839631",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:34:03.923027",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:34:57.839631",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:34:03.923027",
+          "confidence": 1.0
         }
       ]
     },
@@ -128267,6 +128373,25 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:34:57.839629"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "gieten#1",
+        "old_value": "unknown",
+        "new_value": "Gieten is een vloeistof uit een kan of pak laten stromen.",
+        "timestamp": "2026-11-29T19:34:03.923021"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "gieten#1",
+        "relation": {
+          "type": "is_a",
+          "target": "vloeistof",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-11-29T19:34:04.017982"
       }
     ]
   },
@@ -128274,28 +128399,35 @@
     "senses": [
       {
         "sense_id": "tekenen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Tekenen is met een potlood of pen een afbeelding maken.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat een huis tekenen op papier.",
+          "Kinderen vinden tekenen leuk."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:35:06.551752",
-      "updated_at": "2026-11-17T19:35:06.551988",
+      "updated_at": "2026-11-29T19:31:06.938710",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:35:06.551988",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:30:57.073723",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:35:06.551988",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:30:57.073723",
+          "confidence": 1.0
         }
       ]
     },
@@ -128315,6 +128447,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:35:06.551986"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "tekenen#1",
+        "old_value": "unknown",
+        "new_value": "Tekenen is met een potlood of pen een afbeelding maken.",
+        "timestamp": "2026-11-29T19:30:57.073717"
       }
     ]
   },
@@ -128322,28 +128462,35 @@
     "senses": [
       {
         "sense_id": "bakken#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Bakken is eten garen in een pan of oven.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat pannenkoeken bakken.",
+          "Hij wil een taart bakken voor de verjaardag."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:35:13.805461",
-      "updated_at": "2026-11-17T19:35:13.805740",
+      "updated_at": "2026-11-29T19:31:41.260386",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:35:13.805740",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:31:32.437469",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:35:13.805740",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:31:32.437469",
+          "confidence": 1.0
         }
       ]
     },
@@ -128363,6 +128510,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:35:13.805738"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "bakken#1",
+        "old_value": "unknown",
+        "new_value": "Bakken is eten garen in een pan of oven.",
+        "timestamp": "2026-11-29T19:31:32.437463"
       }
     ]
   },
@@ -130497,28 +130652,35 @@
     "senses": [
       {
         "sense_id": "kammen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Kammen is haren ordenen en ontwarren met een kam.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat haar haar kammen voor de spiegel.",
+          "Na het douchen moet ik mijn haar kammen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:50:32.960931",
-      "updated_at": "2026-11-21T18:50:32.961239",
+      "updated_at": "2026-11-29T19:30:51.885686",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:50:32.961239",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:30:11.257858",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:50:32.961239",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:30:11.257858",
+          "confidence": 1.0
         }
       ]
     },
@@ -130538,6 +130700,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:50:32.961237"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "kammen#1",
+        "old_value": "unknown",
+        "new_value": "Kammen is haren ordenen en ontwarren met een kam.",
+        "timestamp": "2026-11-29T19:30:11.257853"
       }
     ]
   },
@@ -131306,28 +131476,35 @@
     "senses": [
       {
         "sense_id": "klimmen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Klimmen is jezelf omhoog trekken of duwen met je handen en voeten.",
+        "pos": "verb",
+        "examples": [
+          "Ze wil in de boom klimmen.",
+          "Hij gaat de berg op klimmen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:53:06.906555",
-      "updated_at": "2026-11-21T18:53:06.906803",
+      "updated_at": "2026-11-29T19:34:50.926817",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:53:06.906803",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:34:42.481028",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:53:06.906803",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:34:42.481028",
+          "confidence": 1.0
         }
       ]
     },
@@ -131347,6 +131524,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:53:06.906801"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "klimmen#1",
+        "old_value": "unknown",
+        "new_value": "Klimmen is jezelf omhoog trekken of duwen met je handen en voeten.",
+        "timestamp": "2026-11-29T19:34:42.481023"
       }
     ]
   },
@@ -133352,28 +133537,35 @@
     "senses": [
       {
         "sense_id": "plakken#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Plakken is iets vastmaken met lijm of tape.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat een foto in het album plakken.",
+          "Hij moet een pleister op de wond plakken."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:01:31.333625",
-      "updated_at": "2026-11-21T19:01:31.333981",
+      "updated_at": "2026-11-29T19:33:59.588771",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:01:31.333981",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:33:51.334133",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:01:31.333981",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:33:51.334133",
+          "confidence": 1.0
         }
       ]
     },
@@ -133393,6 +133585,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:01:31.333979"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "plakken#1",
+        "old_value": "unknown",
+        "new_value": "Plakken is iets vastmaken met lijm of tape.",
+        "timestamp": "2026-11-29T19:33:51.334127"
       }
     ]
   },
@@ -133487,28 +133687,35 @@
     "senses": [
       {
         "sense_id": "binden#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Binden is iets met touw of een band vastmaken.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat een lint om het pakje binden.",
+          "Hij moet zijn veters binden."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:01:39.465424",
-      "updated_at": "2026-11-21T19:01:39.465667",
+      "updated_at": "2026-11-29T19:35:21.561189",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:01:39.465667",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:35:13.412167",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:01:39.465667",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:35:13.412167",
+          "confidence": 1.0
         }
       ]
     },
@@ -133528,6 +133735,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:01:39.465665"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "binden#1",
+        "old_value": "unknown",
+        "new_value": "Binden is iets met touw of een band vastmaken.",
+        "timestamp": "2026-11-29T19:35:13.412161"
       }
     ]
   },
@@ -133689,28 +133904,35 @@
     "senses": [
       {
         "sense_id": "sluiten#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Sluiten is iets dichtdoen.",
+        "pos": "verb",
+        "examples": [
+          "Vergeet niet de deur te sluiten.",
+          "De winkel gaat om zes uur sluiten."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:01:57.465833",
-      "updated_at": "2026-11-21T19:01:57.466302",
+      "updated_at": "2026-11-29T19:34:37.633713",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:01:57.466302",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:34:23.562586",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:01:57.466302",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:34:23.562586",
+          "confidence": 1.0
         }
       ]
     },
@@ -133730,6 +133952,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:01:57.466300"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "sluiten#1",
+        "old_value": "unknown",
+        "new_value": "Sluiten is iets dichtdoen.",
+        "timestamp": "2026-11-29T19:34:23.562582"
       }
     ]
   },
@@ -134199,28 +134429,35 @@
     "senses": [
       {
         "sense_id": "vegen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Vegen is vuil of kruimels met een bezem bij elkaar schuiven.",
+        "pos": "verb",
+        "examples": [
+          "Ik moet de stoep vegen.",
+          "Na het eten moet je de vloer vegen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:03:03.345060",
-      "updated_at": "2026-11-21T19:03:03.345299",
+      "updated_at": "2026-11-29T19:31:55.853659",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:03:03.345299",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:31:45.821030",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:03:03.345299",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:31:45.821030",
+          "confidence": 1.0
         }
       ]
     },
@@ -134240,6 +134477,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:03:03.345296"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "vegen#1",
+        "old_value": "unknown",
+        "new_value": "Vegen is vuil of kruimels met een bezem bij elkaar schuiven.",
+        "timestamp": "2026-11-29T19:31:45.821024"
       }
     ]
   },
@@ -134334,28 +134579,35 @@
     "senses": [
       {
         "sense_id": "dweilen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Dweilen is de vloer schoonmaken met een natte dweil.",
+        "pos": "verb",
+        "examples": [
+          "Hij moet de gang dweilen na de regen.",
+          "Na het koken ga ik de keuken dweilen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:03:11.208635",
-      "updated_at": "2026-11-21T19:03:11.208921",
+      "updated_at": "2026-11-29T19:31:28.307952",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:03:11.208921",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:31:19.174052",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:03:11.208921",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:31:19.174052",
+          "confidence": 1.0
         }
       ]
     },
@@ -134375,6 +134627,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:03:11.208919"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "dweilen#1",
+        "old_value": "unknown",
+        "new_value": "Dweilen is de vloer schoonmaken met een natte dweil.",
+        "timestamp": "2026-11-29T19:31:19.174046"
       }
     ]
   },
@@ -134575,28 +134835,35 @@
     "senses": [
       {
         "sense_id": "mixen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Mixen is dingen door elkaar draaien met een mixer of blender.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de ingrediënten mixen tot een gladde soep.",
+          "Hij wil fruit mixen voor een smoothie."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:03:27.881500",
-      "updated_at": "2026-11-21T19:03:27.881843",
+      "updated_at": "2026-11-29T19:33:02.037576",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:03:27.881843",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:32:53.842688",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:03:27.881843",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:32:53.842688",
+          "confidence": 1.0
         }
       ]
     },
@@ -134616,6 +134883,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:03:27.881841"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "mixen#1",
+        "old_value": "unknown",
+        "new_value": "Mixen is dingen door elkaar draaien met een mixer of blender.",
+        "timestamp": "2026-11-29T19:32:53.842682"
       }
     ]
   },
@@ -134960,28 +135235,35 @@
     "senses": [
       {
         "sense_id": "printen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Printen is tekst of een afbeelding op papier afdrukken met een printer.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat het verslag printen.",
+          "Hij wil de foto printen.example printen Hij wil de foto printen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:04:14.493527",
-      "updated_at": "2026-11-21T19:04:14.493818",
+      "updated_at": "2026-11-29T19:35:38.292456",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:04:14.493818",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:35:26.388342",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:04:14.493818",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:35:26.388342",
+          "confidence": 1.0
         }
       ]
     },
@@ -135001,6 +135283,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:04:14.493816"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "printen#1",
+        "old_value": "unknown",
+        "new_value": "Printen is tekst of een afbeelding op papier afdrukken met een printer.",
+        "timestamp": "2026-11-29T19:35:26.388336"
       }
     ]
   },
@@ -135008,28 +135298,35 @@
     "senses": [
       {
         "sense_id": "typen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Typen is tekst schrijven met een toetsenbord.",
+        "pos": "verb",
+        "examples": [
+          "Ze moet een brief typen.",
+          "Hij leert snel typen zonder te kijken."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:04:22.539642",
-      "updated_at": "2026-11-21T19:04:22.539923",
+      "updated_at": "2026-11-29T19:33:19.789409",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:04:22.539923",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:33:11.613829",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:04:22.539923",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:33:11.613829",
+          "confidence": 1.0
         }
       ]
     },
@@ -135049,6 +135346,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:04:22.539921"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "typen#1",
+        "old_value": "unknown",
+        "new_value": "Typen is tekst schrijven met een toetsenbord.",
+        "timestamp": "2026-11-29T19:33:11.613824"
       }
     ]
   },
@@ -135191,28 +135496,35 @@
     "senses": [
       {
         "sense_id": "strijken#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Strijken is kleding glad maken met een strijkijzer.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de overhemden strijken.",
+          "Hij moet zijn overhemd strijken voor het feest."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:04:53.344582",
-      "updated_at": "2026-11-21T19:04:53.344894",
+      "updated_at": "2026-11-29T19:33:32.230741",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:04:53.344894",
-      "usage_count": 1,
+      "last_used_at": "2026-11-29T19:33:23.886482",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:04:53.344894",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-11-29T19:33:23.886482",
+          "confidence": 1.0
         }
       ]
     },
@@ -135232,6 +135544,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:04:53.344891"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "strijken#1",
+        "old_value": "unknown",
+        "new_value": "Strijken is kleding glad maken met een strijkijzer.",
+        "timestamp": "2026-11-29T19:33:23.886477"
       }
     ]
   },
