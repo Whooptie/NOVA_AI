@@ -3001,3 +3001,5 @@
 {"text": "teach printen Printen is tekst of een afbeelding op papier afdrukken met een printer.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0296, "bron": "model_fallback", "tijdstip": "2026-11-29T20:35:26.379642"}
 {"text": "example printen Ze gaat het verslag printen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.016, "bron": "model_fallback", "tijdstip": "2026-11-29T20:35:31.054676"}
 {"text": "example printen Hij wil de foto printen.example printen Hij wil de foto printen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0225, "bron": "model_fallback", "tijdstip": "2026-11-29T20:35:38.281927"}
+{"text": "example printen Hij wil de foto printen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0225, "bron": "model_fallback", "tijdstip": "2026-11-29T20:37:18.799938"}
+{"text": "/reboot", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0635, "bron": "model_fallback", "tijdstip": "2026-11-29T20:38:21.872630"}

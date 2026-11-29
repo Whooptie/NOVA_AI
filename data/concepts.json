@@ -135239,7 +135239,7 @@
         "pos": "verb",
         "examples": [
           "Ze gaat het verslag printen.",
-          "Hij wil de foto printen.example printen Hij wil de foto printen."
+          "Hij wil de foto printen."
         ],
         "relations": [],
         "source": "user",
@@ -135250,7 +135250,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:04:14.493527",
-      "updated_at": "2026-11-29T19:35:38.292456",
+      "updated_at": "2026-11-29T19:37:18.809740",
       "sources": [
         "auto"
       ],

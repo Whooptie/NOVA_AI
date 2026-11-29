@@ -21,6 +21,7 @@ gelden alleen als de namespace nog niet bestaat.
 
 import copy
 import json
+import time
 from pathlib import Path
 
 from core import clock
@@ -43,6 +44,12 @@ KOUD_PER_MINUUT = 0.03
 WARMTE_GRENS = 18.0
 VERSCHOVEN_DEMPING = 0.5
 BEKEKEN_VLOER = 0.20
+
+# Ochtend: eerste bericht tussen 07:00 en 22:00 na minstens acht uur stilte.
+# 's Nachts kleedt ze zich niet aan, dan is ze in bed.
+WAKKER_VANAF = 7
+WAKKER_TOT = 22
+WAKKER_GAT = 8 * 3600
 
 # Slapen komt uit detect_activity(): die publiceert de activiteit in de
 # event-naam zelf. Zo hoeft de router niets extra te weten over kleding.
@@ -101,17 +108,21 @@ class Kleding:
 
         standaard = dict(self._data["start"]["wakker"])
         self._store.registreer(
-            "kleding", {"items": standaard, "koud": 0.0, "laatste_ts": 0.0}
+            "kleding",
+            {"items": standaard, "koud": 0.0, "laatste_ts": 0.0, "laatste_wakker_ts": 0.0},
         )
         self._state = self._store.get("kleding")
         if not self._state.get("items"):
             self._state["items"] = standaard
         if not self._state.get("laatste_ts"):
             self._state["laatste_ts"] = clock.now()
+        if not self._state.get("laatste_wakker_ts"):
+            self._state["laatste_wakker_ts"] = clock.now()
 
         self._drempel = Drempel(DREMPEL_KOUD, DREMPEL_KOUD_LAAG)
         self._drempel.set(self._verval_koud(len_ts=False))
 
+        event_bus.subscribe("chat_message", self.on_chat)
         event_bus.subscribe("intent_kleding", self.on_intent)
         event_bus.subscribe("intent_slaap", self.on_slaap)
         for naam in SLAAP_EVENTS:
@@ -285,9 +296,18 @@ class Kleding:
         self._meld()
         return dict(self._state["items"])
 
+    def on_chat(self, data=None, event_type=None):
+        nu = clock.now()
+        if not (WAKKER_VANAF <= time.localtime(nu).tm_hour < WAKKER_TOT):
+            return
+        if nu - float(self._state.get("laatste_wakker_ts", 0.0)) < WAKKER_GAT:
+            return
+        self.wakker_worden()
+
     def wakker_worden(self) -> dict:
         for item, staat in self._data["start"]["wakker"].items():
             self._zet(item, staat)
+        self._state["laatste_wakker_ts"] = clock.now()
         self._meld()
         return dict(self._state["items"])
 

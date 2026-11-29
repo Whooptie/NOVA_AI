@@ -1,6 +1,6 @@
 # tests/test_kleding.py
 import copy
-
+import time
 import pytest
 
 from core import clock
@@ -474,3 +474,50 @@ def test_bekeken_heel_laag_geeft_geen_bonus(k):
     kl.on_intent({"item": "short", "actie": "los"})
 
     assert not nep.verhogingen
+
+
+def _op_uur(tmp_path, uur):
+    clock.set_provider(clock.FakeClock(time.mktime((2026, 11, 29, uur, 0, 0, 0, 0, -1))))
+    bus = NepBus()
+    kl = Kleding(bus, store=StateStore(tmp_path / "state.json"), data=copy.deepcopy(DATA))
+    return kl, bus
+
+
+def test_s_ochtends_na_een_lange_stilte_kleedt_ze_zich_aan(tmp_path):
+    try:
+        kl, _ = _op_uur(tmp_path, 9)
+        kl.naar_bed()
+        clock.set_provider(clock.FakeClock(clock.now() + 10 * 3600))
+
+        kl.on_chat({})
+
+        assert kl.staat("short") == "aan"
+        assert kl.staat("shirt") == "aan"
+    finally:
+        clock.reset()
+
+
+def test_s_nachts_kleedt_ze_zich_niet_aan(tmp_path):
+    try:
+        kl, _ = _op_uur(tmp_path, 3)
+        kl.naar_bed()
+        clock.set_provider(clock.FakeClock(clock.now() + 20 * 3600))
+
+        kl.on_chat({})
+
+        assert kl.staat("short") == "uit"
+    finally:
+        clock.reset()
+
+
+def test_kort_na_elkaar_kleedt_ze_zich_niet_aan(tmp_path):
+    try:
+        kl, _ = _op_uur(tmp_path, 9)
+        kl.naar_bed()
+        clock.set_provider(clock.FakeClock(clock.now() + 3600))
+
+        kl.on_chat({})
+
+        assert kl.staat("short") == "uit"
+    finally:
+        clock.reset()
