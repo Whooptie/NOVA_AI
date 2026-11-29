@@ -451,3 +451,27 @@ def test_trace_antwoord_toont_totaal_en_traagste_stappen():
         t.trace("m.langzaam", None, treffer=True, eigen_ms=50.0)
     assert "Traagste stappen" in antwoord_tekst(t)
     assert "50.0 ms" in antwoord_tekst(t)
+
+
+def test_prive_beslisfunctie_wordt_omhuld_en_meldt_treffer():
+    from core.event_bus import EventBus
+    from core import trace_router
+
+    class Denker:
+        def _kies_iets(self, x):
+            return "keuze" if x else None
+
+        def _gewone_hulp(self):
+            return 1
+
+    bus = EventBus()
+    bus.tracer.zet(True)
+    gezien = []
+    bus.tracer.voeg_toe(lambda rec: gezien.append(rec))
+    denker = Denker()
+    trace_router.installeer_auto(bus, {"denker": denker})
+    assert getattr(denker._kies_iets, "_getraceerd", False)
+    assert not getattr(denker._gewone_hulp, "_getraceerd", False)   # een gewone privé-functie blijft ongemoeid
+    assert denker._kies_iets(1) == "keuze" and denker._kies_iets(0) is None
+    treffers = [r.get("treffer") for r in gezien if str(r.get("handler", "")).endswith("_kies_iets")]
+    assert treffers == [True, False]

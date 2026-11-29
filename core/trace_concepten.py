@@ -190,13 +190,23 @@ class ConceptenEiland:
                         stemmen[self.groep[buur]] = stemmen.get(self.groep[buur], 0) + 1
                 if stemmen:
                     self.groep[nr] = max(stemmen, key=lambda g: (stemmen[g], -g))
+            nieuwe_groepen = []                                   # een los concept (nog zonder groep) dat nu een lijn kreeg, neemt de groep van zijn buren over
+            for nr in sorted({x for lijn in nieuwe_lijnen for x in lijn if x < eerste_nieuw and self.groep[x] < 0}):
+                stemmen = {}
+                for i, j in nieuwe_lijnen:
+                    buur = j if i == nr else i if j == nr else None
+                    if buur is not None and self.groep[buur] >= 0:
+                        stemmen[self.groep[buur]] = stemmen.get(self.groep[buur], 0) + 1
+                if stemmen:
+                    self.groep[nr] = max(stemmen, key=lambda g: (stemmen[g], -g))
+                    nieuwe_groepen.extend((nr, self.groep[nr]))
             self._signatuur = signatuur
             if len(self.ids) == eerste_nieuw and not nieuwe_lijnen:
                 return None
             vlak = []
             for i, j in nieuwe_lijnen:
                 vlak.extend((i, j))
-            return {"van": eerste_nieuw, "g": self.groep[eerste_nieuw:], "e": vlak}
+            return {"van": eerste_nieuw, "g": self.groep[eerste_nieuw:], "e": vlak, "w": nieuwe_groepen}
 
     # ---------- welke modules gebruiken de concepten? (gok op de broncode) ----------
     @staticmethod

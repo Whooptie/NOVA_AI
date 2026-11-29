@@ -59,12 +59,16 @@ class NepBus:
 
 
 class NepBekeken:
-    def __init__(self, actief=False):
+    def __init__(self, actief=False, waarde=None):
         self.actief = actief
+        self._waarde = (1.0 if actief else 0.0) if waarde is None else waarde
         self.verhogingen = []
 
     def is_actief(self):
         return self.actief
+
+    def waarde(self):
+        return self._waarde
 
     def verhoog(self, factor=1.0):
         self.verhogingen.append(factor)
@@ -450,3 +454,23 @@ def test_naar_bed_gaat_ook_via_het_event(k):
 
     assert kl.staat("short") == "uit"
     assert kl.staat("hoodie") == "uit"
+
+
+def test_bekeken_onder_de_drempel_geeft_toch_bonus(k):
+    kl, bus, _, _ = k
+    nep = NepBekeken(waarde=0.25)
+    bus.modules["bekeken"] = nep
+
+    kl.on_intent({"item": "short", "actie": "los"})
+
+    assert nep.verhogingen
+
+
+def test_bekeken_heel_laag_geeft_geen_bonus(k):
+    kl, bus, _, _ = k
+    nep = NepBekeken(waarde=0.10)
+    bus.modules["bekeken"] = nep
+
+    kl.on_intent({"item": "short", "actie": "los"})
+
+    assert not nep.verhogingen

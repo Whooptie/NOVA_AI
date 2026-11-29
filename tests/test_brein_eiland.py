@@ -117,3 +117,31 @@ def test_topologie_bevat_eiland_en_geen_namen():
 def test_zonder_concepten_geen_eiland():
     bus = EventBus()
     assert ConceptenEiland(bus).bouw() is False
+
+
+def test_los_concept_krijgt_groep_van_zijn_buren_als_het_een_lijn_krijgt():
+    bus = _bus()
+    bus.modules["semantic"].store.concepts["wolk"] = {"senses": [{"relations": []}]}       # een los concept
+    eiland = ConceptenEiland(bus)
+    eiland.bouw()
+    nr = eiland.index["wolk"]
+    assert eiland.groep[nr] == -1 and eiland.graad[nr] == 0
+    eiland.groep[eiland.index["kat"]] = groep_kat = 4          # in zo'n kleine graaf vormt zich geen echte groep: er zelf een geven
+    bus.modules["semantic"].store.concepts["wolk"] = {"senses": [{"relations": [_rel("kat")]}]}   # nu gelinkt
+    update = eiland.ververs()
+    assert update["w"] == [nr, groep_kat]
+    assert eiland.groep[nr] == groep_kat
+    item = maak_nieuw_item(update)
+    assert item["cw"] == [nr, groep_kat]
+    assert eiland.ververs() is None
+
+
+def test_nieuwe_groep_alleen_als_er_een_buur_met_groep_is():
+    bus = _bus()
+    bus.modules["semantic"].store.concepts["a"] = {"senses": [{"relations": []}]}
+    bus.modules["semantic"].store.concepts["b"] = {"senses": [{"relations": []}]}
+    eiland = ConceptenEiland(bus)
+    eiland.bouw()
+    bus.modules["semantic"].store.concepts["a"] = {"senses": [{"relations": [_rel("b")]}]}   # twee losse concepten aan elkaar
+    update = eiland.ververs()
+    assert update["w"] == []                                                  # geen van beide had een groep om over te nemen

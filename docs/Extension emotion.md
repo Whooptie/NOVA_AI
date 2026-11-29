@@ -63,7 +63,7 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 - **`los` als vierde toestand**: alleen voor de short, want alleen die heeft een sluiting. Knoop open, gulp open, band scheef — het stuk zit nog aan maar houdt niets meer tegen. Mechanisch: `demping` naar 0 op de zones van dat stuk, en de volgende `uit` of `verschoven` kost geen eigen handeling meer. `los` is niet hetzelfde als `verschoven`: bij `verschoven` is het weggeschoven, bij `los` hangt het er nog en is het zichtbaar open.
 - **Terug aan is altijd `aan`**: `los` en `verschoven` zijn niet plakkerig. Zodra een stuk weer dicht of recht zit, staat het op `aan`.
 - **Slapen**: hoodie uit, topje uit, short uit, en dan ofwel het shirt aan ofwel alles uit. Nooit een hoodie of een topje in bed, en nooit een short. Er is geen aparte "naakt"-vlag: naakt is gewoon de stand waarin alle vier `uit` staan.
-- **Kleding aan als demper**: een zone met kleding erover verhoogt de effectieve `sterkte_drempel` met de `demping` van dat stuk (hoodie 0.20, shirt 0.10, short 0.15). Zo voelt "door de stof" anders dan op huid, zonder dat er iets aan het lichaam verandert.
+- **Kleding aan als demper**: een zone met kleding erover verhoogt de effectieve `sterkte_drempel` met de `demping` van dat stuk (hoodie 0.20, short 0.15, shirt 0.10, topje 0.08). Zo voelt "door de stof" anders dan op huid, zonder dat er iets aan het lichaam verandert. Op een dik stuk komt de drempel boven 1.0 en wordt die zone nooit meer overweldigend; dat is de bedoeling, maar het wordt live gehoord.
 - Templates in `modules/body/kleding_tekst.py`, niet in `_zin()`.
 
 - **Event**: `intent_kleding` met `{item, actie}`, gepubliceerd door de router. Herkenning beperkt tot de vier items bij naam, geen "iets uit".

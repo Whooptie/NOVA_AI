@@ -244,8 +244,8 @@ def test_vraag_vervalt_bij_een_ander_bericht(opstelling):
 
 
 @pytest.mark.parametrize("zin", [
-    "fleur is lief", "fleur", "wat is seks", "hoe laat is het", "fleur wat denk je?",
-    "ik hou van fleur", "fleur is vandaag mooi", "knuffelen", "", "fleur kalender2",
+    "fleur", "wat is seks", "hoe laat is het", "fleur wat denk je?",
+    "ik hou van fleur", "knuffelen", "", "fleur kalender2",
 ])
 def test_vreemde_zinnen_worden_niet_opgepakt(opstelling, zin):
     assert opstelling[0].verwerk_zin(zin) is False

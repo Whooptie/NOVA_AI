@@ -5,9 +5,8 @@ Adolescent zelfbewustzijn ("denkbeeldig publiek"): ze wordt hyperbewust van
 bekeken worden, ook als er niets aangeraakt wordt. Stijgt bij observatie,
 zakt met de tijd. Boven de drempel worden antwoorden kort.
 
-Los van body_state: eigen as, eigen decay. De bloos komt uit
-identity/self_uiterlijk.py, niet van hier. `bekeken_changed` wordt
-gepubliceerd als leespad voor latere modules; vandaag leest niemand het.
+Los van body_state: eigen as, eigen decay. Anderen lezen `waarde()`; deze
+module publiceert niets.
 """
 
 from pathlib import Path
@@ -89,8 +88,7 @@ class Bekeken:
         self._state["waarde"] = min(1.0, huidig + STIJGING * factor)
         waarde = self._state["waarde"]
 
-        if self._drempel.kruist(waarde):
-            self.event_bus.publish("bekeken_changed", {"waarde": waarde, "actief": True})
+        self._drempel.kruist(waarde)
 
         self._store.touch("bekeken")
         return waarde

@@ -42,7 +42,7 @@ KOUD_PER_UIT = 0.25
 KOUD_PER_MINUUT = 0.03
 WARMTE_GRENS = 18.0
 VERSCHOVEN_DEMPING = 0.5
-DREMPEL_BONUS = 0.15
+BEKEKEN_VLOER = 0.20
 
 # Slapen komt uit detect_activity(): die publiceert de activiteit in de
 # event-naam zelf. Zo hoeft de router niets extra te weten over kleding.
@@ -260,7 +260,7 @@ class Kleding:
         if not bonus:
             return
         bekeken = getattr(self.event_bus, "modules", {}).get("bekeken")
-        if bekeken is None or not bekeken.is_actief():
+        if bekeken is None or bekeken.waarde() < BEKEKEN_VLOER:
             return
         bekeken.verhoog(bonus / bekeken_module.STIJGING)
 

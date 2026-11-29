@@ -546,6 +546,18 @@ class CyclusModule:
     _KEY = re.compile(r"\b(maandstonden?|ongesteld|menstruatie)\b")
     _VRAAG = re.compile(r"^(wanneer|welke|wat|hoe|hoelang|is|zit|moet|kan|wordt|hebben|heeft|in welke)\b")
 
+    def _is_kalenderzin(self, tekst):
+        """True als de Fleur-kalender deze zin als logzin herkent (dan laat ik hem met rust)."""
+        modules = getattr(self.event_bus, "modules", None)
+        getter = getattr(modules, "get", None)
+        kalender = getter("fleur_kalender") if callable(getter) else None
+        if kalender is None:
+            return False
+        try:
+            return bool(kalender.herkent_logzin(tekst))
+        except Exception:
+            return False
+
     def verwerk_zin(self, tekst):
         """
         Probeert een zin als cyclus-commando te lezen. Geeft True terug als de zin
@@ -559,6 +571,10 @@ class CyclusModule:
         is_vraag = t.endswith("?")
         t = t.rstrip("?!. ").strip()
         if not t:
+            return False
+
+        # "fleur seks ze is ongesteld" is een reden in de Fleur-kalender, geen nieuwe maandstonden
+        if self._is_kalenderzin(tekst):
             return False
 
         antwoord = self._lees_commando(t, is_vraag)

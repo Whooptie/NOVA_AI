@@ -56,6 +56,19 @@ UITGESLOTEN_MODULES = {"logger", "brein_stream", "module_loader"}
 ROUTER_NAAM = "intent_router"
 ROUTER_PREFIXEN = ("detect_", "_route_")
 
+# BESLISSINGEN EN GEDACHTEN: een functie waarvan de naam begint met een van deze woorden (ook een privé-functie,
+# ook in elke andere module) telt als een keuze. Hij wordt omhuld en krijgt een "treffer": True als hij iets koos,
+# vond of besliste (een uitkomst die niet leeg of onwaar is). De pagina tekent daar een ring. Alleen de naam van het
+# onderdeel en ja/nee gaan naar de pagina, nooit de uitkomst. Een nieuwe functie die zo heet doet na een herstart vanzelf mee.
+BESLIS_PREFIXEN = ("kies", "_kies", "beslis", "_beslis", "bepaal", "_bepaal", "redeneer", "_redeneer",
+                   "infer", "_infer", "evalueer", "_evalueer", "selecteer", "_selecteer", "classific", "_classific",
+                   "decide", "_decide", "choose", "_choose", "select", "_select", "resolve", "_resolve",
+                   "score", "_score", "rank", "_rank", "weeg", "_weeg", "herken", "_herken", "match", "_match")
+
+
+def _is_beslissing(naam):
+    return naam.startswith(BESLIS_PREFIXEN)
+
 
 def _maak_omhulling(tracer, label, origineel, met_treffer):
     @functools.wraps(origineel)
@@ -86,7 +99,7 @@ def _functienamen(instantie, is_router):
         if naam.startswith("__"):
             continue
         privaat = naam.startswith("_")
-        if privaat and not (is_router and naam.startswith(ROUTER_PREFIXEN)):
+        if privaat and not ((is_router and naam.startswith(ROUTER_PREFIXEN)) or _is_beslissing(naam)):
             continue
         try:
             statisch = inspect.getattr_static(type(instantie), naam)
@@ -185,7 +198,7 @@ def installeer_auto(event_bus, modules, uitgesloten=None, prefixen=PROJECT_PREFI
                 huidig = getattr(instantie, naam)
                 if not callable(huidig) or getattr(huidig, "_getraceerd", False):
                     continue
-                met_treffer = naam.startswith("detect_")
+                met_treffer = naam.startswith("detect_") or _is_beslissing(naam)
                 setattr(instantie, naam, _maak_omhulling(tracer, label, huidig, met_treffer))
                 aantal += 1
             except Exception as e:                   # bv. __slots__ of een vergrendeld object

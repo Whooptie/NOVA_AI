@@ -75,8 +75,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]     # waar de json-bestanden 
 #   nw True als het bestand nieuw is
 #   Bij de toestand van een module (s = "st"): st {modulenaam: {veldnaam: getal}}, ALLEEN getallen
 #   Concepten-eiland (alleen NUMMERS, nooit een woord): s = "c": v module, ci nummer van het aangeraakte concept,
-#   k keten. s = "ce" (nieuwe concepten): cn eerste nieuwe nummer, cg hun groepen, cl nieuwe lijnen [i,j,i,j,...]
-PAGINA_VELDEN = ("s", "m", "f", "ev", "d", "e", "k", "tr", "w", "v", "b", "a", "nw", "st", "ci", "cn", "cg", "cl")
+#   k keten. s = "ce" (nieuwe concepten): cn eerste nieuwe nummer, cg hun groepen, cl nieuwe lijnen [i,j,i,j,...], cw nieuwe groep voor een bestaand los concept [i,groep,i,groep,...]
+PAGINA_VELDEN = ("s", "m", "f", "ev", "d", "e", "k", "tr", "w", "v", "b", "a", "nw", "st", "ci", "cn", "cg", "cl", "cw")
 
 
 # ----------------------------------------------------------------------
@@ -169,7 +169,7 @@ def maak_begrip_item(van, index, keten):
 
 def maak_nieuw_item(update):
     """Nieuwe concepten en lijnen (alleen nummers) voor de pagina."""
-    uit = {"s": "ce", "cn": update["van"], "cg": list(update["g"]), "cl": list(update["e"])}
+    uit = {"s": "ce", "cn": update["van"], "cg": list(update["g"]), "cl": list(update["e"]), "cw": list(update.get("w", []))}
     return {veld: uit[veld] for veld in PAGINA_VELDEN if veld in uit}
 
 

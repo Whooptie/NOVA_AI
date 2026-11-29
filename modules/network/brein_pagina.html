@@ -64,7 +64,9 @@
   var events = {};         // eventnaam -> { naam, luisteraars: [modulenamen], glow, ux, uy, uz, r }
   var gekozenEvent = null;
   var hubS = { x: 0, y: 0, s: 1 };                                       // waar de EventBus (het midden van de modules) op het scherm staat
-  var ESCH = 1.6;          // grootte van het eiland in dezelfde eenheden als de modules
+  var FEL = 0.4;           // hoe fel een flits is (1 = zoals eerst; lager = zachter)
+  var EILAND_HOOGTE = -2.5;   // het eiland hangt een stukje hoger dan de EventBus (negatief = hoger, 0 = op gelijke hoogte)
+  var ESCH = 1.6;
   var statisch = [];       // modules die elkaar bij naam noemen in hun code (een gok): zwakke trekkracht
   var simAlpha = 0.6;      // hoe levendig de bolletjes zich nog verplaatsen (zakt vanzelf naar een lage waarde)
   var straalGlad = 1;      // gemiddelde breedte van de wolk, om altijd mooi in beeld te blijven
@@ -73,13 +75,13 @@
   var teller = 0, tempo = 0, tempoStart = Date.now();
 
   // ---- camera: draaien, kantelen, zoomen ----
-  var yaw = 0.4, pitch = 0.35, zoom = 1.0;
+  var yaw = 0.4, pitch = 0.1, zoom = 1.0;
   var panX = 0, panY = 0;                                               // de hele wolk op het scherm verschuiven
   var piv = { x: 0, y: 0, z: 0 };                                       // het punt waaromheen je draait (vloeiend onderweg)
   var pivNode = null;                                                   // dubbel tikken op een bolletje: daaromheen draaien
   var yawSnelheid = 0, pitchSnelheid = 0;
   var laatsteAanraking = 0;
-  var CAMERA = 3.2;                                   // afstand van de camera tot het midden
+  var CAMERA = 5;                                   // afstand van de camera tot het midden
 
   var GROEP_KLEUR = {};
   var TINTEN = [200, 160, 30, 280, 340, 90, 250, 190, 50, 310];
@@ -234,6 +236,7 @@
         a.fx += (zp.x / zp.n - a.px) * 0.004; a.fy += (zp.y / zp.n - a.py) * 0.004; a.fz += (zp.z / zp.n - a.pz) * 0.004;
       }
       a.fx -= a.px * 0.005; a.fy -= a.py * 0.005; a.fz -= a.pz * 0.005; // alles blijft rond de hub (zwak: de lijnen bepalen de vorm)
+      if (a.soort === "eiland") { a.py += (EILAND_HOOGTE - a.py) * 0.04; a.pz *= 0.96; }   // de concepten liggen naast de modules, een stukje hoger
       if (a === sleepNode) { a.vx = a.vy = a.vz = 0; }
       else {
         a.vx = (a.vx + a.fx * alpha) * 0.74; a.vy = (a.vy + a.fy * alpha) * 0.74; a.vz = (a.vz + a.fz * alpha) * 0.74;
@@ -414,6 +417,9 @@
       eiland.pz[idx] = (nb ? sz / nb : 0) + (Math.random() - 0.5) * 0.08;
       eiland.glow[idx] = 1; eiland.actief.push(idx);                    // een nieuw concept licht even op
     }
+    var gw = r.cw || [];                                                // een los concept dat nu een lijn kreeg: krijgt de kleur van zijn groep
+    for (var w = 0; w + 1 < gw.length; w += 2) { if (gw[w] < oud) eiland.groep[gw[w]] = gw[w + 1]; }
+    if (gw.length) eiland.perGroepN = -1;                               // de kleurlijstjes opnieuw maken
     eiland.n = N;
     eiland.nGroepen = Math.max(eiland.nGroepen, 1 + Math.max.apply(null, r.cg.length ? r.cg : [0]));
     eiland.iter = Math.max(0, eiland.max - 40);                         // een paar stappen laten zakken
@@ -427,10 +433,10 @@
     var m = r.v ? alias[r.v] : null;
     if (m && m.soort !== "bestand") {
       var vb = maakBrug(m, 1);                                          // gemeten: deze module raakt de concepten aan
-      if (vb) { vb.glow = 1; }
+      if (vb) { vb.glow = FEL; }
       if (begripLijnen.length < 160) begripLijnen.push({ n: m, i: r.ci, leven: 1, sterkte: sterkte });
     }
-    eilandHub.glow = Math.max(eilandHub.glow, 0.8);
+    eilandHub.glow = Math.max(eilandHub.glow, FEL * (0.8));
     if (sterkte > 0.9) {                                                // buren lichten zwak mee: VERSIERING, niet gemeten
       var L = eiland.lijnen, aantal = 0;
       for (var q = 0; q < L.length && aantal < 40; q += 2) {
@@ -522,7 +528,7 @@
     if (r.s === "k1") { return; }
     if (r.s === "b") { bestandVeranderd(r); return; }
     if (r.s === "p") { publicatieOntvangen(r); return; }
-    if (r.s === "mb") { var mb = alias[r.v]; if (mb && mb.soort !== "bestand") mb.glow = Math.max(mb.glow, 0.5); return; }   // bekeken door de zelftest
+    if (r.s === "mb") { var mb = alias[r.v]; if (mb && mb.soort !== "bestand") mb.glow = Math.max(mb.glow, FEL * (0.5)); return; }   // bekeken door de zelftest
     if (r.s === "st") { toestandOntvangen(r.st); return; }
     if (r.s === "c") { begripAangeraakt(r); return; }
     if (r.s === "ce") { eilandUitbreiden(r); return; }
@@ -531,21 +537,21 @@
     var sterkte = (r.k !== null && r.k !== undefined) ? 1.0 : 0.55;   // antwoord op Kevin = fel
     var wildcard = !!r.w;
     if (wildcard) sterkte = 0.24;                                       // memory/logger e.d.: zachte gloed
-    n.glow = Math.max(n.glow, sterkte);
+    n.glow = Math.max(n.glow, FEL * (sterkte));
 
     var f = maakFunctie(n, r.f);                                        // bubbel per functie, zonder naam
-    f.glow = Math.max(f.glow, sterkte);
+    f.glow = Math.max(f.glow, FEL * (sterkte));
 
     if (r.v && !wildcard) {                                            // module a riep module b aan
       var van = alias[r.v];
       if (van && van !== n && van.soort !== "bestand") {
         var sl = van.naam + ">" + n.naam;
         var vb = verbindingen[sl] || (verbindingen[sl] = { a: van, b: n, aantal: 0, glow: 0 });
-        vb.aantal++; vb.glow = 1;
+        vb.aantal++; vb.glow = FEL;
       }
     }
     if (r.s === "h" && !wildcard) lijnen.push({ n: n, leven: 1, sterkte: sterkte, ev: r.ev });
-    if (r.ev && events[r.ev]) events[r.ev].glow = Math.max(events[r.ev].glow, sterkte);   // dit event werd aangeroepen
+    if (r.ev && events[r.ev]) events[r.ev].glow = Math.max(events[r.ev].glow, FEL * (sterkte));   // dit event werd aangeroepen
     if (r.tr) ringen.push({ n: n, leven: 1 });
   }
 
@@ -596,7 +602,7 @@
     if (!n) { n = maakBestand(r.b, []); indeling(); }
     var vaak = Math.max(1, r.a || 1);                                  // vaak veranderd = zachtere flits, nooit weglaten
     var sterkte = Math.max(0.3, 1 / (1 + (vaak - 1) * 0.35));
-    n.glow = Math.max(n.glow, sterkte);
+    n.glow = Math.max(n.glow, FEL * (sterkte));
     n.veranderd = vaak;
     ringen.push({ n: n, leven: 1 });
   }
@@ -755,15 +761,19 @@
       var gekozenLijn = gekozen && (nodes[gekozen] === v.a || nodes[gekozen] === v.b);
       var basis = (0.14 + Math.min(0.26, groei * 0.09)) * (0.4 + 0.6 * diepte);
       var alpha = Math.min(1, basis + 0.75 * v.glow) + (gekozenLijn ? 0.25 : 0);
-      var mx = (v.a.sx + v.b.sx) / 2, my = (v.a.sy + v.b.sy) / 2;
-      var kx = mx + (hubS.x - mx) * 0.35, ky = my + (hubS.y - my) * 0.35;      // een lichte bocht richting het midden
+      var ex = v.b.sx, ey = v.b.sy;                                    // waar de lijn eindigt: een brug eindigt op een eigen plek in het eiland
+      if (v.brug && eiland && eiland.n > 0) {
+        if (v.hash === undefined) { v.hash = 0; for (var hc = 0; hc < k.length; hc++) v.hash = (v.hash * 31 + k.charCodeAt(hc)) >>> 0; }
+        var ei = v.hash % eiland.n; ex = eiland.sx[ei]; ey = eiland.sy[ei];
+      }
+
       ctx.strokeStyle = v.brug ? hsla(285, 80, 70, alpha) : hsla(172, 85, 68, alpha);   // bruggen naar het eiland: paars
       ctx.lineWidth = 0.8 + Math.min(2.4, groei) + 1.6 * v.glow;
-      ctx.beginPath(); ctx.moveTo(v.a.sx, v.a.sy); ctx.quadraticCurveTo(kx, ky, v.b.sx, v.b.sy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(v.a.sx, v.a.sy); ctx.lineTo(ex, ey); ctx.stroke();
       if (v.glow > 0.05) {                                             // een lichtpuntje reist van a naar b
         var p = 1 - v.glow, q = 1 - p;
-        var px = q * q * v.a.sx + 2 * q * p * kx + p * p * v.b.sx;
-        var py = q * q * v.a.sy + 2 * q * p * ky + p * p * v.b.sy;
+        var px = q * v.a.sx + p * ex;
+        var py = q * v.a.sy + p * ey;
         var gr = 10 * (0.6 + v.glow);
         var g = ctx.createRadialGradient(px, py, 0, px, py, gr);
         g.addColorStop(0, hsla(v.brug ? 285 : 172, 95, 80, 0.9 * v.glow));
@@ -861,8 +871,8 @@
     var n = alias[r.m];
     if (!n || n.soort === "bestand") return;
     var sterkte = (r.k !== null && r.k !== undefined) ? 1.0 : 0.55;
-    n.glow = Math.max(n.glow, 0.3 * sterkte);
-    if (r.ev && events[r.ev]) events[r.ev].glow = Math.max(events[r.ev].glow, sterkte);
+    n.glow = Math.max(n.glow, FEL * (0.3 * sterkte));
+    if (r.ev && events[r.ev]) events[r.ev].glow = Math.max(events[r.ev].glow, FEL * (sterkte));
     if (uitLijnen.length < 200) uitLijnen.push({ n: n, leven: 1, sterkte: sterkte, ev: r.ev });
   }
 
@@ -914,7 +924,7 @@
 
   function beweeg(nu) {
     var stil = (Date.now() - laatsteAanraking) > 4000;                  // 4 s na loslaten draait hij weer zelf
-    if (autoDraai && stil && !slepen) { yawSnelheid += (0.0016 - yawSnelheid) * 0.02; }
+    if (autoDraai && stil && !slepen) { yawSnelheid += (0.0003 - yawSnelheid) * 0.02; }
     if (!slepen) {
       yaw += yawSnelheid; pitch += pitchSnelheid;
       yawSnelheid *= (autoDraai && stil) ? 1 : 0.95; pitchSnelheid *= 0.95;

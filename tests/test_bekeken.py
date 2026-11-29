@@ -58,11 +58,11 @@ def test_na_decay_weer_inactief(b):
     assert bk.is_actief() is False
 
 
-def test_publiceert_een_keer(b):
+def test_publiceert_niets_meer(b):
     bk, _ = b
     for _ in range(4):
         bk.verhoog()
-    assert len(bk.event_bus.van("bekeken_changed")) == 1
+    assert not bk.event_bus.events
 
 
 def test_herwapent_onder_de_onderdrempel(b):
@@ -71,9 +71,10 @@ def test_herwapent_onder_de_onderdrempel(b):
         bk.verhoog()
     fake.advance(800)
     bk.verhoog()  # herwapent, blijft ver onder de drempel
+    assert bk.is_actief() is False
     bk.verhoog()
     bk.verhoog()  # derde duwt hem er weer over
-    assert len(bk.event_bus.van("bekeken_changed")) == 2
+    assert bk.is_actief() is True
 
 
 def test_subscribet_op_de_trigger(b):
