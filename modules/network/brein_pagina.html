@@ -552,7 +552,7 @@
     }
     if (r.s === "h" && !wildcard) lijnen.push({ n: n, leven: 1, sterkte: sterkte, ev: r.ev });
     if (r.ev && events[r.ev]) events[r.ev].glow = Math.max(events[r.ev].glow, FEL * (sterkte));   // dit event werd aangeroepen
-    if (r.tr) ringen.push({ n: n, leven: 1 });
+    if (r.tr) { n.glow = Math.max(n.glow, FEL); f.glow = Math.max(f.glow, FEL); }   // een beslissing of treffer: iets feller oplichten, geen ring
   }
 
   // ---- toestand: een kransje streepjes rond de module (hoe langer, hoe hoger de waarde) ----
@@ -604,7 +604,6 @@
     var sterkte = Math.max(0.3, 1 / (1 + (vaak - 1) * 0.35));
     n.glow = Math.max(n.glow, FEL * (sterkte));
     n.veranderd = vaak;
-    ringen.push({ n: n, leven: 1 });
   }
 
   // ---- tekenen ----

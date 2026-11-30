@@ -3003,3 +3003,15 @@
 {"text": "example printen Hij wil de foto printen.example printen Hij wil de foto printen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0225, "bron": "model_fallback", "tijdstip": "2026-11-29T20:35:38.281927"}
 {"text": "example printen Hij wil de foto printen.", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0225, "bron": "model_fallback", "tijdstip": "2026-11-29T20:37:18.799938"}
 {"text": "/reboot", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0635, "bron": "model_fallback", "tijdstip": "2026-11-29T20:38:21.872630"}
+{"text": "in welke cyclus is ze", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0075, "bron": "model_fallback", "tijdstip": "2026-11-30T07:45:42.399413"}
+{"text": "in welke fase zit fleur", "signaal": "interesse", "model_signaal": "interesse", "marge": 0.0082, "bron": "model_fallback", "tijdstip": "2026-11-30T07:46:18.247913"}
+{"text": "wanneer is fleur weer ongesteld", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0249, "bron": "model_fallback", "tijdstip": "2026-11-30T07:48:44.857733"}
+{"text": "hey", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0951, "bron": "model_fallback", "tijdstip": "2026-11-30T11:05:50.087316"}
+{"text": "hoe laat is het", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0731, "bron": "model_fallback", "tijdstip": "2026-11-30T11:05:56.977624"}
+{"text": "hoe warm wordt het vandaag", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0512, "bron": "model_fallback", "tijdstip": "2026-11-30T11:06:11.977507"}
+{"text": "en in beernem", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0098, "bron": "model_fallback", "tijdstip": "2026-11-30T11:06:26.677689"}
+{"text": "fleur knuffelen gisteren om 18u ik begon", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0001, "bron": "model_fallback", "tijdstip": "2026-11-30T13:58:09.000678"}
+{"text": "Fleur schaambeen gisteren om 18u ik begon", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0001, "bron": "model_fallback", "tijdstip": "2026-11-30T13:58:40.810861"}
+{"text": "poepie fr ëzie poepie flr ëzie poepie fler ëzie poepie fleur ëzie Fleur poepie gisteren om 18u ik begon", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0001, "bron": "model_fallback", "tijdstip": "2026-11-30T14:08:39.270339"}
+{"text": "fleur poepie gisteren om 18u ik begon", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0001, "bron": "model_fallback", "tijdstip": "2026-11-30T14:31:20.337856"}
+{"text": "fleur is heel moe", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0527, "bron": "model_fallback", "tijdstip": "2026-11-30T19:22:06.865321"}
