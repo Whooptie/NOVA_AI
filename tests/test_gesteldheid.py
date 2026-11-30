@@ -19,6 +19,9 @@ class NepBus:
     def publish(self, naam, data=None):
         self.events.append((naam, data))
 
+    def van(self, naam):
+        return [d for n, d in self.events if n == naam]
+
 
 class NepWeer:
     def __init__(self, temp):
@@ -125,3 +128,35 @@ def test_waarden_overleven_herstart(tmp_path):
 
     g2 = Gesteldheid(NepBus(), store=StateStore(tmp_path / "s.json"))
     assert g2.vermoeidheid() == pytest.approx(0.6, abs=0.05)
+
+
+def test_moe_zegt_ze_iets(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        g._state["vermoeidheid"] = 0.8
+        g.on_chat({})
+        assert g.event_bus.van("body_reactie")
+    finally:
+        clock.reset()
+
+
+def test_cooldown_remt(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        g._state["vermoeidheid"] = 0.8
+        g.on_chat({})
+        g._state["laatste_zin_ts"] = clock.now() + 10
+        g.on_chat({})
+        assert len(g.event_bus.van("body_reactie")) == 1
+    finally:
+        clock.reset()
+
+
+def test_stijf_zegt_ze_iets(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        g._state["stijfheid"] = 0.8
+        g.on_chat({})
+        assert g.event_bus.van("body_reactie")
+    finally:
+        clock.reset()
