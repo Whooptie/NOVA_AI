@@ -3016,3 +3016,23 @@
 {"text": "fleur poepie gisteren om 18u ik begon", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0001, "bron": "model_fallback", "tijdstip": "2026-11-30T14:31:20.337856"}
 {"text": "fleur is heel moe", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0527, "bron": "model_fallback", "tijdstip": "2026-11-30T19:22:06.865321"}
 {"text": "hey", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0951, "bron": "model_fallback", "tijdstip": "2026-11-30T19:40:22.604302"}
+{"text": "fleur is ongesteld geworden op 19 april 2025", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0391, "bron": "model_fallback", "tijdstip": "2026-11-30T20:14:51.821391"}
+{"text": "fleur is niet meer ongesteld op 24 april 2025", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-11-30T20:15:24.537545"}
+{"text": "/reboot", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0635, "bron": "model_fallback", "tijdstip": "2026-11-30T20:19:53.117783"}
+{"text": "fleur is niet meer ongesteld op 24 april 2025", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-11-30T20:20:10.059677"}
+{"text": "fleur is ongesteld geworden op 20 maart 2025", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0391, "bron": "model_fallback", "tijdstip": "2026-11-30T20:22:17.670710"}
+{"text": "Fleur is niet meer ongesteld op 25 maart 2025", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-11-30T20:22:46.680241"}
+{"text": "fleur is ongesteld geworden op 16 februari 2025", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0391, "bron": "model_fallback", "tijdstip": "2026-11-30T20:25:32.132039"}
+{"text": "fleur is niet meer ongesteld op 21 februari 2025", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-11-30T20:26:10.770847"}
+{"text": "fleur is ongesteld geworden op 6 januari 2025", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0391, "bron": "model_fallback", "tijdstip": "2026-11-30T20:26:51.388445"}
+{"text": "Fleur is niet meer ongesteld op 11 januari 2025", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-11-30T20:27:26.205404"}
+{"text": "fleur is ongesteld geworden op 11 december 2024", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.054, "bron": "model_fallback", "tijdstip": "2026-11-30T20:28:36.338865"}
+{"text": "Fleur is niet meer ongesteld op 16 december 2024", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0063, "bron": "model_fallback", "tijdstip": "2026-11-30T20:29:07.401684"}
+{"text": "fleur is ongesteld geworden op 10 november 2024", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0391, "bron": "model_fallback", "tijdstip": "2026-11-30T20:29:53.007884"}
+{"text": "fleur is niet meer ongesteld op 15 november 2024", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-11-30T20:30:19.841213"}
+{"text": "fleur kalender", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-30T20:30:52.571466"}
+{"text": "fleur tip", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-30T20:31:21.368356"}
+{"text": "is ze vruchtbaar", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.035, "bron": "model_fallback", "tijdstip": "2026-11-30T20:31:37.775478"}
+{"text": "ok dankje", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-30T20:32:07.686855"}
+{"text": "ik ben moe", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0005, "bron": "model_fallback", "tijdstip": "2026-11-30T20:32:13.488299"}
+{"text": "ik ben moe", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0005, "bron": "model_fallback", "tijdstip": "2026-11-30T20:33:28.561256"}

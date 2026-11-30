@@ -89,3 +89,24 @@ def test_stijfheid_verhoogt_de_drempel(bs):
     bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
 
     assert float(bs.event_bus.van("body_reactie")[0]["text"]) > 0.95
+
+
+class NepCyclus:
+    def __init__(self, bloos, prikkel):
+        self._bloos = bloos
+        self._prikkel = prikkel
+
+    def bloos_drempel(self):
+        return self._bloos
+
+    def prikkelbaar(self):
+        return self._prikkel
+
+
+def test_luteaal_verlaagt_de_drempel(bs):
+    bs._zin = lambda klasse, zone, bloos, drempel: str(drempel)
+    bs.event_bus.modules["nova_cyclus"] = NepCyclus(-0.10, 0.25)
+
+    bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
+
+    assert float(bs.event_bus.van("body_reactie")[0]["text"]) < 0.85

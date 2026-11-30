@@ -160,3 +160,21 @@ def test_stijf_zegt_ze_iets(tmp_path):
         assert g.event_bus.van("body_reactie")
     finally:
         clock.reset()
+
+
+class NepCyclus:
+    def __init__(self, bonus):
+        self._bonus = bonus
+
+    def vermoeidheid_bonus(self):
+        return self._bonus
+
+
+def test_cyclus_maakt_moeer(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        g.event_bus.modules["nova_cyclus"] = NepCyclus(0.5)
+        clock.set_provider(clock.FakeClock(clock.now() + 60 * 60))
+        assert g.vermoeidheid() > 0.3
+    finally:
+        clock.reset()

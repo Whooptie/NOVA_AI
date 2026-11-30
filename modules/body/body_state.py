@@ -494,6 +494,9 @@ class BodyState:
         gesteldheid = getattr(self.event_bus, "modules", {}).get("gesteldheid")
         if gesteldheid is not None:
             drempel += gesteldheid.stijfheid() * 0.15
+        cyclus = getattr(self.event_bus, "modules", {}).get("nova_cyclus")
+        if cyclus is not None:
+            drempel += cyclus.bloos_drempel() - cyclus.prikkelbaar() * 0.05
 
         if instorting:
             zin = self._instorting_zin()

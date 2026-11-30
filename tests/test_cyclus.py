@@ -596,3 +596,15 @@ def test_datum_en_getalhulpjes():
     assert c.datum_kort(date(2026, 11, 28)) == "za 28 nov"
     assert c.dagen_tekst(1) == "1 dag" and c.dagen_tekst(-3) == "3 dagen"
     assert c.getal_tekst(27.0) == "27" and c.getal_tekst(27.64) == "27,6"
+
+
+def test_einde_van_oudere_periode_achteraf(opstelling):
+    """Een einddatum hoort bij de periode die er vlak voor begon, niet altijd bij de laatste."""
+    module = opstelling[0]
+    module.registreer_start(date(2025, 4, 19))
+    module.registreer_start(date(2026, 10, 25))
+    antw = module.registreer_einde(date(2025, 4, 24))
+    assert "duurden 6 dagen" in antw
+    perioden = module.status["perioden"]
+    assert perioden[0]["einde"] == "2025-04-24" and perioden[1]["einde"] is None
+    assert "voor de startdatum" in module.registreer_einde(date(2025, 3, 1))

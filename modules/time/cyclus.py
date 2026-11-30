@@ -421,10 +421,14 @@ class CyclusModule:
         with self.lock:
             if not self.status["perioden"]:
                 return "Ik ken nog geen startdatum. Zeg eerst wanneer de maandstonden begonnen."
-            laatste = self.status["perioden"][-1]
-            start = date.fromisoformat(laatste["start"])
-            if einde < start:
+            # de einddatum hoort bij de laatste periode die begon op of voor die datum
+            # (zo kun je ook oudere perioden achteraf aanvullen)
+            kandidaten = [p for p in self.status["perioden"]
+                          if date.fromisoformat(p["start"]) <= einde]
+            if not kandidaten:
                 return "Dat ligt voor de startdatum, dus ik laat het zo."
+            laatste = kandidaten[-1]
+            start = date.fromisoformat(laatste["start"])
             lengte = (einde - start).days + 1
             if lengte > 14:
                 return f"Dat zou {lengte} dagen duren, dat klopt waarschijnlijk niet. Ik sla het niet op."

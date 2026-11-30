@@ -78,7 +78,7 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ---
 
-## Fase 3 — awareness + gesteldheid
+## Fase 3 — awareness + gesteldheid — KLAAR
 
 - **3.1 `laatste_keer`** per zone. Awareness-laag: actieve zones deze sessie; "daar ben je net geweest" bij < 3 min, als vaste suffix in `body_state._zin()`.
 - **3.2 `gesteldheid`**: `koud` uit `weather`-module, `moe` uit uur + cyclus-energie, `stijf` na lange stilte. Eigen decay, cap 1.0.
@@ -89,7 +89,7 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ---
 
-## Fase 4 — hormonale laag
+## Fase 4 — hormonale laag — KLAAR
 
 - `data/cyclus.json`: `{anker, fase_lengtes: [jitter 21–35], schema_version}`.
 - Fase berekend uit anker + verstreken dagen, **niet** uit een teller (reboot-veilig).

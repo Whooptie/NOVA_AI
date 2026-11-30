@@ -504,3 +504,4 @@
 | 501 | 2 | Body | kleding.py | modules/body/ | Kledingstaat: vier stukken, vier toestanden, laagorde en demping per zone. Weigert een gebroken volgorde, koud bij uit zonder warmte, bonus bij bekeken. | Gebouwd |
 | 502 | 3 | Body | awareness.py | modules/body/ | Onthoudt per zone wanneer je er voor het laatst was; binnen drie minuten terug levert een opmerking op. | Gebouwd |
 | 503 | 3 | Body | gesteldheid.py | modules/body/ | Temperatuur (uit weer, enkel als vandaag gemeten), vermoeidheid naar uur, stijfheid bij stilte. Alles met verval. | Gebouwd |
+| 504 | 4 | Body | nova_cyclus.py | modules/body/ | Eigen cyclus met wandelende lengte 21–35 en anker in het verleden. Levert vermoeidheidsbonus, prikkelbaarheid en bloosdrempel. Los van Fleur. | Gebouwd |

@@ -90,6 +90,9 @@ class Gesteldheid:
         if vorige and nu > vorige:
             minuten = (nu - vorige) / 60.0
             doel = _doel_vermoeidheid(time_localtime_hour(nu))
+            cyclus = getattr(self.event_bus, "modules", {}).get("nova_cyclus")
+            if cyclus is not None:
+                doel = max(0.0, min(1.0, doel + cyclus.vermoeidheid_bonus()))
             vermoeidheid = float(self._state.get("vermoeidheid", 0.0))
             richting = 1.0 if doel > vermoeidheid else -1.0
             stap = min(abs(doel - vermoeidheid), minuten * VERMOEIDHEID_TEMPO)
