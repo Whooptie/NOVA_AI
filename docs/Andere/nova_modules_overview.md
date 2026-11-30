@@ -503,3 +503,4 @@
 | 500 | 1 | Body | bekeken.py | modules/body/ | Bekeken-as: zelfbewustzijn bij observatie, los van aanraking. Stijgt bij kijken, zakt met de tijd, maakt antwoorden kort. | Gebouwd |
 | 501 | 2 | Body | kleding.py | modules/body/ | Kledingstaat: vier stukken, vier toestanden, laagorde en demping per zone. Weigert een gebroken volgorde, koud bij uit zonder warmte, bonus bij bekeken. | Gebouwd |
 | 502 | 3 | Body | awareness.py | modules/body/ | Onthoudt per zone wanneer je er voor het laatst was; binnen drie minuten terug levert een opmerking op. | Gebouwd |
+| 503 | 3 | Body | gesteldheid.py | modules/body/ | Temperatuur (uit weer, enkel als vandaag gemeten), vermoeidheid naar uur, stijfheid bij stilte. Alles met verval. | Gebouwd |

@@ -149,6 +149,24 @@ class WeatherModule:
         except Exception:
             return {}
 
+    def huidige_temperatuur(self):
+        """Temperatuur van de laatst gemeten waarde van vandaag, of None.
+
+        Leest enkel de geschiedenis: geen netwerkoproep. Is er vandaag nog
+        niet gemeten, dan is er geen temperatuur — en dat is eerlijk.
+        """
+        try:
+            stad = (self.get_current_location_city() or "").lower()
+            if not stad:
+                return None
+            entry = self._laad_geschiedenis().get(stad) or {}
+            if entry.get("datum") != datetime.now().strftime("%Y-%m-%d"):
+                return None
+            temp = entry.get("temp")
+            return float(temp) if temp is not None else None
+        except Exception:
+            return None
+
     def _bewaar_temperatuur(self, city, temp):
         """Slaat de temperatuur van vandaag op voor deze stad, en geeft de
         vorige gemeten waarde terug — maar enkel als die écht van gisteren

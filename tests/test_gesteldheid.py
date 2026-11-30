@@ -1,0 +1,127 @@
+# tests/test_gesteldheid.py
+import time
+
+import pytest
+
+from core import clock
+from core.state_store import StateStore
+from modules.body.gesteldheid import Gesteldheid
+
+
+class NepBus:
+    def __init__(self):
+        self.events = []
+        self.modules = {}
+
+    def subscribe(self, naam, fn):
+        pass
+
+    def publish(self, naam, data=None):
+        self.events.append((naam, data))
+
+
+class NepWeer:
+    def __init__(self, temp):
+        self.temp = temp
+        self.gevraagd = 0
+
+    def huidige_temperatuur(self):
+        self.gevraagd += 1
+        return self.temp
+
+
+def _op_uur(tmp_path, uur):
+    clock.set_provider(clock.FakeClock(time.mktime((2026, 11, 29, uur, 0, 0, 0, 0, -1))))
+    return Gesteldheid(NepBus(), store=StateStore(tmp_path / "s.json"))
+
+
+def test_temperatuur_komt_van_weer(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        g.event_bus.modules["weather"] = NepWeer(11.5)
+        g.on_chat({})
+        assert g.temperatuur() == 11.5
+    finally:
+        clock.reset()
+
+
+def test_zonder_weer_geen_temperatuur(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        g.on_chat({})
+        assert g.temperatuur() is None
+    finally:
+        clock.reset()
+
+
+def test_temperatuur_wordt_niet_elke_beurt_gelezen(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        weer = NepWeer(9.0)
+        g.event_bus.modules["weather"] = weer
+        g.on_chat({})
+        g.on_chat({})
+        assert weer.gevraagd == 1
+    finally:
+        clock.reset()
+
+
+def test_temperatuur_ververst_na_tien_minuten(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        weer = NepWeer(9.0)
+        g.event_bus.modules["weather"] = weer
+        g.on_chat({})
+        clock.set_provider(clock.FakeClock(clock.now() + 700))
+        g.on_chat({})
+        assert weer.gevraagd == 2
+    finally:
+        clock.reset()
+
+
+def test_s_nachts_wordt_ze_moe(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        clock.set_provider(clock.FakeClock(clock.now() + 15 * 3600))
+        assert g.vermoeidheid() > 0.5
+    finally:
+        clock.reset()
+
+
+def test_overdag_zakt_vermoeidheid(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 23)
+        g._state["vermoeidheid"] = 0.8
+        clock.set_provider(clock.FakeClock(clock.now() + 60 * 60))
+        assert g.vermoeidheid() < 0.8
+    finally:
+        clock.reset()
+
+
+def test_stijfheid_stijgt_bij_stilte(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        clock.set_provider(clock.FakeClock(clock.now() + 60 * 60))
+        assert g.stijfheid() > 0.0
+    finally:
+        clock.reset()
+
+
+def test_aanraking_maakt_losser(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        g._state["stijfheid"] = 0.5
+        g.on_reactie({})
+        assert g.stijfheid() == pytest.approx(0.2)
+    finally:
+        clock.reset()
+
+
+def test_waarden_overleven_herstart(tmp_path):
+    store = StateStore(tmp_path / "s.json")
+    g = Gesteldheid(NepBus(), store=store)
+    g._state["vermoeidheid"] = 0.6
+    store.flush(True)
+
+    g2 = Gesteldheid(NepBus(), store=StateStore(tmp_path / "s.json"))
+    assert g2.vermoeidheid() == pytest.approx(0.6, abs=0.05)

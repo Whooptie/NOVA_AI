@@ -665,8 +665,8 @@
       if (!aantal) return;
       var a = Math.min(0.10, 0.015 + aantal / 600) * (0.35 + 0.65 * n.diepte);
       var gekozenNode = gekozen && nodes[gekozen] === n;
-      ctx.strokeStyle = hsla(n.tint, 60, 60, gekozenNode ? 0.55 : a);
-      ctx.lineWidth = gekozenNode ? 1.6 : 0.6 + Math.min(1.4, aantal / 25);
+      ctx.strokeStyle = hsla(210, 50, 68, gekozenNode ? 0.55 : a);
+      ctx.lineWidth = gekozenNode ? 1.2 : 0.7;
       ctx.beginPath(); ctx.moveTo(hubS.x, hubS.y); ctx.lineTo(n.sx, n.sy); ctx.stroke();
     });
   }
@@ -676,7 +676,7 @@
     statisch.forEach(function (s) {
       var gekozenLijn = gekozen && (nodes[gekozen] === s.a || nodes[gekozen] === s.b);
       var diepte = (s.a.diepte + s.b.diepte) / 2;
-      ctx.strokeStyle = hsla(215, 45, 62, (gekozenLijn ? 0.5 : 0.13 + Math.min(0.12, s.n / 150)) * (0.4 + 0.6 * diepte));
+      ctx.strokeStyle = hsla(210, 50, 68, (gekozenLijn ? 0.5 : 0.13) * (0.4 + 0.6 * diepte));
       ctx.beginPath(); ctx.moveTo(s.a.sx, s.a.sy); ctx.lineTo(s.b.sx, s.b.sy); ctx.stroke();
     });
   }
@@ -758,7 +758,7 @@
       var diepte = (v.a.diepte + v.b.diepte) / 2;
       var groei = Math.log(v.aantal + 1) / Math.LN10;                  // vaker gebruikt = dikker en blijvend zichtbaarder
       var gekozenLijn = gekozen && (nodes[gekozen] === v.a || nodes[gekozen] === v.b);
-      var basis = (0.14 + Math.min(0.26, groei * 0.09)) * (0.4 + 0.6 * diepte);
+      var basis = 0.16 * (0.4 + 0.6 * diepte);                           // alle lijnen even sterk, ongeacht hoe vaak gebruikt
       var alpha = Math.min(1, basis + 0.75 * v.glow) + (gekozenLijn ? 0.25 : 0);
       var ex = v.b.sx, ey = v.b.sy;                                    // waar de lijn eindigt: een brug eindigt op een eigen plek in het eiland
       if (v.brug && eiland && eiland.n > 0) {
@@ -766,8 +766,8 @@
         var ei = v.hash % eiland.n; ex = eiland.sx[ei]; ey = eiland.sy[ei];
       }
 
-      ctx.strokeStyle = v.brug ? hsla(285, 80, 70, alpha) : hsla(172, 85, 68, alpha);   // bruggen naar het eiland: paars
-      ctx.lineWidth = 0.8 + Math.min(2.4, groei) + 1.6 * v.glow;
+      ctx.strokeStyle = hsla(210, 50, 68, alpha);                         // alle lijnen dezelfde zachte tint, net als bij de concepten
+      ctx.lineWidth = 0.7 + 1.0 * v.glow;                                 // dun en gelijk; alleen een flits maakt hem even dikker
       ctx.beginPath(); ctx.moveTo(v.a.sx, v.a.sy); ctx.lineTo(ex, ey); ctx.stroke();
       if (v.glow > 0.05) {                                             // een lichtpuntje reist van a naar b
         var p = 1 - v.glow, q = 1 - p;
@@ -775,8 +775,8 @@
         var py = q * v.a.sy + p * ey;
         var gr = 10 * (0.6 + v.glow);
         var g = ctx.createRadialGradient(px, py, 0, px, py, gr);
-        g.addColorStop(0, hsla(v.brug ? 285 : 172, 95, 80, 0.9 * v.glow));
-        g.addColorStop(1, hsla(v.brug ? 285 : 172, 95, 70, 0));
+        g.addColorStop(0, hsla(210, 80, 82, 0.9 * v.glow));
+        g.addColorStop(1, hsla(210, 80, 72, 0));
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(px, py, gr, 0, 7); ctx.fill();
       }
@@ -789,8 +789,8 @@
       if (f.soort !== "bestand") return;
       var m = eigenaarVan(f);
       if (!m) return;
-      ctx.strokeStyle = hsla(48, 80, 70, Math.min(0.9, 0.07 + 0.8 * f.glow) * (0.4 + 0.6 * f.diepte));
-      ctx.lineWidth = 0.6 + f.glow * 1.2;
+      ctx.strokeStyle = hsla(210, 50, 68, Math.min(0.9, 0.07 + 0.8 * f.glow) * (0.4 + 0.6 * f.diepte));
+      ctx.lineWidth = 0.6 + f.glow * 1.0;
       ctx.beginPath(); ctx.moveTo(f.sx, f.sy); ctx.lineTo(m.sx, m.sy); ctx.stroke();
     });
   }
@@ -826,7 +826,7 @@
       var d = 0.45 + 0.55 * n.diepte;                                   // verder weg = zwakker en kleiner
       var a = (0.40 + 0.60 * Math.min(1, n.glow)) * d;
       if (n.glow > 0.02) {
-        var gr = (12 + 50 * n.glow) * n.sc;
+        var gr = (8 + 34 * n.glow) * n.sc;                              // alleen bij een flits een gloed, kleiner dan eerst
         var g = ctx.createRadialGradient(n.sx, n.sy, 0, n.sx, n.sy, gr);
         g.addColorStop(0, hsla(n.tint, 90, 65, 0.60 * n.glow * d));
         g.addColorStop(1, hsla(n.tint, 90, 60, 0));
@@ -834,7 +834,7 @@
         ctx.beginPath(); ctx.arc(n.sx, n.sy, gr, 0, 7); ctx.fill();
       }
       ctx.fillStyle = hsla(n.tint, 75, 66, a);
-      ctx.beginPath(); ctx.arc(n.sx, n.sy, (4.2 + n.glow * 2.6) * n.sc, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(n.sx, n.sy, (2.6 + n.glow * 1.8) * n.sc, 0, 7); ctx.fill();   // kleiner dan eerst (was 4,2)
       if (toonToestand && n.toestandSleutels) tekenToestand(n, nu);
 
       Object.keys(n.funcs).forEach(function (fk) {                       // per functie een bubbel
