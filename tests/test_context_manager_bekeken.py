@@ -50,3 +50,10 @@ def test_zonder_bekeken_gewone_stijl(tmp_path):
 def test_can_interrupt_blijft_werken_met_bekeken(tmp_path):
     cm = _manager(tmp_path, True)
     assert cm.can_interrupt() in (True, False)
+
+
+def test_moe_maakt_antwoorden_kort():
+    bus = NepBus()
+    cm = ContextManager(bus)
+    bus.modules["gesteldheid"] = type("G", (), {"vermoeidheid": lambda self: 0.9})()
+    assert cm._bepaal_response_style(False, "unknown", 0.0, "actief", False) == "kort"

@@ -735,6 +735,13 @@ class ContextManager:
         except Exception:
             pass
 
+        try:
+            gesteldheid = (getattr(self.event_bus, "modules", {}) or {}).get("gesteldheid")
+            if gesteldheid is not None and gesteldheid.vermoeidheid() > 0.65:
+                return self.RESPONSE_STYLE_KORT
+        except Exception:
+            pass
+
         is_storingsgevoelige_activiteit = (
             activiteit_label in self.STORINGSGEVOELIGE_ACTIVITEITEN
             and activiteit_duur_minuten >= self.CODING_ONDERBREEK_DREMPEL_MINUTEN

@@ -72,3 +72,20 @@ def test_kleding_wordt_per_zone_gevraagd(bs):
     bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
 
     assert nep.gevraagd == ["venusheuvel"]
+
+
+class NepGesteldheid:
+    def __init__(self, stijfheid):
+        self._stijfheid = stijfheid
+
+    def stijfheid(self):
+        return self._stijfheid
+
+
+def test_stijfheid_verhoogt_de_drempel(bs):
+    bs._zin = lambda klasse, zone, bloos, drempel: str(drempel)
+    bs.event_bus.modules["gesteldheid"] = NepGesteldheid(1.0)
+
+    bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
+
+    assert float(bs.event_bus.van("body_reactie")[0]["text"]) > 0.95

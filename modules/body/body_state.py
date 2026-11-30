@@ -491,6 +491,9 @@ class BodyState:
         kleding = getattr(self.event_bus, "modules", {}).get("kleding")
         if kleding is not None:
             drempel += kleding.drempel_bonus(zone)
+        gesteldheid = getattr(self.event_bus, "modules", {}).get("gesteldheid")
+        if gesteldheid is not None:
+            drempel += gesteldheid.stijfheid() * 0.15
 
         if instorting:
             zin = self._instorting_zin()
