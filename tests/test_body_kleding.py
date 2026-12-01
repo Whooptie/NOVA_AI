@@ -71,7 +71,7 @@ def test_kleding_wordt_per_zone_gevraagd(bs):
 
     bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
 
-    assert nep.gevraagd == ["venusheuvel"]
+    assert set(nep.gevraagd) == {"venusheuvel"}
 
 
 class NepGesteldheid:

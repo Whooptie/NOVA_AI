@@ -43,7 +43,7 @@ ZONE_WOORDEN = {
     "schouders": ["schouder", "schouders"],
 }
 
-# Korte fragmenten als de verlegenheid boven 0.85 staat, per zone.
+# (verhuld, klinisch) -- verhuld bij bloos of opwinding boven de woorddrempel
 ZONE_FRAGMENT = {
     "vagina": ["Traag.", "Nog even.", "Niet zo diep.", "Au, wacht.", "…doe maar."],
     "rectum": ["Traag.", "Nee, wacht.", "Au.", "…even."],
@@ -76,6 +76,9 @@ EUFEEM = {
 # Zones die wel meetellen in de toestand, maar geen seksuele opbouw krijgen:
 # geen maagd-flip, geen voorkeur, nauwelijks ervaring.
 RUSTIG = {"benen"}
+
+# zones waar een aanraking opwinding opbouwt; de rest zakt
+NAT_ZONES = ("tepel_links", "tepel_rechts", "clitoris", "vulva", "venusheuvel", "torso")
 
 _STORES = {}
 
@@ -153,7 +156,7 @@ class BodyState:
     def _opslaan(self, data=None, event_type=None):
         self._store.touch("body")
 
-    def snapshot(self) -> dict:
+    def snapshot(self, arousal: float = None) -> dict:
         p = self.persistent
         return {
             "ts": clock.now(),
@@ -168,15 +171,22 @@ class BodyState:
             "ervaring": copy.deepcopy(p.get("ervaring", {})),
             "voorkeur": copy.deepcopy(p.get("voorkeur", {})),
             # afgeleid, dus berekend en niet uit p
-            "arousal": self.arousal(),
+            "arousal": self.arousal() if arousal is None else arousal,
         }
 
-    def _publiceer_state(self):
+    def _publiceer_state(self, arousal: float = None):
         if clock.now() - self._laatste_publicatie < 0.25:
             return
         self._laatste_publicatie = clock.now()
-        self.event_bus.publish("state_body", self.snapshot())
+        self.event_bus.publish("state_body", self.snapshot(arousal))
 
+    def _bedekt(self, zone) -> bool:
+        """Draagt ze iets op deze zone? Dan gaat de aanraking door de stof."""
+        try:
+            kleding = getattr(self.event_bus, "modules", {}).get("kleding")
+            return kleding is not None and kleding.drempel_bonus(zone) > 0
+        except Exception:
+            return False
 
     def amplitude(self, basis: float, ervaring: float) -> float:
         """Hoe nieuwer de zone, hoe groter de uitslag.
@@ -192,11 +202,11 @@ class BodyState:
         """Opwinding vreet aan de opbouw: 60% van de afstand tot de vloer.
 
         Proportioneel, want de drempel schuift zelf al mee met kleding,
-        stijfheid en cyclus. Een vaste aftrek verdwijnt in een drempel boven
-        1,0, en daar zit net het probleem: onder een hoodie zou opwinding
-        niets meer uitmaken.
+        stijfheid en cyclus. De formule is zichzelf begrensd: bij volle
+        opwinding blijft 40% van de afstand staan, dus onder een hoodie blijft
+        het een uitschieter en op een topje niet.
         """
-        return max(0.35, drempel - (drempel - 0.35) * 0.6 * arousal)
+        return drempel - (drempel - 0.35) * 0.6 * arousal
 
     def woord_drempel(self, arousal: float) -> float:
         """Vanaf hier verhuld praten in plaats van klinisch benoemen."""
@@ -488,9 +498,13 @@ class BodyState:
             instorting = True
             self.event_bus.publish("bravoure_instorting", {"bloos": bloos, "zone": zone})
 
-        # --- nat: per zone, tepel/clitoris/vulva en penetratie drijven het op
-        if zone in ("tepel_links", "tepel_rechts", "clitoris", "vulva") or type_ == "penetratie":
+        # --- nat: alleen zones met opbouw, en door de stof maar half.
+        # venusheuvel en torso staan erbij omdat de short en het topje daar
+        # zitten: anders begint opwinding pas bij blote huid.
+        if zone in NAT_ZONES or type_ == "penetratie":
             stap = self.amplitude(0.10 * (0.5 + gevoeligheid), ervaring)
+            if self._bedekt(zone):
+                stap *= 0.5
             self.persistent["nat"][zone] = min(1.0, nat + stap)
         else:
             self.persistent["nat"][zone] = max(0.0, nat - 0.02)

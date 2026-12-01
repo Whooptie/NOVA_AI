@@ -325,3 +325,9 @@ def test_arousal_wordt_voor_de_aanraking_gelezen(state):
 def test_spraakdrempel_knipt_een_hoge_drempel_harder():
     s = BodyState.__new__(BodyState)
     assert s.spraak_drempel(1.05, 1.0) == pytest.approx(0.63)
+
+
+def test_spraakdrempel_blijft_onder_de_drempel():
+    s = BodyState.__new__(BodyState)
+    assert s.spraak_drempel(1.05, 1.0) < 1.05
+    assert s.spraak_drempel(0.85, 1.0) == pytest.approx(0.55)

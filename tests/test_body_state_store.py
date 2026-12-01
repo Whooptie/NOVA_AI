@@ -8,6 +8,7 @@ from modules.body.body_state import BodyState
 class NepBus:
     def __init__(self):
         self.events = []
+        self.modules = {}
 
     def subscribe(self, naam, fn):
         pass
@@ -87,3 +88,38 @@ def test_nat_stijgt_minder_na_ervaring(opzet):
     bs.persistent["ervaring"]["tepel_links"] = 1.0
     bs.on_body({"text": "tepel", "type": "aanraking"})
     assert bs.persistent["nat"]["tepel_links"] < vers
+
+
+class NepKleding:
+    def __init__(self, bonus):
+        self._bonus = bonus
+
+    def drempel_bonus(self, zone):
+        return self._bonus
+
+
+def test_venusheuvel_bouwt_opwinding_op(opzet):
+    bs, _, _, _ = opzet
+    bs.persistent["nat"]["venusheuvel"] = 0.0
+    bs.on_body({"text": "venusheuvel", "type": "aanraking"})
+    assert bs.persistent["nat"]["venusheuvel"] > 0
+
+
+def test_rug_bouwt_geen_opwinding_op(opzet):
+    bs, _, _, _ = opzet
+    bs.persistent["nat"]["rug"] = 0.0
+    bs.on_body({"text": "rug", "type": "aanraking"})
+    assert bs.persistent["nat"]["rug"] == 0.0
+
+
+def test_bedekte_zone_geeft_halve_opbouw(opzet):
+    bs, _, _, _ = opzet
+    bs.persistent["nat"]["venusheuvel"] = 0.0
+    bs.on_body({"text": "venusheuvel", "type": "aanraking"})
+    bloot = bs.persistent["nat"]["venusheuvel"]
+
+    bs.persistent["nat"]["venusheuvel"] = 0.0
+    bs.event_bus.modules["kleding"] = NepKleding(0.20)
+    bs.on_body({"text": "venusheuvel", "type": "aanraking"})
+
+    assert bs.persistent["nat"]["venusheuvel"] == pytest.approx(bloot / 2, rel=0.05)
