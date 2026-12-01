@@ -49,7 +49,7 @@ def test_hoodie_is_een_zone(bs):
 
 
 def test_kleding_verhoogt_de_drempel(bs):
-    bs._zin = lambda klasse, zone, bloos, drempel: str(drempel)
+    bs._zin = lambda klasse, zone, bloos, drempel, arousal=None: str(drempel)
     bs.event_bus.modules["kleding"] = NepKleding(0.15)
 
     bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
@@ -58,7 +58,7 @@ def test_kleding_verhoogt_de_drempel(bs):
 
 
 def test_zonder_kleding_geen_bonus(bs):
-    bs._zin = lambda klasse, zone, bloos, drempel: str(drempel)
+    bs._zin = lambda klasse, zone, bloos, drempel, arousal=None: str(drempel)
 
     bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
 
@@ -83,7 +83,7 @@ class NepGesteldheid:
 
 
 def test_stijfheid_verhoogt_de_drempel(bs):
-    bs._zin = lambda klasse, zone, bloos, drempel: str(drempel)
+    bs._zin = lambda klasse, zone, bloos, drempel, arousal=None: str(drempel)
     bs.event_bus.modules["gesteldheid"] = NepGesteldheid(1.0)
 
     bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
@@ -104,7 +104,7 @@ class NepCyclus:
 
 
 def test_luteaal_verlaagt_de_drempel(bs):
-    bs._zin = lambda klasse, zone, bloos, drempel: str(drempel)
+    bs._zin = lambda klasse, zone, bloos, drempel, arousal=None: str(drempel)
     bs.event_bus.modules["nova_cyclus"] = NepCyclus(-0.10, 0.25)
 
     bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})

@@ -21,8 +21,9 @@ MAP_PAD = DATA_DIR / "body_map.json"
 APPEARANCE_PAD = DATA_DIR / "body_appearance.json"
 STATE_PAD = DATA_DIR / "state.json"
 
-# harde grens per trigger: één aanraking kan geen sprong maken, ook niet
-# als er meerdere events in dezelfde beurt langskomen
+# grens per aanroep: één aanraking kan geen sprong maken. Twee events in
+# dezelfde beurt geven elk hun eigen stap, dus de beurt als geheel loopt wel
+# op -- of dat te snel gaat is pas te horen in echte sessies.
 MAX_STAP = 0.15
 
 ZONE_WOORDEN = {
@@ -188,12 +189,14 @@ class BodyState:
         return min(MAX_STAP, basis * (1.4 - 0.6 * e))
 
     def spraak_drempel(self, drempel: float, arousal: float) -> float:
-        """Opwinding vreet aan de opbouw, met een vloer van 0.35.
+        """Opwinding vreet aan de opbouw: 60% van de afstand tot de vloer.
 
-        Zonder vloer zou elke aanraking meteen een fragment geven zodra er
-        wat nat staat; met vloer blijft het een uitschieter.
+        Proportioneel, want de drempel schuift zelf al mee met kleding,
+        stijfheid en cyclus. Een vaste aftrek verdwijnt in een drempel boven
+        1,0, en daar zit net het probleem: onder een hoodie zou opwinding
+        niets meer uitmaken.
         """
-        return max(0.35, drempel - arousal * 0.25)
+        return max(0.35, drempel - (drempel - 0.35) * 0.6 * arousal)
 
     def woord_drempel(self, arousal: float) -> float:
         """Vanaf hier verhuld praten in plaats van klinisch benoemen."""
@@ -295,7 +298,7 @@ class BodyState:
 
     def _fragment(self, zone):
         """Kort fragment bij extreme verlegenheid, zonder directe herhaling."""
-        keuzes = ZONE_FRAGMENT.get(zone, GENERIEK_FRAGMENT)
+        keuzes = ZONE_FRAGMENT.get(zone, []) + GENERIEK_FRAGMENT
         laatste = getattr(self, "_laatste_zin", "")
         rest = [z for z in keuzes if z != laatste] or keuzes
         zin = random.choice(rest)
@@ -308,8 +311,9 @@ class BodyState:
         self._laatste_zin = zin
         return zin
 
-    def _zin(self, klasse, zone, bloos=0.0, drempel=0.85):
-        arousal = self.arousal()
+    def _zin(self, klasse, zone, bloos=0.0, drempel=0.85, arousal=None):
+        # bij een directe aanroep (tests, andere lezers) zelf berekenen
+        arousal = self.arousal() if arousal is None else arousal
 
         # extreem verlegen of opgewonden: geen opbouw, alleen een fragment.
         # Pijn is objectief en wint altijd van verlegenheid.
@@ -395,6 +399,10 @@ class BodyState:
     def on_body(self, data, event_type=None):
         bloos_vorig = self.persistent.get("bloos", 0.0)
         minuten = self._decay()
+
+        # vóór de aanraking: anders is arousal een echo van de stap die we
+        # hieronder zelf zetten en zakt de drempel mee met onze eigen ingreep
+        arousal = self.arousal()
 
         # herstelzin: alleen na een echte stilte, niet meteen na de vorige beurt
         # herstelzin hangt aan de meest geoefende zone, niet aan één zone
@@ -550,13 +558,16 @@ class BodyState:
         if gesteldheid is not None:
             drempel += gesteldheid.stijfheid() * 0.15
         cyclus = getattr(self.event_bus, "modules", {}).get("nova_cyclus")
-        if cyclus is not None:
-            drempel += cyclus.bloos_drempel() - cyclus.prikkelbaar() * 0.05
+        try:
+            if cyclus is not None:
+                drempel += cyclus.bloos_drempel() - cyclus.prikkelbaar() * 0.05
+        except Exception:
+            pass
 
         if instorting:
             zin = self._instorting_zin()
         else:
-            zin = self._zin(klasse, zone, bloos, drempel)
+            zin = self._zin(klasse, zone, bloos, drempel, arousal)
 
         # derde aanraking op dezelfde zone: één keer een extra zin, maar
         # in hetzelfde bericht in plaats van een tweede bubbel

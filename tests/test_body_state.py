@@ -277,12 +277,12 @@ def test_amplitude_klemt_ervaring():
 def test_spraakdrempel_zakt_met_opwinding():
     s = BodyState.__new__(BodyState)
     assert s.spraak_drempel(0.85, 0.0) == pytest.approx(0.85)
-    assert s.spraak_drempel(0.85, 1.0) == pytest.approx(0.60)
+    assert s.spraak_drempel(0.85, 1.0) == pytest.approx(0.55)
 
 
 def test_spraakdrempel_heeft_een_vloer():
     s = BodyState.__new__(BodyState)
-    assert s.spraak_drempel(0.40, 1.0) == pytest.approx(0.35)
+    assert s.spraak_drempel(0.35, 1.0) == pytest.approx(0.35)
 
 
 def test_woorddrempel_zakt_met_opwinding():
@@ -302,3 +302,26 @@ def test_zonder_opwinding_geen_fragment(state):
     s, _ = state
     zin = s._zin("tepel", "tepel_links", 0.0, 0.85)
     assert zin not in ZONE_FRAGMENT.get("tepel_links", []) + GENERIEK_FRAGMENT
+
+def test_arousal_wordt_voor_de_aanraking_gelezen(state):
+    s, _ = state
+    s.persistent["nat"]["clitoris"] = 1.0
+    s.persistent["bloos"] = 0.0
+    voor = s.arousal()
+
+    gezien = {}
+
+    def nep(klasse, zone, bloos, drempel, arousal=None):
+        gezien["a"] = arousal
+        return "x"
+
+    s._zin = nep
+    s.on_body({"text": "tepel", "type": "aanraking"})
+
+    assert gezien["a"] == pytest.approx(voor)
+    assert gezien["a"] > s.arousal()
+
+
+def test_spraakdrempel_knipt_een_hoge_drempel_harder():
+    s = BodyState.__new__(BodyState)
+    assert s.spraak_drempel(1.05, 1.0) == pytest.approx(0.63)
