@@ -139044,5 +139044,53 @@
         "timestamp": "2026-11-30T13:08:39.376482"
       }
     ]
+  },
+  "tetjes": {
+    "senses": [
+      {
+        "sense_id": "tetjes#1",
+        "definition": "unknown",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "unverified",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-01T18:24:45.333040",
+      "updated_at": "2026-12-01T18:24:45.334394",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-01T18:24:45.334394",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-01T18:24:45.334394",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "tetjes"
+        },
+        "timestamp": "2026-12-01T18:24:45.333051"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "tetjes#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-01T18:24:45.334390"
+      }
+    ]
   }
 }

@@ -5,6 +5,7 @@ roept nog time.time() rechtstreeks aan.
 """
 
 import time as _time
+from datetime import datetime
 
 _provider = _time.time
 
@@ -41,3 +42,15 @@ class FakeClock:
 
     def set(self, t: float) -> None:
         self._t = float(t)
+
+LOKALE_TZ = "Europe/Brussels"
+
+
+def lokaal_uur(ts: float) -> int:
+    """Het uur in België. De container draait op UTC, dus zonder dit leest
+    ze 23:00 plaatselijk als 22:00."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.fromtimestamp(ts, ZoneInfo(LOKALE_TZ)).hour
+    except Exception:
+        return datetime.fromtimestamp(ts).hour

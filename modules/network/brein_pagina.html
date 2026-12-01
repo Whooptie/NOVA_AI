@@ -28,7 +28,8 @@
 <body>
 <canvas id="c"></canvas>
 <div id="hud"><span class="punt" id="punt"></span><span id="status">verbinden…</span>
-  <div><span id="tempo">0</span> signalen/s <span class="antwoord" id="antwoord"> · antwoord</span></div></div>
+  <div><span id="tempo">0</span> signalen/s <span class="antwoord" id="antwoord"> · antwoord</span></div>
+  <div id="totalen"></div></div>
 <div id="paneel"></div>
 <div id="hint">sleep = draaien (of een bolletje verplaatsen) · wiel/knijp = zoomen naar waar je wijst · shift+sleep = verschuiven · dubbel tik op een bolletje = daaromheen draaien · o = terug · tik op een module: wie luistert waarop · l luisteraars · m lijnen tussen modules · b bestanden · g gok-lijnen (modules die elkaar noemen) · t toestand · c concepten · e events · n namen · r autodraaien · f scherm · h verbergen</div>
 
@@ -41,6 +42,7 @@
   var elPunt = document.getElementById("punt");
   var elTempo = document.getElementById("tempo");
   var elAntwoord = document.getElementById("antwoord");
+  var elTotalen = document.getElementById("totalen");
   var elPaneel = document.getElementById("paneel");
 
   var token = new URLSearchParams(location.search).get("token") || "";
@@ -965,6 +967,14 @@
       tempo = Math.round(teller * 1000 / (Date.now() - tempoStart));
       teller = 0; tempoStart = Date.now();
       elTempo.textContent = tempo;
+      var nMod = 0, nBest = 0, nFunc = 0;                               // de totalen van wat de pagina kent
+      Object.keys(nodes).forEach(function (k) {
+        var nd = nodes[k];
+        if (nd.soort === "bestand") nBest++;
+        else if (nd.soort !== "eiland") { nMod++; nFunc += nd.aantal; }
+      });
+      elTotalen.textContent = nMod + " modules · " + nBest + " bestanden · " + nFunc + " functies · " +
+        Object.keys(events).length + " events · " + (eiland ? eiland.n + " concepten · " + (eiland.lijnen.length / 2) + " relaties" : "geen concepten");
     }
     elAntwoord.className = "antwoord" + (alert > 0.25 ? " aan" : "");
     requestAnimationFrame(frame);

@@ -547,3 +547,4 @@
 {"timestamp": "2026-11-30T06:45:42.458246", "event_type": "concept_created", "word": "cyclus", "source": "system", "new_value": {"word": "cyclus"}}
 {"timestamp": "2026-11-30T13:08:39.283650", "event_type": "concept_created", "word": "poepie", "source": "system", "new_value": {"word": "poepie"}}
 {"timestamp": "2026-11-30T13:08:39.376250", "event_type": "concept_created", "word": "begon", "source": "system", "new_value": {"word": "begon"}}
+{"timestamp": "2026-12-01T18:24:45.333054", "event_type": "concept_created", "word": "tetjes", "source": "system", "new_value": {"word": "tetjes"}}

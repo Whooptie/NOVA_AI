@@ -14,6 +14,7 @@ from pathlib import Path
 import random
 
 from core import clock
+from core.clock import lokaal_uur
 from core.state_store import StateStore
 from core.thresholds import Drempel
 
@@ -62,6 +63,18 @@ def _doel_vermoeidheid(uur: int) -> float:
     return 0.70
 
 
+def _cyclus_bonus(event_bus) -> float:
+    """Alleen 'nova_cyclus'. 'cyclus' volgt Fleur haar kalender."""
+    cyclus = getattr(event_bus, "modules", {}).get("nova_cyclus")
+    bonus = getattr(cyclus, "vermoeidheid_bonus", None)
+    if not callable(bonus):
+        return 0.0
+    try:
+        return float(bonus())
+    except Exception:
+        return 0.0
+
+
 class Gesteldheid:
     def __init__(self, event_bus, store=None):
         self.event_bus = event_bus
@@ -89,10 +102,8 @@ class Gesteldheid:
         vorige = float(self._state.get("laatste_ts", 0.0))
         if vorige and nu > vorige:
             minuten = (nu - vorige) / 60.0
-            doel = _doel_vermoeidheid(time_localtime_hour(nu))
-            cyclus = getattr(self.event_bus, "modules", {}).get("nova_cyclus")
-            if cyclus is not None:
-                doel = max(0.0, min(1.0, doel + cyclus.vermoeidheid_bonus()))
+            doel = _doel_vermoeidheid(lokaal_uur(nu))
+            doel = max(0.0, min(1.0, doel + _cyclus_bonus(self.event_bus)))
             vermoeidheid = float(self._state.get("vermoeidheid", 0.0))
             richting = 1.0 if doel > vermoeidheid else -1.0
             stap = min(abs(doel - vermoeidheid), minuten * VERMOEIDHEID_TEMPO)
@@ -153,16 +164,18 @@ class Gesteldheid:
         )
 
     def on_reactie(self, data=None, event_type=None):
+        data = data or {}
+        # Alleen een echte aanraking maakt losser. Haar eigen zinnen,
+        # awareness en een kledingstuk zijn geen aanraking.
+        if data.get("bron") in ("gesteldheid", "awareness", "kleding"):
+            return
+        if not data.get("zone"):
+            return
         self._verval()
         self._state["stijfheid"] = max(
             0.0, float(self._state.get("stijfheid", 0.0)) - STIJFHEID_ZAK
         )
         self._store.touch("gesteldheid")
-
-
-def time_localtime_hour(nu: float) -> int:
-    import time
-    return time.localtime(nu).tm_hour
 
 
 def init_module(event_bus, sem=None):

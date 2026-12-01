@@ -21,10 +21,10 @@ gelden alleen als de namespace nog niet bestaat.
 
 import copy
 import json
-import time
 from pathlib import Path
 
 from core import clock
+from core.clock import lokaal_uur
 from core.state_store import StateStore
 from core.thresholds import Drempel
 from modules.body import bekeken as bekeken_module
@@ -298,7 +298,7 @@ class Kleding:
 
     def on_chat(self, data=None, event_type=None):
         nu = clock.now()
-        if not (WAKKER_VANAF <= time.localtime(nu).tm_hour < WAKKER_TOT):
+        if not (WAKKER_VANAF <= lokaal_uur(nu) < WAKKER_TOT):
             return
         if nu - float(self._state.get("laatste_wakker_ts", 0.0)) < WAKKER_GAT:
             return

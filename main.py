@@ -43,6 +43,7 @@ from core.module_loader import ModuleLoader
 from core import opstarttijd
 from core.trace_punten import installeer as installeer_trace_punten
 from core.trace_router import installeer_auto as installeer_trace_auto
+from core.trace_hulpen import installeer as installeer_trace_hulpen
 
 # ANSI kleurcodes
 GREEN = "\033[92m"
@@ -816,6 +817,9 @@ def main():
     # Idem voor de router en alle andere modules: elke publieke functie, automatisch
     # (dus ook van modules die je later bijbouwt). Zie core/trace_router.py.
     installeer_trace_auto(bus, loader.loaded_modules)
+    # Idem voor de hulpbestanden zonder eigen module (self_query, forecast, controles, ...): elk bestand
+    # dat geladen is en nog geen bolletje heeft, krijgt er een. Zie core/trace_hulpen.py.
+    installeer_trace_hulpen(bus, os.path.dirname(os.path.abspath(__file__)))
 
     # Afwezigheid (3 oktober 2026): zie on_chat_response().
     _afwezigheid_module = loader.loaded_modules.get("afwezigheid")

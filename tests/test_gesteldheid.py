@@ -5,6 +5,7 @@ import pytest
 
 from core import clock
 from core.state_store import StateStore
+from core.clock import lokaal_uur
 from modules.body.gesteldheid import Gesteldheid
 
 
@@ -114,10 +115,45 @@ def test_aanraking_maakt_losser(tmp_path):
     try:
         g = _op_uur(tmp_path, 12)
         g._state["stijfheid"] = 0.5
-        g.on_reactie({})
+        g.on_reactie({"zone": "rug"})
         assert g.stijfheid() == pytest.approx(0.2)
     finally:
         clock.reset()
+
+def test_eigen_stijfzin_maakt_niet_losser(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        g._state["stijfheid"] = 0.5
+        g.on_reactie({"text": "Ik zit stijf.", "zone": None, "bron": "gesteldheid"})
+        assert g.stijfheid() == pytest.approx(0.5)
+    finally:
+        clock.reset()
+
+
+def test_kleding_maakt_niet_losser(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        g._state["stijfheid"] = 0.5
+        g.on_reactie({"text": "Topje uit.", "zone": "torso", "bron": "kleding"})
+        assert g.stijfheid() == pytest.approx(0.5)
+    finally:
+        clock.reset()
+
+
+def test_fleur_cyclus_raakt_haar_vermoeidheid_niet(tmp_path):
+    try:
+        g = _op_uur(tmp_path, 12)
+        g.event_bus.modules["cyclus"] = NepCyclus(0.9)
+        clock.set_provider(clock.FakeClock(clock.now() + 60 * 60))
+        assert g.vermoeidheid() < 0.5
+    finally:
+        clock.reset()
+
+
+def test_uur_volgt_belgische_tijd():
+    from datetime import datetime, timezone
+    ts = datetime(2026, 1, 15, 22, 0, tzinfo=timezone.utc).timestamp()
+    assert lokaal_uur(ts) == 23
 
 
 def test_waarden_overleven_herstart(tmp_path):

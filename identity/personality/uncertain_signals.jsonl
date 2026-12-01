@@ -3036,3 +3036,23 @@
 {"text": "ok dankje", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0368, "bron": "model_fallback", "tijdstip": "2026-11-30T20:32:07.686855"}
 {"text": "ik ben moe", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0005, "bron": "model_fallback", "tijdstip": "2026-11-30T20:32:13.488299"}
 {"text": "ik ben moe", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0005, "bron": "model_fallback", "tijdstip": "2026-11-30T20:33:28.561256"}
+{"text": "/reboot", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0635, "bron": "model_fallback", "tijdstip": "2026-11-30T20:34:59.506483"}
+{"text": "/reboot", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0635, "bron": "model_fallback", "tijdstip": "2026-12-01T19:05:48.188448"}
+{"text": "fleur is ongesteld geworden op 9 oktober 2024", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0391, "bron": "model_fallback", "tijdstip": "2026-12-01T19:16:22.115456"}
+{"text": "fleur is niet meer ongesteld op 14 oktober 2024", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-12-01T19:16:53.171666"}
+{"text": "/reboot", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0635, "bron": "model_fallback", "tijdstip": "2026-12-01T19:20:46.998763"}
+{"text": "fleur is ongesteld geworden op 6 september 2024", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0391, "bron": "model_fallback", "tijdstip": "2026-12-01T19:21:45.617553"}
+{"text": "fleur is niet meer ongesteld op 11 september 2024", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-12-01T19:22:21.840300"}
+{"text": "fleur is ongesteld geworden op 9 augustus 2024", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0391, "bron": "model_fallback", "tijdstip": "2026-12-01T19:22:50.660209"}
+{"text": "fleur is niet meer ongesteld op 14 augustus 2024", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-12-01T19:23:15.241887"}
+{"text": "fleur gisteren rugje gedaan fleur gevraagd", "signaal": "waardering", "model_signaal": "waardering", "marge": 0.0046, "bron": "model_fallback", "tijdstip": "2026-12-01T19:23:51.174535"}
+{"text": "fleur gisteren poepie gedaan", "signaal": "waardering", "model_signaal": "waardering", "marge": 0.0046, "bron": "model_fallback", "tijdstip": "2026-12-01T19:24:17.754195"}
+{"text": "fleur gisteren heb ik tetjes gedaan", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0019, "bron": "model_fallback", "tijdstip": "2026-12-01T19:24:45.276841"}
+{"text": "fleur gisteren tetjes gedaan ik begon", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0019, "bron": "model_fallback", "tijdstip": "2026-12-01T19:24:56.945857"}
+{"text": "fleur ik gisteren poepie gedaan ik begon", "signaal": "focus", "model_signaal": "focus", "marge": 0.0025, "bron": "model_fallback", "tijdstip": "2026-12-01T19:25:14.893108"}
+{"text": "fleur gisteren poepie gedaan ik begon", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0019, "bron": "model_fallback", "tijdstip": "2026-12-01T19:25:33.975013"}
+{"text": "fleur is ongesteld geworden 7 julie 2024", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.035, "bron": "model_fallback", "tijdstip": "2026-12-01T19:26:15.666334"}
+{"text": "fleur is ongesteld geworden 7 juli 2024", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.035, "bron": "model_fallback", "tijdstip": "2026-12-01T19:26:46.224831"}
+{"text": "fleur is niet meer ongesteld op 12 juli 2024", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-12-01T19:27:04.569306"}
+{"text": "fleur is ongesteld geworden op 4 juni 2024", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0391, "bron": "model_fallback", "tijdstip": "2026-12-01T19:27:30.370343"}
+{"text": "fleur is niet meer ongesteld op 10 juni 2024", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-12-01T19:27:58.011872"}
