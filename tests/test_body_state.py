@@ -220,3 +220,38 @@ def state_met_klok(tmp_path, monkeypatch):
 
 def _instortingen(s):
     return len([d for e, d in s.event_bus.events if e == "bravoure_instorting"])
+
+
+def test_arousal_stijgt_met_nat(state):
+    s, _ = state
+    s.persistent["nat"]["tepel_links"] = 0.8
+    assert s.arousal() > 0
+
+
+def test_arousal_wordt_gedempt_door_bloos(state):
+    s, _ = state
+    s.persistent["nat"]["tepel_links"] = 0.8
+    laag = s.arousal()
+    s.persistent["bloos"] = 1.0
+    assert s.arousal() < laag
+
+
+def test_arousal_wordt_gedempt_door_ervaring(state):
+    s, _ = state
+    s.persistent["nat"]["tepel_links"] = 0.8
+    laag = s.arousal()
+    s.persistent["ervaring"]["tepel_links"] = 1.0
+    assert s.arousal() < laag
+
+
+def test_arousal_wordt_niet_opgeslagen(state):
+    s, _ = state
+    s.persistent["nat"]["tepel_links"] = 0.8
+    assert "arousal" not in s.persistent
+
+
+def test_arousal_blijft_onder_een(state):
+    s, _ = state
+    for zone in s.persistent["nat"]:
+        s.persistent["nat"][zone] = 1.0
+    assert 0.0 <= s.arousal() <= 1.0

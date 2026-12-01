@@ -3056,3 +3056,4 @@
 {"text": "fleur is niet meer ongesteld op 12 juli 2024", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-12-01T19:27:04.569306"}
 {"text": "fleur is ongesteld geworden op 4 juni 2024", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0391, "bron": "model_fallback", "tijdstip": "2026-12-01T19:27:30.370343"}
 {"text": "fleur is niet meer ongesteld op 10 juni 2024", "signaal": "frustratie", "model_signaal": "frustratie", "marge": 0.0052, "bron": "model_fallback", "tijdstip": "2026-12-01T19:27:58.011872"}
+{"text": "in welke fase is fleur", "signaal": "neutraal", "model_signaal": "neutraal", "marge": 0.0075, "bron": "model_fallback", "tijdstip": "2026-12-01T19:31:48.325764"}

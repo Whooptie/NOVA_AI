@@ -53,6 +53,7 @@ def test_lengte_blijft_binnen_grenzen(c):
 
 def test_fases_volgen_de_dag(c):
     cy, _ = c
+    cy._state["laatste_dag"] = 0
     cy._state["lengte"] = 28
     cy._state["anker"] = str(date.today())
     assert cy.fase() == "menstrueel"
@@ -66,6 +67,7 @@ def test_fases_volgen_de_dag(c):
 
 def test_modifiers_per_fase(c):
     cy, _ = c
+    cy._state["laatste_dag"] = 0
     cy._state["lengte"] = 28
     cy._state["anker"] = str(date.today() - timedelta(days=20))
     assert cy.vermoeidheid_bonus() == pytest.approx(0.10)

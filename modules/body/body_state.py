@@ -162,6 +162,8 @@ class BodyState:
             "gewend": copy.deepcopy(p.get("gewend", {})),
             "ervaring": copy.deepcopy(p.get("ervaring", {})),
             "voorkeur": copy.deepcopy(p.get("voorkeur", {})),
+            # afgeleid, dus berekend en niet uit p
+            "arousal": self.arousal(),
         }
 
     def _publiceer_state(self):
@@ -169,6 +171,31 @@ class BodyState:
             return
         self._laatste_publicatie = clock.now()
         self.event_bus.publish("state_body", self.snapshot())
+
+    def arousal(self) -> float:
+        """Afgeleide opwinding: gewogen max over `nat`, gedempt door `bloos`
+        en door de meest geoefende zone.
+
+        Niet opgeslagen en geen eigen decay: `nat` draagt het verval al. Een
+        tweede opgeslagen waarde zou na een week naast `nat` en `bloos`
+        staan en dan moet je ze gaan verzoenen.
+        """
+        nat = self.persistent.get("nat", {})
+        nodes = self.map.get("nodes", {})
+        gewogen = max(
+            (
+                float(waarde) * float(nodes.get(zone, {}).get("gevoeligheid", 0.5))
+                for zone, waarde in nat.items()
+                if float(waarde) > 0
+            ),
+            default=0.0,
+        )
+
+        demping = 1.0 - self.huidige_bloos() * 0.25
+        ervaring_max = max(self.persistent.get("ervaring", {}).values() or [0.0])
+        demping *= 1.0 - float(ervaring_max) * 0.20
+
+        return max(0.0, min(1.0, gewogen * demping))
 
     def huidige_bloos(self) -> float:
         return float(self.persistent.get("bloos", 0.0))
@@ -241,14 +268,12 @@ class BodyState:
 
     def _fragment(self, zone):
         """Kort fragment bij extreme verlegenheid, zonder directe herhaling."""
-        keuzes = ZONE_FRAGMENT.get(zone, []) + GENERIEK_FRAGMENT
+        keuzes = ZONE_FRAGMENT.get(zone, GENERIEK_FRAGMENT)
         laatste = getattr(self, "_laatste_zin", "")
-        for _ in range(8):
-            zin = random.choice(keuzes)
-            if zin != laatste:
-                self._laatste_zin = zin
-                return zin
-        return keuzes[0]
+        rest = [z for z in keuzes if z != laatste] or keuzes
+        zin = random.choice(rest)
+        self._laatste_zin = zin
+        return zin
 
     def _instorting_zin(self):
         keuzes = [z for z in INSTORTING if z != getattr(self, "_laatste_zin", "")]
@@ -259,7 +284,7 @@ class BodyState:
     def _zin(self, klasse, zone, bloos=0.0, drempel=0.85):
         # extreem verlegen: geen opbouw, alleen een fragment.
         # Pijn is objectief en wint altijd van verlegenheid.
-        if bloos > drempel and klasse not in ("pijn", "te_strak"):
+        if max(bloos, self.arousal()) > drempel and klasse not in ("pijn", "te_strak"):
             return self._fragment(zone)
 
         verhuld, klinisch = EUFEEM.get(zone, ("daar", zone.replace("_", " ")))
