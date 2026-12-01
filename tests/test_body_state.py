@@ -6,6 +6,7 @@ import pytest
 from core import clock
 
 from modules.body.body_state import INSTORTING
+from modules.body.body_state import BodyState, MAX_STAP, ZONE_FRAGMENT, GENERIEK_FRAGMENT
 
 @pytest.fixture(autouse=True)
 def _lege_store_cache():
@@ -255,3 +256,49 @@ def test_arousal_blijft_onder_een(state):
     for zone in s.persistent["nat"]:
         s.persistent["nat"][zone] = 1.0
     assert 0.0 <= s.arousal() <= 1.0
+
+
+def test_amplitude_daalt_met_ervaring():
+    s = BodyState.__new__(BodyState)
+    assert s.amplitude(0.10, 0.0) > s.amplitude(0.10, 1.0)
+
+
+def test_amplitude_is_hard_begrensd():
+    s = BodyState.__new__(BodyState)
+    assert s.amplitude(0.50, 0.0) == MAX_STAP
+
+
+def test_amplitude_klemt_ervaring():
+    s = BodyState.__new__(BodyState)
+    assert s.amplitude(0.10, -2.0) == s.amplitude(0.10, 0.0)
+    assert s.amplitude(0.10, 3.0) == s.amplitude(0.10, 1.0)
+
+
+def test_spraakdrempel_zakt_met_opwinding():
+    s = BodyState.__new__(BodyState)
+    assert s.spraak_drempel(0.85, 0.0) == pytest.approx(0.85)
+    assert s.spraak_drempel(0.85, 1.0) == pytest.approx(0.60)
+
+
+def test_spraakdrempel_heeft_een_vloer():
+    s = BodyState.__new__(BodyState)
+    assert s.spraak_drempel(0.40, 1.0) == pytest.approx(0.35)
+
+
+def test_woorddrempel_zakt_met_opwinding():
+    s = BodyState.__new__(BodyState)
+    assert s.woord_drempel(0.0) == pytest.approx(0.5)
+    assert s.woord_drempel(1.0) == pytest.approx(0.30)
+
+
+def test_opwinding_geeft_een_fragment(state):
+    s, _ = state
+    s.persistent["nat"]["clitoris"] = 1.0
+    zin = s._zin("tepel", "clitoris", 0.0, 0.85)
+    assert zin in ZONE_FRAGMENT.get("clitoris", []) + GENERIEK_FRAGMENT
+
+
+def test_zonder_opwinding_geen_fragment(state):
+    s, _ = state
+    zin = s._zin("tepel", "tepel_links", 0.0, 0.85)
+    assert zin not in ZONE_FRAGMENT.get("tepel_links", []) + GENERIEK_FRAGMENT

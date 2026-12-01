@@ -21,6 +21,10 @@ MAP_PAD = DATA_DIR / "body_map.json"
 APPEARANCE_PAD = DATA_DIR / "body_appearance.json"
 STATE_PAD = DATA_DIR / "state.json"
 
+# harde grens per trigger: één aanraking kan geen sprong maken, ook niet
+# als er meerdere events in dezelfde beurt langskomen
+MAX_STAP = 0.15
+
 ZONE_WOORDEN = {
     "clitoris": ["clit", "clitoris"],
     "anus_rand": ["anus", "kontgat", "gatje", "achteraan"],
@@ -172,6 +176,29 @@ class BodyState:
         self._laatste_publicatie = clock.now()
         self.event_bus.publish("state_body", self.snapshot())
 
+
+    def amplitude(self, basis: float, ervaring: float) -> float:
+        """Hoe nieuwer de zone, hoe groter de uitslag.
+
+        Loopt van 1.4 (nooit aangeraakt) naar 0.8 (volledig gewend) en is per
+        trigger hard begrensd op MAX_STAP. `ervaring` wordt geklemd zodat een
+        scheve waarde uit een oud bestand de factor niet omhoog duwt.
+        """
+        e = max(0.0, min(1.0, float(ervaring)))
+        return min(MAX_STAP, basis * (1.4 - 0.6 * e))
+
+    def spraak_drempel(self, drempel: float, arousal: float) -> float:
+        """Opwinding vreet aan de opbouw, met een vloer van 0.35.
+
+        Zonder vloer zou elke aanraking meteen een fragment geven zodra er
+        wat nat staat; met vloer blijft het een uitschieter.
+        """
+        return max(0.35, drempel - arousal * 0.25)
+
+    def woord_drempel(self, arousal: float) -> float:
+        """Vanaf hier verhuld praten in plaats van klinisch benoemen."""
+        return max(0.20, 0.5 - arousal * 0.20)
+
     def arousal(self) -> float:
         """Afgeleide opwinding: gewogen max over `nat`, gedempt door `bloos`
         en door de meest geoefende zone.
@@ -282,13 +309,15 @@ class BodyState:
         return zin
 
     def _zin(self, klasse, zone, bloos=0.0, drempel=0.85):
-        # extreem verlegen: geen opbouw, alleen een fragment.
+        arousal = self.arousal()
+
+        # extreem verlegen of opgewonden: geen opbouw, alleen een fragment.
         # Pijn is objectief en wint altijd van verlegenheid.
-        if max(bloos, self.arousal()) > drempel and klasse not in ("pijn", "te_strak"):
+        if max(bloos, arousal) > self.spraak_drempel(drempel, arousal) and klasse not in ("pijn", "te_strak"):
             return self._fragment(zone)
 
         verhuld, klinisch = EUFEEM.get(zone, ("daar", zone.replace("_", " ")))
-        woord = verhuld if bloos > 0.5 else klinisch
+        woord = verhuld if max(bloos, arousal) > self.woord_drempel(arousal) else klinisch
 
         bak = {
             "eerste_keer": {
@@ -453,7 +482,8 @@ class BodyState:
 
         # --- nat: per zone, tepel/clitoris/vulva en penetratie drijven het op
         if zone in ("tepel_links", "tepel_rechts", "clitoris", "vulva") or type_ == "penetratie":
-            self.persistent["nat"][zone] = min(1.0, nat + 0.10 * (0.5 + gevoeligheid))
+            stap = self.amplitude(0.10 * (0.5 + gevoeligheid), ervaring)
+            self.persistent["nat"][zone] = min(1.0, nat + stap)
         else:
             self.persistent["nat"][zone] = max(0.0, nat - 0.02)
         nat = self.persistent["nat"][zone]

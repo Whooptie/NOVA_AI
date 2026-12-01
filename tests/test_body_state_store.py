@@ -74,3 +74,16 @@ def test_state_overleeft_herstart(tmp_path):
 
     bs2 = BodyState(NepBus(), store=StateStore(tmp_path / "state.json"))
     assert bs2.persistent["bloos"] > 0
+
+
+def test_nat_stijgt_minder_na_ervaring(opzet):
+    bs, _, _, _ = opzet
+    bs.persistent["nat"]["tepel_links"] = 0.0
+    bs.persistent["ervaring"]["tepel_links"] = 0.0
+    bs.on_body({"text": "tepel", "type": "aanraking"})
+    vers = bs.persistent["nat"]["tepel_links"]
+
+    bs.persistent["nat"]["tepel_links"] = 0.0
+    bs.persistent["ervaring"]["tepel_links"] = 1.0
+    bs.on_body({"text": "tepel", "type": "aanraking"})
+    assert bs.persistent["nat"]["tepel_links"] < vers
