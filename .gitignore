@@ -14,3 +14,8 @@ data/*
 !data/graphs/
 data/graphs/*
 !data/graphs/alles_3d.html
+
+# leerlogs en gesprekslogs: privé, niet naar GitHub
+logs/
+identity/personality/uncertain_signals.jsonl
+modules/preferences/sentiment_uncertain.jsonl
