@@ -55,9 +55,11 @@ NAT_ZONES = ("tepel_links", "tepel_rechts", "clitoris", "vulva", "venusheuvel", 
 GEWEND_VANAF = 0.4
 GEWEND_MAX = 3.0
 
-# climax: alleen boven deze arousal, alleen bij een echte trigger, en niet
-# twee keer binnen de cooldown. De overgevoeligheid zakt over diezelfde tijd.
-CLIMAX_VANAF = 0.75
+# climax: alleen als de zone zelf ver genoeg staat, alleen bij een echte
+# trigger, en niet twee keer binnen de cooldown. Op `nat` en niet op arousal,
+# want arousal is gedempt door bloos en ervaring en zakt daarmee juist weg
+# zodra het spannend wordt. De overgevoeligheid zakt over de cooldown.
+NAT_CLIMAX = 0.85
 CLIMAX_COOLDOWN = 8 * 60
 OVERGEVOELIG = 0.5
 
@@ -258,7 +260,7 @@ class BodyState:
             self.persistent["ervaring"][z] = nieuw
         for z in self.persistent.get("overgevoelig", {}):
             self.persistent["overgevoelig"][z] = max(
-                0.0, self.persistent["overgevoelig"][z] - minuten * OVERGEVOELIG / 8
+                0.0, self.persistent["overgevoelig"][z] - minuten * OVERGEVOELIG / (CLIMAX_COOLDOWN / 60)
             )
         
         return minuten
@@ -481,7 +483,7 @@ class BodyState:
         # nooit tijdens pijn, en niet twee keer binnen de cooldown
         nu = clock.now()
         if (
-            self.arousal() > CLIMAX_VANAF
+            nat > NAT_CLIMAX
             and klasse not in ("pijn", "te_strak")
             and (zone in ("clitoris", "vulva") or type_ == "penetratie")
             and nu - self.persistent.get("laatste_climax_ts", 0.0) > CLIMAX_COOLDOWN
@@ -489,7 +491,8 @@ class BodyState:
             self.persistent["laatste_climax_ts"] = nu
             self.persistent["overgevoelig"][zone] = OVERGEVOELIG
             klasse = "climax"
-            self.event_bus.publish("climax", {"zone": zone, "arousal": self.arousal()})
+            # de arousal van vóór de stap, niet de echo
+            self.event_bus.publish("climax", {"zone": zone, "arousal": arousal})
 
         # --- maagd-vlag
         was_maagd = self.persistent["maagd"].get(zone, True)

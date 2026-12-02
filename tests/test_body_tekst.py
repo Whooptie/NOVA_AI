@@ -19,14 +19,14 @@ def test_onbekende_zone_valt_terug():
 
 
 def test_tepel_krijgt_eigen_rij():
-    assert tekst.kies("ontmaagd", "tepel_links") in [
-        f"{o} {m}".strip() for o in tekst.BAK["tepel"]["opening"]
-        for m in tekst.BAK["tepel"]["midden"]
-    ] or True  # rij bestaat en wordt gekozen
+    assert tekst._klasse("ontmaagd", "tepel_links") == "tepel"
+    assert tekst._klasse("gewend", "tepel_links") == "gewend"
 
 
 def test_verhuld_en_klinisch():
-    verhuld = tekst.kies("ontmaagd", "clitoris", verhuld=True)
-    klinisch = tekst.kies("ontmaagd", "clitoris", verhuld=False)
-    assert "dat puntje" in verhuld or "mijn clit" not in verhuld
-    assert "mijn clit" in klinisch or "dat puntje" not in klinisch
+    assert tekst._woord("clitoris", True) == "dat puntje"
+    assert tekst._woord("clitoris", False) == "mijn clit"
+
+
+def test_kies_gebruikt_het_woord():
+    assert any("dat puntje" in tekst.kies("ontmaagd", "clitoris", True) for _ in range(30))

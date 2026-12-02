@@ -463,3 +463,10 @@ def test_overgevoeligheid_zakt(state_met_klok):
     fake.advance(6 * 60)
     s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
     assert s.persistent["overgevoelig"]["clitoris"] == pytest.approx(0.125, abs=0.01)
+
+
+def test_gewend_stopt_op_het_plafond(state):
+    s, _ = state
+    for _ in range(40):
+        s.on_body({"text": "tepel", "type": "aanraking"})
+    assert s.persistent["gewend"]["tepel_links"] == GEWEND_MAX
