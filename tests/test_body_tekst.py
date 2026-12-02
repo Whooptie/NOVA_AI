@@ -28,5 +28,18 @@ def test_verhuld_en_klinisch():
     assert tekst._woord("clitoris", False) == "mijn clit"
 
 
-def test_kies_gebruikt_het_woord():
-    assert any("dat puntje" in tekst.kies("ontmaagd", "clitoris", True) for _ in range(30))
+def test_kies_gebruikt_het_woord(monkeypatch):
+    import random
+
+    echte = random.choice
+
+    def nep(lijst):
+        for item in lijst:
+            if "{z}" in item:
+                return item
+        return echte(lijst)
+
+    monkeypatch.setattr(random, "choice", nep)
+
+    assert "dat puntje" in tekst.kies("ontmaagd", "clitoris", True)
+    assert "mijn clit" in tekst.kies("ontmaagd", "clitoris", False)

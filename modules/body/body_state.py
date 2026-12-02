@@ -498,7 +498,8 @@ class BodyState:
             self.persistent["overgevoelig"][zone] = OVERGEVOELIG
             klasse = "climax"
             # de dip erna: niet droog, maar wel gezakt
-            self.persistent["nat"][zone] = min(nat, 0.25)
+            self.persistent["nat"][zone] = 0.25
+            nat = 0.25
             # de arousal van vóór de stap, niet de echo
             self.event_bus.publish("climax", {"zone": zone, "arousal": arousal})
 
