@@ -101,7 +101,7 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ---
 
-## Fase 5 — arousal afgeleid + amplitude
+## Fase 5 — arousal afgeleid + amplitude — KLAAR
 
 - `arousal()` berekend: gewogen max over `nat` van actieve zones, gedempt door `bloos` en `ervaring`. Niet opgeslagen, geen eigen decay.
 - Amplitude: `delta * (1.4 - 0.6 * ervaring)`, hard begrensd per trigger.

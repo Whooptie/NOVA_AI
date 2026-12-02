@@ -163,6 +163,8 @@ def test_instorting_herwapent(state_met_klok):
 
     fake.advance(400)  # _decay zakt ver onder de onderdrempel: de drempel herwapent
     for _ in range(10):
+        # gewenning hoort hier niet: die houdt bloos laag en heeft eigen tests
+        s.persistent["gewend"] = {}
         s.on_body({"text": "tepel", "type": "aanraking", "sterkte": 0.4})
 
     assert _instortingen(s) == 2
@@ -332,3 +334,59 @@ def test_spraakdrempel_blijft_onder_de_drempel():
     s = BodyState.__new__(BodyState)
     assert s.spraak_drempel(1.05, 1.0) < 1.05
     assert s.spraak_drempel(0.85, 1.0) == pytest.approx(0.55)
+
+
+def test_gewenning_zakt_met_vijf_per_minuut(state_met_klok):
+    s, fake = state_met_klok
+    s.on_body({"text": "tepel", "type": "aanraking"})
+    begin = s.persistent["gewend"]["tepel_links"]
+    fake.advance(60)
+    s.on_body({"text": "tepel", "type": "aanraking"})
+    assert s.persistent["gewend"]["tepel_links"] == pytest.approx(begin - 0.05 + 1.0)
+
+
+def test_gewenning_begint_niet_op_nul_na_stilte(state_met_klok):
+    s, fake = state_met_klok
+    s.persistent["ervaring"]["tepel_links"] = 0.5
+    s.on_body({"text": "tepel", "type": "aanraking"})
+    s.persistent["gewend"]["tepel_links"] = 0.0
+    fake.advance(9 * 60)
+    s.on_body({"text": "tepel", "type": "aanraking"})
+    assert s.persistent["gewend"]["tepel_links"] > 1.0
+
+
+def test_ervaring_zakt_niet_onder_de_vloer(state_met_klok):
+    s, fake = state_met_klok
+    s.on_body({"text": "tepel", "type": "aanraking"})
+    s.persistent["ervaring"]["tepel_links"] = 0.8
+    fake.advance(60 * 24 * 30)
+    s.on_body({"text": "tepel", "type": "aanraking"})
+    assert s.persistent["ervaring"]["tepel_links"] >= 0.6
+
+
+def test_geoefende_zone_geeft_het_gewend_register(state):
+    s, _ = state
+    s.persistent["ervaring"]["tepel_links"] = 0.5
+    gezien = {}
+
+    def nep(klasse, zone, bloos, drempel, arousal=None):
+        gezien["k"] = klasse
+        return "x"
+
+    s._zin = nep
+    s.on_body({"text": "tepel", "type": "aanraking"})
+    assert gezien["k"] == "gewend"
+
+
+def test_nette_zone_blijft_ontmaagd(state):
+    s, _ = state
+    s.persistent["ervaring"]["tepel_links"] = 0.2
+    gezien = {}
+
+    def nep(klasse, zone, bloos, drempel, arousal=None):
+        gezien["k"] = klasse
+        return "x"
+
+    s._zin = nep
+    s.on_body({"text": "tepel", "type": "aanraking"})
+    assert gezien["k"] in ("eerste_keer", "ontmaagd")

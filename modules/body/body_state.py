@@ -80,6 +80,9 @@ RUSTIG = {"benen"}
 # zones waar een aanraking opwinding opbouwt; de rest zakt
 NAT_ZONES = ("tepel_links", "tepel_rechts", "clitoris", "vulva", "venusheuvel", "torso")
 
+# vanaf hier is ze eraan gewend: vlakker register, geen "Oh." meer
+GEWEND_VANAF = 0.4
+
 _STORES = {}
 
 
@@ -257,16 +260,21 @@ class BodyState:
         for z in self.persistent.get("nat", {}):
             self.persistent["nat"][z] = max(0.0, self.persistent["nat"][z] - minuten * 0.03)
         for z in self.persistent.get("gewend", {}):
-            self.persistent["gewend"][z] = max(0.0, self.persistent["gewend"][z] - minuten * 0.25)
+            self.persistent["gewend"][z] = max(0.0, self.persistent["gewend"][z] - minuten * 0.05)
         self.persistent["bravoure"] = max(
             0.0, self.persistent.get("bravoure", 0.0) - minuten * 0.20
         )
         self.persistent["bravoure_boost"] = max(
             0.0, self.persistent.get("bravoure_boost", 0.0) - minuten * 0.20
         )
-        # ervaring zakt heel traag: ~0,06 per dag zonder iets (0,06/1440)
+        # ervaring zakt bijna niet: ~0,014 per dag. Eens boven de vloer leer
+        # je een zone niet meer af, ook niet na een maand.
         for z in self.persistent.get("ervaring", {}):
-            self.persistent["ervaring"][z] = max(0.0, self.persistent["ervaring"][z] - minuten * 0.00004)
+            huidig = self.persistent["ervaring"][z]
+            nieuw = max(0.0, huidig - minuten * 0.00001)
+            if huidig > 0.6:
+                nieuw = max(nieuw, 0.6)
+            self.persistent["ervaring"][z] = nieuw
         return minuten
 
     def _zone_uit_tekst(self, tekst, data):
@@ -331,6 +339,11 @@ class BodyState:
                 "opening": ["Awel…", "Wacht wacht.", "Oh.", "Niet…", "Oké, wel…"],
                 "midden": ["dat is raar.", "dat ken ik niet.", "…dat is nieuw.", "niet zo snel.", "hm."],
                 "slot": ["…voorzichtig.", "…wacht.", "", "…"],
+            },
+            "gewend": {
+                "opening": ["Ja.", "Daar.", "Weet ik.", "Oké."],
+                "midden": ["daar ja.", "zo.", "gewoon zo.", "…ja."],
+                "slot": ["", "…", "blijf.", "niet stoppen."],
             },
             "ontmaagd": {
                 "opening": ["Oh.", "Hm.", "Ja…", "Oké."],
@@ -422,6 +435,13 @@ class BodyState:
             self.persistent["telling"] = {}
             self.persistent["bravoure_boost"] = 0.4
             herstel = True
+
+        # nieuwe sessie: gewenning begint niet op nul maar op wat ze al kent
+        if minuten >= 8:
+            for _z, _e in self.persistent.get("ervaring", {}).items():
+                self.persistent["gewend"][_z] = max(
+                    self.persistent["gewend"].get(_z, 0.0), min(_e * 2.0, 2.0)
+                )
 
         tekst = data.get("text", "").lower()
         zone = self._zone_uit_tekst(tekst, data)
@@ -563,10 +583,14 @@ class BodyState:
             groei += 0.10
         self.persistent["ervaring"][zone] = min(1.0, ervaring + groei)
 
+        # geoefend is niet hetzelfde als vaardig: vlakker, maar "wacht" blijft
+        if klasse in ("eerste_keer", "ontmaagd") and ervaring > GEWEND_VANAF:
+            klasse = "gewend"
+
         if klasse == "ontmaagd" and self.persistent["voorkeur"].get(zone, 0) > 0.3:
             klasse = "glijdt" if random.random() < 0.4 else klasse
 
-        drempel = 0.85 + ervaring * 0.08
+        drempel = 0.85 + ervaring * 0.15
         drempel += bedekking
         gesteldheid = getattr(self.event_bus, "modules", {}).get("gesteldheid")
         if gesteldheid is not None:
