@@ -15,6 +15,7 @@ from pathlib import Path
 from core import clock
 from core.state_store import StateStore
 from core.thresholds import Drempel
+from modules.body import body_tekst as tekst
 
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
 MAP_PAD = DATA_DIR / "body_map.json"
@@ -43,36 +44,6 @@ ZONE_WOORDEN = {
     "schouders": ["schouder", "schouders"],
 }
 
-# Korte fragmenten bij extreme verlegenheid of hoge opwinding, per zone.
-ZONE_FRAGMENT = {
-    "vagina": ["Traag.", "Nog even.", "Niet zo diep.", "Au, wacht.", "…doe maar."],
-    "rectum": ["Traag.", "Nee, wacht.", "Au.", "…even."],
-    "anus_rand": ["Niet meteen.", "Wacht.", "Voorzichtig.", "Au."],
-    "clitoris": ["Niet wrijven.", "Wacht.", "Zacht.", "…te veel.", "Nee, zo."],
-    "vulva": ["Zacht.", "…daar.", "Wacht.", "Niet duwen."],
-    "tepel_links": ["Niet knijpen.", "…zacht.", "Wacht.", "Nee."],
-    "tepel_rechts": ["Niet knijpen.", "…zacht.", "Wacht.", "Nee."],
-    "benen": ["Wacht.", "…hoger.", "Niet zo hard.", "…daar."],
-}
-GENERIEK_FRAGMENT = ["…", "Hm.", "Kijk niet zo.", "…zeg jij het maar.", "Wacht even.", "Even.", "Awel…"]
-
-# Als de bravoure instort: kort, droog, en vooral geen verdere uitleg.
-INSTORTING = ["…ja bon.", "Zie je wel. Of niet.", "Awel. Goed dan.", "Ja ja.", "…toch nie zo stoer, zeker."]
-
-# (verhuld, klinisch) -- verhuld bij bloos of opwinding boven de woorddrempel
-EUFEEM = {
-    "vagina": ("daar beneden", "mijn vagina"),
-    "rectum": ("achteraan", "mijn anus"),
-    "anus_rand": ("achteraan", "mijn anus"),
-    "clitoris": ("dat puntje", "mijn clit"),
-    "vulva": ("daar", "mijn schaamlippen"),
-    "tepel_links": ("die", "mijn tepel"),
-    "tepel_rechts": ("die", "mijn tepel"),
-    "borst_links": ("die", "mijn borst"),
-    "borst_rechts": ("die", "mijn borst"),
-    "benen": ("mijn benen", "mijn benen"),
-}
-
 # Zones die wel meetellen in de toestand, maar geen seksuele opbouw krijgen:
 # geen maagd-flip, geen voorkeur, nauwelijks ervaring.
 RUSTIG = {"benen"}
@@ -82,6 +53,13 @@ NAT_ZONES = ("tepel_links", "tepel_rechts", "clitoris", "vulva", "venusheuvel", 
 
 # vanaf hier is ze eraan gewend: vlakker register, geen "Oh." meer
 GEWEND_VANAF = 0.4
+GEWEND_MAX = 3.0
+
+# climax: alleen boven deze arousal, alleen bij een echte trigger, en niet
+# twee keer binnen de cooldown. De overgevoeligheid zakt over diezelfde tijd.
+CLIMAX_VANAF = 0.75
+CLIMAX_COOLDOWN = 8 * 60
+OVERGEVOELIG = 0.5
 
 _STORES = {}
 
@@ -143,6 +121,8 @@ class BodyState:
         self.persistent.setdefault("laatste_event_ts", 0.0)
         self.persistent.setdefault("gewend", {})
         self.persistent.setdefault("ervaring", {})
+        self.persistent.setdefault("overgevoelig", {})
+        self.persistent.setdefault("laatste_climax_ts", 0.0)
 
         # Migratie: oude globale ervaring naar per-zone
         if isinstance(self.persistent.get("ervaring"), (int, float)):
@@ -173,6 +153,7 @@ class BodyState:
             "gewend": copy.deepcopy(p.get("gewend", {})),
             "ervaring": copy.deepcopy(p.get("ervaring", {})),
             "voorkeur": copy.deepcopy(p.get("voorkeur", {})),
+            "overgevoelig": copy.deepcopy(p.get("overgevoelig", {})),
             # afgeleid, dus berekend en niet uit p
             "arousal": self.arousal() if arousal is None else arousal,
         }
@@ -275,6 +256,11 @@ class BodyState:
             if huidig > 0.6:
                 nieuw = max(nieuw, 0.6)
             self.persistent["ervaring"][z] = nieuw
+        for z in self.persistent.get("overgevoelig", {}):
+            self.persistent["overgevoelig"][z] = max(
+                0.0, self.persistent["overgevoelig"][z] - minuten * OVERGEVOELIG / 8
+            )
+        
         return minuten
 
     def _zone_uit_tekst(self, tekst, data):
@@ -307,108 +293,25 @@ class BodyState:
             if z != zone:
                 self.persistent["gewend"][z] *= 0.6
 
-    def _fragment(self, zone):
-        """Kort fragment bij extreme verlegenheid, zonder directe herhaling."""
-        keuzes = ZONE_FRAGMENT.get(zone, []) + GENERIEK_FRAGMENT
-        laatste = getattr(self, "_laatste_zin", "")
-        rest = [z for z in keuzes if z != laatste] or keuzes
-        zin = random.choice(rest)
-        self._laatste_zin = zin
-        return zin
-
     def _instorting_zin(self):
-        keuzes = [z for z in INSTORTING if z != getattr(self, "_laatste_zin", "")]
-        zin = random.choice(keuzes or INSTORTING)
+        zin = tekst.instorting(getattr(self, "_laatste_zin", ""))
         self._laatste_zin = zin
         return zin
 
     def _zin(self, klasse, zone, bloos=0.0, drempel=0.85, arousal=None):
         # bij een directe aanroep (tests, andere lezers) zelf berekenen
         arousal = self.arousal() if arousal is None else arousal
+        laatste = getattr(self, "_laatste_zin", "")
 
         # extreem verlegen of opgewonden: geen opbouw, alleen een fragment.
         # Pijn is objectief en wint altijd van verlegenheid.
-        if max(bloos, arousal) > self.spraak_drempel(drempel, arousal) and klasse not in ("pijn", "te_strak"):
-            return self._fragment(zone)
+        if max(bloos, arousal) > self.spraak_drempel(drempel, arousal) and klasse not in ("pijn", "te_strak", "climax"):
+            zin = tekst.fragment(zone, laatste)
+            self._laatste_zin = zin
+            return zin
 
-        verhuld, klinisch = EUFEEM.get(zone, ("daar", zone.replace("_", " ")))
-        woord = verhuld if max(bloos, arousal) > self.woord_drempel(arousal) else klinisch
-
-        bak = {
-            "eerste_keer": {
-                "opening": ["Awel…", "Wacht wacht.", "Oh.", "Niet…", "Oké, wel…"],
-                "midden": ["dat is raar.", "dat ken ik niet.", "…dat is nieuw.", "niet zo snel.", "hm."],
-                "slot": ["…voorzichtig.", "…wacht.", "", "…"],
-            },
-            "gewend": {
-                "opening": ["Ja.", "Daar.", "Weet ik.", "Oké."],
-                "midden": ["daar ja.", "zo.", "gewoon zo.", "…ja."],
-                "slot": ["", "…", "blijf.", "niet stoppen."],
-            },
-            "ontmaagd": {
-                "opening": ["Oh.", "Hm.", "Ja…", "Oké."],
-                "midden": ["{z}.", "daar.", "gevoelig.", "…ja.", "duidelijk."],
-                "slot": ["", "…niet te veel.", "…", "…meer mag."],
-            },
-            "pijn": {
-                "opening": ["Au.", "Stop even.", "Niet…", "Wacht.", "Te veel.", "Awel…"],
-                "midden": ["niet dieper.", "dat doet pijn.", "niet zo hard.", "traag.", "au au."],
-                "slot": ["…stop.", "…wacht.", "", "…niet duwen."],
-            },
-            "te_strak": {
-                "opening": ["Wacht…", "Au.", "Niet…", "Dat…"],
-                "midden": ["dat gaat niet.", "dat is te strak.", "traag.", "niet zo diep."],
-                "slot": ["…wacht.", "…au.", "", "…traag."],
-            },
-            "glijdt": {
-                "opening": ["Hm.", "Oh.", "Oké."],
-                "midden": ["dat gaat beter.", "het glijdt.", "…ja.", "makkelijker."],
-                "slot": ["", "…traag.", "…fijn zo.", "…"],
-            },
-            "tepel": {
-                "opening": ["Oh.", "Dat…", "Hm."],
-                "midden": ["{z}.", "gevoelig.", "zacht.", "niet knijpen."],
-                "slot": ["…", "…wacht.", ""],
-            },
-            "anus": {
-                "opening": ["Niet…", "Wacht.", "Au."],
-                "midden": ["dat is {z}.", "te strak.", "niet dieper.", "dat trekt."],
-                "slot": ["…stop.", "…wacht.", "", "…niet duwen."],
-            },
-            "vulva": {
-                "opening": ["Oh.", "Dat…", "Hm."],
-                "midden": ["dat is {z}.", "gevoelig.", "zacht."],
-                "slot": ["…", "…wacht.", ""],
-            },
-            "clitoris": {
-                "opening": ["Oh.", "Niet…", "Dat…"],
-                "midden": ["dat is {z}.", "heel gevoelig.", "niet wrijven.", "zacht."],
-                "slot": ["…wacht.", "…au.", "", "…voorzichtig."],
-            },
-        }
-
-        # zone-specifiek overschrijft als het past
-        if zone in ("tepel_links", "tepel_rechts") and klasse in ("eerste_keer", "ontmaagd"):
-            klasse = "tepel"
-        elif zone in ("anus_rand", "rectum") and klasse in ("pijn", "te_strak"):
-            klasse = "anus"
-        elif zone == "vulva" and klasse in ("eerste_keer", "ontmaagd"):
-            klasse = "vulva"
-        elif zone == "clitoris" and klasse in ("eerste_keer", "ontmaagd"):
-            klasse = "clitoris"
-
-        rij = bak.get(klasse, bak["ontmaagd"])
-        laatste = getattr(self, "_laatste_zin", "")
-        zin = ""
-        for _ in range(12):
-            zin = f"{random.choice(rij['opening'])} {random.choice(rij['midden'])}"
-            slot = random.choice(rij["slot"])
-            if slot:
-                zin += slot if slot[0] in "…" else " " + slot
-            zin = zin.replace(".…", "…").strip()
-            if zin != laatste:
-                break
-        zin = zin.replace("{z}", woord)
+        verhuld = max(bloos, arousal) > self.woord_drempel(arousal)
+        zin = tekst.kies(klasse, zone, verhuld, laatste)
         self._laatste_zin = zin
         return zin
 
@@ -419,6 +322,14 @@ class BodyState:
         # vóór de aanraking: anders is arousal een echo van de stap die we
         # hieronder zelf zetten en zakt de drempel mee met onze eigen ingreep
         arousal = self.arousal()
+
+        # nieuwe sessie: gewenning begint niet op nul maar op wat ze al kent.
+        # Vóór de herstelzin, zodat die de boel daarna nog kan halveren.
+        if minuten >= 8:
+            for _z, _e in self.persistent.get("ervaring", {}).items():
+                self.persistent["gewend"][_z] = max(
+                    self.persistent["gewend"].get(_z, 0.0), min(_e * 2.0, GEWEND_MAX)
+                )
 
         # herstelzin: alleen na een echte stilte, niet meteen na de vorige beurt
         # herstelzin hangt aan de meest geoefende zone, niet aan één zone
@@ -436,13 +347,6 @@ class BodyState:
             self.persistent["bravoure_boost"] = 0.4
             herstel = True
 
-        # nieuwe sessie: gewenning begint niet op nul maar op wat ze al kent
-        if minuten >= 8:
-            for _z, _e in self.persistent.get("ervaring", {}).items():
-                self.persistent["gewend"][_z] = max(
-                    self.persistent["gewend"].get(_z, 0.0), min(_e * 2.0, 2.0)
-                )
-
         tekst = data.get("text", "").lower()
         zone = self._zone_uit_tekst(tekst, data)
         if not zone:
@@ -459,7 +363,10 @@ class BodyState:
         rek = float(data.get("rek", 0.5))
 
         node = self.map.get("nodes", {}).get(zone, {})
-        gevoeligheid = float(node.get("gevoeligheid", 0.5))
+        # overgevoelig na een climax: dezelfde aanraking komt harder aan
+        gevoeligheid = float(node.get("gevoeligheid", 0.5)) * (
+            1.0 + self.persistent.get("overgevoelig", {}).get(zone, 0.0)
+        )
         comfort_zone = float(node.get("comfort_zone", node.get("comfort", 0.5)))
 
         maagd = self.persistent["maagd"].get(zone, True)
@@ -492,7 +399,7 @@ class BodyState:
         # gewenning: de eerste keer op een zone telt vol, daarna steeds minder
         gewend = self.persistent["gewend"].get(zone, 0.0)
         factor *= 1.0 / (1.0 + gewend * 0.7)
-        self.persistent["gewend"][zone] = gewend + 1.0
+        self.persistent["gewend"][zone] = min(GEWEND_MAX, gewend + 1.0)
         # gewenning over dagen: halveert de stijging op den duur
         factor *= (1.0 - ervaring * 0.5)
         self.persistent["bloos"] = min(
@@ -570,6 +477,20 @@ class BodyState:
               and sterkte < 0.6 and zone not in RUSTIG):
             self.persistent["voorkeur"][zone] = min(1.0, voorkeur + 0.05)
 
+        # --- climax: alleen boven de grens, alleen bij een echte trigger,
+        # nooit tijdens pijn, en niet twee keer binnen de cooldown
+        nu = clock.now()
+        if (
+            self.arousal() > CLIMAX_VANAF
+            and klasse not in ("pijn", "te_strak")
+            and (zone in ("clitoris", "vulva") or type_ == "penetratie")
+            and nu - self.persistent.get("laatste_climax_ts", 0.0) > CLIMAX_COOLDOWN
+        ):
+            self.persistent["laatste_climax_ts"] = nu
+            self.persistent["overgevoelig"][zone] = OVERGEVOELIG
+            klasse = "climax"
+            self.event_bus.publish("climax", {"zone": zone, "arousal": self.arousal()})
+
         # --- maagd-vlag
         was_maagd = self.persistent["maagd"].get(zone, True)
         if zone in ("vagina", "rectum") and type_ == "penetratie":
@@ -587,7 +508,7 @@ class BodyState:
         if klasse in ("eerste_keer", "ontmaagd") and ervaring > GEWEND_VANAF:
             klasse = "gewend"
 
-        if klasse == "ontmaagd" and self.persistent["voorkeur"].get(zone, 0) > 0.3:
+        if klasse in ("ontmaagd", "gewend") and self.persistent["voorkeur"].get(zone, 0) > 0.3:
             klasse = "glijdt" if random.random() < 0.4 else klasse
 
         drempel = 0.85 + ervaring * 0.15

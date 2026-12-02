@@ -22,6 +22,10 @@
             background: rgba(8, 12, 22, .82); border: 1px solid #1d2a47; border-radius: 8px;
             padding: 8px 10px; display: none; }
   #paneel b { color: #dbe6ff; }
+  body.kiosk #hint, body.kiosk #paneel { display: none !important; }              /* achtergrondmodus: alleen het stukje met de aantallen */
+  body.kiosk canvas { pointer-events: none; cursor: default; }                    /* achtergrondmodus: slepen, zoomen en tikken doen niets */
+  body.kiosk { user-select: none; -webkit-user-select: none; }
+  body.kiosk #hud { left: 50%; transform: translateX(-50%); top: 10px; text-align: center; }
   #paneel .ev { color: #7f93bd; word-break: break-word; }
 </style>
 </head>
@@ -46,10 +50,12 @@
   var elPaneel = document.getElementById("paneel");
 
   var token = new URLSearchParams(location.search).get("token") || "";
+  if (new URLSearchParams(location.search).get("kiosk") === "1") document.body.classList.add("kiosk");   // achtergrondmodus
   var W = 0, H = 0, DPR = 1;
 
   // ---- toestand ----
   var nodes = {};          // naam -> node (met 3D-positie px,py,pz op een bol met straal ~1)
+  if (document.body.classList.contains("kiosk")) { toonNamen = false; }
   var alias = {};          // bestandsnaam of naam -> node
   var uitLijnen = [];      // pulsen van een module naar de bus (een module zet een event op de bus)
   var lijnen = [];         // korte lichtpulsen van de hub naar een module (EventBus-handlers)
@@ -1202,6 +1208,7 @@
     else if (el.requestFullscreen) { el.requestFullscreen(); }
   }
   window.addEventListener("keydown", function (e) {
+    if (document.body.classList.contains("kiosk")) return;              // achtergrondmodus: toetsen doen niets
     if (e.key === "l") toonLuisteraars = !toonLuisteraars;
     else if (e.key === "n") toonNamen = !toonNamen;
     else if (e.key === "r") autoDraai = !autoDraai;

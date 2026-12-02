@@ -5,8 +5,8 @@ import pytest
 
 from core import clock
 
-from modules.body.body_state import INSTORTING
-from modules.body.body_state import BodyState, MAX_STAP, ZONE_FRAGMENT, GENERIEK_FRAGMENT
+from modules.body.body_state import BodyState, CLIMAX_COOLDOWN, GEWEND_MAX, MAX_STAP
+from modules.body.body_tekst import GENERIEK_FRAGMENT, INSTORTING, ZONE_FRAGMENT
 
 @pytest.fixture(autouse=True)
 def _lege_store_cache():
@@ -390,3 +390,76 @@ def test_nette_zone_blijft_ontmaagd(state):
     s._zin = nep
     s.on_body({"text": "tepel", "type": "aanraking"})
     assert gezien["k"] in ("eerste_keer", "ontmaagd")
+
+
+def test_instorting_herwapent_met_gewenning(state_met_klok):
+    """Zonder de gewenning weg te halen: kan een geoefende zone nog instorten?"""
+    s, fake = state_met_klok
+    s.persistent["bloos"] = 0.64
+    s.persistent["bravoure"] = 0.4
+    s.on_body({"text": "tepel", "type": "aanraking", "sterkte": 0.4})
+    assert _instortingen(s) == 1
+
+    fake.advance(400)
+    for _ in range(30):
+        s.on_body({"text": "tepel", "type": "aanraking", "sterkte": 0.4})
+
+    assert _instortingen(s) == 2
+
+
+def _climaxen(s):
+    return [d for n, d in s.event_bus.events if n == "climax"]
+
+def test_climax_boven_de_grens(state_met_klok):
+    s, _ = state_met_klok
+    s.persistent["nat"]["clitoris"] = 1.0
+    s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
+    assert _climaxen(s)
+
+
+def test_geen_climax_onder_de_grens(state_met_klok):
+    s, _ = state_met_klok
+    s.persistent["nat"]["clitoris"] = 0.3
+    s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
+    assert not _climaxen(s)
+
+
+def test_geen_climax_bij_pijn(state_met_klok):
+    s, _ = state_met_klok
+    s.persistent["nat"]["vagina"] = 1.0
+    s.on_body({"text": "vagina", "type": "penetratie", "sterkte": 0.95, "diepte": 0.9})
+    assert not _climaxen(s)
+
+
+def test_tweede_climax_binnen_cooldown_genegeerd(state_met_klok):
+    s, fake = state_met_klok
+    s.persistent["nat"]["clitoris"] = 1.0
+    s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
+    assert len(_climaxen(s)) == 1
+
+    fake.advance(120)
+    s.persistent["nat"]["clitoris"] = 1.0
+    s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
+    assert len(_climaxen(s)) == 1
+
+
+def test_na_cooldown_weer_mogelijk(state_met_klok):
+    s, fake = state_met_klok
+    s.persistent["nat"]["clitoris"] = 1.0
+    s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
+
+    fake.advance(CLIMAX_COOLDOWN + 10)
+    s.persistent["nat"]["clitoris"] = 1.0
+    s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
+    assert len(_climaxen(s)) == 2
+
+
+def test_overgevoeligheid_zakt(state_met_klok):
+    s, fake = state_met_klok
+    s.persistent["nat"]["clitoris"] = 1.0
+    s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
+    assert s.persistent["overgevoelig"]["clitoris"] > 0
+
+    fake.advance(6 * 60)
+    s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
+    assert s.persistent["overgevoelig"]["clitoris"] == pytest.approx(0.125, abs=0.01)
