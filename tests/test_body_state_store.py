@@ -123,3 +123,16 @@ def test_bedekte_zone_geeft_halve_opbouw(opzet):
     bs.on_body({"text": "venusheuvel", "type": "aanraking"})
 
     assert bs.persistent["nat"]["venusheuvel"] == pytest.approx(bloot / 2, rel=0.05)
+
+
+def test_penetratie_telt_niet_als_bedekt(opzet):
+    bs, _, _, _ = opzet
+    bs.persistent["nat"]["vagina"] = 0.0
+    bs.on_body({"text": "vagina", "type": "penetratie"})
+    bloot = bs.persistent["nat"]["vagina"]
+
+    bs.persistent["nat"]["vagina"] = 0.0
+    bs.event_bus.modules["kleding"] = NepKleding(0.20)
+    bs.on_body({"text": "vagina", "type": "penetratie"})
+
+    assert bs.persistent["nat"]["vagina"] == pytest.approx(bloot, rel=0.05)

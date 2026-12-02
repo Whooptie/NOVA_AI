@@ -43,7 +43,7 @@ ZONE_WOORDEN = {
     "schouders": ["schouder", "schouders"],
 }
 
-# (verhuld, klinisch) -- verhuld bij bloos of opwinding boven de woorddrempel
+# Korte fragmenten bij extreme verlegenheid of hoge opwinding, per zone.
 ZONE_FRAGMENT = {
     "vagina": ["Traag.", "Nog even.", "Niet zo diep.", "Au, wacht.", "…doe maar."],
     "rectum": ["Traag.", "Nee, wacht.", "Au.", "…even."],
@@ -59,7 +59,7 @@ GENERIEK_FRAGMENT = ["…", "Hm.", "Kijk niet zo.", "…zeg jij het maar.", "Wac
 # Als de bravoure instort: kort, droog, en vooral geen verdere uitleg.
 INSTORTING = ["…ja bon.", "Zie je wel. Of niet.", "Awel. Goed dan.", "Ja ja.", "…toch nie zo stoer, zeker."]
 
-# (verhuld, klinisch) -- bij bloos > 0.5 gebruikt ze het verhulde
+# (verhuld, klinisch) -- verhuld bij bloos of opwinding boven de woorddrempel
 EUFEEM = {
     "vagina": ("daar beneden", "mijn vagina"),
     "rectum": ("achteraan", "mijn anus"),
@@ -180,13 +180,6 @@ class BodyState:
         self._laatste_publicatie = clock.now()
         self.event_bus.publish("state_body", self.snapshot(arousal))
 
-    def _bedekt(self, zone) -> bool:
-        """Draagt ze iets op deze zone? Dan gaat de aanraking door de stof."""
-        try:
-            kleding = getattr(self.event_bus, "modules", {}).get("kleding")
-            return kleding is not None and kleding.drempel_bonus(zone) > 0
-        except Exception:
-            return False
 
     def amplitude(self, basis: float, ervaring: float) -> float:
         """Hoe nieuwer de zone, hoe groter de uitslag.
@@ -498,12 +491,21 @@ class BodyState:
             instorting = True
             self.event_bus.publish("bravoure_instorting", {"bloos": bloos, "zone": zone})
 
+        # één keer opvragen: dezelfde demping bepaalt zowel de halve stap
+        # door de stof als de verhoogde drempel verderop
+        try:
+            _kleding = getattr(self.event_bus, "modules", {}).get("kleding")
+            bedekking = float(_kleding.drempel_bonus(zone)) if _kleding is not None else 0.0
+        except Exception:
+            bedekking = 0.0
+
         # --- nat: alleen zones met opbouw, en door de stof maar half.
         # venusheuvel en torso staan erbij omdat de short en het topje daar
         # zitten: anders begint opwinding pas bij blote huid.
         if zone in NAT_ZONES or type_ == "penetratie":
             stap = self.amplitude(0.10 * (0.5 + gevoeligheid), ervaring)
-            if self._bedekt(zone):
+            # bij penetratie zit de stof opzij, dus telt ze niet mee
+            if bedekking > 0 and type_ != "penetratie":
                 stap *= 0.5
             self.persistent["nat"][zone] = min(1.0, nat + stap)
         else:
@@ -565,9 +567,7 @@ class BodyState:
             klasse = "glijdt" if random.random() < 0.4 else klasse
 
         drempel = 0.85 + ervaring * 0.08
-        kleding = getattr(self.event_bus, "modules", {}).get("kleding")
-        if kleding is not None:
-            drempel += kleding.drempel_bonus(zone)
+        drempel += bedekking
         gesteldheid = getattr(self.event_bus, "modules", {}).get("gesteldheid")
         if gesteldheid is not None:
             drempel += gesteldheid.stijfheid() * 0.15
@@ -592,7 +592,7 @@ class BodyState:
 
         self._laatste_zin = zin  # ook de uiteindelijke zin onthouden
         self._opslaan()
-        self._publiceer_state()
+        self._publiceer_state(arousal)
         self.event_bus.publish("body_reactie", {
             "text": zin, "zone": zone, "klasse": klasse,
         })

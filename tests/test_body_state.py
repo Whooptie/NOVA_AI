@@ -280,9 +280,10 @@ def test_spraakdrempel_zakt_met_opwinding():
     assert s.spraak_drempel(0.85, 1.0) == pytest.approx(0.55)
 
 
-def test_spraakdrempel_heeft_een_vloer():
+def test_spraakdrempel_houdt_veertig_procent_van_de_afstand():
     s = BodyState.__new__(BodyState)
-    assert s.spraak_drempel(0.35, 1.0) == pytest.approx(0.35)
+    # bij volle opwinding blijft 40% van de afstand tot de vloer staan
+    assert s.spraak_drempel(0.85, 1.0) - 0.35 == pytest.approx(0.5 * 0.4)
 
 
 def test_woorddrempel_zakt_met_opwinding():
