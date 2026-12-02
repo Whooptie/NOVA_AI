@@ -4280,3 +4280,13 @@ Gebouwd op de live breinpagina (poort 8770). Alles blijft PUUR SYMBOLISCH: allee
 - **Hulpbestanden als bolletjes (2 dec 2026)**: nieuw `core/trace_hulpen.py`. Elk geladen project-bestand dat nog geen bolletje had (bijvoorbeeld `self_query`, `forecast`, `controles`, `graph_data`) krijgt er automatisch een, met de losse functies erin gevolgd (ook privé-functies met een keuzewoord, die een treffer krijgen). De groep is de map. Bestanden die al een bolletje hebben, het meetsysteem zelf (`trace_*`, `tracer`, `event_bus`, `module_loader`, `brein_stream`) en generators blijven buiten beeld. Klassen worden NIET omhuld: dat gold voor het hele programma en verstoorde `test_trace_router` als `main()` in een andere test draaide. Aangeroepen vanuit `main.py` na `installeer_trace_auto`. Gemeten in een testomgeving: 28 extra bestanden en 161 functies. Beperking: bestanden die pas later worden geladen (bijvoorbeeld `concept_hint`, `twijfel_labeler`, `llm_bridge`) krijgen pas een bolletje na een herstart waarbij ze al geladen zijn. Tests: 11 in `tests/test_trace_hulpen.py`.
 - **Totalen in de HUD**: onder "signalen/s" staat een regel met het aantal modules, bestanden, functies, events, concepten en relaties die de pagina kent (elke seconde bijgewerkt).
 - **Achtergrondmodus (`&kiosk=1` achter de link)**: voor Lively Wallpaper op Windows 11. Alleen het HUD-stukje met de aantallen blijft zichtbaar, bovenaan in het midden; hint en infopaneel zijn verborgen, het canvas reageert niet meer op slepen, zoomen of tikken en toetsen doen niets. De wolken blijven vanzelf draaien. Zonder `&kiosk=1` werkt alles zoals eerst. Het token staat in de link die Lively bewaart; de tracer staat aan zolang de pagina open staat.
+
+## 2 december 2026
+
+- body: climax op `nat > 0.75` met cooldown van 8 min per zone, nat-dip naar 0.25
+  en overgevoeligheid die over de cooldown wegzakt. Pijn blokkeert pas boven 0.6.
+- body: alle teksten naar `modules/body/body_tekst.py`, met `kies()` zonder
+  herhaling en met fallback.
+- body: geoefendheid — `gewend`-register boven 0.4, plafond 3.0, sessieherstel
+  vóór de herstelzin, vloer 0.6 op `ervaring`.
+- Volledige suite: 6059 groen, 1 skip.
