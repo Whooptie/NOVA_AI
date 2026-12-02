@@ -91,7 +91,7 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ## Fase 4 — hormonale laag — KLAAR
 
-- `data/cyclus.json`: `{anker, fase_lengtes: [jitter 21–35], schema_version}`.
+- Namespace `nova_cyclus` in `state.json`, geen apart bestand: `{anker, fase_lengtes: [jitter 21–35]}`.
 - Fase berekend uit anker + verstreken dagen, **niet** uit een teller (reboot-veilig).
 - Publiceert `cyclus_fase`. Levert alleen modifiers: energie, prikkelbaarheid, `bloos`-drempel, libido-baseline.
 - Geen eigen templates. `energy_profile.fluctuation_pattern` in `identity.json` wordt hierdoor overschreven.
@@ -101,17 +101,17 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ---
 
-## Fase 5 — arousal afgeleid + amplitude — KLAAR
+## Fase 5 — arousal, amplitude, drempels, climax, teksten, geoefendheid — KLAAR (5.1 t/m 5.6)
 
-- `arousal()` berekend: gewogen max over `nat` van actieve zones, gedempt door `bloos` en `ervaring`. Niet opgeslagen, geen eigen decay.
-- Amplitude: `delta * (1.4 - 0.6 * ervaring)`, hard begrensd per trigger.
-- `_zin()` leest `arousal` naast `bloos`; drempels schuiven mee.
-- **5.4 climax**: eigen event, geen waarde van `intent_body` en geen router. Trigger: `nat` van de zone boven `NAT_CLIMAX` (0.75), zone `clitoris` of `vulva`, of `type == "penetratie"`. Niet bij `te_strak`. Pijn blokkeert alleen boven 0.6, want een verse scheut van 0.3 mag niet blokkeren: juist de stevige aanraking die de grens haalt zou zichzelf anders afpakken. Effect: `nat` van de zone naar maximaal 0.25, `overgevoelig` op 0.5, `gevoeligheid` ×(1 + `overgevoelig`), en die restwaarde zakt over de cooldown terug naar nul. `CLIMAX_COOLDOWN` is 8 min en geldt **per zone**, via `laatste_climax_ts` als dict. Het event `climax` draagt de zone en de arousal van vóór de aanraking; er is nog geen luisteraar, het is de ingang voor fase 7. Tekst via klasse `climax`. De cooldown vervangt hier de hysterese: binnen de cooldown wint de eerste, erna telt de drempel weer.
-- **5.5 opruiming**: alle tekst verhuist naar `modules/body/body_tekst.py` — `ZONE_FRAGMENT`, `GENERIEK_FRAGMENT`, `INSTORTING`, `EUFEEM` en `BAK`, met `fragment()`, `instorting()` en `kies()`. De zonekeuze (verhuld of klinisch) gebeurt binnen `kies()`, niet meer in `_zin()`. Geen herhaling, altijd een fallback. `body_state` levert alleen klasse, zone en de vlag.
-- **5.6 geoefendheid**: `ervaring` bepaalt niet alleen de amplitude maar ook het register. Boven `GEWEND_VANAF` (0.4) vervangt klasse `gewend` de klassen `eerste_keer` en `ontmaagd`: korter, vlakker, zonder "Oh.". De fragment-drempel schuift mee met `ervaring * 0.15`. `gewend` zakt met 0.05/min en stopt op `GEWEND_MAX` (3.0); bij een nieuwe sessie begint het op `min(ervaring * 2, GEWEND_MAX)`, en dat gebeurt **vóór** de herstelzin zodat die het daarna nog kan halveren. `ervaring` zakt met 0.00001/min met een vloer van 0.6: geoefendheid leer je niet af. Per zone, dus een nieuwe zone is altijd opnieuw onwennig. Geoefend is bij een tiener niet hetzelfde als vaardig — `gewend` blijft vlak maar "wacht" en "traag" blijven mogelijk.
+- **5.1 arousal**: `arousal()` berekend als gewogen max over `nat` van de actieve zones, gedempt door `bloos` en `ervaring`. Niet opgeslagen, geen eigen decay. Wordt gelezen vóór de aanraking en als parameter doorgegeven aan `_zin()` en `snapshot()`, zodat de zin en de gepubliceerde state dezelfde waarde zien als de drempel die de stap gebruikte.
+- **5.2 amplitude**: `amplitude()` = `MAX_STAP 0.15` geschaald met `1.4 - 0.6 * ervaring`, met clamping. De nat-stap gebruikt die; er is geen tweede plek die zelf rekent.
+- **5.3 drempels**: `spraak_drempel()` en `woord_drempel()`, proportioneel met arousal en zonder vloer — de formule is al begrensd.
+- **5.4 climax**: `type == "climax"` (herkend door de router, geen nieuw event — het is een waarde van `intent_body`, net als `penetratie`). Toetst op `nat > NAT_CLIMAX 0.75`, niet op arousal: arousal is gedempt door `bloos` en `ervaring` (0.95 × 0.75 = 0.7125, en met ervaring 0.57), dus een drempel daar was onbereikbaar. `nat` wordt niet gedempt. Bij een climax: `nat` naar 0.25, `laatste_climax_ts[zone]` gezet, overgevoeligheid 0.5 die over `CLIMAX_COOLDOWN 480` s wegzakt. Pijn blokkeert boven 0.6; een verse scheut van 0.3 blokkeert niet, want juist de stevige aanraking haalt de grens. `laatste_climax_ts` is een dict per zone, met migratie van de oude float.
+- **5.5 teksten**: `ZONE_FRAGMENT`, `GENERIEK_FRAGMENT`, `EUFEEM`, `INSTORTING` en de `bak` verhuizen naar `modules/body/body_tekst.py` als pure data, met `fragment()`, `instorting()` en `kies()`. `kies()` zonder herhaling en met fallback. De selectielogica blijft in `body_state`. Bestandsnaam `body_tekst.py` en niet `seks_tekst.py`, omdat claude.ai over de samentrekking struikelt.
+- **5.6 geoefendheid**: `gewend` boven 0.4 vervangt de klasse `ontmaagd`: korter, vlakker, zonder "Oh.". Plafond `GEWEND_MAX 3.0`, tragere decay, sessieherstel (`min(ervaring * 2, 2.0)`) vóór de herstelzin zodat de halving niet overschreven wordt. `ervaring` decay 0.00001/min met vloer 0.6: geoefendheid leer je niet af. De fragment-drempel schuift mee met `ervaring * 0.15`. Geoefend is bij een tiener niet hetzelfde als vaardig — "wacht" en "traag" blijven mogelijk. Per zone, dus een nieuwe zone is altijd opnieuw onwennig.
 
-**Tests:** monotoon, begrensd, geen drift tegenover `nat`, amplitude daalt met `ervaring`, climax boven en onder de grens, pijn blokkeert boven 0.6, cooldown per zone, climax haalbaar vanaf nul binnen dertig aanrakingen, overgevoeligheid zakt, `gewend` begint niet op nul na stilte, `gewend` stopt op het plafond, nieuwe zone blijft `eerste_keer`, geoefende zone geeft `gewend`.
-**Gate:** `arousal` nooit in het state-bestand, geen climax zonder cooldown-vlag per zone.
+**Tests:** monotoon, begrensd, arousal vóór de aanraking gelezen, amplitude daalt met `ervaring` en stijgt nooit boven `MAX_STAP`, climax alleen boven `nat` 0.75, tweede climax genegeerd binnen de cooldown, overgevoeligheid herstelt na de cooldown, pijn boven 0.6 blokkeert, `gewend` begint niet op nul na ervaring, nieuwe zone blijft `eerste_keer`, geoefende zone geeft `gewend`, zone-eigen fragment wint van het generieke, `kies()` herhaalt niet.
+**Gate:** `arousal` nooit in het state-bestand, geen climax zonder cooldown per zone, `laatste_climax_ts` altijd een dict.
 
 ---
 

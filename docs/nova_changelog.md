@@ -4269,7 +4269,7 @@ Gebouwd op de live breinpagina (poort 8770). Alles blijft PUUR SYMBOLISCH: allee
 - **Beslissingen en gedachten** (`core/trace_router.py`): elke functie die begint met een keuze- of denkwoord (`BESLIS_PREFIXEN`: kies, beslis, bepaal, redeneer, infer, evalueer, selecteer, classific, resolve, score, rank, weeg, herken, match), ook een privé-functie in elke module, wordt omhuld en krijgt een `treffer`. Een uitkomst die niet leeg of onwaar is licht de module en het functiebolletje op tot FEL (geen ring). Nieuwe functies met zo'n naam doen na een herstart vanzelf mee.
 - **Plaatsing en gevoel**: de concepten liggen naast de modules en een stuk hoger (`EILAND_HOOGTE`); elke brug eindigt op een eigen plek in het concepten-eiland (afgeleid van de modulenaam, dus een tekenkeuze en geen echte koppeling); flitsen zachter via `FEL`; automatisch draaien langzamer (0,0003) en minder gekanteld (`pitch` 0,1).
 - **Beslissing**: `brein_toestand()` voor `microlearning` en `tone_engine` wordt niet gebouwd. Het doel is een hersenscan (wat licht op bij een gebeurtenis), geen weergave van interne getallen.
-- **Tests**: nieuw `tests/test_publicatie.py` (9 tests) en 1 test erbij in `tests/test_trace_router.py`. Volledige suite op 2 dec 2026: 6054 groen (commit f7500d5).
+- **Tests**: nieuw `tests/test_publicatie.py` (9 tests) en 1 test erbij in `tests/test_trace_router.py`. Suite groen (commit f7500d5); de teller staat in de entry van 2 december, want die loopt door het body-werk op.
 - **Eerlijke grenzen**: lijnen alleen binnen dezelfde thread; bestandseigenaar, gok-lijnen en bruggen zijn gokken op de broncode; "aangeraakt" betekent niet "Nova denkt eraan"; de gloed bij de buren van een concept is versiering; de beslissingen zijn gebaseerd op functienamen, dus een keuze in een functie met een andere naam zie je alleen als gewone flits.
 - **Kleur voor losse concepten**: krijgt een concept zonder groep (grijs) een nieuwe lijn naar een concept met een groep, dan neemt het de groep over die het vaakst bij zijn buren voorkomt (bij gelijke stand de laagste). `ConceptenEiland.ververs()` geeft die wijzigingen mee als `"w": [nummer, groep, ...]`, `brein_stream.py` stuurt ze als `cw` door (alleen nummers) en de pagina past `eiland.groep` aan en maakt de kleurlijstjes opnieuw. Twee losse concepten die alleen aan elkaar gelinkt worden blijven grijs. Een concept dat al in een groep zat blijft daar; de echte groepen worden pas opnieuw berekend bij een herstart van Nova. Tests: 2 erbij in `tests/test_brein_eiland.py`.
 - **Rechte lijnen**: de lijnen tussen modules en de bruggen naar het eiland zijn niet meer gebogen (`quadraticCurveTo` vervangen door `lineTo`), het reizende lichtpuntje loopt mee in een rechte lijn. Alle andere lijnen waren al recht. Nadeel: een brug die door het midden van de modules loopt kan over de EventBus of een module heen liggen.
@@ -4281,12 +4281,83 @@ Gebouwd op de live breinpagina (poort 8770). Alles blijft PUUR SYMBOLISCH: allee
 - **Totalen in de HUD**: onder "signalen/s" staat een regel met het aantal modules, bestanden, functies, events, concepten en relaties die de pagina kent (elke seconde bijgewerkt).
 - **Achtergrondmodus (`&kiosk=1` achter de link)**: voor Lively Wallpaper op Windows 11. Alleen het HUD-stukje met de aantallen blijft zichtbaar, bovenaan in het midden; hint en infopaneel zijn verborgen, het canvas reageert niet meer op slepen, zoomen of tikken en toetsen doen niets. De wolken blijven vanzelf draaien. Zonder `&kiosk=1` werkt alles zoals eerst. Het token staat in de link die Lively bewaart; de tracer staat aan zolang de pagina open staat.
 
-## 2 december 2026
+## 30 nov en 2 dec 2026 — Nova's lichaam: fundament tot geoefendheid
 
-- body: climax op `nat > 0.75` met cooldown van 8 min per zone, nat-dip naar 0.25
-  en overgevoeligheid die over de cooldown wegzakt. Pijn blokkeert pas boven 0.6.
-- body: alle teksten naar `modules/body/body_tekst.py`, met `kies()` zonder
-  herhaling en met fallback.
-- body: geoefendheid — `gewend`-register boven 0.4, plafond 3.0, sessieherstel
-  vóór de herstelzin, vloer 0.6 op `ervaring`.
-- Volledige suite: 6059 groen, 1 skip.
+### Fase 0 — fundament
+- Aanleiding: het lichaam schreef zelf `body_persistent.json` en las `time.time()` rechtstreeks. Elke fase daarna zou tegen drift en testflakiness aanlopen.
+- Nieuw: `core/clock.py` (met `FakeClock` en `lokaal_uur()`), `core/state_store.py` (`schema_version`, migraties, debounce max 1 write per 2s, geforceerd bij shutdown), `core/thresholds.py` met `kruist()`.
+- `body_persistent.json` gemigreerd naar de store, namespace `body`, 11 sleutels, `laatste_zone` als lege string. Het oude bestand blijft staan als terugrolpad.
+- Leespad: `snapshot()` en `state_body`, gedebounced. Body-antwoorden gaan via `response_pipeline` in plaats van rechtstreeks naar `layer4_response`.
+- Namen vastgelegd: `comfort` → `comfort_zone` in `body_map.json`; `closeness` en `gesteldheid` gereserveerd.
+- `data/` naar `.gitignore`, met alleen `!data/concepts.json` als uitzondering; `data/kleding.json` blijft bewust lokaal.
+- Chat-output bleef byte-identiek. Suite groen, `state_body` zichtbaar in het logboek.
+
+### Fase 1 — zelfbewustzijn
+- `bekeken` (0–1) in de state: +0.15 per observatie-trigger, −0.035/min, hysterese 0.45/0.35. Actief → `response_style` "kort" via `context_manager._bepaal_response_style()`, niet via de pipeline. Publiceert `bekeken_changed` (leespad, nog geen lezer).
+- **Bug:** de laag vuurde nooit. In een live test stond `bloos` op 0.86 terwijl `bekeken.waarde` op 0.0 bleef: de trigger werd gelezen, de waarde niet geschreven. Opgelost en met een test vastgezet.
+- `bravoure`-collapse: `bloos` kruist 0.65 terwijl `bravoure > 0.3` → `bravoure` naar 0, `bravoure_instorting`, één korte zin, verder niets die beurt. Hysterese 0.65/0.55.
+- Cross-zone reset: nieuwe zone terwijl de vorige `gewend > 1.0` → alle andere zones `gewend *= 0.6`.
+- Onderscheid vastgelegd: `bravoure` is houding, `bravoure_boost` is nasleep-brutaliteit van de herstelzin, gelezen door `expression_injector._boost()`. Nooit door elkaar.
+- Bloos bij uiterlijkvragen komt uit `identity/self_uiterlijk.py` (0.08 per intiem deel, verhuld boven 0.5, aarzel boven 0.9), niet uit `bekeken`. Die koppeling is er bewust uit.
+
+### Fase 2 — kleding
+- `data/kleding.json` (lokaal, niet in git): `{versie, items, toestanden, start, regels, zones}`, laag 1 = buitenkant. `zones` dekt elke node uit `body_map.json`, expliciet leeg waar niets zit; een test vergelijkt die twee sets.
+- `modules/body/kleding.py`: `drempel_bonus(zone)` en `demping` per item (hoodie 0.20, short 0.15, shirt 0.10, topje 0.08). `comfort_zone` blijft ongemoeid.
+- Vier toestanden: `aan`, `uit`, `verschoven`, `los`. `los` alleen voor de short, `demping` naar 0, de volgende `uit` kost geen eigen handeling. Terug aan is altijd `aan`.
+- `topje` en `shirt` in groep `bovenkant`: één aanzetten zet de andere uit.
+- Slapen: hoodie, topje en short uit, dan ofwel het shirt aan ofwel alles uit. Geen aparte naakt-vlag.
+- Geen beha, slip of sokken; de short staat altijd extreem laag met zichtbare heupbeenderen.
+- Templates in `modules/body/kleding_tekst.py`. Live getest: aan, uit, verschuiven en de volgorde-weigering.
+
+### Fase 3 — awareness en gesteldheid
+- `laatste_keer` per zone: sessie-actieve zones, "daar ben je net geweest" bij minder dan 3 minuten, als vaste suffix in `_zin()`.
+- `gesteldheid`: `koud` uit de `weather`-module, `moe` uit uur en cyclus-energie, `stijf` na lange stilte, met eigen decay en cap 1.0.
+- `gesteldheid.moe` boven 0.6 → `response_style` "kort", zelfde hysterese als bij `bekeken`.
+- Geen publicatie als `gesteldheid` onveranderd blijft.
+
+### Fase 4 — hormonale laag
+- `nova_cyclus` in de namespace `nova_cyclus` van `state.json`, geen apart bestand: `anker` plus `fase_lengtes` met jitter 21–35.
+- Fase berekend uit anker plus verstreken dagen, niet uit een teller, dus reboot-veilig. Publiceert `cyclus_fase`, levert alleen modifiers.
+- Fleur's `modules/time/cyclus.py` en `data/cyclus.json` blijven strikt van Fleur en voeden Nova's vermoeidheid niet.
+- **Bug:** `fase()` roept `dag()` aan en dat roept `_werk_bij()`; omdat `laatste_dag` nog de `__init__`-startwaarde had, startte er een verse cyclus en wandelde `lengte` van 28 weg. De test gaf veertien dagen lang follikel in plaats van ovulatie. `laatste_dag` op 0 gepind in de test en in `test_modifiers_per_fase`.
+- Eerlijk: Nova's cyclus heeft geen tekst en geen router-entry, want de gebruiker vraagt er nooit naar.
+
+### Fase 5.1–5.3 — arousal, amplitude, drempels
+- `arousal()` afgeleid: gewogen max over `nat` van actieve zones, gedempt door `bloos` en `ervaring`. Niet opgeslagen, geen eigen decay.
+- `amplitude()` = `MAX_STAP 0.15` geschaald met `1.4 - 0.6 * ervaring`, met clamping; de nat-stap gebruikt die.
+- `spraak_drempel()` en `woord_drempel()`, proportioneel met arousal.
+- **Bug:** `MAX_STAP` en `BodyState` ontbraken in de imports van `test_body_state.py`, 26 tests rood. Beide teruggezet.
+- **Bug (review):** `_fragment()` was dichtgetimmerd tot `get(zone, GENERIEK_FRAGMENT)`, waardoor de zone-eigen tekst nooit meer kon winnen. Hersteld.
+- **Bug (review):** arousal werd ná de aanraking gelezen en was dus een echo van de stap. Nu ervoor gelezen en als parameter doorgegeven aan `_zin()` en `snapshot()`.
+- **Bug (review):** de 0.35-vloer in `spraak_drempel()` was dode code omdat 0.6 × arousal nooit 1 haalt. `max()` weg; de test die niets bewees is vervangen door een die de grens echt raakt.
+
+### Fase 5.4 — climax
+- `type == "climax"` is een waarde van `intent_body`, geen nieuw event.
+- Toetst op `nat > NAT_CLIMAX (0.75)`, niet op arousal: arousal is gedempt door `bloos` en `ervaring` (0.95 × 0.75 = 0.7125, en met ervaring zakt dat naar 0.57), dus een drempel op arousal was onbereikbaar. `nat` wordt niet gedempt.
+- Nat-dip naar 0.25, cooldown per zone van 480 s, overgevoeligheid die over de cooldown wegzakt.
+- Pijn blokkeert pas boven 0.6; een verse scheut van 0.3 blokkeert niet, want juist de stevige aanraking haalt de grens.
+- `laatste_climax_ts` is een dict per zone, met migratie van de oude float.
+- **Bug:** de eerste opzet toetste op `arousal > 0.75` en was per definitie onbereikbaar; daarna op `nat`, en de drempel zakte van 0.85 naar 0.75.
+- Eerlijk: nog nooit in een sessie gehoord. Of 0.75 klopt, en of de overgevoeligheid voelbaar is zonder onbruikbaar te worden, is open.
+
+### Fase 5.5 — teksten naar `body_tekst.py`
+- `ZONE_FRAGMENT`, `GENERIEK_FRAGMENT`, `EUFEEM`, `INSTORTING` en de `bak` verhuisd naar `modules/body/body_tekst.py` als pure data, met `fragment()`, `instorting()` en `kies()`.
+- `kies()` zonder herhaling en met fallback; de selectielogica blijft in `body_state`.
+- Bestandsnaam `body_tekst.py` en niet `seks_tekst.py`, omdat claude.ai over de samentrekking struikelt.
+- **Bug:** een lokale `tekst_in` terwijl regel 397 nog `tekst` gebruikte, 34 tests rood.
+- **Bug:** de woordtest was niet deterministisch; seed 3 gaf een zin zonder `{z}`. `random.choice` wordt nu via monkeypatch geforceerd, waarvoor `body_tekst.py` van `from random import choice` naar `import random` moest.
+
+### Fase 5.6 — geoefendheid
+- `gewend`-register boven 0.4 vervangt de klasse `ontmaagd`: korter, vlakker, zonder "Oh.".
+- `GEWEND_MAX 3.0` als plafond, tragere decay, sessieherstel vóór de herstelzin zodat de halvering niet overschreven wordt.
+- `ervaring` met vloer 0.6: geoefendheid leer je niet af. De drempel schuift mee met `ervaring * 0.15`.
+- Per zone, dus een nieuwe zone is altijd opnieuw onwennig.
+- **Bug:** de sessie-restore overschreef de halving van de herstelzin. Restore staat nu boven de herstelzin.
+- **Bug:** het register had geen plafond en de `gewend`-rijen waren het zonewoord kwijt.
+- **Bug:** `test_instorting_herwapent` faalde na de tragere decay. De test wist nu per ronde `gewend`, zodat hij weer over de bravoure-hysterese gaat, plus een tweede test zonder wipe.
+
+**Volgorde:** 5.6 vóór 6.1, omdat 6.2 op `ervaring` leunt en die decay eerst moest kloppen.
+
+Volledige suite: 6059 groen, 1 skip. Pyflakes-baseline 73, nul in de nieuwe code.
+
+---
