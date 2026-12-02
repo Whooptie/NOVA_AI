@@ -7,6 +7,7 @@ from core import clock
 
 from modules.body.body_state import BodyState, CLIMAX_COOLDOWN, GEWEND_MAX, MAX_STAP
 from modules.body.body_tekst import GENERIEK_FRAGMENT, INSTORTING, ZONE_FRAGMENT
+from modules.body import body_tekst as tekst
 
 @pytest.fixture(autouse=True)
 def _lege_store_cache():
@@ -427,6 +428,7 @@ def test_geen_climax_onder_de_grens(state_met_klok):
 def test_geen_climax_bij_pijn(state_met_klok):
     s, _ = state_met_klok
     s.persistent["nat"]["vagina"] = 1.0
+    s.persistent["pijn"]["vagina"] = 0.5
     s.on_body({"text": "vagina", "type": "penetratie", "sterkte": 0.95, "diepte": 0.9})
     assert not _climaxen(s)
 
@@ -470,3 +472,26 @@ def test_gewend_stopt_op_het_plafond(state):
     for _ in range(40):
         s.on_body({"text": "tepel", "type": "aanraking"})
     assert s.persistent["gewend"]["tepel_links"] == GEWEND_MAX
+
+
+def test_climax_is_haalbaar_vanaf_nul(state_met_klok):
+    s, _ = state_met_klok
+    for _ in range(30):
+        s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
+    assert _climaxen(s)
+
+
+def test_cooldown_is_per_zone(state_met_klok):
+    s, fake = state_met_klok
+    s.persistent["nat"]["clitoris"] = 1.0
+    s.persistent["nat"]["vulva"] = 1.0
+    s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
+    s.on_body({"text": "vulva", "type": "aanraking", "sterkte": 0.4})
+    assert len(_climaxen(s)) == 2
+
+
+def test_kies_gebruikt_het_woord():
+    import random
+
+    random.seed(3)
+    assert any("dat puntje" in tekst.kies("ontmaagd", "clitoris", True) for _ in range(30))

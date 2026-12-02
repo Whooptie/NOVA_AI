@@ -59,7 +59,7 @@ GEWEND_MAX = 3.0
 # trigger, en niet twee keer binnen de cooldown. Op `nat` en niet op arousal,
 # want arousal is gedempt door bloos en ervaring en zakt daarmee juist weg
 # zodra het spannend wordt. De overgevoeligheid zakt over de cooldown.
-NAT_CLIMAX = 0.85
+NAT_CLIMAX = 0.75
 CLIMAX_COOLDOWN = 8 * 60
 OVERGEVOELIG = 0.5
 
@@ -124,7 +124,10 @@ class BodyState:
         self.persistent.setdefault("gewend", {})
         self.persistent.setdefault("ervaring", {})
         self.persistent.setdefault("overgevoelig", {})
-        self.persistent.setdefault("laatste_climax_ts", 0.0)
+        self.persistent.setdefault("laatste_climax_ts", {})
+
+        if isinstance(self.persistent.get("laatste_climax_ts"), (int, float)):
+            self.persistent["laatste_climax_ts"] = {}
 
         # Migratie: oude globale ervaring naar per-zone
         if isinstance(self.persistent.get("ervaring"), (int, float)):
@@ -349,8 +352,8 @@ class BodyState:
             self.persistent["bravoure_boost"] = 0.4
             herstel = True
 
-        tekst = data.get("text", "").lower()
-        zone = self._zone_uit_tekst(tekst, data)
+        tekst_in = data.get("text", "").lower()
+        zone = self._zone_uit_tekst(tekst_in, data)
         if not zone:
             return
 
@@ -391,7 +394,7 @@ class BodyState:
             factor += 0.10
         if maagd and zone not in RUSTIG:
             factor += 0.15 * (1.0 - ervaring)
-        if any(w in tekst for w in ("vagina", "clitoris", "anus")):
+        if any(w in tekst_in for w in ("vagina", "clitoris", "anus")):
             factor += 0.10
         # net hersteld: deze beurt maar een derde stijging, anders spreekt
         # de herstelzin zichzelf meteen tegen
@@ -484,13 +487,18 @@ class BodyState:
         nu = clock.now()
         if (
             nat > NAT_CLIMAX
-            and klasse not in ("pijn", "te_strak")
+            and klasse != "te_strak"
+            # een verse, lichte pijnscheut blokkeert niet: juist de stevige
+            # aanraking die nat over de grens duwt zou zichzelf anders afpakken
+            and (klasse != "pijn" or pijn_nieuw <= 0.6)
             and (zone in ("clitoris", "vulva") or type_ == "penetratie")
-            and nu - self.persistent.get("laatste_climax_ts", 0.0) > CLIMAX_COOLDOWN
+            and nu - self.persistent["laatste_climax_ts"].get(zone, 0.0) > CLIMAX_COOLDOWN
         ):
-            self.persistent["laatste_climax_ts"] = nu
+            self.persistent["laatste_climax_ts"][zone] = nu
             self.persistent["overgevoelig"][zone] = OVERGEVOELIG
             klasse = "climax"
+            # de dip erna: niet droog, maar wel gezakt
+            self.persistent["nat"][zone] = min(nat, 0.25)
             # de arousal van vóór de stap, niet de echo
             self.event_bus.publish("climax", {"zone": zone, "arousal": arousal})
 
