@@ -51,6 +51,9 @@
 
   var token = new URLSearchParams(location.search).get("token") || "";
   if (new URLSearchParams(location.search).get("kiosk") === "1") document.body.classList.add("kiosk");   // achtergrondmodus
+  var kiosk = document.body.classList.contains("kiosk");
+  var KIOSK_FPS = 20;                                                    // in de achtergrondmodus: zoveel beelden per seconde (zuinig voor de batterij)
+  var laatsteFrame = 0;
   var W = 0, H = 0, DPR = 1;
 
   // ---- toestand ----
@@ -940,6 +943,8 @@
   }
 
   function frame(nu) {
+    if (kiosk && nu - laatsteFrame < 1000 / KIOSK_FPS - 2) { requestAnimationFrame(frame); return; }   // achtergrondmodus: niet elk beeld tekenen
+    laatsteFrame = nu;
     simAlpha = Math.max(0.06, simAlpha * 0.995);                        // rustig, maar nooit stil: nieuwe verbindingen trekken mee
     simStap(simAlpha);
     eilandBeweeg();
@@ -956,7 +961,7 @@
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     }
     ctx.globalCompositeOperation = "lighter";
-    if (toonLuisteraars) tekenLuisteraars();
+    if (toonLuisteraars && !kiosk) tekenLuisteraars();                  // de sterlijnen zijn in de achtergrondmodus uit (veel lijnen, weinig te zien)
     if (toonEvents) tekenEvents(nu);
     if (toonGokLijnen) tekenGokLijnen();
     if (toonBestanden) tekenBestandBanden();
@@ -988,7 +993,7 @@
 
   // ---- bediening: slepen = draaien, wiel of knijpen = zoomen, tikken = module kiezen ----
   function pas() {
-    DPR = Math.max(1, window.devicePixelRatio || 1);
+    DPR = kiosk ? 1 : Math.max(1, window.devicePixelRatio || 1);          // achtergrondmodus: niet scherper tekenen dan nodig
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
   }

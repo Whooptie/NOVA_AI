@@ -10,6 +10,7 @@ import copy
 import json
 import random
 import re
+import time
 from pathlib import Path
 
 from core import clock
@@ -26,6 +27,9 @@ STATE_PAD = DATA_DIR / "state.json"
 # dezelfde beurt geven elk hun eigen stap, dus de beurt als geheel loopt wel
 # op -- of dat te snel gaat is pas te horen in echte sessies.
 MAX_STAP = 0.15
+COMFORT_STAP = 0.02
+COMFORT_DAG_MAX = 0.10
+COMFORT_VERVAL = 0.01
 
 ZONE_WOORDEN = {
     "clitoris": ["clit", "clitoris"],
@@ -86,6 +90,11 @@ def _laad_json(pad, default):
     except (OSError, ValueError):
         return default
 
+def _datum() -> str:
+    """Lokale dag, voor de dagelijkse rem op comfort."""
+    return time.strftime("%Y-%m-%d", time.localtime(clock.now()))
+
+
 class BodyState:
     def __init__(self, event_bus, store=None):
         self.event_bus = event_bus
@@ -97,6 +106,7 @@ class BodyState:
             "maagd": {}, "nat": {}, "pijn": {}, "voorkeur": {},
             "bloos": 0.0, "bravoure": 0.0, "bravoure_boost": 0.0, "laatste_event_ts": 0.0,
             "gewend": {}, "ervaring": {}, "telling": {}, "laatste_zone": "",
+            "comfort_zone": {}, "comfort_dag": {"datum": ""},
         })
         self.persistent = self._store.get("body")
         self._laatste_publicatie = 0.0
@@ -124,6 +134,8 @@ class BodyState:
         self.persistent.setdefault("gewend", {})
         self.persistent.setdefault("ervaring", {})
         self.persistent.setdefault("overgevoelig", {})
+        self.persistent.setdefault("comfort_zone", {})
+        self.persistent.setdefault("comfort_dag", {"datum": ""})
         self.persistent.setdefault("laatste_climax_ts", {})
 
         if isinstance(self.persistent.get("laatste_climax_ts"), (int, float)):
@@ -229,6 +241,41 @@ class BodyState:
         self._publiceer_state()
         return self.persistent["bloos"]
 
+    def _comfort_start(self, zone: str) -> float:
+        """Startwaarde uit body_map; hieronder zakt comfort nooit."""
+        node = self.map.get("nodes", {}).get(zone, {})
+        return float(node.get("comfort_zone", node.get("comfort", 0.5)))
+
+    def _comfort_plafond(self, zone: str) -> float:
+        """Hoeveel er op deze zone te verdienen valt: de helft van de rest."""
+        start = self._comfort_start(zone)
+        return start + (1.0 - start) * 0.5
+
+    def comfort_zone(self, zone: str) -> float:
+        """Comfort op deze zone: tussen de startwaarde en het plafond."""
+        start = self._comfort_start(zone)
+        opgeslagen = self.persistent.get("comfort_zone", {}).get(zone)
+        if opgeslagen is None:
+            return start
+        return max(start, min(self._comfort_plafond(zone), float(opgeslagen)))
+
+    def verhoog_comfort(self, zone: str) -> float:
+        """Positieve interactie: traag omhoog, met een rem per zone per dag."""
+        dag = self.persistent.setdefault("comfort_dag", {"datum": ""})
+        vandaag = _datum()
+        if dag.get("datum") != vandaag:
+            dag.clear()
+            dag["datum"] = vandaag
+        al = float(dag.get(zone, 0.0))
+        plafond = self._comfort_plafond(zone)
+        if al >= COMFORT_DAG_MAX or self.comfort_zone(zone) >= plafond:
+            return self.comfort_zone(zone)
+        stap = min(COMFORT_STAP, COMFORT_DAG_MAX - al)
+        nieuw = min(plafond, self.comfort_zone(zone) + stap)
+        self.persistent.setdefault("comfort_zone", {})[zone] = nieuw
+        dag[zone] = al + stap
+        return nieuw
+
     def _decay(self):
         """Tijdgebaseerd verval. Geeft de verstreken minuten terug."""
         nu = clock.now()
@@ -265,7 +312,16 @@ class BodyState:
             self.persistent["overgevoelig"][z] = max(
                 0.0, self.persistent["overgevoelig"][z] - minuten * OVERGEVOELIG / (CLIMAX_COOLDOWN / 60)
             )
-        
+        # comfort zakt terug naar de startwaarde en blijft daar staan
+        comfort = self.persistent.get("comfort_zone", {})
+        for z in list(comfort):
+            start = self._comfort_start(z)
+            nieuw = comfort[z] - minuten * (COMFORT_VERVAL / 1440.0)
+            if nieuw <= start:
+                del comfort[z]
+            else:
+                comfort[z] = nieuw
+
         return minuten
 
     def _zone_uit_tekst(self, tekst, data):
@@ -372,7 +428,7 @@ class BodyState:
         gevoeligheid = float(node.get("gevoeligheid", 0.5)) * (
             1.0 + self.persistent.get("overgevoelig", {}).get(zone, 0.0)
         )
-        comfort_zone = float(node.get("comfort_zone", node.get("comfort", 0.5)))
+        comfort = self.comfort_zone(zone)
 
         maagd = self.persistent["maagd"].get(zone, True)
         pijn = self.persistent["pijn"].get(zone, 0.0)
@@ -389,7 +445,7 @@ class BodyState:
         if self.persistent["bloos"] < 0.25:
             self.persistent["bravoure"] = max(self.persistent.get("bravoure", 0.0), 0.4)
 
-        factor = max(0.10, min(0.45, 0.40 - (comfort_zone - 0.30) * 0.5))
+        factor = max(0.10, min(0.45, 0.40 - (comfort - 0.30) * 0.5))
         if zone in ("clitoris", "vagina", "rectum"):
             factor += 0.10
         if maagd and zone not in RUSTIG:
@@ -445,7 +501,7 @@ class BodyState:
         nat = self.persistent["nat"][zone]
 
         # lage comfort_zone = eerder pijn bij dezelfde sterkte
-        sterkte_drempel = 0.5 + comfort_zone * 0.5
+        sterkte_drempel = 0.5 + comfort * 0.5
         hard = (zone in ("anus_rand", "rectum") and (diepte > 0.4 or rek > 0.5)) or sterkte > sterkte_drempel
 
         # --- klasse bepalen + pijn bijstellen
@@ -509,6 +565,9 @@ class BodyState:
             self.persistent["maagd"][zone] = False
         elif zone not in ("vagina", "rectum") and zone not in RUSTIG and type_ == "aanraking":
             self.persistent["maagd"][zone] = False
+
+        if klasse not in ("pijn", "te_strak"):
+            self.verhoog_comfort(zone)
 
         # ervaring groeit met afnemend rendement; de eerste keer extra
         groei = (0.01 if zone in RUSTIG else 0.04) * (1.0 - ervaring)

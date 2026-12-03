@@ -495,3 +495,69 @@ def test_kies_gebruikt_het_woord():
 
     random.seed(3)
     assert any("dat puntje" in tekst.kies("ontmaagd", "clitoris", True) for _ in range(30))
+
+
+def test_comfort_begint_op_de_startwaarde(state):
+    s, _ = state
+    assert s.comfort_zone("vagina") == pytest.approx(0.4)
+    assert s.comfort_zone("onbekend") == pytest.approx(0.5)
+
+
+def test_comfort_stijgt_bij_een_aanraking(state):
+    s, _ = state
+    s.on_body({"text": "vagina", "zone": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert s.comfort_zone("vagina") == pytest.approx(0.42)
+
+
+def test_comfort_rem_per_dag(state):
+    s, _ = state
+    for _ in range(20):
+        s.verhoog_comfort("vagina")
+    assert s.comfort_zone("vagina") == pytest.approx(0.5)
+
+
+def test_nieuwe_dag_heft_de_rem_op(state):
+    s, _ = state
+    for _ in range(20):
+        s.verhoog_comfort("vagina")
+    s.persistent["comfort_dag"]["datum"] = "1999-01-01"
+    s.verhoog_comfort("vagina")
+    assert s.comfort_zone("vagina") == pytest.approx(0.52)
+
+
+def test_comfort_nooit_boven_het_plafond(state):
+    s, _ = state
+    for _ in range(200):
+        s.persistent["comfort_dag"]["datum"] = "x"
+        s.verhoog_comfort("vagina")
+    assert s.comfort_zone("vagina") == pytest.approx(0.7)
+
+
+def test_decay_stopt_op_de_startwaarde(state):
+    s, _ = state
+    s.persistent["comfort_zone"]["vagina"] = 0.55
+    s.persistent["laatste_event_ts"] = clock.now() - 86400 * 30
+    s._decay()
+    assert s.comfort_zone("vagina") == pytest.approx(0.4)
+    assert "vagina" not in s.persistent["comfort_zone"]
+
+
+def test_pijn_verhoogt_comfort_niet(state):
+    s, _ = state
+    s.on_body({"text": "vagina", "zone": "vagina", "type": "aanraking", "sterkte": 0.95})
+    assert s.comfort_zone("vagina") == pytest.approx(0.4)
+
+
+def test_dezelfde_sterkte_is_pijn_zonder_comfort(state):
+    s, bus = state
+    s.on_body({"text": "vagina", "zone": "vagina", "type": "aanraking", "sterkte": 0.8})
+    klassen = [d["klasse"] for n, d in bus.events if n == "body_reactie"]
+    assert klassen[-1] == "pijn"
+
+
+def test_pijn_drempel_schuift_mee_met_comfort(state):
+    s, bus = state
+    s.persistent["comfort_zone"]["vagina"] = 0.7
+    s.on_body({"text": "vagina", "zone": "vagina", "type": "aanraking", "sterkte": 0.8})
+    klassen = [d["klasse"] for n, d in bus.events if n == "body_reactie"]
+    assert klassen[-1] != "pijn"
