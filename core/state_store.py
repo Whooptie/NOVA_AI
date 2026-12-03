@@ -110,3 +110,17 @@ class StateStore:
 
             self._laatste_schrijf = clock.now()
             self._dirty = False
+
+STORES: dict = {}
+
+
+def gedeelde_store(pad):
+    """Eén store per pad, gedeeld door alle modules op dat bestand.
+
+    Zonder dit houdt elke module zijn eigen volledige kopie van het hele
+    bestand bij en wist de laatste schrijver wat de andere schreef.
+    """
+    sleutel = str(Path(pad).resolve())
+    if sleutel not in STORES:
+        STORES[sleutel] = StateStore(pad)
+    return STORES[sleutel]

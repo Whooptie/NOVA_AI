@@ -31,7 +31,7 @@ def c(tmp_path):
 def test_anker_ligt_in_het_verleden(c):
     cy, _ = c
     anker = date.fromisoformat(cy._state["anker"])
-    assert anker <= date.today()
+    assert anker <= date(2026, 11, 29)
     assert cy.dag() < cy.lengte()
 
 
@@ -46,7 +46,7 @@ def test_nooit_op_dag_nul_bij_start(tmp_path):
 def test_lengte_blijft_binnen_grenzen(c):
     cy, _ = c
     for _ in range(40):
-        cy._state["anker"] = str(date.today() - timedelta(days=cy.lengte()))
+        cy._state["anker"] = str(date(2026, 11, 29) - timedelta(days=cy.lengte()))
         cy._werk_bij()
         assert MIN_LENGTE <= cy.lengte() <= MAX_LENGTE
 
@@ -55,13 +55,13 @@ def test_fases_volgen_de_dag(c):
     cy, _ = c
     cy._state["laatste_dag"] = 0
     cy._state["lengte"] = 28
-    cy._state["anker"] = str(date.today())
+    cy._state["anker"] = str(date(2026, 11, 29))
     assert cy.fase() == "menstrueel"
-    cy._state["anker"] = str(date.today() - timedelta(days=8))
+    cy._state["anker"] = str(date(2026, 11, 29) - timedelta(days=8))
     assert cy.fase() == "follikel"
-    cy._state["anker"] = str(date.today() - timedelta(days=14))
+    cy._state["anker"] = str(date(2026, 11, 29) - timedelta(days=14))
     assert cy.fase() == "ovulatie"
-    cy._state["anker"] = str(date.today() - timedelta(days=20))
+    cy._state["anker"] = str(date(2026, 11, 29) - timedelta(days=20))
     assert cy.fase() == "luteaal"
 
 
@@ -69,7 +69,7 @@ def test_modifiers_per_fase(c):
     cy, _ = c
     cy._state["laatste_dag"] = 0
     cy._state["lengte"] = 28
-    cy._state["anker"] = str(date.today() - timedelta(days=20))
+    cy._state["anker"] = str(date(2026, 11, 29) - timedelta(days=20))
     assert cy.vermoeidheid_bonus() == pytest.approx(0.10)
     assert cy.prikkelbaar() == pytest.approx(0.25)
     assert cy.bloos_drempel() == pytest.approx(-0.10)
@@ -83,3 +83,33 @@ def test_overleeft_herstart(tmp_path):
 
     cy2 = NovaCyclus(NepBus(), store=StateStore(tmp_path / "s.json"))
     assert cy2._state["anker"] == anker
+
+
+def test_zelfde_dag_geeft_dezelfde_dag(c):
+    cy, _ = c
+    eerste = cy.dag()
+    anker = cy._state["anker"]
+    assert cy.dag() == eerste
+    assert cy._state["anker"] == anker
+
+
+def test_klok_terug_start_geen_nieuwe_cyclus(c):
+    cy, fake = c
+    cy._state["anker"] = "2026-11-10"
+    cy._state["lengte"] = 21
+    assert cy.dag() == 19
+    lengte = cy._state["lengte"]
+    fake.advance(-5 * 86400)
+    assert cy.dag() == 14
+    assert cy._state["lengte"] == lengte
+    assert cy._state["anker"] == "2026-11-10"
+
+
+def test_echte_wikkel_start_wel_een_nieuwe_cyclus(c):
+    cy, fake = c
+    cy._state["anker"] = "2026-11-10"
+    cy._state["lengte"] = 21
+    assert cy.dag() == 19
+    fake.advance(3 * 86400)
+    assert cy.dag() == 0
+    assert cy._state["anker"] == "2026-12-02"

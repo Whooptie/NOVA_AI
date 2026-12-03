@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 from core import clock
-from core.state_store import StateStore
+from core import state_store
 from core.thresholds import Drempel
 from modules.body import body_tekst as tekst
 
@@ -30,6 +30,10 @@ MAX_STAP = 0.15
 COMFORT_STAP = 0.02
 COMFORT_DAG_MAX = 0.10
 COMFORT_VERVAL = 0.01
+NIEUWS_START = 0.6
+NIEUWS_MAX = 0.7
+NIEUWS_DALING = 0.15
+NIEUWS_HERSTEL = 0.10
 
 ZONE_WOORDEN = {
     "clitoris": ["clit", "clitoris"],
@@ -67,20 +71,12 @@ NAT_CLIMAX = 0.75
 CLIMAX_COOLDOWN = 8 * 60
 OVERGEVOELIG = 0.5
 
-_STORES = {}
+_STORES = state_store.STORES
 
 
 def _gedeelde_store(pad):
-    """Eén StateStore per bestand.
-
-    De module_loader kan BodyState meer dan eens aanmaken (herstart,
-    zelftest op een kopie). Twee stores op hetzelfde bestand overschrijven
-    elkaars snapshot -- laatste wint, zonder foutmelding.
-    """
-    sleutel = str(Path(pad).resolve())
-    if sleutel not in _STORES:
-        _STORES[sleutel] = StateStore(pad)
-    return _STORES[sleutel]
+    """Eén store per pad, gedeeld met de andere body-modules."""
+    return state_store.gedeelde_store(pad)
 
 
 def _laad_json(pad, default):
@@ -106,7 +102,7 @@ class BodyState:
             "maagd": {}, "nat": {}, "pijn": {}, "voorkeur": {},
             "bloos": 0.0, "bravoure": 0.0, "bravoure_boost": 0.0, "laatste_event_ts": 0.0,
             "gewend": {}, "ervaring": {}, "telling": {}, "laatste_zone": "",
-            "comfort_zone": {}, "comfort_dag": {"datum": ""},
+            "comfort_zone": {}, "comfort_dag": {"datum": ""}, "nieuwsgierigheid": {},
         })
         self.persistent = self._store.get("body")
         self._laatste_publicatie = 0.0
@@ -136,6 +132,7 @@ class BodyState:
         self.persistent.setdefault("overgevoelig", {})
         self.persistent.setdefault("comfort_zone", {})
         self.persistent.setdefault("comfort_dag", {"datum": ""})
+        self.persistent.setdefault("nieuwsgierigheid", {})
         self.persistent.setdefault("laatste_climax_ts", {})
 
         if isinstance(self.persistent.get("laatste_climax_ts"), (int, float)):
@@ -276,6 +273,19 @@ class BodyState:
         dag[zone] = al + stap
         return nieuw
 
+    def nieuwsgierigheid(self, zone: str) -> float:
+        """Hoog zolang ze de zone niet kent, zakt weg zodra ze hem leert."""
+        opgeslagen = self.persistent.get("nieuwsgierigheid", {}).get(zone)
+        if opgeslagen is None:
+            if self.persistent.get("telling", {}).get(zone, 0) == 0:
+                return NIEUWS_START
+            return 0.4
+        return max(0.0, min(NIEUWS_MAX, float(opgeslagen)))
+
+    def _daal_nieuwsgierigheid(self, zone: str) -> None:
+        nieuw = max(0.0, self.nieuwsgierigheid(zone) - NIEUWS_DALING)
+        self.persistent.setdefault("nieuwsgierigheid", {})[zone] = nieuw
+
     def _decay(self):
         """Tijdgebaseerd verval. Geeft de verstreken minuten terug."""
         nu = clock.now()
@@ -321,6 +331,10 @@ class BodyState:
                 del comfort[z]
             else:
                 comfort[z] = nieuw
+        # nieuwsgierigheid komt terug als ze de zone een tijd niet voelt
+        nieuws = self.persistent.get("nieuwsgierigheid", {})
+        for z in nieuws:
+            nieuws[z] = min(NIEUWS_MAX, nieuws[z] + minuten * (NIEUWS_HERSTEL / 1440.0))
 
         return minuten
 
@@ -568,6 +582,8 @@ class BodyState:
 
         if klasse not in ("pijn", "te_strak"):
             self.verhoog_comfort(zone)
+        # kennen daalt de nieuwsgierigheid, ook als het pijn deed
+        self._daal_nieuwsgierigheid(zone)
 
         # ervaring groeit met afnemend rendement; de eerste keer extra
         groei = (0.01 if zone in RUSTIG else 0.04) * (1.0 - ervaring)

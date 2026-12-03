@@ -14,7 +14,7 @@ import random
 from pathlib import Path
 
 from core import clock
-from core.state_store import StateStore
+from core import state_store
 
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
 STATE_PAD = DATA_DIR / "state.json"
@@ -31,15 +31,13 @@ ZINNEN = [
     "Terug daar.",
 ]
 
-_STORES = {}
+_STORES = state_store.STORES
 _laatste = ""
 
 
 def _gedeelde_store(pad):
-    sleutel = str(Path(pad).resolve())
-    if sleutel not in _STORES:
-        _STORES[sleutel] = StateStore(pad)
-    return _STORES[sleutel]
+    """Eén store per pad, gedeeld met de andere body-modules."""
+    return state_store.gedeelde_store(pad)
 
 
 def _kies():

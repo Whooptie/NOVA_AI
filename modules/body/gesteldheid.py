@@ -15,7 +15,7 @@ import random
 
 from core import clock
 from core.clock import lokaal_uur
-from core.state_store import StateStore
+from core import state_store
 from core.thresholds import Drempel
 
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
@@ -34,14 +34,12 @@ STIJF = ["Ik zit stijf.", "Alles kraakt.", "Even loskomen.", "…stijf, ja."]
 
 _laatste = {}
 
-_STORES = {}
+_STORES = state_store.STORES
 
 
 def _gedeelde_store(pad):
-    sleutel = str(Path(pad).resolve())
-    if sleutel not in _STORES:
-        _STORES[sleutel] = StateStore(pad)
-    return _STORES[sleutel]
+    """Eén store per pad, gedeeld met de andere body-modules."""
+    return state_store.gedeelde_store(pad)
 
 
 def _kies(lijst, sleutel):

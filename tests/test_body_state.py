@@ -5,7 +5,7 @@ import pytest
 
 from core import clock
 
-from modules.body.body_state import BodyState, CLIMAX_COOLDOWN, GEWEND_MAX, MAX_STAP
+from modules.body.body_state import BodyState, CLIMAX_COOLDOWN, GEWEND_MAX, MAX_STAP, NIEUWS_MAX
 from modules.body.body_tekst import GENERIEK_FRAGMENT, INSTORTING, ZONE_FRAGMENT
 from modules.body import body_tekst as tekst
 
@@ -561,3 +561,49 @@ def test_pijn_drempel_schuift_mee_met_comfort(state):
     s.on_body({"text": "vagina", "zone": "vagina", "type": "aanraking", "sterkte": 0.8})
     klassen = [d["klasse"] for n, d in bus.events if n == "body_reactie"]
     assert klassen[-1] != "pijn"
+
+
+def test_nieuwsgierigheid_hoog_bij_onbekende_zone(state):
+    s, _ = state
+    assert s.nieuwsgierigheid("vagina") == pytest.approx(0.6)
+
+
+def test_nieuwsgierigheid_laag_na_eerste_keer(state):
+    s, _ = state
+    s.persistent["telling"]["vagina"] = 1
+    assert s.nieuwsgierigheid("vagina") == pytest.approx(0.4)
+
+
+def test_aanraking_verlaagt_nieuwsgierigheid(state):
+    s, _ = state
+    s.on_body({"text": "vagina", "zone": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert s.nieuwsgierigheid("vagina") == pytest.approx(0.45)
+
+
+def test_nieuwsgierigheid_zakt_naar_nul(state):
+    s, _ = state
+    s.persistent["nieuwsgierigheid"]["vagina"] = 0.05
+    s._daal_nieuwsgierigheid("vagina")
+    assert s.nieuwsgierigheid("vagina") == pytest.approx(0.0)
+
+
+def test_nieuwsgierigheid_herstelt_na_stilte(state):
+    s, _ = state
+    s.persistent["nieuwsgierigheid"]["vagina"] = 0.2
+    s.persistent["laatste_event_ts"] = clock.now() - 86400 * 10
+    s._decay()
+    assert s.nieuwsgierigheid("vagina") == pytest.approx(NIEUWS_MAX)
+
+
+def test_nieuwsgierigheid_niet_boven_max(state):
+    s, _ = state
+    s.persistent["nieuwsgierigheid"]["vagina"] = 0.69
+    s.persistent["laatste_event_ts"] = clock.now() - 86400 * 5
+    s._decay()
+    assert s.nieuwsgierigheid("vagina") == pytest.approx(NIEUWS_MAX)
+
+
+def test_pijn_verlaagt_nieuwsgierigheid_ook(state):
+    s, _ = state
+    s.on_body({"text": "vagina", "zone": "vagina", "type": "aanraking", "sterkte": 0.95})
+    assert s.nieuwsgierigheid("vagina") == pytest.approx(0.45)

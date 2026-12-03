@@ -12,7 +12,7 @@ module publiceert niets.
 from pathlib import Path
 
 from core import clock
-from core.state_store import StateStore
+from core import state_store
 from core.thresholds import Drempel
 
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
@@ -25,14 +25,12 @@ DREMPEL_LAAG = 0.35
 STIJGING = 0.15
 DAAL_PER_MINUUT = 0.035
 
-_STORES = {}
+_STORES = state_store.STORES
 
 
 def _gedeelde_store(pad):
-    sleutel = str(Path(pad).resolve())
-    if sleutel not in _STORES:
-        _STORES[sleutel] = StateStore(pad)
-    return _STORES[sleutel]
+    """Eén store per pad, gedeeld met de andere body-modules."""
+    return state_store.gedeelde_store(pad)
 
 
 class Bekeken:
