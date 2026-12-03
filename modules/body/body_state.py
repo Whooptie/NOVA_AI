@@ -26,6 +26,8 @@ STATE_PAD = DATA_DIR / "state.json"
 # dezelfde beurt geven elk hun eigen stap, dus de beurt als geheel loopt wel
 # op -- of dat te snel gaat is pas te horen in echte sessies.
 MAX_STAP = 0.15
+# een drempel boven 1.0 haalt de vergelijking tegen bloos/arousal nooit
+SPRAAK_MAX = 0.95
 COMFORT_STAP = 0.02
 COMFORT_DAG_MAX = 0.10
 COMFORT_VERVAL = 0.01
@@ -39,10 +41,12 @@ ZONE_WOORDEN = {
     "clitoris": ["clit", "clitoris"],
     "anus_rand": ["anus", "kontgat", "gatje", "achteraan"],
     "rectum": ["rectum"],
+    "schaambeen": ["schaambeen"],
     "vulva": ["vulva", "schaam"],
     "tepel_rechts": ["rechtertepel", "tepel rechts"],
     "tepel_links": ["linkertepel", "tepel links", "tepel"],
     "vagina": ["vagina"],
+    "billen_onder": ["billen onder", "onder de billen"],
     "benen": ["benen", "dijen", "bovenbeen", "bovenbenen"],
     # kledingstukken: een hand op de stof is een hand op wat eronder zit.
     # Zonder deze woorden blijft "raak mijn short aan" gewoon stil.
@@ -54,10 +58,10 @@ ZONE_WOORDEN = {
 
 # Zones die wel meetellen in de toestand, maar geen seksuele opbouw krijgen:
 # geen maagd-flip, geen voorkeur, nauwelijks ervaring.
-RUSTIG = {"benen"}
+RUSTIG = {"benen", "billen_onder"}
 
 # zones waar een aanraking opwinding opbouwt; de rest zakt
-NAT_ZONES = ("tepel_links", "tepel_rechts", "clitoris", "vulva", "venusheuvel", "torso")
+NAT_ZONES = ("tepel_links", "tepel_rechts", "clitoris", "vulva", "venusheuvel", "torso", "billen_onder")
 
 # vanaf hier is ze eraan gewend: vlakker register, geen "Oh." meer
 GEWEND_VANAF = 0.4
@@ -614,6 +618,7 @@ class BodyState:
                 drempel += cyclus.bloos_drempel() - cyclus.prikkelbaar() * 0.05
         except Exception:
             pass
+        drempel = min(SPRAAK_MAX, drempel)
 
         if instorting:
             zin = self._instorting_zin()

@@ -624,3 +624,41 @@ def test_ervaring_halveert_de_herstel_stijging(state):
     zonder_ervaring = s.nieuwsgierigheid("vagina")
 
     assert met_ervaring < zonder_ervaring
+
+
+def test_schaambeen_is_een_eigen_zone(state):
+    s, _ = state
+    assert s._zone_uit_tekst("over mijn schaambeen", {}) == "schaambeen"
+    assert s._zone_uit_tekst("over mijn schaamstreek", {}) == "vulva"
+
+
+def test_billen_onder_bouwt_op(state):
+    s, _ = state
+    s.on_body({"text": "billen onder", "type": "aanraking", "sterkte": 0.5})
+    assert s.persistent["nat"]["billen_onder"] > 0.0
+
+
+class NepGesteldheid:
+    def stijfheid(self):
+        return 1.0
+
+
+def test_hoge_drempel_blijft_haalbaar(state, monkeypatch):
+    s, bus = state
+    monkeypatch.setattr(tekst, "fragment", lambda zone, laatste="": "FRAGMENT")
+    bus.modules = {"gesteldheid": NepGesteldheid()}
+    s.persistent["ervaring"]["vagina"] = 1.0
+    s.persistent["bloos"] = 0.96
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    teksten = [d["text"] for n, d in bus.events if n == "body_reactie"]
+    assert teksten and "FRAGMENT" in teksten[-1]
+
+
+def test_lage_bloes_geeft_geen_fragment(state, monkeypatch):
+    s, bus = state
+    monkeypatch.setattr(tekst, "fragment", lambda zone, laatste="": "FRAGMENT")
+    s.persistent["ervaring"]["vagina"] = 1.0
+    s.persistent["bloos"] = 0.1
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.3})
+    teksten = [d["text"] for n, d in bus.events if n == "body_reactie"]
+    assert teksten and "FRAGMENT" not in teksten[-1]

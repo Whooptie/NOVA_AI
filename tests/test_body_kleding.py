@@ -84,11 +84,16 @@ class NepGesteldheid:
 
 def test_stijfheid_verhoogt_de_drempel(bs):
     bs._zin = lambda klasse, zone, bloos, drempel, arousal=None: str(drempel)
+
+    bs.on_body({"text": "raak mijn benen aan", "type": "aanraking"})
+    zonder = float(bs.event_bus.van("body_reactie")[0]["text"])
+
+    bs.persistent["ervaring"] = {}
     bs.event_bus.modules["gesteldheid"] = NepGesteldheid(1.0)
+    bs.on_body({"text": "raak mijn benen aan", "type": "aanraking"})
+    met = float(bs.event_bus.van("body_reactie")[1]["text"])
 
-    bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
-
-    assert float(bs.event_bus.van("body_reactie")[0]["text"]) > 0.95
+    assert met > zonder
 
 
 class NepCyclus:

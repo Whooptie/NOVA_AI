@@ -419,6 +419,9 @@ def test_echt_databestand_dekt_elke_zone():
 
     from modules.body.kleding import DATA_DIR, _laad_data
 
+    for naam in ("kleding.json", "body_map.json"):
+        if not (DATA_DIR / naam).exists():
+            pytest.skip(f"geen {naam} in deze checkout")
     data = _laad_data()
     assert len(data["items"]) == 5
 
