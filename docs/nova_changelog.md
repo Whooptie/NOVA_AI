@@ -4306,7 +4306,7 @@ Gebouwd op de live breinpagina (poort 8770). Alles blijft PUUR SYMBOLISCH: allee
 - Vier toestanden: `aan`, `uit`, `verschoven`, `los`. `los` alleen voor de short, `demping` naar 0, de volgende `uit` kost geen eigen handeling. Terug aan is altijd `aan`.
 - `topje` en `shirt` in groep `bovenkant`: één aanzetten zet de andere uit.
 - Slapen: hoodie, topje en short uit, dan ofwel het shirt aan ofwel alles uit. Geen aparte naakt-vlag.
-- Geen beha, slip of sokken; de short staat altijd extreem laag met zichtbare heupbeenderen.
+- Geen beha, geen sokken. Altijd een slipje, zeer laag, als laag onder de short (laag 2, demping 0.05). Slapen nooit met de short: wel met t-shirt en slipje, enkel het slipje, of naakt.
 - Templates in `modules/body/kleding_tekst.py`. Live getest: aan, uit, verschuiven en de volgorde-weigering.
 
 ### Fase 3 — awareness en gesteldheid

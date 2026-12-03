@@ -14,11 +14,12 @@ DATA = {
         "shirt": {"laag": 2, "demping": 0.10, "groep": "bovenkant"},
         "topje": {"laag": 2, "demping": 0.08, "groep": "bovenkant"},
         "short": {"laag": 1, "demping": 0.15, "groep": None},
+        "slipje": {"laag": 2, "demping": 0.05, "groep": None},
     },
     "toestanden": ["aan", "los", "verschoven", "uit"],
     "start": {
-        "wakker": {"hoodie": "uit", "shirt": "aan", "topje": "uit", "short": "aan"},
-        "slapen": {"hoodie": "uit", "shirt": "aan", "topje": "uit", "short": "uit"},
+        "wakker": {"hoodie": "uit", "shirt": "aan", "topje": "uit", "short": "aan", "slipje": "aan"},
+        "slapen": {"hoodie": "uit", "shirt": "aan", "topje": "uit", "short": "uit", "slipje": "aan"},
     },
     "regels": {
         "los_zet_demping_op_nul": True,
@@ -35,7 +36,7 @@ DATA = {
         "buik": ["shirt"],
         "borst_links": ["shirt", "topje"],
         "tepel_links": ["shirt", "topje"],
-        "vulva": ["short"],
+        "vulva": ["short", "slipje"],
         "billen": ["short"],
         "benen": [],
     },
@@ -195,15 +196,19 @@ def test_demping_verschoven_halveert(k):
 
 def test_demping_uit_is_nul(k):
     kl, _, _, _ = k
+    voor = kl.demping("vulva")
     kl.on_intent({"item": "short", "actie": "uit"})
-    assert kl.demping("vulva") == 0.0
+    # de slip blijft over, maar de short draagt niets meer bij
+    assert kl.demping("vulva") == pytest.approx(0.05)
+    assert kl.demping("vulva") < voor
 
 
 def test_los_zet_demping_op_nul(k):
     kl, _, _, _ = k
     kl.on_intent({"item": "short", "actie": "los"})
     assert kl.staat("short") == "los"
-    assert kl.demping("vulva") == 0.0
+    # alleen de slip dempt nog
+    assert kl.demping("vulva") == pytest.approx(0.05)
 
 
 def test_los_op_shirt_wordt_verschoven(k):
@@ -414,7 +419,7 @@ def test_echt_databestand_dekt_elke_zone():
     from modules.body.kleding import DATA_DIR, _laad_data
 
     data = _laad_data()
-    assert len(data["items"]) == 4
+    assert len(data["items"]) == 5
 
     with open(DATA_DIR / "body_map.json", encoding="utf-8") as bestand:
         kaart = json.load(bestand)
@@ -521,3 +526,47 @@ def test_kort_na_elkaar_kleedt_ze_zich_niet_aan(tmp_path):
         assert kl.staat("short") == "uit"
     finally:
         clock.reset()
+
+
+def test_slipje_mag_niet_uit_zolang_de_short_aan_is(k):
+    kl, _, _, _ = k
+    kl.on_intent({"item": "slipje", "actie": "uit"})
+    assert kl.staat("slipje") == "aan"
+
+
+def test_slipje_mag_uit_nadat_de_short_uit_is(k):
+    kl, _, _, _ = k
+    kl.on_intent({"item": "short", "actie": "uit"})
+    kl.on_intent({"item": "slipje", "actie": "uit"})
+    assert kl.staat("slipje") == "uit"
+
+
+def test_naar_bed_laat_nooit_een_short_aan(k):
+    kl, _, _, _ = k
+    kl.naar_bed()
+    assert kl.staat("short") == "uit"
+    assert kl.staat("slipje") == "aan"
+
+
+def test_slapen_kan_met_enkel_het_slipje(k):
+    kl, _, _, _ = k
+    kl.naar_bed()
+    kl.on_intent({"item": "shirt", "actie": "uit"})
+    assert kl.staat("shirt") == "uit"
+    assert kl.staat("slipje") == "aan"
+
+
+def test_slapen_kan_naakt(k):
+    kl, _, _, _ = k
+    kl.naar_bed()
+    kl.on_intent({"item": "shirt", "actie": "uit"})
+    kl.on_intent({"item": "slipje", "actie": "uit"})
+    assert kl.staat("shirt") == "uit"
+    assert kl.staat("slipje") == "uit"
+
+
+def test_slipje_dempt_minder_dan_de_short(k):
+    kl, _, _, _ = k
+    met_short = kl.drempel_bonus("vulva")
+    kl.on_intent({"item": "short", "actie": "uit"})
+    assert kl.demping("vulva") < met_short
