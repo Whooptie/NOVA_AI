@@ -33,6 +33,7 @@ NIEUWS_START = 0.6
 NIEUWS_MAX = 0.7
 NIEUWS_DALING = 0.15
 NIEUWS_HERSTEL = 0.10
+NIEUWS_GEKEND = 0.4  # oud state-bestand zonder waarde: ze kent de zone al
 
 ZONE_WOORDEN = {
     "clitoris": ["clit", "clitoris"],
@@ -278,7 +279,7 @@ class BodyState:
         if opgeslagen is None:
             if self.persistent.get("telling", {}).get(zone, 0) == 0:
                 return NIEUWS_START
-            return 0.4
+            return NIEUWS_GEKEND
         return max(0.0, min(NIEUWS_MAX, float(opgeslagen)))
 
     def _daal_nieuwsgierigheid(self, zone: str) -> None:

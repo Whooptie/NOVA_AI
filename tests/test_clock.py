@@ -23,3 +23,9 @@ def test_lokaal_datum_gebruikt_brussel():
     from datetime import datetime, timezone
     ts = datetime(2026, 7, 1, 22, 30, tzinfo=timezone.utc).timestamp()
     assert clock.lokaal_datum(ts).isoformat() == "2026-07-02"
+
+
+def test_lokaal_datum_in_de_winter():
+    from datetime import datetime, timezone
+    ts = datetime(2026, 1, 15, 23, 30, tzinfo=timezone.utc).timestamp()
+    assert clock.lokaal_datum(ts).isoformat() == "2026-01-16"
