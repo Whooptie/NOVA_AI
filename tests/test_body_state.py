@@ -568,7 +568,7 @@ def test_nieuwsgierigheid_hoog_bij_onbekende_zone(state):
     assert s.nieuwsgierigheid("vagina") == pytest.approx(0.6)
 
 
-def test_nieuwsgierigheid_laag_na_eerste_keer(state):
+def test_nieuwsgierigheid_bij_oude_state_zonder_waarde(state):
     s, _ = state
     s.persistent["telling"]["vagina"] = 1
     assert s.nieuwsgierigheid("vagina") == pytest.approx(0.4)
@@ -607,3 +607,20 @@ def test_pijn_verlaagt_nieuwsgierigheid_ook(state):
     s, _ = state
     s.on_body({"text": "vagina", "zone": "vagina", "type": "aanraking", "sterkte": 0.95})
     assert s.nieuwsgierigheid("vagina") == pytest.approx(0.45)
+
+
+def test_ervaring_halveert_de_herstel_stijging(state):
+    s, _ = state
+    s.persistent["nieuwsgierigheid"]["vagina"] = 0.2
+    s.persistent["ervaring"]["vagina"] = 0.9
+    s.persistent["laatste_event_ts"] = clock.now() - 86400 * 2
+    s._decay()
+    met_ervaring = s.nieuwsgierigheid("vagina")
+
+    s.persistent["nieuwsgierigheid"]["vagina"] = 0.2
+    s.persistent["ervaring"]["vagina"] = 0.1
+    s.persistent["laatste_event_ts"] = clock.now() - 86400 * 2
+    s._decay()
+    zonder_ervaring = s.nieuwsgierigheid("vagina")
+
+    assert met_ervaring < zonder_ervaring

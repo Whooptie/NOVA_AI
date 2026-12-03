@@ -111,6 +111,7 @@ class StateStore:
             self._laatste_schrijf = clock.now()
             self._dirty = False
 
+
 STORES: dict = {}
 
 

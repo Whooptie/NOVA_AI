@@ -10,7 +10,6 @@ import copy
 import json
 import random
 import re
-import time
 from pathlib import Path
 
 from core import clock
@@ -88,7 +87,7 @@ def _laad_json(pad, default):
 
 def _datum() -> str:
     """Lokale dag, voor de dagelijkse rem op comfort."""
-    return time.strftime("%Y-%m-%d", time.localtime(clock.now()))
+    return clock.lokaal_datum(clock.now()).isoformat()
 
 
 class BodyState:
@@ -333,8 +332,13 @@ class BodyState:
                 comfort[z] = nieuw
         # nieuwsgierigheid komt terug als ze de zone een tijd niet voelt
         nieuws = self.persistent.get("nieuwsgierigheid", {})
+        ervaring_per_zone = self.persistent.get("ervaring", {})
         for z in nieuws:
-            nieuws[z] = min(NIEUWS_MAX, nieuws[z] + minuten * (NIEUWS_HERSTEL / 1440.0))
+            stijging = minuten * (NIEUWS_HERSTEL / 1440.0)
+            # wat ze al kent, maakt minder nieuwsgierig
+            if ervaring_per_zone.get(z, 0.0) > 0.5:
+                stijging *= 0.5
+            nieuws[z] = min(NIEUWS_MAX, nieuws[z] + stijging)
 
         return minuten
 

@@ -62,7 +62,7 @@ class NovaCyclus:
 
     # ---------------- rekenwerk ----------------
     def _werk_bij(self) -> None:
-        vandaag = date.fromtimestamp(clock.now())
+        vandaag = clock.lokaal_datum(clock.now())
         anker = date.fromisoformat(self._state["anker"])
         lengte = max(MIN_LENGTE, min(MAX_LENGTE, int(self._state["lengte"])))
         verstreken = max(0, (vandaag - anker).days)

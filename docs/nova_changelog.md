@@ -4360,4 +4360,14 @@ Gebouwd op de live breinpagina (poort 8770). Alles blijft PUUR SYMBOLISCH: allee
 
 Volledige suite: 6059 groen, 1 skip. Pyflakes-baseline 73, nul in de nieuwe code.
 
+## 3 december 2026
+
+- **state: één gedeelde store per pad.** Zes body-modules hadden elk een eigen `_STORES` op hetzelfde `data/state.json`, elk met een volledige kopie van het hele bestand in het geheugen, elk schrijvend met `json.dump` van alles. Wie het laatst schreef won en wiste wat de ander schreef. Symptoom: `anker` van de cyclus stond na een herstart enkele seconden leeg in het bestand en werd daarna opnieuw geloot, waardoor de fase willekeurig verschoof. Nieuw `core/state_store.STORES` + `gedeelde_store(pad)`; de zes modules verwijzen ernaar en houden `_STORES` als alias zodat de testfixtures de cache blijven legen.
+- **cyclus: het anker blijft staan.** `laatste_datum` erbij; een nieuwe cyclus telt alleen als de dag gezakt is én de kalender opgeschoven. Zet de klok terug of staat het anker in de toekomst, dan wandelt de lengte niet meer mee. De seed zet `laatste_dag` op 0 en `laatste_datum` leeg zodat een verse start geen nep-wikkel geeft. Live bevestigd: anker gelijk over twee herstarts.
+- **clock: lokale dag.** `lokaal_datum()` naast `lokaal_uur()`, met ZoneInfo Europe/Brussels. `time.localtime` en `date.fromtimestamp` volgden de UTC-container, dus de dagrem op comfort en de cyclusdag versprongen om 01:00 of 02:00 plaatselijke tijd. `clock` wordt nu in `nova_cyclus` echt gebruikt; de ongebruikte `import time` in `body_state` is weg.
+- **body 6.1 `comfort_zone`**: persistent per zone, +0.02 per positieve aanraking, plafond op de helft van de resterende afstand tot 1.0, rem van 0.10 per zone per dag, 0.01/dag verval dat op de startwaarde uit `body_map` stopt. Lage comfort maakt de bloosfactor kleiner en de pijndrempel lager; beide schuiven nu mee.
+- **body 6.2 `nieuwsgierigheid`**: hoog bij een onbekende zone, 0.15 eraf per aanraking, herstel 0.10/dag, plafond 0.7, en boven `ervaring` 0.5 halveert de stijging. De 0.4-tak is alleen voor een oud state-bestand zonder waarde en de test heet nu ook zo.
+- **kleding: slipje.** Nieuw item, laag 2 onder de short, demping 0.05, op `venusheuvel`, `vulva`, `clitoris`, `vagina`, `schaambeen` en `billen_onder`. Slapen nooit met de short: wel met t-shirt en slipje, enkel het slipje, of naakt. De regel "nooit slip" uit de entry van 2 december vervalt daarmee.
+- Volledige suite: 6086 groen, 1 skip. Pyflakes stil op de gewijzigde bestanden.
+
 ---

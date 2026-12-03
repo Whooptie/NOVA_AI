@@ -17,3 +17,9 @@ def test_fake_clock_volgt_geen_echte_tijd():
     finally:
         clock.reset()
     assert abs(clock.now() - time.time()) < 2
+
+
+def test_lokaal_datum_gebruikt_brussel():
+    from datetime import datetime, timezone
+    ts = datetime(2026, 7, 1, 22, 30, tzinfo=timezone.utc).timestamp()
+    assert clock.lokaal_datum(ts).isoformat() == "2026-07-02"

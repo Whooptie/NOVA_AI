@@ -38,6 +38,7 @@ DATA = {
         "tepel_links": ["shirt", "topje"],
         "vulva": ["short", "slipje"],
         "billen": ["short"],
+        "billen_onder": ["short", "slipje"],
         "benen": [],
     },
 }
@@ -194,7 +195,7 @@ def test_demping_verschoven_halveert(k):
     assert kl.demping("torso") == pytest.approx(0.10)
 
 
-def test_demping_uit_is_nul(k):
+def test_demping_uit_laat_alleen_de_slip(k):
     kl, _, _, _ = k
     voor = kl.demping("vulva")
     kl.on_intent({"item": "short", "actie": "uit"})
