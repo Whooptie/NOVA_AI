@@ -910,13 +910,21 @@ def test_aftercare_halveert_gewend_bij_het_sluiten(state):
     assert s.persistent["telling"] == {"vagina": 1}
 
 
-def test_aftercare_is_korter_met_ervaring(state, monkeypatch):
+def test_aftercare_is_korter_met_ervaring(state):
     s, _ = state
-    monkeypatch.setattr(s, "arousal", lambda: 0.9)
-    s.persistent["ervaring"]["vagina"] = 0.9
-    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    s.persistent["ervaring"]["clitoris"] = 0.9
+    s.persistent["nat"]["clitoris"] = 1.0
+    s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
     assert s.persistent["na_tot"] - clock.now() < 600
     assert s.persistent["na_afwerend"] is False
+
+
+def test_aftercare_blijft_mogelijk_bij_volle_ervaring(state):
+    s, _ = state
+    s.persistent["ervaring"]["clitoris"] = 1.0
+    s.persistent["nat"]["clitoris"] = 1.0
+    s.on_body({"text": "clitoris", "type": "aanraking", "sterkte": 0.4})
+    assert s.persistent["na_tot"] > clock.now()
 
 
 def test_aftercare_blijft_weg_bij_lage_arousal(state, monkeypatch):

@@ -131,7 +131,7 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 ## Fase 7 — aftercare — KLAAR
 
 - Vervangt de herstelzin volledig, niet ernaast.
-- Opent bij arousal boven `0.6 + ervaring_max * 0.25`, met een grap als eerste zin. Daarna 3–20 min venster: `stil`, dan `afwerend`, dan `nazinderen`, dan gewoon.
+- Opent bij arousal boven `0.45 + ervaring_max * 0.10`, met een grap als aparte bubbel meteen erna. Daarna 3–20 min venster: `stil`, dan `afwerend`, dan `nazinderen`, dan gewoon.
 - De duur zakt met `ervaring_max` (20 min naar 3), en boven 0.5 vervalt de afwerende stand. Zo went ook de aftercare mee.
 - Tijdens het venster halveert de bloosfactor en komt er geen initiatiefvoorstel.
 - De cooldown van 5.4 blijft staan en `OVERGEVOELIG` bouwt erover af; de aftercare heft hem niet op. De teksten zijn zone-loos, dus er komt geen "daar dan".

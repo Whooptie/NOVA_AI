@@ -345,7 +345,7 @@ class BodyState:
 
     def _open_aftercare(self, arousal: float) -> None:
         ervaring_max = max(self.persistent.get("ervaring", {}).values() or [0.0])
-        if arousal < 0.6 + ervaring_max * 0.25:
+        if arousal < 0.45 + ervaring_max * 0.10:
             return
         duur = (DUUR_MAX - (DUUR_MAX - DUUR_MIN) * ervaring_max) * 60.0
         self.persistent["na_begin"] = clock.now()
