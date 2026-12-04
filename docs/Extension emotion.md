@@ -128,16 +128,16 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ---
 
-## Fase 7 — aftercare
+## Fase 7 — aftercare — KLAAR
 
 - Vervangt de herstelzin volledig, niet ernaast.
-- Na `body_reactie` met hoge arousal: 3–20 min `stil` → `afwerend` → `nazinderen`, dan normaal.
-- Templatevolgorde vast: grap, dan stilte, dan gewoon.
-- Velden `laatste_climax_zone` en `laatste_climax_ts` in de body-state, zodat de eerste aftercare-zin weet waar het over gaat ("daar dan"). Vervalt na 30 min.
-- Cooldown uit 5.4 wordt hier opgeheven, niet eerder.
+- Opent bij arousal boven `0.6 + ervaring_max * 0.25`, met een grap als eerste zin. Daarna 3–20 min venster: `stil`, dan `afwerend`, dan `nazinderen`, dan gewoon.
+- De duur zakt met `ervaring_max` (20 min naar 3), en boven 0.5 vervalt de afwerende stand. Zo went ook de aftercare mee.
+- Tijdens het venster halveert de bloosfactor en komt er geen initiatiefvoorstel.
+- Bij het sluiten, één keer: `gewend` halveren, `telling` leegmaken, `bravoure_boost` 0.4. Dat is overgenomen van de herstelzin.
 
-**Tests:** duur, decay, geen dubbele trigger bij opeenvolgende events, zin verwijst naar de juiste zone, cooldown pas hier opgeheven.
-**Gate:** oude herstelzin verwijderd, tests bijgewerkt.
+**Tests:** venster opent alleen boven de grens, duur zakt met ervaring, afwerend vervalt boven 0.5, voorstel geblokkeerd tijdens het venster, halvering gebeurt precies één keer, teksten herhalen niet.
+**Gate:** geen tweede venster zolang er een loopt, geen gewichtsverlies van de halvering.
 
 ---
 

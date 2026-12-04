@@ -4372,5 +4372,4 @@ Volledige suite: 6059 groen, 1 skip. Pyflakes-baseline 73, nul in de nieuwe code
 - **body 6.3 `initiatief`**: voorstel met checkvraag als ze benieuwder is dan vertrouwd, de arousal tussen 0.2 en 0.7 zit, er 180 s verstreken zijn, de zone al eens aangeraakt is en `can_interrupt()` waar is. Teksten in `body_tekst.INITIATIEF`; `response_pipeline` zet ze als eigen bron `initiatief` op de bus.
 - **body 6.4 grens-rem**: stop, nee, wacht, te veel en au breken meteen af met een remvenster van 120–300 s, halve nat-stap en een remzin; nooit een gewone zin, een climax uitgezonderd.
 - **body 6.5 harde grenzen**: rectum diep onder ervaring 0.20 en anus_rand diep onder 0.10, gecheckt vóór de klasse en vóór comfort.
-
----
+- **body 7 aftercare**: vervangt de herstelzin. Grap, dan een venster van 3–20 min met stil, afwerend en nazinderen, dan gewoon. Duur en afwerende stand zakken met `ervaring_max`, geen voorstel tijdens het venster, en bij het sluiten één keer de halvering van `gewend` met lege `telling`.

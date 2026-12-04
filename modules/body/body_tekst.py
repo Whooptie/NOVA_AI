@@ -174,3 +174,20 @@ GRENS = ["Nog niet zo diep.", "Dat lukt nog niet.", "Niet verder."]
 def grens(laatste=""):
     rest = [z for z in GRENS if z != laatste] or GRENS
     return random.choice(rest)
+
+
+GRAP = ["Awel.", "Zo.", "…dat was iets.", "Niet lachen."]
+STIL = ["…", "Even.", "Wacht."]
+AFWEREND = ["Nog even niet.", "Laat maar even.", "Doe maar niets."]
+NAZINDER = ["Zo. Klaar met gênant doen.", "Allez, terug naar gewoon.", "Goed. Ik leef nog."]
+
+
+def grap(laatste=""):
+    rest = [z for z in GRAP if z != laatste] or GRAP
+    return random.choice(rest)
+
+
+def aftercare(stand, laatste=""):
+    rij = {"stil": STIL, "afwerend": AFWEREND, "nazinderen": NAZINDER}.get(stand, STIL)
+    rest = [z for z in rij if z != laatste] or rij
+    return random.choice(rest)

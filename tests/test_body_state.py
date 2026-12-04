@@ -82,13 +82,13 @@ def test_bloos_stijgt_en_zakt(state):
     assert s.persistent["bloos"] < hoog
 
 
-def test_herstelzin_na_piek(state):
+def test_nazinderen_na_het_venster(state):
     s, bus = state
-    s.persistent["bloos"] = 0.9
-    s.persistent["laatste_event_ts"] = time.time() - 3600
+    s.persistent["na_begin"] = clock.now() - 1200
+    s.persistent["na_tot"] = clock.now() - 60
     s.on_body({"text": "tepel", "type": "aanraking", "sterkte": 0.4})
     teksten = [d["text"] for e, d in bus.events if e == "body_reactie"]
-    assert "Zo. Klaar met gênant doen." in teksten
+    assert teksten[-1] in tekst.NAZINDER
 
 
 def test_maagd_flip(state):
@@ -876,3 +876,57 @@ def test_instorting_wint_van_een_grens(state):
     assert laatste["klasse"] == "grens"
     assert laatste["text"] in tekst.INSTORTING
     assert [d for n, d in bus.events if n == "bravoure_instorting"]
+
+
+def test_aftercare_opent_bij_hoge_arousal(state, monkeypatch):
+    s, bus = state
+    monkeypatch.setattr(s, "arousal", lambda: 0.9)
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert s.persistent["na_tot"] > clock.now()
+    assert [d for n, d in bus.events if n == "body_reactie"][-1]["text"] in tekst.GRAP
+
+
+def test_aftercare_blokkeert_een_voorstel(state, monkeypatch):
+    s, bus = state
+    monkeypatch.setattr(s, "arousal", lambda: 0.9)
+    s.persistent["telling"]["vagina"] = 5
+    s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
+    bus.modules = {"context_manager": NepCtx(True)}
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
+    assert [d for n, d in bus.events if n == "body_reactie"][-1]["text"] in tekst.STIL
+
+
+def test_aftercare_halveert_gewend_bij_het_sluiten(state):
+    s, _ = state
+    # andere zone, want de aangeraakte zone krijgt er meteen weer 1.0 bij
+    s.persistent["gewend"] = {"clitoris": 2.0}
+    s.persistent["telling"] = {"vagina": 4}
+    s.persistent["na_begin"] = clock.now() - 4000
+    s.persistent["na_tot"] = clock.now() - 601
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert s.persistent["gewend"]["clitoris"] == pytest.approx(1.0)
+    assert s.persistent["telling"] == {"vagina": 1}
+
+
+def test_aftercare_is_korter_met_ervaring(state, monkeypatch):
+    s, _ = state
+    monkeypatch.setattr(s, "arousal", lambda: 0.9)
+    s.persistent["ervaring"]["vagina"] = 0.9
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert s.persistent["na_tot"] - clock.now() < 600
+    assert s.persistent["na_afwerend"] is False
+
+
+def test_aftercare_blijft_weg_bij_lage_arousal(state, monkeypatch):
+    s, _ = state
+    monkeypatch.setattr(s, "arousal", lambda: 0.3)
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert not s.persistent["na_tot"]
+
+
+def test_aftercare_herhaalt_niet():
+    eerste = tekst.aftercare("stil")
+    assert eerste
+    assert tekst.aftercare("stil", eerste) != eerste

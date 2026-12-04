@@ -51,6 +51,9 @@ HARDE_GRENS = {
 }
 GRENS_DIEPTE = 0.5
 GRENS_REK = 0.6
+DUUR_MIN = 3
+DUUR_MAX = 20
+NAZINDER = 600
 
 ZONE_WOORDEN = {
     "clitoris": ["clit", "clitoris"],
@@ -125,6 +128,7 @@ class BodyState:
             "gewend": {}, "ervaring": {}, "telling": {}, "laatste_zone": "",
             "comfort_zone": {}, "comfort_dag": {"datum": ""}, "nieuwsgierigheid": {},
             "laatste_initiatief_ts": 0.0, "rem_tot": 0.0,
+            "na_begin": 0.0, "na_tot": 0.0, "na_afwerend": True,
         })
         self.persistent = self._store.get("body")
         self._laatste_publicatie = 0.0
@@ -308,6 +312,45 @@ class BodyState:
         nieuw = max(0.0, self.nieuwsgierigheid(zone) - NIEUWS_DALING)
         self.persistent.setdefault("nieuwsgierigheid", {})[zone] = nieuw
 
+    def _aftercare(self) -> str:
+        """Stand van het venster, of "" als er niets loopt. Bij het verlopen
+        wordt de gewenning één keer gehalveerd."""
+        tot = float(self.persistent.get("na_tot", 0.0))
+        if not tot:
+            return ""
+        nu = clock.now()
+        if nu > tot + NAZINDER:
+            self._sluit_aftercare()
+            return ""
+        if nu > tot:
+            return "nazinderen"
+        if not self.persistent.get("na_afwerend", True):
+            return "stil"
+        begin = float(self.persistent.get("na_begin", 0.0))
+        if nu - begin < (tot - begin) * 0.6:
+            return "stil"
+        return "afwerend"
+
+    def _sluit_aftercare(self) -> None:
+        self.persistent["na_tot"] = 0.0
+        # halveren, niet wissen: gewenning van andere zones blijft staan
+        for z in self.persistent.get("gewend", {}):
+            self.persistent["gewend"][z] *= 0.5
+        self.persistent["telling"] = {}
+        self.persistent["bravoure_boost"] = 0.4
+
+    def _open_aftercare(self) -> None:
+        ervaring_max = max(self.persistent.get("ervaring", {}).values() or [0.0])
+        if self.arousal() < 0.6 + ervaring_max * 0.25:
+            return
+        duur = (DUUR_MAX - (DUUR_MAX - DUUR_MIN) * ervaring_max) * 60.0
+        self.persistent["na_begin"] = clock.now()
+        self.persistent["na_tot"] = clock.now() + duur
+        self.persistent["na_afwerend"] = ervaring_max < 0.5
+        self.event_bus.publish("body_reactie", {
+            "text": tekst.grap(getattr(self, "_laatste_zin", "")), "zone": None, "klasse": "aftercare",
+        })
+
     def _harde_grens(self, zone: str, diepte: float, rek: float, ervaring: float):
         """De grens die nu in de weg zit, of None. Gaat vóór comfort."""
         if diepte <= GRENS_DIEPTE and rek <= GRENS_REK:
@@ -448,7 +491,6 @@ class BodyState:
         return zin
 
     def on_body(self, data, event_type=None):
-        bloos_vorig = self.persistent.get("bloos", 0.0)
         minuten = self._decay()
 
         # vóór de aanraking: anders is arousal een echo van de stap die we
@@ -463,21 +505,7 @@ class BodyState:
                     self.persistent["gewend"].get(_z, 0.0), min(_e * 2.0, GEWEND_MAX)
                 )
 
-        # herstelzin: alleen na een echte stilte, niet meteen na de vorige beurt
-        # herstelzin hangt aan de meest geoefende zone, niet aan één zone
-        ervaring_max = max(self.persistent.get("ervaring", {}).values() or [0.0])
-        herstel = False
-        verval = minuten * 0.12  # zelfde tempo als in _decay
-        if minuten >= 8 and bloos_vorig > 0.6 + ervaring_max * 0.15 and bloos_vorig - verval < 0.3:
-            self.event_bus.publish("body_reactie", {
-                "text": "Zo. Klaar met gênant doen.", "zone": None, "klasse": "herstel",
-            })
-            # halveren, niet wissen: gewenning van andere zones blijft staan
-            for _z in self.persistent.get("gewend", {}):
-                self.persistent["gewend"][_z] *= 0.5
-            self.persistent["telling"] = {}
-            self.persistent["bravoure_boost"] = 0.4
-            herstel = True
+        stand = self._aftercare()
 
         tekst_in = data.get("text", "").lower()
         zone = self._zone_uit_tekst(tekst_in, data)
@@ -539,8 +567,8 @@ class BodyState:
             factor += 0.10
         # net hersteld: deze beurt maar een derde stijging, anders spreekt
         # de herstelzin zichzelf meteen tegen
-        if herstel:
-            factor *= 0.35
+        if stand:
+            factor *= 0.5
 
         # gewenning: de eerste keer op een zone telt vol, daarna steeds minder
         gewend = self.persistent["gewend"].get(zone, 0.0)
@@ -694,6 +722,8 @@ class BodyState:
             zin = tekst.grens(getattr(self, "_laatste_zin", ""))
         elif rem_actief and klasse != "climax":
             zin = tekst.rem(getattr(self, "_laatste_zin", ""))
+        elif stand and klasse != "climax":
+            zin = tekst.aftercare(stand, getattr(self, "_laatste_zin", ""))
         else:
             zin = self._zin(klasse, zone, bloos, drempel, arousal)
 
@@ -711,7 +741,9 @@ class BodyState:
             "text": zin, "zone": zone, "klasse": klasse,
         })
 
-        if self._initiatief_mag(zone, arousal):
+        if not stand:
+            self._open_aftercare()
+        if not stand and self._initiatief_mag(zone, arousal):
             self.persistent["laatste_initiatief_ts"] = clock.now()
             self.event_bus.publish("initiatief_voorstel", {
                 "zone": zone, "text": tekst.initiatief(zone, getattr(self, "_laatste_zin", "")),
