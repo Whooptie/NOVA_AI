@@ -68,6 +68,7 @@ class ResponsePipeline:
         event_bus.subscribe("intent_fallback", self.on_fallback)
         event_bus.subscribe("layer4_response", self.on_layer4_response)
         event_bus.subscribe("body_reactie", self.on_body_reactie)
+        event_bus.subscribe("initiatief_voorstel", self.on_initiatief_voorstel)
         event_bus.subscribe("emotion_trigger", self.on_emotion_trigger)
 
         # Sjablonen voor de generieke fallback ("ik snap dat niet").
@@ -290,6 +291,11 @@ class ResponsePipeline:
             "zone": (data or {}).get("zone"),
             "klasse": (data or {}).get("klasse"),
         })
+
+    def on_initiatief_voorstel(self, data, event_type=None):
+        """Voorstel van de body: zelfde pad, maar als eigen bron zodat het
+        niet als aanrakingsreactie gelezen wordt."""
+        self.on_body_reactie({**(data or {}), "bron": "initiatief"})
 
     def on_emotion_trigger(self, data, event_type=None):
         trigger = (data or {}).get("trigger")
