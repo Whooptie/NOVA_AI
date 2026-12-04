@@ -4369,5 +4369,8 @@ Volledige suite: 6059 groen, 1 skip. Pyflakes-baseline 73, nul in de nieuwe code
 - **body 6.2 `nieuwsgierigheid`**: hoog bij een onbekende zone, 0.15 eraf per aanraking, herstel 0.10/dag, plafond 0.7, en boven `ervaring` 0.5 halveert de stijging. De 0.4-tak is alleen voor een oud state-bestand zonder waarde en de test heet nu ook zo.
 - **kleding: slipje.** Nieuw item, laag 2 onder de short, demping 0.05, op `venusheuvel`, `vulva`, `clitoris`, `vagina`, `schaambeen` en `billen_onder`. Slapen nooit met de short: wel met t-shirt en slipje, enkel het slipje, of naakt. De regel "nooit slip" uit de entry van 2 december vervalt daarmee.
 - Volledige suite: 6086 groen, 1 skip. Pyflakes stil op de gewijzigde bestanden.
+- **body 6.3 `initiatief`**: voorstel met checkvraag als ze benieuwder is dan vertrouwd, de arousal tussen 0.2 en 0.7 zit, er 180 s verstreken zijn, de zone al eens aangeraakt is en `can_interrupt()` waar is. Teksten in `body_tekst.INITIATIEF`. Nog geen luisteraar.
+- **body 6.4 grens-rem**: stop, nee, wacht, te veel en au breken meteen af met een remvenster van 120–300 s, halve nat-stap en een remzin; nooit een gewone zin, een climax uitgezonderd.
+- **body 6.5 harde grenzen**: rectum diep onder ervaring 0.20 en anus_rand diep onder 0.10, gecheckt vóór de klasse en vóór comfort.
 
 ---

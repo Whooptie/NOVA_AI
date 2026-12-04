@@ -43,6 +43,14 @@ INITIATIEF_GAT = 180
 REM_WOORDEN = ("stop", "nee", "wacht", "te veel", "au")
 REM_MIN = 120
 REM_MAX = 300
+# wat op een zone niet lukt zolang ze er niet geoefend genoeg is.
+# (zone, omschrijving) -> minimale ervaring
+HARDE_GRENS = {
+    ("rectum", "diep"): 0.20,
+    ("anus_rand", "diep"): 0.10,
+}
+GRENS_DIEPTE = 0.5
+GRENS_REK = 0.6
 
 ZONE_WOORDEN = {
     "clitoris": ["clit", "clitoris"],
@@ -300,6 +308,15 @@ class BodyState:
         nieuw = max(0.0, self.nieuwsgierigheid(zone) - NIEUWS_DALING)
         self.persistent.setdefault("nieuwsgierigheid", {})[zone] = nieuw
 
+    def _harde_grens(self, zone: str, diepte: float, rek: float, ervaring: float):
+        """De grens die nu in de weg zit, of None. Gaat vóór comfort."""
+        if diepte <= GRENS_DIEPTE and rek <= GRENS_REK:
+            return None
+        for (g_zone, naam), minimum in HARDE_GRENS.items():
+            if g_zone == zone and ervaring < minimum:
+                return naam
+        return None
+
     def _initiatief_mag(self, zone: str, arousal: float) -> bool:
         """Mag ze hier iets voorstellen? Benieuwder dan vertrouwd, en het
         moment moet kloppen."""
@@ -420,7 +437,7 @@ class BodyState:
 
         # extreem verlegen of opgewonden: geen opbouw, alleen een fragment.
         # Pijn is objectief en wint altijd van verlegenheid.
-        if max(bloos, arousal) > self.spraak_drempel(drempel, arousal) and klasse not in ("pijn", "te_strak", "climax"):
+        if max(bloos, arousal) > self.spraak_drempel(drempel, arousal) and klasse not in ("pijn", "te_strak", "climax", "grens"):
             zin = tekst.fragment(zone, laatste)
             self._laatste_zin = zin
             return zin
@@ -575,7 +592,10 @@ class BodyState:
         hard = (zone in ("anus_rand", "rectum") and (diepte > 0.4 or rek > 0.5)) or sterkte > sterkte_drempel
 
         # --- klasse bepalen + pijn bijstellen
-        if hard:
+        if self._harde_grens(zone, diepte, rek, ervaring):
+            klasse = "grens"
+            pijn_nieuw = max(pijn, 0.4)
+        elif hard:
             klasse = "pijn"
             pijn_nieuw = min(1.0, pijn + 0.30)
         elif pijn > 0.8:
@@ -668,7 +688,9 @@ class BodyState:
         # samengedrukt, zodat de clamp alleen nog een noodrem is
         drempel = min(SPRAAK_MAX, 0.80 + bijslag * 0.35)
 
-        if instorting:
+        if klasse == "grens":
+            zin = tekst.grens(getattr(self, "_laatste_zin", ""))
+        elif instorting:
             zin = self._instorting_zin()
         elif rem_actief and klasse != "climax":
             zin = tekst.rem(getattr(self, "_laatste_zin", ""))

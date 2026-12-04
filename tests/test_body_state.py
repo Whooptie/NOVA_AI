@@ -817,3 +817,44 @@ def test_billen_groeit_traag(state):
     s, _ = state
     s.on_body({"text": "billen", "type": "aanraking", "sterkte": 0.4})
     assert s.persistent["ervaring"]["billen"] == pytest.approx(0.01)
+
+
+def _diep(zone):
+    return {"text": zone, "type": "penetratie", "sterkte": 0.5, "diepte": 0.9, "rek": 0.2}
+
+
+def test_harde_grens_op_rectum(state):
+    s, bus = state
+    s.on_body(_diep("rectum"))
+    laatste = [d for n, d in bus.events if n == "body_reactie"][-1]
+    assert laatste["klasse"] == "grens"
+    assert laatste["text"] in tekst.GRENS
+
+
+def test_harde_grens_verdwijnt_met_ervaring(state):
+    s, bus = state
+    s.persistent["ervaring"]["rectum"] = 0.5
+    s.on_body(_diep("rectum"))
+    laatste = [d for n, d in bus.events if n == "body_reactie"][-1]
+    assert laatste["klasse"] != "grens"
+
+
+def test_harde_grens_wint_van_comfort(state):
+    s, bus = state
+    s.persistent["comfort_zone"]["rectum"] = 0.9
+    s.on_body(_diep("rectum"))
+    laatste = [d for n, d in bus.events if n == "body_reactie"][-1]
+    assert laatste["klasse"] == "grens"
+
+
+def test_ondiep_op_rectum_geeft_geen_grens(state):
+    s, bus = state
+    s.on_body({"text": "rectum", "type": "penetratie", "sterkte": 0.4, "diepte": 0.3, "rek": 0.2})
+    laatste = [d for n, d in bus.events if n == "body_reactie"][-1]
+    assert laatste["klasse"] != "grens"
+
+
+def test_grens_herhaalt_niet():
+    eerste = tekst.grens()
+    assert eerste
+    assert tekst.grens(eerste) != eerste

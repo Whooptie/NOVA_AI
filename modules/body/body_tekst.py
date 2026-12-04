@@ -166,3 +166,11 @@ REM = ["Nog even.", "Traag.", "Wacht…", "Zo."]
 def rem(laatste=""):
     rest = [z for z in REM if z != laatste] or REM
     return random.choice(rest)
+
+
+GRENS = ["Nog niet zo diep.", "Dat lukt nog niet.", "Niet verder."]
+
+
+def grens(laatste=""):
+    rest = [z for z in GRENS if z != laatste] or GRENS
+    return random.choice(rest)

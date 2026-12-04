@@ -115,15 +115,15 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ---
 
-## Fase 6 — grens + initiatief (samengevoegd)
+## Fase 6 — grens + initiatief — KLAAR (6.1 t/m 6.5)
 
-- **6.1 `comfort_zone`** wordt persistent en verdiend: startwaarde uit `body_map.json`, +0.02 per positieve interactie op die zone, −0.01/dag zonder contact, plafond per zone.
-- **6.2 `nieuwsgierigheid`**: stijgt bij onbekende zone, daalt bij herhaling én bij hoge `ervaring` op die zone (koppeling: `ervaring > 0.5` halveert de stijging). Zo went ze aan wat ze kent.
-- **6.3 initiatief**: `nieuwsgierigheid > comfort_zone` én `can_interrupt()` én arousal in band → `initiatief_voorstel` mét checkvraag.
-- **6.4 grens-rem**: `stop`, `nee`, `wacht`, `te veel`, `au` breken de huidige actie direct af, ongeacht `comfort_zone`, met een korte recovery van 2–5 min. Dit staat naast `comfort_zone`, want dat is een langzame verdiende band en dit is een onmiddellijke rem.
-- **6.5 hard limits**: vaste lijst per zone met wat nooit gebeurt (bv. `rectum` geen diepe stoot bij `ervaring < 0.2`). Wordt bij elke actie gecheckt vóór de klasse bepaald wordt.
+- **6.1 `comfort_zone`** persistent per zone. De `body_map`-waarde is de vloer, het plafond ligt op de helft van de resterende afstand tot 1.0, +0.02 per positieve aanraking met een rem van 0.10 per zone per dag, verval 0.01/dag dat op de vloer stopt. Lage comfort maakt de bloosfactor kleiner en de pijndrempel lager; beide schuiven mee.
+- **6.2 `nieuwsgierigheid`**: 0.6 bij een onbekende zone, `NIEUWS_GEKEND 0.4` voor een oud state-bestand zonder waarde, −0.15 per aanraking, herstel 0.10/dag dat boven `ervaring` 0.5 halveert, plafond 0.7.
+- **6.3 initiatief**: `nieuwsgierigheid > comfort_zone`, arousal tussen 0.2 en 0.7, 180 s sinds het vorige voorstel, minstens één eerdere aanraking op die zone, en `can_interrupt()` waar → `initiatief_voorstel` met zone en checkvraag uit `INITIATIEF`. **Nog geen luisteraar**, dus in een gesprek hoort de gebruiker het voorlopig niet.
+- **6.4 grens-rem**: `stop`, `nee`, `wacht`, `te veel`, `au` op woordgrenzen breken de actie meteen af, ongeacht `comfort_zone`. Venster van 120–300 s met halve nat-stap en een remzin. Een remsein geeft nooit een gewone `_zin()`; een climax in dat venster houdt zijn eigen zin.
+- **6.5 harde grenzen**: `HARDE_GRENS` legt vast wat niet lukt (`rectum` diep onder `ervaring` 0.20, `anus_rand` diep onder 0.10). Wordt gecheckt vóór de klasse en wint van comfort, met een eigen klasse `grens` en een eigen tekst, nooit een fragment.
 
-**Tests:** elk stopsignaal breekt af, recovery duurt, hard limit wint van `comfort_zone`, plafond nooit overschreden, initiatief geblokkeerd buiten `can_interrupt`, checkvraag altijd aanwezig.
+**Tests:** vloer nooit onder de startwaarde, plafond niet overschreden, rem per dag, herstel gehalveerd boven `ervaring` 0.5, initiatief geblokkeerd buiten `can_interrupt` en op de eerste aanraking, elk stopsignaal breekt af, rem duurt, grens wint van comfort, checkvraag eindigt altijd op een vraagteken.
 **Gate:** `comfort_zone` daalt nooit onder de startwaarde, een stopsignaal levert nooit een gewone `_zin()` op.
 
 ---
