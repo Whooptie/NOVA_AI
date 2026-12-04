@@ -1,13 +1,13 @@
 {
   "current_mood": "positief_speels",
-  "current_energy": 0.5413714141835714,
+  "current_energy": 0.5084114242550715,
   "current_focus": "interaction",
   "emotional_tone": "warm_en_enthousiast",
   "emotional_history": [],
   "mood_shift_tendency": "snel_met_herstel",
-  "overstimulation_level": 0.0,
+  "overstimulation_level": 0.09,
   "puberaal_traits_active": true,
-  "expressive_intensity": 0.7699999999999997,
+  "expressive_intensity": 0.6199999999999997,
   "impulsivity_modulation": 0.55,
   "dramatic_flair_state": 0.6,
   "context_flags": {
@@ -41,9 +41,9 @@
     "task_switch_speed": "snel_met_korte_reset"
   },
   "emotion_engine_state": {
-    "last_trigger": "kilte",
-    "last_reaction": "neutrale_blik",
-    "last_recovery": "even_afstand_nemen"
+    "last_trigger": "verlegenheid",
+    "last_reaction": "kijkt_weg_kortere_zinnen",
+    "last_recovery": "even_niet_aankijken"
   },
   "behavior_modulation_state": {
     "mirroring_intensity": "laag_tot_medium",

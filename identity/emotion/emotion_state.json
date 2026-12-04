@@ -6,9 +6,9 @@
     "warmte": 0.6,
     "spanning": 0.3
   },
-  "last_trigger": "kilte",
-  "last_reaction": "neutrale_blik",
-  "last_recovery_hint": "even_afstand_nemen",
+  "last_trigger": "verlegenheid",
+  "last_reaction": "kijkt_weg_kortere_zinnen",
+  "last_recovery_hint": "even_niet_aankijken",
   "stability": 0.6,
   "volatility": 0.7,
   "regulation": {
@@ -17,11 +17,11 @@
     "cooldown_timer": 0
   },
   "overstimulation": {
-    "level": 0.0,
+    "level": 0.09,
     "threshold": 0.75,
     "signs_active": [],
-    "last_overflow_behavior": "iets_sneller_pratend",
-    "last_trigger_timestamp": 1796396996.5552459,
+    "last_overflow_behavior": "lacht_het_weg",
+    "last_trigger_timestamp": 1796412925.7805822,
     "decay_per_minute": 0.07
   },
   "sync": {

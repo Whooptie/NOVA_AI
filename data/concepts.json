@@ -139092,5 +139092,197 @@
         "timestamp": "2026-12-01T18:24:45.334390"
       }
     ]
+  },
+  "men": {
+    "senses": [
+      {
+        "sense_id": "men#1",
+        "definition": "unknown",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "unverified",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-04T19:34:08.289609",
+      "updated_at": "2026-12-04T19:34:08.290977",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-04T19:34:08.290977",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-04T19:34:08.290977",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "men"
+        },
+        "timestamp": "2026-12-04T19:34:08.289619"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "men#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-04T19:34:08.290973"
+      }
+    ]
+  },
+  "shirt": {
+    "senses": [
+      {
+        "sense_id": "shirt#1",
+        "definition": "unknown",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "unverified",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-04T19:34:08.380409",
+      "updated_at": "2026-12-04T19:34:08.380783",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-04T19:34:08.380783",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-04T19:34:08.380783",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "shirt"
+        },
+        "timestamp": "2026-12-04T19:34:08.380417"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "shirt#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-04T19:34:08.380779"
+      }
+    ]
+  },
+  "trek": {
+    "senses": [
+      {
+        "sense_id": "trek#1",
+        "definition": "unknown",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "unverified",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-04T19:34:49.785971",
+      "updated_at": "2026-12-04T19:34:49.787078",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-04T19:34:49.787078",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-04T19:34:49.787078",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "trek"
+        },
+        "timestamp": "2026-12-04T19:34:49.785983"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "trek#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-04T19:34:49.787074"
+      }
+    ]
+  },
+  "slip": {
+    "senses": [
+      {
+        "sense_id": "slip#1",
+        "definition": "unknown",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "unverified",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-04T19:34:58.854612",
+      "updated_at": "2026-12-04T19:34:58.855541",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-04T19:34:58.855541",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-04T19:34:58.855541",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "slip"
+        },
+        "timestamp": "2026-12-04T19:34:58.854622"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "slip#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-04T19:34:58.855537"
+      }
+    ]
   }
 }
