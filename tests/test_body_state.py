@@ -858,3 +858,21 @@ def test_grens_herhaalt_niet():
     eerste = tekst.grens()
     assert eerste
     assert tekst.grens(eerste) != eerste
+
+
+def test_grens_geeft_geen_comfort(state):
+    s, _ = state
+    voor = s.comfort_zone("rectum")
+    s.on_body(_diep("rectum"))
+    assert s.comfort_zone("rectum") == pytest.approx(voor)
+
+
+def test_instorting_wint_van_een_grens(state):
+    s, bus = state
+    s.persistent["bloos"] = 0.64
+    s.persistent["bravoure"] = 0.5
+    s.on_body(_diep("rectum"))
+    laatste = [d for n, d in bus.events if n == "body_reactie"][-1]
+    assert laatste["klasse"] == "grens"
+    assert laatste["text"] not in tekst.GRENS
+    assert [d for n, d in bus.events if n == "bravoure_instorting"]

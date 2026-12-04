@@ -437,7 +437,7 @@ class BodyState:
 
         # extreem verlegen of opgewonden: geen opbouw, alleen een fragment.
         # Pijn is objectief en wint altijd van verlegenheid.
-        if max(bloos, arousal) > self.spraak_drempel(drempel, arousal) and klasse not in ("pijn", "te_strak", "climax", "grens"):
+        if max(bloos, arousal) > self.spraak_drempel(drempel, arousal) and klasse not in ("pijn", "te_strak", "climax"):
             zin = tekst.fragment(zone, laatste)
             self._laatste_zin = zin
             return zin
@@ -656,7 +656,7 @@ class BodyState:
         elif zone not in ("vagina", "rectum") and zone not in RUSTIG and type_ == "aanraking":
             self.persistent["maagd"][zone] = False
 
-        if klasse not in ("pijn", "te_strak"):
+        if klasse not in ("pijn", "te_strak", "grens"):
             self.verhoog_comfort(zone)
         # kennen daalt de nieuwsgierigheid, ook als het pijn deed
         self._daal_nieuwsgierigheid(zone)
@@ -681,17 +681,17 @@ class BodyState:
         cyclus = getattr(self.event_bus, "modules", {}).get("nova_cyclus")
         try:
             if cyclus is not None:
-                # cyclus werkt in drempelpunten; maal 3 houdt ze even zwaar
-                bijslag += (cyclus.bloos_drempel() - cyclus.prikkelbaar() * 0.05) * 3.0
+                # de cyclus is een duwtje, geen schakelaar
+                bijslag += cyclus.bloos_drempel() - cyclus.prikkelbaar() * 0.05
         except Exception:
             pass
         # samengedrukt, zodat de clamp alleen nog een noodrem is
         drempel = min(SPRAAK_MAX, 0.80 + bijslag * 0.35)
 
-        if klasse == "grens":
-            zin = tekst.grens(getattr(self, "_laatste_zin", ""))
-        elif instorting:
+        if instorting:
             zin = self._instorting_zin()
+        elif klasse == "grens":
+            zin = tekst.grens(getattr(self, "_laatste_zin", ""))
         elif rem_actief and klasse != "climax":
             zin = tekst.rem(getattr(self, "_laatste_zin", ""))
         else:
