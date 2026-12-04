@@ -874,5 +874,5 @@ def test_instorting_wint_van_een_grens(state):
     s.on_body(_diep("rectum"))
     laatste = [d for n, d in bus.events if n == "body_reactie"][-1]
     assert laatste["klasse"] == "grens"
-    assert laatste["text"] not in tekst.GRENS
+    assert laatste["text"] in tekst.INSTORTING
     assert [d for n, d in bus.events if n == "bravoure_instorting"]
