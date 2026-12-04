@@ -672,11 +672,12 @@ def test_bedekte_geoefende_zone_blijft_onder_het_plafond(state):
         def drempel_bonus(self, zone):
             return 0.20
 
-    bus.modules = {"kleding": NepKleding(), "gesteldheid": NepGesteldheid()}
+    bus.modules = {"kleding": NepKleding()}
     s.persistent["ervaring"]["vagina"] = 1.0
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     teksten = [d["text"] for n, d in bus.events if n == "body_reactie"]
-    assert float(teksten[-1]) < SPRAAK_MAX
+    # bedekt én geoefend telt nog op, en blijft onder de noodrem
+    assert 0.85 < float(teksten[-1]) < SPRAAK_MAX
 
 
 class NepCtx:
@@ -691,6 +692,7 @@ def test_geen_initiatief_buiten_can_interrupt(state, monkeypatch):
     s, bus = state
     bus.modules = {"context_manager": NepCtx(False)}
     monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    s.persistent["telling"]["vagina"] = 2
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
 
@@ -699,6 +701,8 @@ def test_initiatief_bij_nieuwsgierigheid_boven_comfort(state, monkeypatch):
     s, bus = state
     bus.modules = {"context_manager": NepCtx(True)}
     monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    s.persistent["telling"]["vagina"] = 2
+    s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     voorstellen = [d for n, d in bus.events if n == "initiatief_voorstel"]
     assert voorstellen and voorstellen[0]["zone"] == "vagina"
@@ -711,6 +715,7 @@ def test_geen_tweede_initiatief_binnen_het_gat(state, monkeypatch):
     monkeypatch.setattr(s, "arousal", lambda: 0.4)
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
+    s.persistent["telling"]["vagina"] = 2
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     assert len([d for n, d in bus.events if n == "initiatief_voorstel"]) == 1
 
@@ -720,6 +725,7 @@ def test_geen_initiatief_als_het_al_vertrouwd_is(state, monkeypatch):
     bus.modules = {"context_manager": NepCtx(True)}
     monkeypatch.setattr(s, "arousal", lambda: 0.4)
     s.persistent["comfort_zone"]["vagina"] = 0.7
+    s.persistent["telling"]["vagina"] = 2
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
 
@@ -728,6 +734,7 @@ def test_geen_initiatief_buiten_de_arousalband(state, monkeypatch):
     s, bus = state
     bus.modules = {"context_manager": NepCtx(True)}
     monkeypatch.setattr(s, "arousal", lambda: 0.95)
+    s.persistent["telling"]["vagina"] = 2
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
 
@@ -785,3 +792,28 @@ def test_rem_herhaalt_niet():
     eerste = tekst.rem()
     assert eerste
     assert tekst.rem(eerste) != eerste
+
+
+def test_geen_initiatief_bij_de_eerste_aanraking(state, monkeypatch):
+    s, bus = state
+    bus.modules = {"context_manager": NepCtx(True)}
+    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
+
+
+def test_climax_tijdens_rem_krijgt_een_climaxzin(state):
+    s, bus = state
+    s.persistent["rem_tot"] = clock.now() + 60
+    s.persistent["maagd"]["vagina"] = False
+    s.persistent["nat"]["vagina"] = 0.9
+    s.on_body({"text": "vagina", "type": "penetratie", "sterkte": 0.4, "diepte": 0.3})
+    laatste = [d for n, d in bus.events if n == "body_reactie"][-1]
+    assert laatste["klasse"] == "climax"
+    assert laatste["text"] not in tekst.REM
+
+
+def test_billen_groeit_traag(state):
+    s, _ = state
+    s.on_body({"text": "billen", "type": "aanraking", "sterkte": 0.4})
+    assert s.persistent["ervaring"]["billen"] == pytest.approx(0.01)

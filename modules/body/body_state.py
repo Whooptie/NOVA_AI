@@ -67,7 +67,7 @@ ZONE_WOORDEN = {
 # Zones zonder maagd-flip, zonder voorkeur en met nauwelijks ervaring.
 # `billen_onder` staat hier ook in terwijl het wel nat opbouwt: rustig gaat
 # over de administratie, niet over opwinding.
-RUSTIG = {"benen", "billen_onder"}
+RUSTIG = {"benen", "billen", "billen_onder"}
 
 # zones waar een aanraking opwinding opbouwt; de rest zakt
 NAT_ZONES = ("tepel_links", "tepel_rechts", "clitoris", "vulva", "venusheuvel", "torso", "billen_onder")
@@ -305,6 +305,10 @@ class BodyState:
         moment moet kloppen."""
         if self.nieuwsgierigheid(zone) <= self.comfort_zone(zone):
             return False
+        # telling is hier al opgehoogd: 1 betekent dat dit de eerste keer is,
+        # en dan past "nog eens" nog niet
+        if self.persistent.get("telling", {}).get(zone, 0) < 2:
+            return False
         if not (INITIATIEF_BAND[0] <= arousal <= INITIATIEF_BAND[1]):
             return False
         if clock.now() - float(self.persistent.get("laatste_initiatief_ts", 0.0)) < INITIATIEF_GAT:
@@ -460,9 +464,6 @@ class BodyState:
 
         tekst_in = data.get("text", "").lower()
         zone = self._zone_uit_tekst(tekst_in, data)
-        if not zone:
-            return
-
         rem_actief = clock.now() < float(self.persistent.get("rem_tot", 0.0))
         if any(re.search(rf"\b{re.escape(w)}\b", tekst_in) for w in REM_WOORDEN):
             # "stop" bevat "top", dus bij een remsein blijft de vorige zone staan
@@ -475,6 +476,9 @@ class BodyState:
             self.event_bus.publish("body_reactie", {
                 "text": zin, "zone": zone, "klasse": "rem",
             })
+            return
+
+        if not zone:
             return
 
         vorige_zone = self.persistent.get("laatste_zone", "")
@@ -650,24 +654,23 @@ class BodyState:
         if klasse in ("ontmaagd", "gewend") and self.persistent["voorkeur"].get(zone, 0) > 0.3:
             klasse = "glijdt" if random.random() < 0.4 else klasse
 
-        # de bijslag is klein gehouden: de drempel wordt tegen bloos/arousal
-        # gelegd, dus alles moet onder SPRAAK_MAX blijven om nog te tellen
-        drempel = 0.80 + ervaring * 0.03
-        drempel += bedekking * 0.15
+        bijslag = ervaring * 0.15 + bedekking
         gesteldheid = getattr(self.event_bus, "modules", {}).get("gesteldheid")
         if gesteldheid is not None:
-            drempel += gesteldheid.stijfheid() * 0.05
+            bijslag += gesteldheid.stijfheid() * 0.15
         cyclus = getattr(self.event_bus, "modules", {}).get("nova_cyclus")
         try:
             if cyclus is not None:
-                drempel += cyclus.bloos_drempel() - cyclus.prikkelbaar() * 0.05
+                # cyclus werkt in drempelpunten; maal 3 houdt ze even zwaar
+                bijslag += (cyclus.bloos_drempel() - cyclus.prikkelbaar() * 0.05) * 3.0
         except Exception:
             pass
-        drempel = min(SPRAAK_MAX, drempel)
+        # samengedrukt, zodat de clamp alleen nog een noodrem is
+        drempel = min(SPRAAK_MAX, 0.80 + bijslag * 0.35)
 
         if instorting:
             zin = self._instorting_zin()
-        elif rem_actief:
+        elif rem_actief and klasse != "climax":
             zin = tekst.rem(getattr(self, "_laatste_zin", ""))
         else:
             zin = self._zin(klasse, zone, bloos, drempel, arousal)
