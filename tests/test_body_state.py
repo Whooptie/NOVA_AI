@@ -5,7 +5,7 @@ import pytest
 
 from core import clock
 
-from modules.body.body_state import BodyState, CLIMAX_COOLDOWN, GEWEND_MAX, MAX_STAP, NIEUWS_MAX
+from modules.body.body_state import BodyState, CLIMAX_COOLDOWN, GEWEND_MAX, MAX_STAP, NIEUWS_MAX, SPRAAK_MAX
 from modules.body.body_tekst import GENERIEK_FRAGMENT, INSTORTING, ZONE_FRAGMENT
 from modules.body import body_tekst as tekst
 
@@ -662,3 +662,18 @@ def test_lage_bloes_geeft_geen_fragment(state, monkeypatch):
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.3})
     teksten = [d["text"] for n, d in bus.events if n == "body_reactie"]
     assert teksten and "FRAGMENT" not in teksten[-1]
+
+
+def test_bedekte_geoefende_zone_blijft_onder_het_plafond(state):
+    s, bus = state
+    s._zin = lambda klasse, zone, bloos, drempel, arousal=None: str(drempel)
+
+    class NepKleding:
+        def drempel_bonus(self, zone):
+            return 0.20
+
+    bus.modules = {"kleding": NepKleding(), "gesteldheid": NepGesteldheid()}
+    s.persistent["ervaring"]["vagina"] = 1.0
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    teksten = [d["text"] for n, d in bus.events if n == "body_reactie"]
+    assert float(teksten[-1]) < SPRAAK_MAX

@@ -50,11 +50,16 @@ def test_hoodie_is_een_zone(bs):
 
 def test_kleding_verhoogt_de_drempel(bs):
     bs._zin = lambda klasse, zone, bloos, drempel, arousal=None: str(drempel)
-    bs.event_bus.modules["kleding"] = NepKleding(0.15)
 
     bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
+    zonder = float(bs.event_bus.van("body_reactie")[0]["text"])
 
-    assert float(bs.event_bus.van("body_reactie")[0]["text"]) > 0.85
+    bs.persistent["ervaring"] = {}
+    bs.event_bus.modules["kleding"] = NepKleding(0.15)
+    bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
+    met = float(bs.event_bus.van("body_reactie")[1]["text"])
+
+    assert met > zonder
 
 
 def test_zonder_kleding_geen_bonus(bs):
@@ -85,12 +90,12 @@ class NepGesteldheid:
 def test_stijfheid_verhoogt_de_drempel(bs):
     bs._zin = lambda klasse, zone, bloos, drempel, arousal=None: str(drempel)
 
-    bs.on_body({"text": "raak mijn benen aan", "type": "aanraking"})
+    bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
     zonder = float(bs.event_bus.van("body_reactie")[0]["text"])
 
     bs.persistent["ervaring"] = {}
     bs.event_bus.modules["gesteldheid"] = NepGesteldheid(1.0)
-    bs.on_body({"text": "raak mijn benen aan", "type": "aanraking"})
+    bs.on_body({"text": "raak mijn short aan", "type": "aanraking"})
     met = float(bs.event_bus.van("body_reactie")[1]["text"])
 
     assert met > zonder

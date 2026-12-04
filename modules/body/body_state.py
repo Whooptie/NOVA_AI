@@ -47,6 +47,7 @@ ZONE_WOORDEN = {
     "tepel_links": ["linkertepel", "tepel links", "tepel"],
     "vagina": ["vagina"],
     "billen_onder": ["billen onder", "onder de billen"],
+    "billen": ["billen", "bil"],
     "benen": ["benen", "dijen", "bovenbeen", "bovenbenen"],
     # kledingstukken: een hand op de stof is een hand op wat eronder zit.
     # Zonder deze woorden blijft "raak mijn short aan" gewoon stil.
@@ -56,8 +57,9 @@ ZONE_WOORDEN = {
     "schouders": ["schouder", "schouders"],
 }
 
-# Zones die wel meetellen in de toestand, maar geen seksuele opbouw krijgen:
-# geen maagd-flip, geen voorkeur, nauwelijks ervaring.
+# Zones zonder maagd-flip, zonder voorkeur en met nauwelijks ervaring.
+# `billen_onder` staat hier ook in terwijl het wel nat opbouwt: rustig gaat
+# over de administratie, niet over opwinding.
 RUSTIG = {"benen", "billen_onder"}
 
 # zones waar een aanraking opwinding opbouwt; de rest zakt
@@ -607,11 +609,13 @@ class BodyState:
         if klasse in ("ontmaagd", "gewend") and self.persistent["voorkeur"].get(zone, 0) > 0.3:
             klasse = "glijdt" if random.random() < 0.4 else klasse
 
-        drempel = 0.85 + ervaring * 0.15
-        drempel += bedekking
+        # de bijslag is klein gehouden: de drempel wordt tegen bloos/arousal
+        # gelegd, dus alles moet onder SPRAAK_MAX blijven om nog te tellen
+        drempel = 0.80 + ervaring * 0.03
+        drempel += bedekking * 0.15
         gesteldheid = getattr(self.event_bus, "modules", {}).get("gesteldheid")
         if gesteldheid is not None:
-            drempel += gesteldheid.stijfheid() * 0.15
+            drempel += gesteldheid.stijfheid() * 0.05
         cyclus = getattr(self.event_bus, "modules", {}).get("nova_cyclus")
         try:
             if cyclus is not None:
