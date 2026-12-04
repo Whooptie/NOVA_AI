@@ -808,9 +808,9 @@ def test_climax_tijdens_rem_krijgt_een_climaxzin(state):
     s.persistent["maagd"]["vagina"] = False
     s.persistent["nat"]["vagina"] = 0.9
     s.on_body({"text": "vagina", "type": "penetratie", "sterkte": 0.4, "diepte": 0.3})
-    laatste = [d for n, d in bus.events if n == "body_reactie"][-1]
-    assert laatste["klasse"] == "climax"
-    assert laatste["text"] not in tekst.REM
+    reacties = [d for n, d in bus.events if n == "body_reactie" and d["klasse"] != "aftercare"]
+    assert reacties[-1]["klasse"] == "climax"
+    assert reacties[-1]["text"] not in tekst.REM
 
 
 def test_billen_groeit_traag(state):

@@ -194,6 +194,8 @@ class BodyState:
             "ervaring": copy.deepcopy(p.get("ervaring", {})),
             "voorkeur": copy.deepcopy(p.get("voorkeur", {})),
             "overgevoelig": copy.deepcopy(p.get("overgevoelig", {})),
+            "na_tot": p.get("na_tot", 0.0),
+            "na_afwerend": p.get("na_afwerend", True),
             # afgeleid, dus berekend en niet uit p
             "arousal": self.arousal() if arousal is None else arousal,
         }
@@ -320,8 +322,10 @@ class BodyState:
             return ""
         nu = clock.now()
         if nu > tot + NAZINDER:
+            # nog één beurt nazinderen, anders sluit het venster ongemerkt en
+            # opent dezelfde beurt meteen een nieuwe grap
             self._sluit_aftercare()
-            return ""
+            return "nazinderen"
         if nu > tot:
             return "nazinderen"
         if not self.persistent.get("na_afwerend", True):
@@ -339,16 +343,18 @@ class BodyState:
         self.persistent["telling"] = {}
         self.persistent["bravoure_boost"] = 0.4
 
-    def _open_aftercare(self) -> None:
+    def _open_aftercare(self, arousal: float) -> None:
         ervaring_max = max(self.persistent.get("ervaring", {}).values() or [0.0])
-        if self.arousal() < 0.6 + ervaring_max * 0.25:
+        if arousal < 0.6 + ervaring_max * 0.25:
             return
         duur = (DUUR_MAX - (DUUR_MAX - DUUR_MIN) * ervaring_max) * 60.0
         self.persistent["na_begin"] = clock.now()
         self.persistent["na_tot"] = clock.now() + duur
         self.persistent["na_afwerend"] = ervaring_max < 0.5
+        zin = tekst.grap(getattr(self, "_laatste_zin", ""))
+        self._laatste_zin = zin  # anders herhaalt de grap zich bij het volgende venster
         self.event_bus.publish("body_reactie", {
-            "text": tekst.grap(getattr(self, "_laatste_zin", "")), "zone": None, "klasse": "aftercare",
+            "text": zin, "zone": None, "klasse": "aftercare",
         })
 
     def _harde_grens(self, zone: str, diepte: float, rek: float, ervaring: float):
@@ -742,7 +748,7 @@ class BodyState:
         })
 
         if not stand:
-            self._open_aftercare()
+            self._open_aftercare(arousal)
         if not stand and self._initiatief_mag(zone, arousal):
             self.persistent["laatste_initiatief_ts"] = clock.now()
             self.event_bus.publish("initiatief_voorstel", {
