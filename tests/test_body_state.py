@@ -677,3 +677,111 @@ def test_bedekte_geoefende_zone_blijft_onder_het_plafond(state):
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     teksten = [d["text"] for n, d in bus.events if n == "body_reactie"]
     assert float(teksten[-1]) < SPRAAK_MAX
+
+
+class NepCtx:
+    def __init__(self, mag):
+        self.mag = mag
+
+    def can_interrupt(self):
+        return self.mag
+
+
+def test_geen_initiatief_buiten_can_interrupt(state, monkeypatch):
+    s, bus = state
+    bus.modules = {"context_manager": NepCtx(False)}
+    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
+
+
+def test_initiatief_bij_nieuwsgierigheid_boven_comfort(state, monkeypatch):
+    s, bus = state
+    bus.modules = {"context_manager": NepCtx(True)}
+    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    voorstellen = [d for n, d in bus.events if n == "initiatief_voorstel"]
+    assert voorstellen and voorstellen[0]["zone"] == "vagina"
+    assert voorstellen[0]["text"].endswith("?")
+
+
+def test_geen_tweede_initiatief_binnen_het_gat(state, monkeypatch):
+    s, bus = state
+    bus.modules = {"context_manager": NepCtx(True)}
+    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert len([d for n, d in bus.events if n == "initiatief_voorstel"]) == 1
+
+
+def test_geen_initiatief_als_het_al_vertrouwd_is(state, monkeypatch):
+    s, bus = state
+    bus.modules = {"context_manager": NepCtx(True)}
+    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    s.persistent["comfort_zone"]["vagina"] = 0.7
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
+
+
+def test_geen_initiatief_buiten_de_arousalband(state, monkeypatch):
+    s, bus = state
+    bus.modules = {"context_manager": NepCtx(True)}
+    monkeypatch.setattr(s, "arousal", lambda: 0.95)
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
+
+
+def test_initiatief_herhaalt_het_laatste_niets():
+    eerste = tekst.initiatief("vagina")
+    assert eerste
+    assert tekst.initiatief("vagina", eerste) != eerste
+
+
+def test_stop_breekt_de_aanraking_af(state):
+    s, bus = state
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    nat_voor = s.persistent["nat"]["vagina"]
+    s.on_body({"text": "stop", "type": "aanraking", "sterkte": 0.9})
+    laatste = [d for n, d in bus.events if n == "body_reactie"][-1]
+    assert laatste["klasse"] == "rem"
+    assert laatste["zone"] == "vagina"
+    assert s.persistent["nat"]["vagina"] == pytest.approx(nat_voor)
+
+
+def test_stop_zet_een_rem_venster(state):
+    s, _ = state
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    s.on_body({"text": "stop", "type": "aanraking", "sterkte": 0.9})
+    assert s.persistent["rem_tot"] > clock.now()
+
+
+def test_binnen_de_rem_geen_gewone_zin(state):
+    s, bus = state
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    s.on_body({"text": "stop", "type": "aanraking", "sterkte": 0.9})
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    teksten = [d["text"] for n, d in bus.events if n == "body_reactie"]
+    assert teksten[-1] in tekst.REM
+
+
+def test_na_de_rem_weer_gewoon(state):
+    s, bus = state
+    s.persistent["rem_tot"] = clock.now() - 1
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    teksten = [d["text"] for n, d in bus.events if n == "body_reactie"]
+    assert teksten[-1] not in tekst.REM
+
+
+def test_stop_raakt_comfort_niet(state):
+    s, _ = state
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    voor = s.comfort_zone("vagina")
+    s.on_body({"text": "stop", "type": "aanraking", "sterkte": 0.9})
+    assert s.comfort_zone("vagina") == pytest.approx(voor)
+
+
+def test_rem_herhaalt_niet():
+    eerste = tekst.rem()
+    assert eerste
+    assert tekst.rem(eerste) != eerste

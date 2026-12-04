@@ -36,6 +36,13 @@ NIEUWS_MAX = 0.7
 NIEUWS_DALING = 0.15
 NIEUWS_HERSTEL = 0.10
 NIEUWS_GEKEND = 0.4  # oud state-bestand zonder waarde: ze kent de zone al
+# onder 0.2 is er geen reden om iets voor te stellen, boven 0.7 is ze te
+# veel bezig om er nog bij te kunnen praten
+INITIATIEF_BAND = (0.2, 0.7)
+INITIATIEF_GAT = 180
+REM_WOORDEN = ("stop", "nee", "wacht", "te veel", "au")
+REM_MIN = 120
+REM_MAX = 300
 
 ZONE_WOORDEN = {
     "clitoris": ["clit", "clitoris"],
@@ -109,6 +116,7 @@ class BodyState:
             "bloos": 0.0, "bravoure": 0.0, "bravoure_boost": 0.0, "laatste_event_ts": 0.0,
             "gewend": {}, "ervaring": {}, "telling": {}, "laatste_zone": "",
             "comfort_zone": {}, "comfort_dag": {"datum": ""}, "nieuwsgierigheid": {},
+            "laatste_initiatief_ts": 0.0, "rem_tot": 0.0,
         })
         self.persistent = self._store.get("body")
         self._laatste_publicatie = 0.0
@@ -292,6 +300,23 @@ class BodyState:
         nieuw = max(0.0, self.nieuwsgierigheid(zone) - NIEUWS_DALING)
         self.persistent.setdefault("nieuwsgierigheid", {})[zone] = nieuw
 
+    def _initiatief_mag(self, zone: str, arousal: float) -> bool:
+        """Mag ze hier iets voorstellen? Benieuwder dan vertrouwd, en het
+        moment moet kloppen."""
+        if self.nieuwsgierigheid(zone) <= self.comfort_zone(zone):
+            return False
+        if not (INITIATIEF_BAND[0] <= arousal <= INITIATIEF_BAND[1]):
+            return False
+        if clock.now() - float(self.persistent.get("laatste_initiatief_ts", 0.0)) < INITIATIEF_GAT:
+            return False
+        try:
+            ctx = getattr(self.event_bus, "modules", {}).get("context_manager")
+            if ctx is not None and not ctx.can_interrupt():
+                return False
+        except Exception:
+            pass
+        return True
+
     def _decay(self):
         """Tijdgebaseerd verval. Geeft de verstreken minuten terug."""
         nu = clock.now()
@@ -438,6 +463,20 @@ class BodyState:
         if not zone:
             return
 
+        rem_actief = clock.now() < float(self.persistent.get("rem_tot", 0.0))
+        if any(re.search(rf"\b{re.escape(w)}\b", tekst_in) for w in REM_WOORDEN):
+            # "stop" bevat "top", dus bij een remsein blijft de vorige zone staan
+            zone = self.persistent.get("laatste_zone") or zone
+            self.persistent["rem_tot"] = clock.now() + random.randint(REM_MIN, REM_MAX)
+            zin = tekst.rem(getattr(self, "_laatste_zin", ""))
+            self._laatste_zin = zin
+            self._opslaan()
+            self._publiceer_state(self.arousal())
+            self.event_bus.publish("body_reactie", {
+                "text": zin, "zone": zone, "klasse": "rem",
+            })
+            return
+
         vorige_zone = self.persistent.get("laatste_zone", "")
         if vorige_zone and vorige_zone != zone:
             self._reset_andere_zones(vorige_zone, zone)
@@ -519,6 +558,8 @@ class BodyState:
             stap = self.amplitude(0.10 * (0.5 + gevoeligheid), ervaring)
             # bij penetratie zit de stof opzij, dus telt ze niet mee
             if bedekking > 0 and type_ != "penetratie":
+                stap *= 0.5
+            if rem_actief:
                 stap *= 0.5
             self.persistent["nat"][zone] = min(1.0, nat + stap)
         else:
@@ -626,6 +667,8 @@ class BodyState:
 
         if instorting:
             zin = self._instorting_zin()
+        elif rem_actief:
+            zin = tekst.rem(getattr(self, "_laatste_zin", ""))
         else:
             zin = self._zin(klasse, zone, bloos, drempel, arousal)
 
@@ -642,6 +685,12 @@ class BodyState:
         self.event_bus.publish("body_reactie", {
             "text": zin, "zone": zone, "klasse": klasse,
         })
+
+        if self._initiatief_mag(zone, arousal):
+            self.persistent["laatste_initiatief_ts"] = clock.now()
+            self.event_bus.publish("initiatief_voorstel", {
+                "zone": zone, "text": tekst.initiatief(zone, getattr(self, "_laatste_zin", "")),
+            })
 
 def init_module(event_bus, sem=None):
     return BodyState(event_bus)

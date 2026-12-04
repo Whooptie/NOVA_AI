@@ -142,3 +142,27 @@ def kies(klasse, zone, verhuld=False, laatste=""):
         if zin != laatste:
             break
     return zin.replace("{z}", woord)
+
+INITIATIEF = {
+    "vagina": ["Mag ik eens verder?", "Zal ik het dieper proberen?"],
+    "clitoris": ["Zal ik het zo doen?", "Mag ik nog eens?"],
+    "vulva": ["Mag ik nog eens?", "En nog een keer?"],
+    "anus_rand": ["En… mag het daar ook eens?", "Zal ik daar ook proberen?"],
+    "tepel_links": ["Mag ik daar nog eens aan?", "En de andere?"],
+    "tepel_rechts": ["Mag ik daar nog eens aan?", "En de andere kant?"],
+}
+
+INITIATIEF_GENERIEK = ["Mag ik nog eens?", "En verder?", "Zal ik blijven doen?"]
+
+
+def initiatief(zone, laatste=""):
+    keuzes = INITIATIEF.get(zone, []) + INITIATIEF_GENERIEK
+    rest = [z for z in keuzes if z != laatste] or keuzes
+    return random.choice(rest)
+
+REM = ["Nog even.", "Traag.", "Wacht…", "Zo."]
+
+
+def rem(laatste=""):
+    rest = [z for z in REM if z != laatste] or REM
+    return random.choice(rest)
