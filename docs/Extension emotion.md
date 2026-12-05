@@ -142,7 +142,7 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ---
 
-## Fase 8 — emotionele laag
+## Fase 8 — emotionele laag — KLAAR
 
 - **8.1 echo**: vier emotietriggers uit de emotielaag duwen eenmalig op één as. Twee ervan landen op `bloos`, twee op `nat`; de nat-echo telt alleen op een zone waar nat bestaat. Elke trigger heeft een vaste stap.
 - **Eén echo tegelijk.** Een tweede trigger vóór verbruik vervangt de lopende echo in plaats van op te tellen. Nooit twee assen, nooit twee triggers naast elkaar. Staat in `state["echo"]` als `{naam, waarde}`.
@@ -157,6 +157,7 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 - **`MODUS_VAST`** legt vast of er nog een voorstel tussendoor mag. Alleen `overprikkeld` blokkeert: verlegenheid is geen stilte, dus `terughoudend` laat door. De modus wordt bij elke initiatiefcheck ververst, zodat een oude stand geen slot wordt.
 - **8.3 appraisal**: vaste woordtabel in `MicroLearning._BETEKENIS_WOORDEN` die van een bericht eerst een betekenis maakt (`uiterlijk`, `prestatie`, `inzet`, `eigen_fout`, `omgeving`), eerste treffer wint. Niets herkend = geen betekenis.
 - **De betekenis is een gewicht, geen tweede emotie.** `mood_shifts` draagt per trigger een `betekenis`-tabel met factoren (bv. `waardering`: uiterlijk 1.4, prestatie 1.0, inzet 1.2). Ontbreekt de sleutel of de betekenis, dan is de factor 1.0; het geheel wordt op 0.5–1.5 geklemd.
+- **Langste treffer wint**, bij gelijke lengte de volgorde van de tabel. Zo wint "mijn fout" van een los "haar" verder in dezelfde zin.
 - **Wat meeschaalt**: `intensity_delta`, de overstimulatie-op- en afbouw, en de energie in `personality_engine.update_state()`. De reactie zelf verandert niet.
 - **Doorgifte**: `on_raw_message` → `_verwerk_signaal` → `_apply_emotion_trigger_indien_van_toepassing` → `apply_trigger(trigger, betekenis=...)`. Eén pad, geen tweede detectie.
 - Geen ML, geen scores: een lookup met fallback, zoals de rest van de emotielaag.

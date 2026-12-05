@@ -219,3 +219,15 @@ def test_appraisal_herkent_betekenis():
     assert m._appraisal_betekenis("amaai, mooie ogen") == "uiterlijk"
     assert m._appraisal_betekenis("goed gedaan") == "inzet"
     assert m._appraisal_betekenis("hmm") is None
+
+
+def test_echte_methode_geeft_betekenis_door(event_bus):
+    m = MicroLearning.__new__(MicroLearning)
+    m.event_bus = event_bus
+    m._apply_emotion_trigger_indien_van_toepassing("waardering", "uiterlijk")
+    assert event_bus.modules["emotion"].laatste_betekenis == "uiterlijk"
+
+
+def test_langste_treffer_wint():
+    m = MicroLearning.__new__(MicroLearning)
+    assert m._appraisal_betekenis("mijn fout, je haar zit mooi") == "eigen_fout"

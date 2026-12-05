@@ -183,4 +183,3 @@ def test_betekenis_schaalt_de_intensiteit(engine):
     voor = engine.state["intensity"]
     engine.apply_trigger("waardering", betekenis="uiterlijk")
     assert engine.state["intensity"] - voor == pytest.approx(0.2 * 1.4, abs=0.01)
-    

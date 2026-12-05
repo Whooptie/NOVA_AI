@@ -475,12 +475,17 @@ class MicroLearning:
     )
 
     def _appraisal_betekenis(self, tekst: str) -> str:
-        """Eerste treffer wint; niets herkend = geen betekenis, gewicht 1.0."""
+        """Langste treffer wint; bij gelijke lengte de volgorde van de tabel.
+        Niets herkend = geen betekenis, gewicht 1.0."""
         laag = tekst.lower()
+        beste = None
+        beste_lengte = 0
         for betekenis, woorden in self._BETEKENIS_WOORDEN:
-            if any(re.search(rf"\b{re.escape(w)}\b", laag) for w in woorden):
-                return betekenis
-        return None
+            for woord in woorden:
+                if len(woord) > beste_lengte and re.search(rf"\b{re.escape(woord)}\b", laag):
+                    beste = betekenis
+                    beste_lengte = len(woord)
+        return beste
 
     def _verwerk_signaal(self, signaal: str, betekenis: str = None):
         signaal_info = self.mapping.get("signalen", {}).get(signaal)
