@@ -144,12 +144,20 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ## Fase 8 — emotionele laag
 
-- **8.1 echo**: `ECHO` koppelt vier triggers aan een lichaamsveld (verlegenheid en frustration aan bloos, excitement en waardering aan nat). Max één actief, `ECHO_CAP 0.4`, verval 0.01/min, een nieuwe vervangt de oude in plaats van op te tellen. De echo telt pas op de volgende aanraking: bloos bij de factor, nat als vermenigvuldiger op de stap. `body_state` hoort zijn eigen triggers ook, dus een door het lichaam veroorzaakte verlegenheid werkt één beurt door.
-- **8.2 modulator**: drempelcombinaties naar vier modi met mapping-tabel, geen continue menging.
+- **8.1 echo**: vier emotietriggers uit de emotielaag duwen eenmalig op één as. Twee ervan landen op `bloos`, twee op `nat`; de nat-echo landt op `vulva`, niet op een willekeurige zone. Elke trigger heeft een vaste stap, de echo zelf heeft cap 0.4 en decay 0.01/min.
+- **Eén echo tegelijk.** Een tweede trigger binnen dezelfde sessie vervangt de lopende echo in plaats van op te tellen. Nooit twee assen, nooit twee triggers naast elkaar. Staat in `state["echo"]` als `(as, waarde)`.
+- **Echo is een duwtje, geen laag.** Hij telt bij de basiswaarde op bij het lezen en wordt nooit in `bloos` of `nat` zelf geschreven. Zodra de echo onder 0.01 zakt, verdwijnt de sleutel.
+- **Abonnement**: `emotion_trigger` in `body_state.on_emotion()`. Geen publicatie, geen eigen template; de echo werkt alleen via de bestaande drempels.
+- **8.2 modulator**: vaste `MODI`-tabel met vier standen — `overprikkeld`, `terughoudend`, `open`, `vlak`. De tabel is een lijst van (modus, conditie); de volgorde in de tabel is de prioriteit en de eerste treffer wint. `vlak` staat achteraan als fallback en is de startwaarde.
+- **Ingangen**: `bloos`, `arousal`, `comfort_zone`, `nieuwsgierigheid`, `ervaring` en de actieve echo. Geen menging, geen weging: een combinatie valt in precies één vakje of in `vlak`.
+- **Alleen bij een aanraking.** De modus wordt niet op de klok herrekend maar bij elke `body_reactie` geëvalueerd. Blijft de uitkomst gelijk, dan volgt geen publicatie.
+- **Minimumduur 120 s** (`MODUS_MIN`). Elke wissel behalve naar `overprikkeld` wacht tot de vorige modus 120 s oud is; naar `overprikkeld` mag altijd meteen. `modus_ts` houdt de leeftijd bij.
+- Publiceert `modus_changed` met `{oud, nieuw}`. Leespad voor de toon; de modus raakt zelf geen enkele waarde.
+- **`MODUS_VAST`** legt per modus vast wat er in die stand niet meer gebeurt, zodat een modus iets betekent in plaats van alleen te bestaan.
 - **8.3 appraisal**: vaste tabel gebeurtenis → betekenis → emotie. "Compliment over uiterlijk" weegt anders dan "compliment over code". Geen ML, alleen een lookup met fallback.
 - **8.4 gemengde emoties**: twee modi tegelijk toegestaan, max één paar, met een vaste winnende modus voor de toon. Alleen combinaties uit een expliciete lijst (uitkijken+zenuwachtig, blij+onzeker), nooit vrij mengen.
 
-**Tests:** echo (één tegelijk, plafond, verval, effect op de stap, onbekende trigger), tabel-gedreven per modus, één test per grenscombinatie, appraisal-tabel, alleen toegestane paren.
+**Tests:** tabel-gedreven, één test per modus en per grenscombinatie, echo vervangt in plaats van stapelt, echo onder de vloer verdwijnt, nat-echo landt op vulva, geen publicatie bij gelijke modus, minimumduur blokkeert een wissel, `overprikkeld` mag meteen.
 **Gate:** elke modus heeft een minimale duur voor hij wisselt.
 
 ---
