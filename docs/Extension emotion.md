@@ -144,12 +144,12 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ## Fase 8 — emotionele laag
 
-- **8.1 echo**: max één actief, cap 0.4, decay 0.01/min, nooit stapelen.
+- **8.1 echo**: `ECHO` koppelt vier triggers aan een lichaamsveld (verlegenheid en frustration aan bloos, excitement en waardering aan nat). Max één actief, `ECHO_CAP 0.4`, verval 0.01/min, een nieuwe vervangt de oude in plaats van op te tellen. De echo telt pas op de volgende aanraking: bloos bij de factor, nat als vermenigvuldiger op de stap. `body_state` hoort zijn eigen triggers ook, dus een door het lichaam veroorzaakte verlegenheid werkt één beurt door.
 - **8.2 modulator**: drempelcombinaties naar vier modi met mapping-tabel, geen continue menging.
 - **8.3 appraisal**: vaste tabel gebeurtenis → betekenis → emotie. "Compliment over uiterlijk" weegt anders dan "compliment over code". Geen ML, alleen een lookup met fallback.
 - **8.4 gemengde emoties**: twee modi tegelijk toegestaan, max één paar, met een vaste winnende modus voor de toon. Alleen combinaties uit een expliciete lijst (uitkijken+zenuwachtig, blij+onzeker), nooit vrij mengen.
 
-**Tests:** tabel-gedreven, één test per modus en per grenscombinatie.
+**Tests:** echo (één tegelijk, plafond, verval, effect op de stap, onbekende trigger), tabel-gedreven per modus, één test per grenscombinatie, appraisal-tabel, alleen toegestane paren.
 **Gate:** elke modus heeft een minimale duur voor hij wisselt.
 
 ---

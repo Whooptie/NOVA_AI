@@ -54,6 +54,24 @@ GRENS_REK = 0.6
 DUUR_MIN = 3
 DUUR_MAX = 20
 NAZINDER = 600
+# een emotie mag het lichaam een duwtje geven, met plafond en verval
+ECHO = {
+    "verlegenheid": ("bloos", 0.15),
+    "frustration": ("bloos", 0.10),
+    "excitement": ("nat", 0.15),
+    "waardering": ("nat", 0.08),
+}
+ECHO_CAP = 0.4
+ECHO_DECAY = 0.01
+# eerste treffer wint; overprikkeld mag meteen wisselen, de rest wacht
+MODI = (
+    ("overprikkeld", lambda s: max(s.persistent.get("pijn", {}).values() or [0.0]) > 0.6
+                     or max(s.persistent.get("overgevoelig", {}).values() or [0.0]) > 0.3),
+    ("terughoudend", lambda s: float(s.persistent.get("bloos", 0.0)) > 0.6),
+    ("open", lambda s: s.arousal() > 0.4 and float(s.persistent.get("bloos", 0.0)) < 0.35),
+)
+MODUS_VAST = "vlak"
+MODUS_MIN = 120
 
 ZONE_WOORDEN = {
     "clitoris": ["clit", "clitoris"],
@@ -129,6 +147,7 @@ class BodyState:
             "comfort_zone": {}, "comfort_dag": {"datum": ""}, "nieuwsgierigheid": {},
             "laatste_initiatief_ts": 0.0, "rem_tot": 0.0,
             "na_begin": 0.0, "na_tot": 0.0, "na_afwerend": True,
+            "echo": {"naam": "", "waarde": 0.0}, "modus": "", "modus_ts": 0.0,
         })
         self.persistent = self._store.get("body")
         self._laatste_publicatie = 0.0
@@ -175,6 +194,7 @@ class BodyState:
 
         event_bus.subscribe("intent_body", self.on_body)
         event_bus.subscribe("system_ready", self._opslaan)
+        event_bus.subscribe("emotion_trigger", self.on_emotion)
 
     def _opslaan(self, data=None, event_type=None):
         self._store.touch("body")
@@ -196,6 +216,8 @@ class BodyState:
             "overgevoelig": copy.deepcopy(p.get("overgevoelig", {})),
             "na_tot": p.get("na_tot", 0.0),
             "na_afwerend": p.get("na_afwerend", True),
+            "echo": copy.deepcopy(p.get("echo", {})),
+            "modus": p.get("modus", ""),
             # afgeleid, dus berekend en niet uit p
             "arousal": self.arousal() if arousal is None else arousal,
             # de waarde van vóór de stap, naast de actuele: de visualisatie
@@ -317,6 +339,45 @@ class BodyState:
         nieuw = max(0.0, self.nieuwsgierigheid(zone) - NIEUWS_DALING)
         self.persistent.setdefault("nieuwsgierigheid", {})[zone] = nieuw
 
+    def modus(self) -> str:
+        """De stand die bij deze toestand hoort. Eerste treffer wint."""
+        kandidaat = MODUS_VAST
+        for naam, toets in MODI:
+            if toets(self):
+                kandidaat = naam
+                break
+
+        huidig = self.persistent.get("modus") or ""
+        if (
+            huidig
+            and kandidaat != huidig
+            and kandidaat != "overprikkeld"
+            and clock.now() - float(self.persistent.get("modus_ts", 0.0)) < MODUS_MIN
+        ):
+            return huidig
+
+        if kandidaat != huidig:
+            self.persistent["modus"] = kandidaat
+            self.persistent["modus_ts"] = clock.now()
+            self.event_bus.publish("modus_changed", {"modus": kandidaat})
+        return kandidaat
+
+    def on_emotion(self, data=None, event_type=None):
+        """Eén actieve echo per keer: een nieuwe vervangt de oude."""
+        paar = ECHO.get((data or {}).get("trigger"))
+        if paar is None:
+            return
+        soort, waarde = paar
+        self.persistent["echo"] = {"naam": soort, "waarde": min(ECHO_CAP, waarde)}
+
+    def echo(self):
+        """De actieve echo als (soort, waarde), of None."""
+        e = self.persistent.get("echo") or {}
+        waarde = float(e.get("waarde", 0.0))
+        if waarde <= 0:
+            return None
+        return e.get("naam"), waarde
+
     def _aftercare(self) -> str:
         """Stand van het venster, of "" als er niets loopt. Bij het verlopen
         wordt de gewenning één keer gehalveerd."""
@@ -427,6 +488,13 @@ class BodyState:
             self.persistent["overgevoelig"][z] = max(
                 0.0, self.persistent["overgevoelig"][z] - minuten * OVERGEVOELIG / (CLIMAX_COOLDOWN / 60)
             )
+        echo = self.persistent.get("echo") or {}
+        if float(echo.get("waarde", 0.0)) > 0:
+            rest = float(echo["waarde"]) - minuten * ECHO_DECAY
+            if rest <= 0:
+                self.persistent["echo"] = {"naam": "", "waarde": 0.0}
+            else:
+                echo["waarde"] = rest
         # comfort zakt terug naar de startwaarde en blijft daar staan
         comfort = self.persistent.get("comfort_zone", {})
         for z in list(comfort):
@@ -580,6 +648,10 @@ class BodyState:
         if stand:
             factor *= 0.5
 
+        echo = self.echo()
+        if echo and echo[0] == "bloos":
+            factor += echo[1]
+
         # gewenning: de eerste keer op een zone telt vol, daarna steeds minder
         gewend = self.persistent["gewend"].get(zone, 0.0)
         factor *= 1.0 / (1.0 + gewend * 0.7)
@@ -615,6 +687,8 @@ class BodyState:
         # zitten: anders begint opwinding pas bij blote huid.
         if zone in NAT_ZONES or type_ == "penetratie":
             stap = self.amplitude(0.10 * (0.5 + gevoeligheid), ervaring)
+            if echo and echo[0] == "nat":
+                stap *= 1.0 + echo[1]
             # bij penetratie zit de stof opzij, dus telt ze niet mee
             if bedekking > 0 and type_ != "penetratie":
                 stap *= 0.5
@@ -757,6 +831,8 @@ class BodyState:
 
         if not stand:
             self._open_aftercare(arousal)
+        self.modus()
+
         if not stand and self._initiatief_mag(zone, arousal):
             self.persistent["laatste_initiatief_ts"] = clock.now()
             self.event_bus.publish("initiatief_voorstel", {

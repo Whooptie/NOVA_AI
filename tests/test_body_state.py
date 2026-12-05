@@ -5,7 +5,7 @@ import pytest
 
 from core import clock
 
-from modules.body.body_state import BodyState, CLIMAX_COOLDOWN, GEWEND_MAX, MAX_STAP, NIEUWS_MAX, SPRAAK_MAX
+from modules.body.body_state import BodyState, CLIMAX_COOLDOWN, GEWEND_MAX, MAX_STAP, NIEUWS_MAX, SPRAAK_MAX, ECHO_CAP 
 from modules.body.body_tekst import GENERIEK_FRAGMENT, INSTORTING, ZONE_FRAGMENT
 from modules.body import body_tekst as tekst
 
@@ -997,3 +997,118 @@ def test_snapshot_draagt_beide_arousalwaarden(state):
     snap = s.snapshot(0.1)
     assert snap["arousal"] == pytest.approx(0.1)
     assert snap["arousal_actueel"] > 0.1
+
+
+def test_echo_zet_een_waarde(state):
+    s, _ = state
+    s.on_emotion({"trigger": "verlegenheid"})
+    assert s.echo() == ("bloos", pytest.approx(0.15))
+
+
+def test_echo_stapelt_niet(state):
+    s, _ = state
+    for _ in range(10):
+        s.on_emotion({"trigger": "verlegenheid"})
+    # een nieuwe echo vervangt de oude in plaats van erbij op te tellen
+    assert s.echo() == ("bloos", pytest.approx(0.15))
+
+
+def test_onbekende_trigger_doet_niets(state):
+    s, _ = state
+    s.on_emotion({"trigger": "iets_anders"})
+    assert s.echo() is None
+
+
+def test_echo_zakt_weg(state):
+    s, _ = state
+    s.on_emotion({"trigger": "verlegenheid"})
+    s.persistent["laatste_event_ts"] = clock.now() - 60 * 60
+    s._decay()
+    assert s.echo() is None
+
+
+def test_bloos_echo_verhoogt_de_stap(state):
+    s, _ = state
+
+    def schoon():
+        s.persistent["bloos"] = 0.0
+        s.persistent["gewend"] = {}
+        s.persistent["telling"] = {}
+        s.persistent["ervaring"] = {}
+        s.persistent["comfort_zone"] = {}
+        s.persistent["maagd"] = {}
+
+    schoon()
+    s.on_body({"text": "tepel", "type": "aanraking", "sterkte": 0.4})
+    zonder = s.persistent["bloos"]
+
+    schoon()
+    s.on_emotion({"trigger": "verlegenheid"})
+    s.on_body({"text": "tepel", "type": "aanraking", "sterkte": 0.4})
+    assert s.persistent["bloos"] > zonder
+
+
+def test_nat_echo_verhoogt_de_stap(state):
+    s, _ = state
+
+    def schoon():
+        s.persistent["nat"]["vulva"] = 0.0
+        s.persistent["gewend"] = {}
+        s.persistent["telling"] = {}
+        s.persistent["ervaring"] = {}
+        s.persistent["comfort_zone"] = {}
+        s.persistent["maagd"] = {}
+        s.persistent["bloos"] = 0.0
+
+    schoon()
+    s.on_body({"text": "vulva", "type": "aanraking", "sterkte": 0.4})
+    zonder = s.persistent["nat"]["vulva"]
+
+    schoon()
+    s.on_emotion({"trigger": "excitement"})
+    s.on_body({"text": "vulva", "type": "aanraking", "sterkte": 0.4})
+    assert s.persistent["nat"]["vulva"] > zonder
+
+
+def test_modus_overprikkeld_bij_pijn(state):
+    s, _ = state
+    s.persistent["pijn"]["vagina"] = 0.8
+    assert s.modus() == "overprikkeld"
+
+
+def test_modus_terughoudend_bij_hoge_bloos(state):
+    s, _ = state
+    s.persistent["bloos"] = 0.7
+    assert s.modus() == "terughoudend"
+
+
+def test_modus_open_bij_opwinding_zonder_bloos(state):
+    s, _ = state
+    s.persistent["nat"]["clitoris"] = 1.0
+    assert s.modus() == "open"
+
+
+def test_modus_valt_terug_op_vlak(state):
+    s, _ = state
+    assert s.modus() == "vlak"
+
+
+def test_modus_wisselt_niet_binnen_de_minimumduur(state):
+    s, _ = state
+    s.modus()
+    s.persistent["bloos"] = 0.7
+    assert s.modus() == "vlak"
+
+
+def test_overprikkeld_wisselt_meteen(state):
+    s, _ = state
+    s.modus()
+    s.persistent["pijn"]["vagina"] = 0.9
+    assert s.modus() == "overprikkeld"
+
+
+def test_modus_changed_alleen_bij_een_wissel(state):
+    s, bus = state
+    s.modus()
+    s.modus()
+    assert len([d for n, d in bus.events if n == "modus_changed"]) == 1
