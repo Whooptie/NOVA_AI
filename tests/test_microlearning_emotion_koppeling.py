@@ -52,9 +52,11 @@ class DummyEmotionEngine:
     """
     def __init__(self):
         self.aangeroepen_triggers = []
+        self.laatste_betekenis = None
 
-    def apply_trigger(self, trigger, personality_engine=None):
+    def apply_trigger(self, trigger, personality_engine=None, betekenis=None):
         self.aangeroepen_triggers.append(trigger)
+        self.laatste_betekenis = betekenis
 
 
 # ---------------------------------------------------------------------
@@ -80,8 +82,10 @@ _SIGNAAL_NAAR_EMOTION_TRIGGER = {
     "kilte": "kilte",
 }
 
-
-def apply_emotion_trigger_indien_van_toepassing(event_bus, signaal):
+# LET OP: dit is een kopie van MicroLearning._apply_emotion_trigger_indien_van_toepassing.
+# Handtekening en doorgegeven argumenten moeten met de echte methode gelijk blijven,
+# anders test dit bestand zijn eigen versie in plaats van de code.
+def apply_emotion_trigger_indien_van_toepassing(event_bus, signaal, betekenis=None):
     trigger = _SIGNAAL_NAAR_EMOTION_TRIGGER.get(signaal)
     if not trigger:
         return
@@ -91,7 +95,7 @@ def apply_emotion_trigger_indien_van_toepassing(event_bus, signaal):
         emotion = event_bus.modules.get("emotion")
         if personality is None or emotion is None:
             return
-        emotion.apply_trigger(trigger, personality_engine=personality)
+        emotion.apply_trigger(trigger, personality_engine=personality, betekenis=betekenis)
     except Exception:
         pass
 
@@ -170,6 +174,11 @@ def test_alleen_emotion_ontbreekt(event_bus):
     apply_emotion_trigger_indien_van_toepassing(event_bus, "interesse")
 
 
+def test_betekenis_gaat_mee(event_bus):
+    apply_emotion_trigger_indien_van_toepassing(event_bus, "waardering", "uiterlijk")
+    assert event_bus.modules["emotion"].laatste_betekenis == "uiterlijk"
+    
+
 def test_emotion_apply_trigger_faalt_intern_crasht_niet(event_bus):
     """
     Als emotion.apply_trigger() zelf een onverwachte fout gooit (bv.
@@ -178,7 +187,7 @@ def test_emotion_apply_trigger_faalt_intern_crasht_niet(event_bus):
     vangt dit op.
     """
     class KapotteEmotionEngine:
-        def apply_trigger(self, trigger, personality_engine=None):
+        def apply_trigger(self, trigger, personality_engine=None, betekenis=None):
             raise RuntimeError("simuleer een onverwachte fout")
 
     event_bus.modules["emotion"] = KapotteEmotionEngine()
