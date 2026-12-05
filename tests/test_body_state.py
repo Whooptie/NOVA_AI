@@ -938,3 +938,62 @@ def test_aftercare_herhaalt_niet():
     eerste = tekst.aftercare("stil")
     assert eerste
     assert tekst.aftercare("stil", eerste) != eerste
+
+
+def test_grens_laat_ervaring_en_maagd_staan(state):
+    s, _ = state
+    s.on_body(_diep("rectum"))
+    assert s.persistent["ervaring"]["rectum"] == pytest.approx(0.0)
+    assert s.persistent["maagd"]["rectum"] is True
+
+
+def test_geen_initiatief_zonder_context_manager(state, monkeypatch):
+    s, bus = state
+    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    s.persistent["telling"]["vagina"] = 2
+    s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
+
+
+def test_geen_initiatief_als_can_interrupt_klapt(state, monkeypatch):
+    class Kapot:
+        def can_interrupt(self):
+            raise RuntimeError("boem")
+
+    s, bus = state
+    bus.modules = {"context_manager": Kapot()}
+    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    s.persistent["telling"]["vagina"] = 2
+    s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
+
+
+def test_venster_kan_opnieuw_openen_na_sluiten(state, monkeypatch):
+    s, _ = state
+    monkeypatch.setattr(s, "arousal", lambda: 0.9)
+    s.persistent["na_begin"] = clock.now() - 4000
+    s.persistent["na_tot"] = clock.now() - 601
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert not s.persistent["na_tot"]  # deze beurt sluit en nazindert
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert s.persistent["na_tot"] > clock.now()
+
+
+def test_venster_overleeft_een_herstart(state):
+    s, bus = state
+    s.persistent["na_begin"] = clock.now() - 100
+    s.persistent["na_tot"] = clock.now() + 600
+    s._opslaan()
+    nieuw = bs.BodyState(bus)
+    assert nieuw.persistent["na_tot"] > clock.now()
+    assert nieuw._aftercare() in ("stil", "afwerend")
+
+
+def test_snapshot_draagt_beide_arousalwaarden(state):
+    s, _ = state
+    s.persistent["nat"]["vagina"] = 0.8
+    snap = s.snapshot(0.1)
+    assert snap["arousal"] == pytest.approx(0.1)
+    assert snap["arousal_actueel"] > 0.1

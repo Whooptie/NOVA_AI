@@ -198,6 +198,9 @@ class BodyState:
             "na_afwerend": p.get("na_afwerend", True),
             # afgeleid, dus berekend en niet uit p
             "arousal": self.arousal() if arousal is None else arousal,
+            # de waarde van vóór de stap, naast de actuele: de visualisatie
+            # moet de aanleiding en de toestand apart kunnen tonen
+            "arousal_actueel": self.arousal(),
         }
 
     def _publiceer_state(self, arousal: float = None):
@@ -379,13 +382,14 @@ class BodyState:
             return False
         if clock.now() - float(self.persistent.get("laatste_initiatief_ts", 0.0)) < INITIATIEF_GAT:
             return False
+        # fail-closed: geen contextmanager of een fout betekent geen voorstel
+        ctx = getattr(self.event_bus, "modules", {}).get("context_manager")
+        if ctx is None:
+            return False
         try:
-            ctx = getattr(self.event_bus, "modules", {}).get("context_manager")
-            if ctx is not None and not ctx.can_interrupt():
-                return False
+            return bool(ctx.can_interrupt())
         except Exception:
-            pass
-        return True
+            return False
 
     def _decay(self):
         """Tijdgebaseerd verval. Geeft de verstreken minuten terug."""
@@ -683,23 +687,27 @@ class BodyState:
             # de arousal van vóór de stap, niet de echo
             self.event_bus.publish("climax", {"zone": zone, "arousal": arousal})
 
-        # --- maagd-vlag
-        was_maagd = self.persistent["maagd"].get(zone, True)
-        if zone in ("vagina", "rectum") and type_ == "penetratie":
-            self.persistent["maagd"][zone] = False
-        elif zone not in ("vagina", "rectum") and zone not in RUSTIG and type_ == "aanraking":
-            self.persistent["maagd"][zone] = False
+        # --- maagd-vlag en ervaring. Een geblokkeerde poging telt niet mee:
+        # de grens hangt zelf aan ervaring, dus anders lost hij zichzelf op
+        # zonder dat er ooit een geslaagde diepe stoot was.
+        if klasse != "grens":
+            was_maagd = self.persistent["maagd"].get(zone, True)
+            if zone in ("vagina", "rectum") and type_ == "penetratie":
+                self.persistent["maagd"][zone] = False
+            elif zone not in ("vagina", "rectum") and zone not in RUSTIG and type_ == "aanraking":
+                self.persistent["maagd"][zone] = False
 
-        if klasse not in ("pijn", "te_strak", "grens"):
-            self.verhoog_comfort(zone)
-        # kennen daalt de nieuwsgierigheid, ook als het pijn deed
+            # ervaring groeit met afnemend rendement; de eerste keer extra
+            groei = (0.01 if zone in RUSTIG else 0.04) * (1.0 - ervaring)
+            if was_maagd and zone in ("vagina", "rectum") and type_ == "penetratie":
+                groei += 0.10
+            self.persistent["ervaring"][zone] = min(1.0, ervaring + groei)
+            if klasse not in ("pijn", "te_strak"):
+                self.verhoog_comfort(zone)
+
+        # kennen daalt de nieuwsgierigheid, ook als het pijn deed of de
+        # grens in de weg zat
         self._daal_nieuwsgierigheid(zone)
-
-        # ervaring groeit met afnemend rendement; de eerste keer extra
-        groei = (0.01 if zone in RUSTIG else 0.04) * (1.0 - ervaring)
-        if was_maagd and zone in ("vagina", "rectum") and type_ == "penetratie":
-            groei += 0.10
-        self.persistent["ervaring"][zone] = min(1.0, ervaring + groei)
 
         # geoefend is niet hetzelfde als vaardig: vlakker, maar "wacht" blijft
         if klasse in ("eerste_keer", "ontmaagd") and ervaring > GEWEND_VANAF:

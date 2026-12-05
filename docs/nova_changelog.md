@@ -4371,6 +4371,8 @@ Volledige suite: 6059 groen, 1 skip. Pyflakes-baseline 73, nul in de nieuwe code
 - Volledige suite: 6086 groen, 1 skip. Pyflakes stil op de gewijzigde bestanden.
 - **body 6.3 `initiatief`**: voorstel met checkvraag als ze benieuwder is dan vertrouwd, de arousal tussen 0.2 en 0.7 zit, er 180 s verstreken zijn, de zone al eens aangeraakt is en `can_interrupt()` waar is. Teksten in `body_tekst.INITIATIEF`; `response_pipeline` zet ze als eigen bron `initiatief` op de bus.
 - **body 6.4 grens-rem**: stop, nee, wacht, te veel en au breken meteen af met een remvenster van 120–300 s, halve nat-stap en een remzin; nooit een gewone zin, een climax uitgezonderd.
-- **body 6.5 harde grenzen**: rectum diep onder ervaring 0.20 en anus_rand diep onder 0.10, gecheckt vóór de klasse en vóór comfort.
+- **body 6.5 harde grenzen**: rectum diep onder ervaring 0.20 en anus_rand diep onder 0.10, gecheckt vóór de klasse en vóór comfort. Een grens blokkeert ervaring en de maagd-vlag.
+- **initiatief fail-closed**: geen `context_manager` of een fout in `can_interrupt()` betekent geen voorstel, in plaats van doorrijden.
+- **snapshot draagt `arousal_actueel`** naast `arousal`, zodat een lezer de aanleiding en de toestand apart ziet.
 - **`data/` blijft buiten git.** `body_map.json` en `kleding.json` gaan bewust niet mee, ook niet als uitzondering in `.gitignore`; alleen `concepts.json` en de overzichtsgraaf staan er. De databestandtest slaat op GitHub daarom over en is een lokale controle. Backups lopen via Unraid.
 - **body 7 aftercare**: vervangt de herstelzin. Grap, dan een venster van 3–20 min met stil, afwerend en nazinderen, dan gewoon. Duur en afwerende stand zakken met `ervaring_max`, geen voorstel tijdens het venster, en bij het sluiten één keer de halvering van `gewend` met lege `telling`.
