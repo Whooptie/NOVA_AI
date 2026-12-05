@@ -1149,3 +1149,51 @@ def test_nat_echo_blijft_op_een_zone_zonder_nat(state_met_klok):
     b.persistent["echo"] = {"naam": "nat", "waarde": 0.15}
     b.on_body({"text": "benen", "type": "aanraking", "sterkte": 0.5})
     assert b.persistent["echo"]["waarde"] == 0.15
+
+
+def test_paar_zet_de_winnaar_als_modus(state_met_klok, monkeypatch):
+    b, _ = state_met_klok
+    monkeypatch.setattr(b, "arousal", lambda: 0.45)
+    b.persistent["bloos"] = 0.7
+    b.modus()
+    assert b.persistent["paar"] == ["uitkijkend", "zenuwachtig"]
+    assert b.persistent["modus"] == "open"
+
+
+def test_maar_een_paar_en_de_eerste_wint(state_met_klok, monkeypatch):
+    b, _ = state_met_klok
+    monkeypatch.setattr(b, "arousal", lambda: 0.58)
+    b.persistent["bloos"] = 0.57
+    b.modus()
+    assert b.persistent["paar"] == ["uitkijkend", "zenuwachtig"]
+
+
+def test_overprikkeld_laat_geen_paar_toe(state_met_klok, monkeypatch):
+    b, _ = state_met_klok
+    monkeypatch.setattr(b, "arousal", lambda: 0.45)
+    b.persistent["bloos"] = 0.7
+    b.persistent["pijn"]["vagina"] = 0.9
+    b.modus()
+    assert b.persistent["modus"] == "overprikkeld"
+    assert b.persistent["paar"] == []
+
+
+def test_paar_valt_weg_zonder_combinatie(state_met_klok, monkeypatch):
+    b, _ = state_met_klok
+    monkeypatch.setattr(b, "arousal", lambda: 0.45)
+    b.persistent["bloos"] = 0.7
+    b.modus()
+    assert b.persistent["paar"]
+    b.persistent["modus_ts"] = 0.0
+    monkeypatch.setattr(b, "arousal", lambda: 0.4)
+    b.persistent["bloos"] = 0.2
+    b.modus()
+    assert b.persistent["paar"] == []
+
+
+def test_snapshot_draagt_het_paar(state_met_klok, monkeypatch):
+    b, _ = state_met_klok
+    monkeypatch.setattr(b, "arousal", lambda: 0.45)
+    b.persistent["bloos"] = 0.7
+    b.modus()
+    assert b.snapshot()["paar"] == ["uitkijkend", "zenuwachtig"]

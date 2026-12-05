@@ -75,6 +75,16 @@ MODI = (
 # per modus: mag er nog een voorstel tussendoor?
 MODUS_VAST = {"overprikkeld": False, "terughoudend": True, "open": True, "vlak": True}
 MODUS_MIN = 120
+# max één paar tegelijk, eerste treffer wint; het eerste lid is de winnaar
+PAREN = (
+    ("uitkijkend", "zenuwachtig", lambda s: 0.35 < s.arousal() < 0.6
+     and float(s.persistent.get("bloos", 0.0)) > 0.55),
+    ("blij", "onzeker", lambda s: s.arousal() > 0.55
+     and 0.35 < float(s.persistent.get("bloos", 0.0)) < 0.6),
+)
+# welk vakje de winnaar bezet: de winnaar draagt de modus, de tweede alleen de toon
+PAAR_MODUS = {"uitkijkend": "open", "blij": "open",
+              "zenuwachtig": "terughoudend", "onzeker": "terughoudend"}
 
 ZONE_WOORDEN = {
     "clitoris": ["clit", "clitoris"],
@@ -151,6 +161,7 @@ class BodyState:
             "laatste_initiatief_ts": 0.0, "rem_tot": 0.0,
             "na_begin": 0.0, "na_tot": 0.0, "na_afwerend": True,
             "echo": {"naam": "", "waarde": 0.0}, "modus": "", "modus_ts": 0.0,
+            "paar": [],
         })
         self.persistent = self._store.get("body")
         self._laatste_publicatie = 0.0
@@ -221,6 +232,7 @@ class BodyState:
             "na_afwerend": p.get("na_afwerend", True),
             "echo": copy.deepcopy(p.get("echo", {})),
             "modus": p.get("modus", ""),
+            "paar": list(p.get("paar") or []),
             # afgeleid, dus berekend en niet uit p
             "arousal": self.arousal() if arousal is None else arousal,
             # de waarde van vóór de stap, naast de actuele: de visualisatie
@@ -359,10 +371,24 @@ class BodyState:
         ):
             return huidig
 
+        # een paar mag alleen als het niet te veel is; de winnaar bezet het vakje
+        paar = []
+        if kandidaat != "overprikkeld":
+            for winnaar, tweede, toets in PAREN:
+                if toets(self):
+                    paar = [winnaar, tweede]
+                    kandidaat = PAAR_MODUS[winnaar]
+                    break
+
         if kandidaat != huidig:
             self.persistent["modus"] = kandidaat
             self.persistent["modus_ts"] = clock.now()
             self.event_bus.publish("modus_changed", {"oud": huidig, "nieuw": kandidaat})
+
+        vorig_paar = list(self.persistent.get("paar") or [])
+        if paar != vorig_paar:
+            self.persistent["paar"] = paar
+            self.event_bus.publish("paar_changed", {"oud": vorig_paar, "nieuw": paar})
         return kandidaat
 
     def on_emotion(self, data=None, event_type=None):
