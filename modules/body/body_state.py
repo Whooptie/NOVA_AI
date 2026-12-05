@@ -377,7 +377,8 @@ class BodyState:
             for winnaar, tweede, toets in PAREN:
                 if toets(self):
                     paar = [winnaar, tweede]
-                    kandidaat = PAAR_MODUS[winnaar]
+                    if kandidaat == "vlak":
+                        kandidaat = PAAR_MODUS[winnaar]
                     break
 
         if kandidaat != huidig:

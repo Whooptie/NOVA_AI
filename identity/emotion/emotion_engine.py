@@ -22,7 +22,7 @@ class EmotionEngine:
     # ---------------------------------------------------------
     #  APPLY TRIGGER
     # ---------------------------------------------------------
-    def apply_trigger(self, trigger: str, personality_engine=None, betekenis: str = None):
+    def apply_trigger(self, trigger, personality_engine=None, betekenis=None):
         if trigger not in self.rules["mood_shifts"]:
             return
 

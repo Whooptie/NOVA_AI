@@ -1151,13 +1151,22 @@ def test_nat_echo_blijft_op_een_zone_zonder_nat(state_met_klok):
     assert b.persistent["echo"]["waarde"] == 0.15
 
 
-def test_paar_zet_de_winnaar_als_modus(state_met_klok, monkeypatch):
+def test_paar_zet_open_vanuit_vlak(state_met_klok, monkeypatch):
+    b, _ = state_met_klok
+    monkeypatch.setattr(b, "arousal", lambda: 0.45)
+    b.persistent["bloos"] = 0.57
+    b.modus()
+    assert b.persistent["paar"] == ["uitkijkend", "zenuwachtig"]
+    assert b.persistent["modus"] == "open"
+
+
+def test_paar_verlegt_terughoudend_niet(state_met_klok, monkeypatch):
     b, _ = state_met_klok
     monkeypatch.setattr(b, "arousal", lambda: 0.45)
     b.persistent["bloos"] = 0.7
     b.modus()
     assert b.persistent["paar"] == ["uitkijkend", "zenuwachtig"]
-    assert b.persistent["modus"] == "open"
+    assert b.persistent["modus"] == "terughoudend"
 
 
 def test_maar_een_paar_en_de_eerste_wint(state_met_klok, monkeypatch):

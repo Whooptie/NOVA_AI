@@ -173,4 +173,14 @@ def test_onbekende_betekenis_weegt_gewoon(engine):
     voor = _peil(engine)
     engine.apply_trigger("waardering", betekenis="iets_anders")
     assert voor - engine.state["overstimulation"]["level"] == pytest.approx(0.08, abs=0.01)
+
+
+def test_betekenis_schaalt_de_intensiteit(engine):
+    engine.rules["mood_shifts"]["waardering"] = {
+        "intensity_delta": 0.2,
+        "betekenis": {"uiterlijk": 1.4, "prestatie": 1.0},
+    }
+    voor = engine.state["intensity"]
+    engine.apply_trigger("waardering", betekenis="uiterlijk")
+    assert engine.state["intensity"] - voor == pytest.approx(0.2 * 1.4, abs=0.01)
     

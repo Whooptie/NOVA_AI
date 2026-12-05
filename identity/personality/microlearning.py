@@ -467,7 +467,7 @@ class MicroLearning:
     }
 
     _BETEKENIS_WOORDEN = (
-        ("uiterlijk", ("haar", "ogen", "mooi", "schoon", "knap", "lach", "gezicht", "lippen")),
+        ("uiterlijk", ("haar", "ogen", "mooi", "mooie", "schoon", "knap", "knappe", "lach", "gezicht", "lippen")),
         ("prestatie", ("code", "gemaakt", "geschreven", "oplossing", "gebouwd", "opgelost")),
         ("inzet", ("geprobeerd", "gedaan", "moeite", "volgehouden")),
         ("eigen_fout", ("sorry", "mijn fout", "vergeten", "verkeerd")),
@@ -478,7 +478,7 @@ class MicroLearning:
         """Eerste treffer wint; niets herkend = geen betekenis, gewicht 1.0."""
         laag = tekst.lower()
         for betekenis, woorden in self._BETEKENIS_WOORDEN:
-            if any(w in laag for w in woorden):
+            if any(re.search(rf"\b{re.escape(w)}\b", laag) for w in woorden):
                 return betekenis
         return None
 
