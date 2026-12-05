@@ -146,7 +146,7 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 - **8.1 echo**: vier emotietriggers uit de emotielaag duwen eenmalig op één as. Twee ervan landen op `bloos`, twee op `nat`; de nat-echo telt alleen op een zone waar nat bestaat. Elke trigger heeft een vaste stap.
 - **Eén echo tegelijk.** Een tweede trigger vóór verbruik vervangt de lopende echo in plaats van op te tellen. Nooit twee assen, nooit twee triggers naast elkaar. Staat in `state["echo"]` als `{naam, waarde}`.
-- **Verbruikt bij de eerste aanraking die hem meerekent.** Daarna is de sleutel leeg; het verval van 0.01/min is alleen de timeout voor een echo die nooit gebruikt wordt. `ECHO_CAP` 0.4 klemt bij het zetten en is een noodrem boven de echte stappen.
+- **Verbruikt bij de eerste aanraking die hem kan toepassen.** Een nat-echo blijft staan tot er een zone met nat komt; een aanraking elders eet hem niet op. Daarna is de sleutel leeg en is het verval van 0.01/min alleen de timeout voor een echo die nooit toegepast raakt. `ECHO_CAP` 0.4 klemt bij het zetten en is een noodrem boven de echte stappen.
 - **Nat weegt even zwaar als bloos**: `ECHO_NAT_FACTOR` 5.0 zet de multiplicatieve nat-tak op dezelfde schaal als de additieve bloos-tak.
 - **Abonnement**: `emotion_trigger` in `body_state.on_emotion()`. Geen publicatie, geen eigen template.
 - **8.2 modulator**: vaste `MODI`-tabel met vier standen — `overprikkeld`, `terughoudend`, `open`, `vlak`. Eerste treffer wint; `vlak` staat achteraan als fallback en is de startwaarde.

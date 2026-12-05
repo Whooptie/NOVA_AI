@@ -655,11 +655,10 @@ class BodyState:
             factor *= 0.5
 
         echo = self.echo()
-        if echo:
-            # een duwtje, geen laag: verbruikt zodra het meetelt
-            self.persistent["echo"] = {"naam": "", "waarde": 0.0}
         if echo and echo[0] == "bloos":
             factor += echo[1]
+            # een duwtje, geen laag: verbruikt zodra het meetelt
+            self.persistent["echo"] = {"naam": "", "waarde": 0.0}
 
         # gewenning: de eerste keer op een zone telt vol, daarna steeds minder
         gewend = self.persistent["gewend"].get(zone, 0.0)
@@ -698,6 +697,7 @@ class BodyState:
             stap = self.amplitude(0.10 * (0.5 + gevoeligheid), ervaring)
             if echo and echo[0] == "nat" and zone in NAT_ZONES:
                 stap *= 1.0 + echo[1] * ECHO_NAT_FACTOR
+                self.persistent["echo"] = {"naam": "", "waarde": 0.0}
             # bij penetratie zit de stof opzij, dus telt ze niet mee
             if bedekking > 0 and type_ != "penetratie":
                 stap *= 0.5

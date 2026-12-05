@@ -1120,12 +1120,17 @@ def test_echo_boven_de_cap_wordt_geklemd(state_met_klok, monkeypatch):
     assert b.echo() == ("bloos", ECHO_CAP)
 
 
-def test_echo_wordt_na_een_aanraking_verbruikt(state_met_klok):
+def test_echo_wordt_bij_toepassing_verbruikt(state_met_klok):
     b, _ = state_met_klok
     b.persistent["echo"] = {"naam": "bloos", "waarde": 0.15}
     b.on_body({"text": "tepel_links", "type": "aanraking", "sterkte": 0.5})
-    b.on_body({"text": "tepel_links", "type": "aanraking", "sterkte": 0.5})
+    eerste = b.persistent["bloos"]
+    assert eerste > 0.5
     assert b.persistent["echo"]["waarde"] == 0.0
+    b.on_body({"text": "tepel_links", "type": "aanraking", "sterkte": 0.5})
+    tweede = b.persistent["bloos"] - eerste
+    # tweede aanraking: gewenning en minder restruimte, maar geen echo meer
+    assert tweede < eerste * 0.5
 
 
 def test_overprikkeld_blokkeert_een_voorstel(state, monkeypatch):
@@ -1137,3 +1142,10 @@ def test_overprikkeld_blokkeert_een_voorstel(state, monkeypatch):
     s.persistent["pijn"]["vagina"] = 0.9
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
+
+
+def test_nat_echo_blijft_op_een_zone_zonder_nat(state_met_klok):
+    b, _ = state_met_klok
+    b.persistent["echo"] = {"naam": "nat", "waarde": 0.15}
+    b.on_body({"text": "benen", "type": "aanraking", "sterkte": 0.5})
+    assert b.persistent["echo"]["waarde"] == 0.15
