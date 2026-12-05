@@ -77,16 +77,16 @@ class PersonalityEngine:
         except Exception:
             pass
 
-    def update_state(self, trigger: str):
+    def update_state(self, trigger: str, gewicht: float = 1.0):
         if trigger not in self.emotion_rules["mood_shifts"]:
             return
 
         rules = self.emotion_rules["mood_shifts"][trigger]
 
         if "energy_boost" in rules:
-            self.state["current_energy"] += rules["energy_boost"]
+            self.state["current_energy"] += rules["energy_boost"] * gewicht
         if "energy_drop" in rules:
-            self.state["current_energy"] -= rules["energy_drop"]
+            self.state["current_energy"] -= rules["energy_drop"] * gewicht
 
         # Bugfix (17 juli 2026, vervolg op de apply_energy_modulation()-
         # gewichtenfix): energy_boost/energy_drop hierboven clampten

@@ -13,6 +13,8 @@ ENKEL de nieuwe koppelmethode zelf.
 
 import pytest
 
+from identity.personality.microlearning import MicroLearning
+
 
 # ---------------------------------------------------------------------
 # Nep-objecten, geen echte JSON-bestanden of echte engines nodig
@@ -201,3 +203,10 @@ def test_emotion_apply_trigger_faalt_intern_crasht_niet(event_bus):
 # - response_pipeline.py's nieuwe event_bus.register_module("emotion",
 #   ...) -- puur een registratie-regel, geen aparte testbare logica.
 # ---------------------------------------------------------------------
+
+
+def test_appraisal_herkent_betekenis():
+    m = MicroLearning.__new__(MicroLearning)
+    assert m._appraisal_betekenis("amaai, mooie ogen") == "uiterlijk"
+    assert m._appraisal_betekenis("goed gedaan") == "inzet"
+    assert m._appraisal_betekenis("hmm") is None

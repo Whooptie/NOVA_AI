@@ -432,8 +432,9 @@ class MicroLearning:
 
         try:
             signalen = self._detecteer_signaal(text)
+            betekenis = self._appraisal_betekenis(text)
             for signaal in signalen:
-                self._verwerk_signaal(signaal)
+                self._verwerk_signaal(signaal, betekenis)
         except Exception:
             # Nooit de rest van Nova laten crashen door een fout hier
             # — adaptive learning is een aanvullende, niet-kritieke
@@ -465,7 +466,23 @@ class MicroLearning:
         "kilte": "kilte",
     }
 
-    def _verwerk_signaal(self, signaal: str):
+    _BETEKENIS_WOORDEN = (
+        ("uiterlijk", ("haar", "ogen", "mooi", "schoon", "knap", "lach", "gezicht", "lippen")),
+        ("prestatie", ("code", "gemaakt", "geschreven", "oplossing", "gebouwd", "opgelost")),
+        ("inzet", ("geprobeerd", "gedaan", "moeite", "volgehouden")),
+        ("eigen_fout", ("sorry", "mijn fout", "vergeten", "verkeerd")),
+        ("omgeving", ("traag", "internet", "server", "crash")),
+    )
+
+    def _appraisal_betekenis(self, tekst: str) -> str:
+        """Eerste treffer wint; niets herkend = geen betekenis, gewicht 1.0."""
+        laag = tekst.lower()
+        for betekenis, woorden in self._BETEKENIS_WOORDEN:
+            if any(w in laag for w in woorden):
+                return betekenis
+        return None
+
+    def _verwerk_signaal(self, signaal: str, betekenis: str = None):
         signaal_info = self.mapping.get("signalen", {}).get(signaal)
         if not signaal_info:
             return
@@ -475,9 +492,9 @@ class MicroLearning:
         for trait_naam, richting in effecten.items():
             self._update_teller(trait_naam, richting)
 
-        self._apply_emotion_trigger_indien_van_toepassing(signaal)
+        self._apply_emotion_trigger_indien_van_toepassing(signaal, betekenis)
 
-    def _apply_emotion_trigger_indien_van_toepassing(self, signaal: str):
+    def _apply_emotion_trigger_indien_van_toepassing(self, signaal: str, betekenis: str = None):
         """
         Stuurt hetzelfde signaal ook naar emotion_engine.py, via de
         al bestaande PersonalityEngine-instantie (event_bus.modules
@@ -497,7 +514,7 @@ class MicroLearning:
             emotion = self.event_bus.modules.get("emotion")
             if personality is None or emotion is None:
                 return
-            emotion.apply_trigger(trigger, personality_engine=personality)
+            emotion.apply_trigger(trigger, personality_engine=personality, betekenis=betekenis)
         except Exception:
             pass
 

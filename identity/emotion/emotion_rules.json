@@ -18,7 +18,8 @@
       "energy_boost": 0.05,
       "expressiveness_boost": 0.05,
       "reaction": "droge_opmerking",
-      "recovery_hint": "rustig_blijven"
+      "recovery_hint": "rustig_blijven",
+      "betekenis": {"eigen_fout": 1.3, "omgeving": 0.9}
     },
     "excitement": {
       "energy_boost": 0.15,
@@ -36,7 +37,8 @@
       "energy_boost": 0.08,
       "expressiveness_boost": 0.08,
       "reaction": "warme_glimlach",
-      "recovery_hint": null
+      "recovery_hint": null,
+      "betekenis": {"uiterlijk": 1.4, "prestatie": 1.0, "inzet": 1.2}
     },
     "kilte": {
       "energy_drop": 0.05,
@@ -48,6 +50,7 @@
       "energy_drop": 0.10,
       "expressiveness_boost": -0.15,
       "reaction": "kijkt_weg_kortere_zinnen",
+      "betekenis": {"uiterlijk": 1.3, "prestatie": 0.8},
       "overflow_behavior": "lacht_het_weg",
       "recovery_hint": "even_niet_aankijken"
     }

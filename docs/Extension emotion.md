@@ -155,7 +155,11 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 - **Minimumduur 120 s** (`MODUS_MIN`). Elke wissel behalve naar `overprikkeld` wacht tot de vorige modus 120 s oud is; naar `overprikkeld` mag altijd meteen.
 - Publiceert `modus_changed` met `{oud, nieuw}`. Leespad voor de toon; de modus raakt zelf geen enkele waarde.
 - **`MODUS_VAST`** legt vast of er nog een voorstel tussendoor mag. Alleen `overprikkeld` blokkeert: verlegenheid is geen stilte, dus `terughoudend` laat door. De modus wordt bij elke initiatiefcheck ververst, zodat een oude stand geen slot wordt.
-- **8.3 appraisal**: vaste tabel gebeurtenis → betekenis → emotie. "Compliment over uiterlijk" weegt anders dan "compliment over code". Geen ML, alleen een lookup met fallback.
+- **8.3 appraisal**: vaste woordtabel in `MicroLearning._BETEKENIS_WOORDEN` die van een bericht eerst een betekenis maakt (`uiterlijk`, `prestatie`, `inzet`, `eigen_fout`, `omgeving`), eerste treffer wint. Niets herkend = geen betekenis.
+- **De betekenis is een gewicht, geen tweede emotie.** `mood_shifts` draagt per trigger een `betekenis`-tabel met factoren (bv. `waardering`: uiterlijk 1.4, prestatie 1.0, inzet 1.2). Ontbreekt de sleutel of de betekenis, dan is de factor 1.0; het geheel wordt op 0.5–1.5 geklemd.
+- **Wat meeschaalt**: `intensity_delta`, de overstimulatie-op- en afbouw, en de energie in `personality_engine.update_state()`. De reactie zelf verandert niet.
+- **Doorgifte**: `on_raw_message` → `_verwerk_signaal` → `_apply_emotion_trigger_indien_van_toepassing` → `apply_trigger(trigger, betekenis=...)`. Eén pad, geen tweede detectie.
+- Geen ML, geen scores: een lookup met fallback, zoals de rest van de emotielaag.
 - **8.4 gemengde emoties**: twee modi tegelijk toegestaan, max één paar, met een vaste winnende modus voor de toon. Alleen combinaties uit een expliciete lijst (uitkijken+zenuwachtig, blij+onzeker), nooit vrij mengen.
 
 **Tests:** tabel-gedreven, één test per modus en per grenscombinatie, echo vervangt in plaats van stapelt, echo wordt bij de eerste aanraking verbruikt, de cap klemt bij een opgeblazen stap, nat-echo alleen op nat-zones, geen publicatie bij gelijke modus, minimumduur blokkeert een wissel, `overprikkeld` mag meteen en blokkeert een voorstel.

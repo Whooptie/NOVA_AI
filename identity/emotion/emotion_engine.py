@@ -22,11 +22,17 @@ class EmotionEngine:
     # ---------------------------------------------------------
     #  APPLY TRIGGER
     # ---------------------------------------------------------
-    def apply_trigger(self, trigger: str, personality_engine=None):
+    def apply_trigger(self, trigger: str, personality_engine=None, betekenis: str = None):
         if trigger not in self.rules["mood_shifts"]:
             return
 
         rule = self.rules["mood_shifts"][trigger]
+        # appraisal: dezelfde trigger weegt anders naargelang wat hij betekent.
+        # Geen betekenis of geen regel = 1.0, en het gewicht blijft begrensd.
+        gewicht = 1.0
+        if betekenis:
+            gewicht = float((rule.get("betekenis") or {}).get(betekenis, 1.0))
+        gewicht = max(0.5, min(1.5, gewicht))
 
         # -----------------------------
         # OVERSTIMULATION: TIJD-DECAY
@@ -55,7 +61,7 @@ class EmotionEngine:
         self.state["last_trigger"] = trigger
         self.state["current_mood"] = rule.get("target_mood", self.state["current_mood"])
         self.state["intensity"] = self._clamp(
-            self.state["intensity"] + rule.get("intensity_delta", 0.0)
+            self.state["intensity"] + rule.get("intensity_delta", 0.0) * gewicht
         )
 
         # -----------------------------
@@ -69,7 +75,7 @@ class EmotionEngine:
         # (door personality_engine verwerkt)
         # -----------------------------
         if personality_engine is not None:
-            personality_engine.update_state(trigger)
+            personality_engine.update_state(trigger, gewicht)
 
         # -----------------------------
         # OVERSTIMULATION
@@ -87,7 +93,7 @@ class EmotionEngine:
             # VERVANG DOOR:
             self.state["overstimulation"]["last_overflow_behavior"] = rule["overflow_behavior"]
             self.state["overstimulation"]["level"] = self._clamp(
-                self.state["overstimulation"]["level"] + 0.09
+                self.state["overstimulation"]["level"] + 0.09 * gewicht
             )
         else:
             # Trigger zonder overflow_behavior (bv. confusion, focus
@@ -98,7 +104,7 @@ class EmotionEngine:
             # een Nova die zichzelf sneller reguleert (self_regulation
             # 0.85 in de nieuwe traits.json).
             self.state["overstimulation"]["level"] = self._clamp(
-                self.state["overstimulation"]["level"] - 0.08
+                self.state["overstimulation"]["level"] - 0.08 * gewicht
             )
 
         # Tijdstip van deze trigger onthouden voor de volgende

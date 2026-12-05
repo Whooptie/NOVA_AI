@@ -21,6 +21,8 @@ emotion_rules.json/emotion_state.json, i.p.v. de echte bestanden te
 lezen.
 """
 
+import time
+
 import pytest
 from identity.emotion.emotion_engine import EmotionEngine
 
@@ -142,3 +144,33 @@ def test_onbekende_trigger_wijzigt_last_trigger_niet(engine):
         "Een onbekende trigger mag last_trigger niet overschrijven "
         "-- apply_trigger() had hier al vroeg moeten stoppen."
     )
+
+
+def _peil(engine):
+    # decay nul houden en niet tegen de ondergrens klemmen: anders meet je
+    # de clamp in plaats van het gewicht
+    engine.state["overstimulation"]["last_trigger_timestamp"] = time.time()
+    engine.state["overstimulation"]["level"] = 0.5
+    return 0.5
+
+
+def test_betekenis_schaalt_de_trigger(engine):
+    engine.rules["mood_shifts"]["waardering"] = {
+        "betekenis": {"uiterlijk": 1.4, "prestatie": 1.0},
+    }
+    voor = _peil(engine)
+    engine.apply_trigger("waardering", betekenis="uiterlijk")
+    zwaar = voor - engine.state["overstimulation"]["level"]
+    voor = _peil(engine)
+    engine.apply_trigger("waardering", betekenis="prestatie")
+    licht = voor - engine.state["overstimulation"]["level"]
+    assert zwaar > licht
+    assert zwaar == pytest.approx(0.08 * 1.4, abs=0.01)
+
+
+def test_onbekende_betekenis_weegt_gewoon(engine):
+    engine.rules["mood_shifts"]["waardering"] = {}
+    voor = _peil(engine)
+    engine.apply_trigger("waardering", betekenis="iets_anders")
+    assert voor - engine.state["overstimulation"]["level"] == pytest.approx(0.08, abs=0.01)
+    
