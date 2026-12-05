@@ -1202,6 +1202,16 @@ Nova kan brutaal en Brugs praten. **Standaard UIT**; `brugs aan` / `brugs uit` /
     - **Idee, nog niet gekozen**: sporen met een nagloed (welke route een antwoord nam), een antwoord achteraf terugspelen, en de "dunste plekken" tonen (delen van Nova die bijna nooit oplichten).
     - **Idee**: de SSE-stroom samenvoegen met punt 48.
 80. 🟢 **Achtergronddenkwerk: Nova doet ook iets als niemand praat (idee, 28 november 2026).** Nu is Nova reactief: de achtergrondlussen in `main.py` kijken enkel wat Kevins pc doet en schrijven dat weg; het eigenlijke denken (emotie, toon, redeneren, concepten) gebeurt pas na een vraag. Kevin dacht dat ze op de achtergrond meer berekeningen deed. Idee: in rust bijvoorbeeld associaties leggen, herinneringen herhalen of patronen zoeken in eerdere gesprekken. **Haalbaar met pure symbolische Python, geen LLM nodig.** Er is nog geen ontwerp: eerst beslissen wat ze mag doen, hoe vaak, hoeveel processortijd en wat ze met de uitkomst doet (het autonomie-principe zegt: eerst suggereren, pas handelen na bevestiging). Hoort bij `reasoning_engine_ideeen_roadmap.md` en Layer 7. Bijkomend voordeel: de breinpagina (punt 79) wordt dan vanzelf drukker, omdat het echt werk is.
+81. Live gezien op 5 december 2026: "ik vind je mooi" gaat naar preference("'je' = positief, x6") en er komt géén `layer4_response` terug. De gebruiker ziet enkel de routerregels en blijft wachten.
+    - **Waar**: `core/intent_router.py`, de automatische preference-tak rond regel 1096 (`→ preference (automatisch)`). Die publiceert `intent_preference` en stopt.
+    - **Gevolg**: elke zin met "je" erin die verder nergens op past, verdwijnt stil. Dat is niet zeldzaam: complimenten, verwijzingen, halve zinnen.
+    - **Te beslissen**: hoort een automatische preference een korte bevestiging te geven ("Genoteerd."), of hoort hij door te vallen naar de volgende intent in plaats van te eindigen? Het eerste is één regel en lost de stilte op; het tweede is netter maar raakt de volgorde van de tabel.
+    - **Let op**: de echo werkt intussen wél (8.1), dus het is puur het antwoord dat ontbreekt, niet de emotionele verwerking.
+82. typo's vallen op fallback
+    - **Waar**: alle `detect_*` in `core/intent_router.py`.
+    - **Opties**: (a) één normalisatiestap vóór de tabel (dubbele letters samentrekken, bekende omdraaiingen (b) fuzzy match per detector, (c) enkel een handvol veelgemaakte typo's letterlijk opnemen.
+    - **Afweging**: (a) raakt alles tegelijk en is voorspelbaar; (b) geeft valse treffers bij korte woorden; (c) is klein maar groeit aan.
+    - **Nog open**: waar het hoort — in de voorbewerking of per detector.
 
 *(Afgeronde werkpunten verplaatst naar `nova_changelog.md`, 18 juli 2026 — inclusief Personality pipeline deel 1+2, microlearning.py, Layer 2 opruimwerk, Layer 5 Fase 1-5, Layer 6-integratie response_style, emotion_engine decay, Layer 6 identity-blueprint-koppeling, het achtergrondthread-patroon, de `behavior_modifiers.py`-koppeling, en Activity Awareness Deel A. Aangevuld 9 augustus 2026 met punt 6b (`find_bridge()` gekoppeld aan gesprekslogica) en punt 24 (tombstone-eval, bug #32/#36 opgelost) — zie changelog voor details van alle verplaatste punten.)*
 
