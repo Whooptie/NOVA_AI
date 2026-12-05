@@ -5,21 +5,21 @@
   },
   "traits": {
     "social_warmth": {
-      "positive_count": 6,
+      "positive_count": 16,
       "negative_count": 62,
       "total_shifts": 10,
       "last_shift": "2026-11-21T20:01:25.596524",
       "last_shift_direction": "negatief"
     },
     "loyalty": {
-      "positive_count": 49,
+      "positive_count": 53,
       "negative_count": 0,
       "total_shifts": 0,
       "last_shift": null,
       "last_shift_direction": null
     },
     "self_regulation": {
-      "positive_count": 39,
+      "positive_count": 45,
       "negative_count": 0,
       "total_shifts": 0,
       "last_shift": null,
@@ -76,7 +76,7 @@
     },
     "reactivity": {
       "positive_count": 0,
-      "negative_count": 3,
+      "negative_count": 9,
       "total_shifts": 3,
       "last_shift": "2026-09-19T14:33:13.831601",
       "last_shift_direction": "negatief"

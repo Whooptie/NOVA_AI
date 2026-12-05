@@ -97,3 +97,21 @@ def test_kleding_staat_direct_voor_body():
     onderwerpen = [naam for naam, _ in r._build_intent_tabel_deel1()]
     assert "kleding" in onderwerpen
     assert onderwerpen.index("kleding") == onderwerpen.index("body") - 1
+
+
+def test_wat_draag_je_is_een_vraag(router):
+    assert router.detect_kledingvraag("wat draag je") is True
+    assert router.event_bus.van("intent_kledingvraag")
+
+
+def test_aanraking_blijft_weg_bij_de_vraag(router):
+    assert router.detect_kledingvraag("raak mijn short aan") is False
+
+
+def test_hoodie_uit_is_geen_vraag(router):
+    assert router.detect_kledingvraag("trek mijn hoodie uit") is False
+
+
+def test_slipje_uit(router):
+    assert router.detect_kleding("ik doe je slipje uit") is True
+    assert router.event_bus.van("intent_kleding")[0] == {"item": "slipje", "actie": "uit"}

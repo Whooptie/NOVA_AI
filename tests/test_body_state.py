@@ -1206,3 +1206,10 @@ def test_snapshot_draagt_het_paar(state_met_klok, monkeypatch):
     b.persistent["bloos"] = 0.7
     b.modus()
     assert b.snapshot()["paar"] == ["uitkijkend", "zenuwachtig"]
+
+
+def test_kutje_is_vulva(state):
+    s, bus = state
+    s.on_body({"text": "ik raak je kutje aan", "type": "aanraking", "sterkte": 0.5})
+    laatste = [d for n, d in bus.events if n == "body_reactie"][-1]
+    assert laatste["zone"] == "vulva"

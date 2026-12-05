@@ -144,6 +144,24 @@ class IntentRouter:
         event_bus.subscribe("pending_question:answered", self._on_uitleg_oplossen_answered)
         dbg(f"{C_GREEN}IntentRouter geladen{C_RESET}")
 
+    def detect_kledingvraag(self, text):
+        t = text.lower()
+        if re.search(r"\b(?:raak|aai|wrijf|vrijf|streel|aanraak|steek)\b", t):
+            return False
+        vraag = bool(re.search(r"\bwat (?:draag|heb) je\b|\bwat heb je aan\b", t))
+        if not vraag:
+            vraag = bool(
+                re.match(r"^(?:wat|welke|hoe zit|hoe staat)\b", t)
+                and re.search(
+                    r"\b(?:short|shortje|hoodie|topje|top|shirt|t-shirt|tshirt|slipje|slip)\b", t
+                )
+            )
+        if not vraag:
+            return False
+        dbg(f"{C_BLUE}→ kledingvraag{C_RESET}")
+        self.event_bus.publish("intent_kledingvraag", {})
+        return True
+        
     def detect_kleding(self, text):
         t = text.lower()
         # Geen vraagvormen: "wat draag je", "hoe zit je short" blijven
@@ -159,9 +177,10 @@ class IntentRouter:
             "hoodie": "hoodie",
             "topje": "topje", "top": "topje",
             "shirt": "shirt", "t-shirt": "shirt", "tshirt": "shirt",
+            "slipje": "slipje", "slip": "slipje",
         }
         gevonden = re.search(
-            r"\b(?:shortje|short|hoodie|topje|t-shirt|tshirt|shirt|top)\b", t
+            r"\b(?:shortje|short|hoodie|topje|t-shirt|tshirt|shirt|top|slipje|slip)\b", t
         )
         if not gevonden:
             return False
@@ -178,6 +197,7 @@ class IntentRouter:
         else:
             return False
 
+        dbg(f"{C_BLUE}→ kleding ({item}, {actie}){C_RESET}")
         self.event_bus.publish("intent_kleding", {"item": item, "actie": actie})
         self._emit_topic("kleding", bron="detect")
         return True
@@ -211,6 +231,7 @@ class IntentRouter:
         else:
             sterkte = 0.5
 
+        dbg(f"{C_BLUE}→ body{C_RESET}")
         self.event_bus.publish("intent_body", {
             "type": "penetratie" if penetratie else "aanraking",
             "sterkte": sterkte,
@@ -4555,6 +4576,9 @@ class IntentRouter:
             # uiterlijk vóór identity: "hoe ziet je haar eruit" gaat over
             # uiterlijk (data/uiterlijk.json), niet over persoonlijkheid.
             # De tabel emit zelf topic_detected:uiterlijk.
+            # kledingvraag vóór uiterlijk: "wat draag je" gaat over de
+            # kledingstaat, niet over een lichaamsdeel.
+            ("kledingvraag",     self.detect_kledingvraag),
             ("uiterlijk",        self.detect_uiterlijk),
             ("identity",         self.detect_identity_question),
             # conversie vóór math: een conversiezin ("hoeveel ml is

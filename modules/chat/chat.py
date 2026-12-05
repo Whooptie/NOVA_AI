@@ -38,6 +38,7 @@ class ChatModule:
         event_bus.subscribe("intent_identity", self.on_identity_question)
         event_bus.subscribe("intent_self_architecture", self.on_self_architecture_question)
         event_bus.subscribe("intent_uiterlijk", self.on_uiterlijk_question)
+        event_bus.subscribe("intent_kledingvraag", self.on_kledingvraag)
 
     # -------------------------
     # 1. Begroetingen
@@ -1043,6 +1044,21 @@ class ChatModule:
         )
         self.event_bus.publish("layer4_response", {"text": tekst})
 
+    def on_kledingvraag(self, data, event_type=None):
+        kleding = self.event_bus.modules.get("kleding")
+        if kleding is None:
+            return
+        if kleding.is_naakt():
+            tekst = "Niets, ik ben naakt."
+        else:
+            items = kleding.snapshot().get("items", {})
+            aan = [i for i, s in items.items() if s != "uit"]
+            namen = [f"een {i}" for i in aan]
+            if len(namen) == 1:
+                tekst = f"Enkel {namen[0]}."
+            else:
+                tekst = "Ik heb " + ", ".join(namen[:-1]) + f" en {namen[-1]} aan."
+        self.event_bus.publish("layer4_response", {"text": tekst})
 
     # -------------------------
     # Wikipedia

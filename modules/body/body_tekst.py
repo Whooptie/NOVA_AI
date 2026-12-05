@@ -177,7 +177,7 @@ def grens(laatste=""):
 
 
 GRAP = ["Awel.", "Zo.", "…dat was iets.", "Niet lachen."]
-STIL = ["…", "Even.", "Wacht."]
+STIL = ["…", "Even.", "Wacht.", "Awel…", "Hmm.", "Pff.", "Zeg.", "Traag.", "Nog.", "Even zo."]
 AFWEREND = ["Nog even niet.", "Laat maar even.", "Doe maar niets."]
 NAZINDER = ["Zo. Klaar met gênant doen.", "Allez, terug naar gewoon.", "Goed. Ik leef nog."]
 

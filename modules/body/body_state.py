@@ -91,7 +91,7 @@ ZONE_WOORDEN = {
     "anus_rand": ["anus", "kontgat", "gatje", "achteraan"],
     "rectum": ["rectum"],
     "schaambeen": ["schaambeen"],
-    "vulva": ["vulva", "schaam"],
+    "vulva": ["vulva", "schaam", "kut", "kutje"],
     "tepel_rechts": ["rechtertepel", "tepel rechts"],
     "tepel_links": ["linkertepel", "tepel links", "tepel"],
     "vagina": ["vagina"],

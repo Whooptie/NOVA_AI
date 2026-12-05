@@ -88,7 +88,10 @@ class ResponsePipeline:
         try:
             self.emotion.apply_trigger(trigger, personality_engine=self.personality)
         except Exception:
-            pass
+            return
+        # de engine publiceert zelf niets; hier doorgeven zodat het lichaam
+        # de echo kan zetten. bron=engine, anders lus je via on_emotion_trigger.
+        self.event_bus.publish("emotion_trigger", {"trigger": trigger, "bron": "engine"})
 
     def _get_response_style(self):
         """
@@ -298,9 +301,11 @@ class ResponsePipeline:
         self.on_body_reactie({**(data or {}), "bron": "initiatief"})
 
     def on_emotion_trigger(self, data, event_type=None):
-        trigger = (data or {}).get("trigger")
-        if trigger:
-            self._apply_emotion_trigger(trigger)
+        data = data or {}
+        trigger = data.get("trigger")
+        if not trigger or data.get("bron") == "engine":
+            return
+        self._apply_emotion_trigger(trigger)
 
     # -------------------------
     # 2. Fallback

@@ -54,7 +54,11 @@ class MicroLearning:
     # "hoe werkt" (gewone vraag, geen verwarring).
     STRIKTE_TREFWOORDEN = {
         "frustratie": ["frustrerend", "irritant", "werkt niet", "werkt gewoon niet"],
-        "waardering": ["dank je", "dankjewel", "dank u", "bedankt", "merci", "dat helpt"],
+        "waardering": ["dank je", "dankjewel", "dank u", "bedankt", "merci", "dat helpt",
+                       "je bent mooi", "je bent knap", "ziet er goed uit", "mooi haar",
+                       "mooie ogen", "schoon haar", "vind je mooi", "vind je knap",
+                       "zie je graag", "je ziet er goed uit",
+                       "mooi", "mooie", "knap", "knappe", "schoon"],
         "verwarring": ["snap ik niet", "begrijp ik niet", "snap het niet",
                        "begrijp het niet", "wat bedoel je"],
         "focus": ["niet storen", "in de flow", "geconcentreerd"],
@@ -147,6 +151,15 @@ class MicroLearning:
         Als er geen model geladen kon worden: volledige fallback op
         enkel de woordenlijst, zoals vóór deze uitbreiding.
         """
+        # ondubbelzinnige trefwoorden gaan vóór het model: "dank je" of een
+        # compliment hoort niet van een classifier af te hangen
+        try:
+            strikt = self._auto_label(text)
+        except Exception:
+            strikt = None
+        if strikt:
+            return [strikt]
+
         if self.model is None:
             return self._detecteer_signaal_woordenlijst(text)
 
@@ -188,7 +201,11 @@ class MicroLearning:
         signalen = []
 
         frustratie_woorden = ["frustrerend", "werkt niet", "ugh", "irritant", "kut", "ff*k"]
-        waardering_woorden = ["dank je", "dankjewel", "goed zo", "top", "perfect", "dat helpt"]
+        waardering_woorden = ["dank je", "dankjewel", "goed zo", "top", "perfect", "dat helpt",
+                              "je bent mooi", "je bent knap", "ziet er goed uit", "mooi haar",
+                              "mooie ogen", "schoon haar", "vind je mooi", "vind je knap",
+                              "zie je graag", "je ziet er goed uit",
+                              "mooi", "mooie", "knap", "knappe", "schoon"]
         interesse_woorden = ["interessant", "leuk", "wow", "cool", "gaaf", "vertel meer"]
         verwarring_woorden = ["snap ik niet", "begrijp niet", "wat bedoel", "hoe werkt", "onduidelijk"]
         focus_woorden = ["focussen", "geconcentreerd", "niet storen", "in de flow", "even stil", "doorwerken"]
@@ -520,6 +537,9 @@ class MicroLearning:
             if personality is None or emotion is None:
                 return
             emotion.apply_trigger(trigger, personality_engine=personality, betekenis=betekenis)
+            self.event_bus.publish("emotion_trigger", {
+                "trigger": trigger, "bron": "engine", "betekenis": betekenis,
+            })
         except Exception:
             pass
 
