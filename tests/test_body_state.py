@@ -1112,3 +1112,27 @@ def test_modus_changed_alleen_bij_een_wissel(state):
     s.modus()
     s.modus()
     assert len([d for n, d in bus.events if n == "modus_changed"]) == 1
+
+def test_echo_boven_de_cap_wordt_geklemd(state_met_klok, monkeypatch):
+    b, _ = state_met_klok
+    monkeypatch.setitem(bs.ECHO, "excitement", ("bloos", 0.9))
+    b.on_emotion({"trigger": "excitement"})
+    assert b.echo() == ("bloos", ECHO_CAP)
+
+
+def test_echo_wordt_na_een_aanraking_verbruikt(state_met_klok):
+    b, _ = state_met_klok
+    b.persistent["echo"] = {"naam": "bloos", "waarde": 0.15}
+    b.on_body({"text": "tepel_links", "type": "aanraking", "sterkte": 0.5})
+    assert b.persistent["echo"]["waarde"] == 0.0
+
+
+def test_overprikkeld_blokkeert_een_voorstel(state, monkeypatch):
+    s, bus = state
+    bus.modules = {"context_manager": NepCtx(True)}
+    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    s.persistent["telling"]["vagina"] = 2
+    s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
+    s.persistent["pijn"]["vagina"] = 0.9
+    s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
+    assert not [d for n, d in bus.events if n == "initiatief_voorstel"]

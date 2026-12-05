@@ -144,20 +144,21 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ## Fase 8 — emotionele laag
 
-- **8.1 echo**: vier emotietriggers uit de emotielaag duwen eenmalig op één as. Twee ervan landen op `bloos`, twee op `nat`; de nat-echo landt op `vulva`, niet op een willekeurige zone. Elke trigger heeft een vaste stap, de echo zelf heeft cap 0.4 en decay 0.01/min.
-- **Eén echo tegelijk.** Een tweede trigger binnen dezelfde sessie vervangt de lopende echo in plaats van op te tellen. Nooit twee assen, nooit twee triggers naast elkaar. Staat in `state["echo"]` als `(as, waarde)`.
-- **Echo is een duwtje, geen laag.** Hij telt bij de basiswaarde op bij het lezen en wordt nooit in `bloos` of `nat` zelf geschreven. Zodra de echo onder 0.01 zakt, verdwijnt de sleutel.
-- **Abonnement**: `emotion_trigger` in `body_state.on_emotion()`. Geen publicatie, geen eigen template; de echo werkt alleen via de bestaande drempels.
-- **8.2 modulator**: vaste `MODI`-tabel met vier standen — `overprikkeld`, `terughoudend`, `open`, `vlak`. De tabel is een lijst van (modus, conditie); de volgorde in de tabel is de prioriteit en de eerste treffer wint. `vlak` staat achteraan als fallback en is de startwaarde.
-- **Ingangen**: `bloos`, `arousal`, `comfort_zone`, `nieuwsgierigheid`, `ervaring` en de actieve echo. Geen menging, geen weging: een combinatie valt in precies één vakje of in `vlak`.
-- **Alleen bij een aanraking.** De modus wordt niet op de klok herrekend maar bij elke `body_reactie` geëvalueerd. Blijft de uitkomst gelijk, dan volgt geen publicatie.
-- **Minimumduur 120 s** (`MODUS_MIN`). Elke wissel behalve naar `overprikkeld` wacht tot de vorige modus 120 s oud is; naar `overprikkeld` mag altijd meteen. `modus_ts` houdt de leeftijd bij.
+- **8.1 echo**: vier emotietriggers uit de emotielaag duwen eenmalig op één as. Twee ervan landen op `bloos`, twee op `nat`; de nat-echo telt alleen op een zone waar nat bestaat. Elke trigger heeft een vaste stap.
+- **Eén echo tegelijk.** Een tweede trigger vóór verbruik vervangt de lopende echo in plaats van op te tellen. Nooit twee assen, nooit twee triggers naast elkaar. Staat in `state["echo"]` als `{naam, waarde}`.
+- **Verbruikt bij de eerste aanraking die hem meerekent.** Daarna is de sleutel leeg; het verval van 0.01/min is alleen de timeout voor een echo die nooit gebruikt wordt. `ECHO_CAP` 0.4 klemt bij het zetten en is een noodrem boven de echte stappen.
+- **Nat weegt even zwaar als bloos**: `ECHO_NAT_FACTOR` 5.0 zet de multiplicatieve nat-tak op dezelfde schaal als de additieve bloos-tak.
+- **Abonnement**: `emotion_trigger` in `body_state.on_emotion()`. Geen publicatie, geen eigen template.
+- **8.2 modulator**: vaste `MODI`-tabel met vier standen — `overprikkeld`, `terughoudend`, `open`, `vlak`. Eerste treffer wint; `vlak` staat achteraan als fallback en is de startwaarde.
+- **Ingangen**: `pijn`, `overgevoelig`, `bloos` en `arousal`. Geen menging: een combinatie valt in precies één vakje of in `vlak`.
+- **Alleen bij een aanraking.** De modus wordt bij elke `body_reactie` herrekend, na de toestandsupdates. Blijft de uitkomst gelijk, dan volgt geen publicatie.
+- **Minimumduur 120 s** (`MODUS_MIN`). Elke wissel behalve naar `overprikkeld` wacht tot de vorige modus 120 s oud is; naar `overprikkeld` mag altijd meteen.
 - Publiceert `modus_changed` met `{oud, nieuw}`. Leespad voor de toon; de modus raakt zelf geen enkele waarde.
-- **`MODUS_VAST`** legt per modus vast wat er in die stand niet meer gebeurt, zodat een modus iets betekent in plaats van alleen te bestaan.
+- **`MODUS_VAST`** legt vast of er nog een voorstel tussendoor mag. Alleen `overprikkeld` blokkeert: verlegenheid is geen stilte, dus `terughoudend` laat door. De modus wordt bij elke initiatiefcheck ververst, zodat een oude stand geen slot wordt.
 - **8.3 appraisal**: vaste tabel gebeurtenis → betekenis → emotie. "Compliment over uiterlijk" weegt anders dan "compliment over code". Geen ML, alleen een lookup met fallback.
 - **8.4 gemengde emoties**: twee modi tegelijk toegestaan, max één paar, met een vaste winnende modus voor de toon. Alleen combinaties uit een expliciete lijst (uitkijken+zenuwachtig, blij+onzeker), nooit vrij mengen.
 
-**Tests:** tabel-gedreven, één test per modus en per grenscombinatie, echo vervangt in plaats van stapelt, echo onder de vloer verdwijnt, nat-echo landt op vulva, geen publicatie bij gelijke modus, minimumduur blokkeert een wissel, `overprikkeld` mag meteen.
+**Tests:** tabel-gedreven, één test per modus en per grenscombinatie, echo vervangt in plaats van stapelt, echo wordt bij de eerste aanraking verbruikt, de cap klemt bij een opgeblazen stap, nat-echo alleen op nat-zones, geen publicatie bij gelijke modus, minimumduur blokkeert een wissel, `overprikkeld` mag meteen en blokkeert een voorstel.
 **Gate:** elke modus heeft een minimale duur voor hij wisselt.
 
 ---

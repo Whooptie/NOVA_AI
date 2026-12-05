@@ -63,6 +63,8 @@ ECHO = {
 }
 ECHO_CAP = 0.4
 ECHO_DECAY = 0.01
+# nat is multiplicatief op de stap; 5.0 maakt 0.15 even zwaar als bij bloos
+ECHO_NAT_FACTOR = 5.0
 # eerste treffer wint; overprikkeld mag meteen wisselen, de rest wacht
 MODI = (
     ("overprikkeld", lambda s: max(s.persistent.get("pijn", {}).values() or [0.0]) > 0.6
@@ -70,7 +72,8 @@ MODI = (
     ("terughoudend", lambda s: float(s.persistent.get("bloos", 0.0)) > 0.6),
     ("open", lambda s: s.arousal() > 0.4 and float(s.persistent.get("bloos", 0.0)) < 0.35),
 )
-MODUS_VAST = "vlak"
+# per modus: mag er nog een voorstel tussendoor?
+MODUS_VAST = {"overprikkeld": False, "terughoudend": True, "open": True, "vlak": True}
 MODUS_MIN = 120
 
 ZONE_WOORDEN = {
@@ -341,7 +344,7 @@ class BodyState:
 
     def modus(self) -> str:
         """De stand die bij deze toestand hoort. Eerste treffer wint."""
-        kandidaat = MODUS_VAST
+        kandidaat = "vlak"
         for naam, toets in MODI:
             if toets(self):
                 kandidaat = naam
@@ -359,7 +362,7 @@ class BodyState:
         if kandidaat != huidig:
             self.persistent["modus"] = kandidaat
             self.persistent["modus_ts"] = clock.now()
-            self.event_bus.publish("modus_changed", {"modus": kandidaat})
+            self.event_bus.publish("modus_changed", {"oud": huidig, "nieuw": kandidaat})
         return kandidaat
 
     def on_emotion(self, data=None, event_type=None):
@@ -442,6 +445,8 @@ class BodyState:
         if not (INITIATIEF_BAND[0] <= arousal <= INITIATIEF_BAND[1]):
             return False
         if clock.now() - float(self.persistent.get("laatste_initiatief_ts", 0.0)) < INITIATIEF_GAT:
+            return False
+        if not MODUS_VAST.get(self.persistent.get("modus") or "vlak", True):
             return False
         # fail-closed: geen contextmanager of een fout betekent geen voorstel
         ctx = getattr(self.event_bus, "modules", {}).get("context_manager")
@@ -649,6 +654,9 @@ class BodyState:
             factor *= 0.5
 
         echo = self.echo()
+        if echo:
+            # een duwtje, geen laag: verbruikt zodra het meetelt
+            self.persistent["echo"] = {"naam": "", "waarde": 0.0}
         if echo and echo[0] == "bloos":
             factor += echo[1]
 
@@ -687,8 +695,8 @@ class BodyState:
         # zitten: anders begint opwinding pas bij blote huid.
         if zone in NAT_ZONES or type_ == "penetratie":
             stap = self.amplitude(0.10 * (0.5 + gevoeligheid), ervaring)
-            if echo and echo[0] == "nat":
-                stap *= 1.0 + echo[1]
+            if echo and echo[0] == "nat" and zone in NAT_ZONES:
+                stap *= 1.0 + echo[1] * ECHO_NAT_FACTOR
             # bij penetratie zit de stof opzij, dus telt ze niet mee
             if bedekking > 0 and type_ != "penetratie":
                 stap *= 0.5
@@ -804,6 +812,7 @@ class BodyState:
         # samengedrukt, zodat de clamp alleen nog een noodrem is
         drempel = min(SPRAAK_MAX, 0.80 + bijslag * 0.35)
 
+        self.modus()
         if instorting:
             zin = self._instorting_zin()
         elif klasse == "grens":
