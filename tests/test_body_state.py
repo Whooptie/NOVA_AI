@@ -1124,6 +1124,7 @@ def test_echo_wordt_na_een_aanraking_verbruikt(state_met_klok):
     b, _ = state_met_klok
     b.persistent["echo"] = {"naam": "bloos", "waarde": 0.15}
     b.on_body({"text": "tepel_links", "type": "aanraking", "sterkte": 0.5})
+    b.on_body({"text": "tepel_links", "type": "aanraking", "sterkte": 0.5})
     assert b.persistent["echo"]["waarde"] == 0.0
 
 

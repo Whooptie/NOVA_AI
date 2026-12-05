@@ -597,6 +597,7 @@ class BodyState:
             # "stop" bevat "top", dus bij een remsein blijft de vorige zone staan
             zone = self.persistent.get("laatste_zone") or zone
             self.persistent["rem_tot"] = clock.now() + random.randint(REM_MIN, REM_MAX)
+            self.modus()
             zin = tekst.rem(getattr(self, "_laatste_zin", ""))
             self._laatste_zin = zin
             self._opslaan()
