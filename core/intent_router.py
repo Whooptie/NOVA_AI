@@ -243,6 +243,37 @@ class IntentRouter:
         return True
 
     # ---------------------------------------------------------
+    # Expliciete woorden over de aanraking zelf (fase 9, closeness).
+    # Alleen woorden, nooit aanwezigheid. Aanraak- en
+    # intensiteitswoorden blijven bij detect_body().
+    # ---------------------------------------------------------
+    _FEEDBACK_OP = (
+        "vind ik fijn", "vond ik fijn", "dat is fijn", "dat was fijn",
+        "blijf zo", "zo is goed", "precies zo", "doe dat nog",
+        "meer van dat", "dat mag je blijven doen", "lekker zo", "goed zo",
+    )
+    _FEEDBACK_NEER = (
+        "laat maar", "niet zo", "te ruw", "iets rustiger", "even niets",
+        "niet meer doen", "dat was te veel",
+    )
+
+    def detect_lichaam_feedback(self, text):
+        t = text.lower().strip().rstrip("?.! ")
+        if re.search(r"\b(?:raak|aai|wrijf|vrijf|streel|aanraak|steek)", t):
+            return False
+        if re.search(r"\b(?:harder|hard|zachter|sneller|trager)\b", t):
+            return False
+        if any(z in t for z in self._FEEDBACK_NEER):
+            richting = "neer"
+        elif any(z in t for z in self._FEEDBACK_OP):
+            richting = "op"
+        else:
+            return False
+        dbg(f"{C_BLUE}→ lichaam_feedback ({richting}){C_RESET}")
+        self.event_bus.publish("intent_lichaam_feedback", {"richting": richting, "text": text})
+        return True
+
+    # ---------------------------------------------------------
     # Reboot-commando
     # ---------------------------------------------------------
     def detect_reboot(self, text):
@@ -4590,6 +4621,7 @@ class IntentRouter:
             ("math",             self.detect_math),
             ("kleding",          self.detect_kleding),
             ("body",             self.detect_body),
+            ("lichaam_feedback", self.detect_lichaam_feedback),
         ]
 
     def _build_intent_tabel_deel2(self):

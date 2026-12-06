@@ -176,6 +176,16 @@ def rem(laatste=""):
     return random.choice(rest)
 
 
+FEEDBACK_OP = ["Ja…", "Zo.", "…blijf zo.", "Goed.", "Awel.", "…ja, zo."]
+FEEDBACK_NEER = ["Nee, wacht.", "Trager.", "Zachter.", "Niet zo.", "…even."]
+
+
+def feedback(richting="op", laatste=""):
+    rij = FEEDBACK_OP if richting == "op" else FEEDBACK_NEER
+    rest = [z for z in rij if z != laatste] or rij
+    return random.choice(rest)
+    
+
 GRENS = ["Nog niet zo diep.", "Dat lukt nog niet.", "Niet verder."]
 
 

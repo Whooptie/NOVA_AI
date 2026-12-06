@@ -43,6 +43,15 @@ INITIATIEF_GAT = 180
 REM_WOORDEN = ("stop", "nee", "wacht", "te veel", "au")
 REM_MIN = 120
 REM_MAX = 300
+# closeness: alleen opgebouwd uit expliciete woorden, nooit uit aanwezigheid.
+# Traag omhoog (een deel van de rest), sneller omlaag, en vanzelf terug naar nul.
+CLOSENESS_OP = 0.06
+CLOSENESS_NEER = 0.08
+CLOSENESS_CAP = 1.0
+CLOSENESS_DECAY = 0.004
+# lezers: het verlaagt de spraakdrempel en rekt de initiatiefband op
+CLOSENESS_SPRAAK = 0.06
+CLOSENESS_INITIATIEF = 0.10
 # wat op een zone niet lukt zolang ze er niet geoefend genoeg is.
 # (zone, omschrijving) -> minimale ervaring
 HARDE_GRENS = {
@@ -160,7 +169,7 @@ class BodyState:
             "comfort_zone": {}, "comfort_dag": {"datum": ""}, "nieuwsgierigheid": {},
             "laatste_initiatief_ts": 0.0, "rem_tot": 0.0,
             "na_begin": 0.0, "na_tot": 0.0, "na_afwerend": True,
-            "echo": {"naam": "", "waarde": 0.0}, "modus": "", "modus_ts": 0.0,
+            "echo": {"naam": "", "waarde": 0.0}, "modus": "", "modus_ts": 0.0, "closeness": 0.0,
             "paar": [],
         })
         self.persistent = self._store.get("body")
@@ -209,6 +218,7 @@ class BodyState:
         event_bus.subscribe("intent_body", self.on_body)
         event_bus.subscribe("system_ready", self._opslaan)
         event_bus.subscribe("emotion_trigger", self.on_emotion)
+        event_bus.subscribe("intent_lichaam_feedback", self.on_feedback)
 
     def _opslaan(self, data=None, event_type=None):
         self._store.touch("body")
@@ -244,6 +254,7 @@ class BodyState:
             "echo": copy.deepcopy(p.get("echo", {})),
             "modus": p.get("modus", ""),
             "paar": list(p.get("paar") or []),
+            "closeness": p.get("closeness", 0.0),
             # afgeleid, dus berekend en niet uit p
             "arousal": self.arousal() if arousal is None else arousal,
             # de waarde van vóór de stap, naast de actuele: de visualisatie
@@ -278,7 +289,9 @@ class BodyState:
         opwinding blijft 40% van de afstand staan, dus onder een hoodie blijft
         het een uitschieter en op een topje niet.
         """
-        return drempel - (drempel - 0.35) * 0.6 * arousal
+        # closeness geeft een klein vast duwtje omlaag: dichter bij hem praat
+        # ze makkelijker, maar het blijft ondergeschikt aan arousal
+        return drempel - (drempel - 0.35) * 0.6 * arousal - self.closeness() * CLOSENESS_SPRAAK
 
     def woord_drempel(self, arousal: float) -> float:
         """Vanaf hier verhuld praten in plaats van klinisch benoemen."""
@@ -420,6 +433,35 @@ class BodyState:
         if waarde <= 0:
             return None
         return e.get("naam"), waarde
+    
+    def closeness(self) -> float:
+        """Hoe dicht ze zich bij hem voelt. Alleen uit woorden, nooit uit
+        aanwezigheid; veilig op een kaal object (tests)."""
+        p = getattr(self, "persistent", None) or {}
+        return max(0.0, min(CLOSENESS_CAP, float(p.get("closeness", 0.0))))
+
+    def _verschuif_closeness(self, richting: str) -> float:
+        huidig = self.closeness()
+        if richting == "neer":
+            nieuw = max(0.0, huidig - CLOSENESS_NEER)
+        else:
+            # asymptotisch: elke keer een deel van de rest, nooit in één keer vol
+            nieuw = min(CLOSENESS_CAP, huidig + (CLOSENESS_CAP - huidig) * CLOSENESS_OP)
+        self.persistent["closeness"] = nieuw
+        return nieuw
+
+    def on_feedback(self, data=None, event_type=None):
+        """Expliciete feedback over de aanraking, in woorden."""
+        richting = (data or {}).get("richting", "op")
+        self._verschuif_closeness(richting)
+        self._opslaan()
+        zin = tekst.feedback(richting, getattr(self, "_laatste_zin", ""))
+        self._laatste_zin = zin
+        self._publiceer_state()
+        self.event_bus.publish("body_reactie", {
+            "text": zin, "zone": self.persistent.get("laatste_zone") or None,
+            "klasse": "feedback",
+        })
 
     def _aftercare(self) -> str:
         """Stand van het venster, of "" als er niets loopt. Bij het verlopen
@@ -482,7 +524,9 @@ class BodyState:
         # en dan past "nog eens" nog niet
         if self.persistent.get("telling", {}).get(zone, 0) < 2:
             return False
-        if not (INITIATIEF_BAND[0] <= arousal <= INITIATIEF_BAND[1]):
+        # closeness rekt de band op: dichter bij hem mag het ook net buiten
+        marge = self.closeness() * CLOSENESS_INITIATIEF
+        if not (INITIATIEF_BAND[0] - marge <= arousal <= INITIATIEF_BAND[1] + marge):
             return False
         if clock.now() - float(self.persistent.get("laatste_initiatief_ts", 0.0)) < INITIATIEF_GAT:
             return False
@@ -540,6 +584,11 @@ class BodyState:
                 self.persistent["echo"] = {"naam": "", "waarde": 0.0}
             else:
                 echo["waarde"] = rest
+        # closeness zakt vanzelf: wat niet herhaald wordt, telt niet meer
+        if float(self.persistent.get("closeness", 0.0)) > 0:
+            self.persistent["closeness"] = max(
+                0.0, self.persistent["closeness"] - minuten * CLOSENESS_DECAY
+            )
         # comfort zakt terug naar de startwaarde en blijft daar staan
         comfort = self.persistent.get("comfort_zone", {})
         for z in list(comfort):
