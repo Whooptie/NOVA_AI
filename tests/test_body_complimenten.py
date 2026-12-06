@@ -151,3 +151,30 @@ def test_body_geeft_stille_feedback_door(router):
 def test_body_trager_geeft_rem_richting(router):
     assert router.detect_body("trager") is True
     assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "neer"
+
+
+def test_router_niet_harder_is_negatief(router):
+    assert router.detect_lichaam_feedback("niet harder") is False
+    router.detect_body("niet harder")
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "neer"
+
+
+def test_body_niet_harder_geeft_een_zachte_stap(router):
+    router.detect_body("niet harder")
+    assert router.event_bus.van("intent_body")[0]["sterkte"] == 0.25
+    assert router.event_bus.van("intent_body")[0]["diepte"] == 0.4
+
+
+def test_router_niet_mooi_is_negatief(router):
+    router.detect_lichaam_feedback("je bent niet mooi")
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "neer"
+
+
+def test_niet_slecht_blijft_positief(router):
+    router.detect_lichaam_feedback("niet slecht")
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "op"
+
+
+def test_gewone_harder_blijft_hard(router):
+    router.detect_body("harder")
+    assert router.event_bus.van("intent_body")[0]["sterkte"] == 0.8

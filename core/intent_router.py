@@ -221,13 +221,15 @@ class IntentRouter:
         if not (aanraking or penetratie or intensiteit):
             return False
 
-        diepte = 0.8 if any(w in t for w in ["dieper", "harder", "diep"]) else 0.4
-        rek = 0.7 if "harder" in t else 0.4
+        # "niet harder" is een verzachting, geen versterking
+        zachter = re.search(r"\b(?:niet|geen|minder)\s+(?:zo\s+)?(?:hard|harder|diep|dieper)\b", t) is not None
+        diepte = 0.8 if any(w in t for w in ["dieper", "harder", "diep"]) and not zachter else 0.4
+        rek = 0.7 if "harder" in t and not zachter else 0.4
 
-        if any(w in t for w in ("harder", "hard")):
-            sterkte = 0.8
-        elif any(w in t for w in ("zachter", "zacht", "traag", "langzaam")):
+        if zachter or any(w in t for w in ("zachter", "zacht", "traag", "langzaam")):
             sterkte = 0.25
+        elif any(w in t for w in ("harder", "hard")):
+            sterkte = 0.8
         else:
             sterkte = 0.5
 
@@ -278,19 +280,34 @@ class IntentRouter:
     )
     _COMPLIMENT_KORT = ("mooi", "knap", "schattig", "prachtig")
     _TWEEDE_PERSOON = re.compile(r"\b(?:je|jij|jou|u)\b")
+    # een ontkenning vóór een positief woord keert de richting om:
+    # "niet harder" is geen versterking. Deze twee zijn de uitzondering.
+    _NEGATIE = re.compile(r"\b(?:niet|geen|nie)\b")
+    _GEEN_NEGATIE = ("niet slecht", "niet verkeerd", "niet mis")
+
+    def _positief_soort(self, t):
+        """'compliment' of 'aanraking' als er iets positiefs in staat, anders None."""
+        if any(z in t for z in self._COMPLIMENT_VOL):
+            return "compliment"
+        if (self._TWEEDE_PERSOON.search(t)
+                and any(re.search(rf"\b{z}\b", t) for z in self._COMPLIMENT_KORT)):
+            return "compliment"
+        if any(z in t for z in self._FEEDBACK_OP):
+            return "aanraking"
+        return None
 
     def _feedback_woorden(self, t):
         """(richting, soort) als de zin over de aanraking of over haar gaat."""
         if any(z in t for z in self._FEEDBACK_NEER):
             return "neer", "aanraking"
-        if any(z in t for z in self._FEEDBACK_OP):
+        if any(z in t for z in self._GEEN_NEGATIE):
             return "op", "aanraking"
-        if any(z in t for z in self._COMPLIMENT_VOL):
-            return "op", "compliment"
-        if (self._TWEEDE_PERSOON.search(t)
-                and any(re.search(rf"\b{z}\b", t) for z in self._COMPLIMENT_KORT)):
-            return "op", "compliment"
-        return None
+        soort = self._positief_soort(t)
+        if soort is None:
+            return None
+        if self._NEGATIE.search(t):
+            return "neer", "aanraking"
+        return "op", soort
 
     def detect_lichaam_feedback(self, text):
         t = text.lower().strip().rstrip("?.! ")
