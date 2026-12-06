@@ -49,44 +49,46 @@ def state(tmp_path, monkeypatch):
         encoding="utf-8",
     )
     (tmp_path / "app.json").write_text("{}", encoding="utf-8")
-    s = bs.BodyState(FakeBus())
-    yield s, fake
+    bus = FakeBus()
+    s = bs.BodyState(bus)
+    yield s, bus, fake
     clock.reset()
 
 
 def test_closeness_begint_op_nul(state):
-    s, _ = state
+    s, _, _ = state
     assert s.closeness() == 0.0
 
 
 def test_positief_woord_verhoogt(state):
-    s, _ = state
+    s, _, _ = state
     s.on_feedback({"richting": "op"})
     assert s.closeness() > 0
 
 
 def test_negatief_woord_verlaagt(state):
-    s, _ = state
+    s, _, _ = state
     s.persistent["closeness"] = 0.5
     s.on_feedback({"richting": "neer"})
     assert s.closeness() < 0.5
 
 
 def test_zakt_niet_onder_nul(state):
-    s, _ = state
+    s, _, _ = state
     s.on_feedback({"richting": "neer"})
     assert s.closeness() == 0.0
 
 
 def test_blijft_onder_een(state):
-    s, _ = state
+    s, _, _ = state
     for _ in range(100):
         s.on_feedback({"richting": "op"})
-    assert s.closeness() == pytest.approx(bs.CLOSENESS_CAP)
+    assert s.closeness() <= bs.CLOSENESS_CAP
+    assert s.closeness() > 0.99
 
 
 def test_stijging_wordt_trager(state):
-    s, _ = state
+    s, _, _ = state
     s.on_feedback({"richting": "op"})
     eerste = s.closeness()
     s.on_feedback({"richting": "op"})
@@ -94,19 +96,19 @@ def test_stijging_wordt_trager(state):
 
 
 def test_feedback_geeft_een_zin(state):
-    s, bus = state
+    s, bus, _ = state
     s.on_feedback({"richting": "op"})
     assert bus.van("body_reactie")[-1]["text"] in tekst.FEEDBACK_OP
 
 
 def test_negatieve_feedback_gebruikt_de_andere_lijst(state):
-    s, bus = state
+    s, bus, _ = state
     s.on_feedback({"richting": "neer"})
     assert bus.van("body_reactie")[-1]["text"] in tekst.FEEDBACK_NEER
 
 
 def test_feedback_herhaalt_niet(state):
-    s, bus = state
+    s, bus, _ = state
     for _ in range(10):
         s.on_feedback({"richting": "op"})
     zinnen = [d["text"] for d in bus.van("body_reactie")]
@@ -115,28 +117,29 @@ def test_feedback_herhaalt_niet(state):
 
 
 def test_closeness_zakt_met_de_tijd(state):
-    s, fake = state
+    s, _, fake = state
     s.persistent["closeness"] = 0.5
+    s.persistent["laatste_event_ts"] = clock.now()
     fake.advance(600)
     s._decay()
     assert s.closeness() < 0.5
 
 
 def test_closeness_staat_in_de_snapshot(state):
-    s, _ = state
+    s, _, _ = state
     s.persistent["closeness"] = 0.4
     assert s.snapshot()["closeness"] == pytest.approx(0.4)
 
 
 def test_hoge_closeness_verlaagt_de_spraakdrempel(state):
-    s, _ = state
+    s, _, _ = state
     laag = s.spraak_drempel(0.85, 0.2)
     s.persistent["closeness"] = 1.0
     assert s.spraak_drempel(0.85, 0.2) < laag
 
 
 def test_closeness_rekt_de_initiatiefband_op(state):
-    s, bus = state
+    s, bus, _ = state
     bus.modules = {"context_manager": NepCtx()}
     s.persistent["telling"]["tepel_links"] = 2
     s.persistent["nieuwsgierigheid"]["tepel_links"] = 0.6

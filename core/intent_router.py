@@ -239,38 +239,74 @@ class IntentRouter:
             "rek": rek,
             "text": text,
         })
+        # "iets harder" of "trager" is ook een oordeel: de as verschuift
+        # stil mee, zonder tweede bubbel bovenop de aanrakingszin
+        paar = self._feedback_woorden(t)
+        if paar is not None:
+            self.event_bus.publish("intent_lichaam_feedback", {
+                "richting": paar[0], "soort": paar[1], "text": text, "stil": True,
+            })
         self._emit_topic("body", bron="detect")
         return True
 
     # ---------------------------------------------------------
     # Expliciete woorden over de aanraking zelf (fase 9, closeness).
-    # Alleen woorden, nooit aanwezigheid. Aanraak- en
-    # intensiteitswoorden blijven bij detect_body().
+    # Alleen woorden, nooit aanwezigheid. Aanraakwoorden blijven bij
+    # detect_body(), dat verzachters en versterkers zelf doorgeeft met
+    # `stil` (het lichaam gaf die beurt al een zin).
     # ---------------------------------------------------------
     _FEEDBACK_OP = (
         "vind ik fijn", "vond ik fijn", "dat is fijn", "dat was fijn",
         "blijf zo", "zo is goed", "precies zo", "doe dat nog",
         "meer van dat", "dat mag je blijven doen", "lekker zo", "goed zo",
+        "nog eens", "doe maar verder", "ga maar door", "dat is leuk",
+        "dat was leuk", "harder", "sneller",
     )
     _FEEDBACK_NEER = (
         "laat maar", "niet zo", "te ruw", "iets rustiger", "even niets",
-        "niet meer doen", "dat was te veel",
+        "niet meer doen", "dat was te veel", "kalm aan", "minder hard",
+        "voorzichtig", "trager", "langzamer", "zachter",
     )
+    # Een compliment gaat over haar, niet over de aanraking. Voluit
+    # altijd; de korte vorm alleen met een tweede persoon erbij, anders
+    # is "wat een mooie dag" ook een compliment.
+    _COMPLIMENT_VOL = (
+        "je bent mooi", "je ziet er mooi uit", "je bent knap",
+        "je bent schattig", "je bent lief", "je bent prachtig",
+        "ik vind je mooi", "ik vind je knap", "ik vind je schattig",
+        "ik vind je lief", "mooi zo", "knap gedaan",
+    )
+    _COMPLIMENT_KORT = ("mooi", "knap", "schattig", "prachtig")
+    _TWEEDE_PERSOON = re.compile(r"\b(?:je|jij|jou|u)\b")
+
+    def _feedback_woorden(self, t):
+        """(richting, soort) als de zin over de aanraking of over haar gaat."""
+        if any(z in t for z in self._FEEDBACK_NEER):
+            return "neer", "aanraking"
+        if any(z in t for z in self._FEEDBACK_OP):
+            return "op", "aanraking"
+        if any(z in t for z in self._COMPLIMENT_VOL):
+            return "op", "compliment"
+        if (self._TWEEDE_PERSOON.search(t)
+                and any(re.search(rf"\b{z}\b", t) for z in self._COMPLIMENT_KORT)):
+            return "op", "compliment"
+        return None
 
     def detect_lichaam_feedback(self, text):
         t = text.lower().strip().rstrip("?.! ")
         if re.search(r"\b(?:raak|aai|wrijf|vrijf|streel|aanraak|steek)", t):
             return False
-        if re.search(r"\b(?:harder|hard|zachter|sneller|trager)\b", t):
+        # naast een aanraking heeft detect_body() dit al doorgegeven
+        if re.search(r"\b(?:harder|hard|sneller|trager|zachter)\b", t):
             return False
-        if any(z in t for z in self._FEEDBACK_NEER):
-            richting = "neer"
-        elif any(z in t for z in self._FEEDBACK_OP):
-            richting = "op"
-        else:
+        paar = self._feedback_woorden(t)
+        if paar is None:
             return False
-        dbg(f"{C_BLUE}→ lichaam_feedback ({richting}){C_RESET}")
-        self.event_bus.publish("intent_lichaam_feedback", {"richting": richting, "text": text})
+        richting, soort = paar
+        dbg(f"{C_BLUE}→ lichaam_feedback ({richting}, {soort}){C_RESET}")
+        self.event_bus.publish("intent_lichaam_feedback", {
+            "richting": richting, "soort": soort, "text": text,
+        })
         return True
 
     # ---------------------------------------------------------

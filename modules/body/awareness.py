@@ -62,7 +62,9 @@ class Awareness:
 
     def on_reactie(self, data=None, event_type=None):
         data = data or {}
-        if data.get("bron") in ("kleding", "awareness"):
+        # feedback is geen nieuwe aanraking: hetzelfde plekje telt niet
+        # opnieuw, anders zegt ze "daar ben je net geweest" na een compliment
+        if data.get("bron") in ("kleding", "awareness", "feedback"):
             return
         zone = data.get("zone")
         if not zone:

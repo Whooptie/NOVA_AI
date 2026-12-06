@@ -451,16 +451,31 @@ class BodyState:
         return nieuw
 
     def on_feedback(self, data=None, event_type=None):
-        """Expliciete feedback over de aanraking, in woorden."""
-        richting = (data or {}).get("richting", "op")
+        """Expliciete feedback over de aanraking, in woorden.
+
+        Een verzachter of versterker naast een aanraking komt met `stil`:
+        het lichaam gaf die beurt al een zin, dus hier verschuift alleen
+        de as. Een compliment of een losse opmerking krijgt wel een eigen
+        antwoord, als eigen bron zodat awareness het overslaat.
+
+        De emotie komt niet van hier: microlearning.py zet `waardering` al
+        op `raw_user_message`, met de appraisal-factor erbij. Een tweede
+        trigger hier zou dubbel wegen.
+        """
+        data = data or {}
+        richting = data.get("richting", "op")
+        soort = data.get("soort", "aanraking")
         self._verschuif_closeness(richting)
         self._opslaan()
-        zin = tekst.feedback(richting, getattr(self, "_laatste_zin", ""))
+        if data.get("stil"):
+            self._publiceer_state()
+            return
+        zin = tekst.feedback(richting, soort=soort, laatste=getattr(self, "_laatste_zin", ""))
         self._laatste_zin = zin
         self._publiceer_state()
         self.event_bus.publish("body_reactie", {
             "text": zin, "zone": self.persistent.get("laatste_zone") or None,
-            "klasse": "feedback",
+            "klasse": "feedback", "bron": "feedback",
         })
 
     def _aftercare(self) -> str:

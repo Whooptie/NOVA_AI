@@ -176,12 +176,20 @@ def rem(laatste=""):
     return random.choice(rest)
 
 
-FEEDBACK_OP = ["Ja…", "Zo.", "…blijf zo.", "Goed.", "Awel.", "…ja, zo."]
-FEEDBACK_NEER = ["Nee, wacht.", "Trager.", "Zachter.", "Niet zo.", "…even."]
+FEEDBACK_OP = ["Ja…", "Zo.", "…blijf zo.", "Goed.", "Awel.", "…ja, zo.", "Nog eens."]
+FEEDBACK_NEER = ["Nee, wacht.", "Trager.", "Zachter.", "Niet zo.", "…even.", "Kalm aan."]
+# Een compliment gaat niet over de aanraking maar over haar. Het antwoord
+# is verlegen, niet bekrachtigend: zelfde register als INSTORTING.
+COMPLIMENT = ["…awel.", "Ja ja.", "Zeg dat nog eens.", "…toe maar.", "Niet liegen.", "…hm."]
 
 
-def feedback(richting="op", laatste=""):
-    rij = FEEDBACK_OP if richting == "op" else FEEDBACK_NEER
+def feedback(richting="op", soort="aanraking", laatste=""):
+    if soort == "compliment":
+        rij = COMPLIMENT
+    elif richting == "neer":
+        rij = FEEDBACK_NEER
+    else:
+        rij = FEEDBACK_OP
     rest = [z for z in rij if z != laatste] or rij
     return random.choice(rest)
     

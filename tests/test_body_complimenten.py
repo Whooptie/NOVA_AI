@@ -1,0 +1,153 @@
+# tests/test_body_complimenten.py
+"""Complimenten en verzachters (fase 9): woorden, geen aanwezigheid."""
+
+import pytest
+
+from core import clock
+from core.intent_router import IntentRouter
+
+from modules.body import awareness
+from modules.body import body_state as bs
+from modules.body import body_tekst as tekst
+
+
+@pytest.fixture(autouse=True)
+def _lege_store_cache():
+    bs._STORES.clear()
+    awareness._STORES.clear()
+    yield
+    bs._STORES.clear()
+    awareness._STORES.clear()
+
+
+class FakeBus:
+    def __init__(self):
+        self.events = []
+        self.modules = {}
+
+    def subscribe(self, *_a, **_k):
+        pass
+
+    def publish(self, event, data=None):
+        self.events.append((event, data))
+
+    def van(self, naam):
+        return [d for n, d in self.events if n == naam]
+
+
+@pytest.fixture
+def state(tmp_path, monkeypatch):
+    fake = clock.FakeClock(100_000.0)
+    clock.set_provider(fake)
+    monkeypatch.setattr(bs, "STATE_PAD", tmp_path / "state.json")
+    monkeypatch.setattr(bs, "MAP_PAD", tmp_path / "map.json")
+    monkeypatch.setattr(bs, "APPEARANCE_PAD", tmp_path / "app.json")
+    (tmp_path / "map.json").write_text(
+        '{"nodes": {"tepel_links": {"gevoeligheid": 0.9, "comfort_zone": 0.45}}}',
+        encoding="utf-8",
+    )
+    (tmp_path / "app.json").write_text("{}", encoding="utf-8")
+    bus = FakeBus()
+    s = bs.BodyState(bus)
+    yield s, bus, fake
+    clock.reset()
+
+
+def test_compliment_verhoogt_closeness(state):
+    s, _, _ = state
+    s.on_feedback({"richting": "op", "soort": "compliment"})
+    assert s.closeness() > 0
+
+
+def test_feedback_zet_geen_tweede_waardering(state):
+    """microlearning.py zet waardering al op raw_user_message; het lichaam
+    mag er geen tweede bovenop zetten."""
+    s, bus, _ = state
+    s.on_feedback({"richting": "op", "soort": "compliment"})
+    assert bus.van("emotion_trigger") == []
+
+
+def test_compliment_antwoordt_uit_de_complimentlijst(state):
+    s, bus, _ = state
+    s.on_feedback({"richting": "op", "soort": "compliment"})
+    assert bus.van("body_reactie")[-1]["text"] in tekst.COMPLIMENT
+
+
+def test_feedback_heeft_een_eigen_bron(state):
+    s, bus, _ = state
+    s.on_feedback({"richting": "op"})
+    assert bus.van("body_reactie")[-1]["bron"] == "feedback"
+
+
+def test_stille_feedback_geeft_geen_bubble(state):
+    s, bus, _ = state
+    s.on_feedback({"richting": "neer", "stil": True})
+    assert bus.van("body_reactie") == []
+    assert s.closeness() == 0.0
+
+
+def test_stille_feedback_verschuift_wel(state):
+    s, bus, _ = state
+    s.persistent["closeness"] = 0.5
+    s.on_feedback({"richting": "neer", "stil": True})
+    assert s.closeness() < 0.5
+
+
+def test_awareness_slaat_feedback_over(tmp_path, monkeypatch):
+    monkeypatch.setattr(awareness, "STATE_PAD", tmp_path / "state.json")
+    bus = FakeBus()
+    a = awareness.Awareness(bus)
+    a.on_reactie({"text": "x", "zone": "tepel_links", "bron": "feedback"})
+    assert bus.van("body_reactie") == []
+    assert a.laatste_keer("tepel_links") is None
+
+
+def test_awareness_telt_aanraking_wel(tmp_path, monkeypatch):
+    monkeypatch.setattr(awareness, "STATE_PAD", tmp_path / "state.json")
+    bus = FakeBus()
+    a = awareness.Awareness(bus)
+    a.on_reactie({"text": "x", "zone": "tepel_links"})
+    assert a.laatste_keer("tepel_links") is not None
+
+
+@pytest.fixture
+def router():
+    r = IntentRouter.__new__(IntentRouter)
+    r.event_bus = FakeBus()
+    r._emit_topic = lambda *a, **kw: None
+    r._topic_al_ge_emit = False
+    return r
+
+
+def test_router_compliment(router):
+    assert router.detect_lichaam_feedback("ik vind je mooi") is True
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["soort"] == "compliment"
+
+
+def test_router_kort_compliment_met_je(router):
+    assert router.detect_lichaam_feedback("je bent knap") is True
+
+
+def test_router_kale_mooie_dag_is_geen_compliment(router):
+    assert router.detect_lichaam_feedback("wat een mooie dag") is False
+
+
+def test_router_verzachter(router):
+    assert router.detect_lichaam_feedback("iets rustiger") is True
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "neer"
+
+
+def test_router_harder_blijft_bij_body(router):
+    assert router.detect_lichaam_feedback("harder") is False
+
+
+def test_body_geeft_stille_feedback_door(router):
+    assert router.detect_body("iets harder") is True
+    feedback = router.event_bus.van("intent_lichaam_feedback")[0]
+    assert feedback["stil"] is True
+    assert feedback["richting"] == "op"
+
+
+def test_body_trager_geeft_rem_richting(router):
+    assert router.detect_body("trager") is True
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "neer"

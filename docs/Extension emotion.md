@@ -172,12 +172,12 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ---
 
-## Fase 9 — laat
+## Fase 9 — KLAAR (9.1 en 9.2)
 
 - **vitals** (ademhaling/hartslag): pure expressie, geen eigen state. Beide volgen `arousal` en `bloos` en worden nergens opgeslagen.
 - **Lezer**: `brein_toestand()` op `body_state`, opgehaald door de toestandsbewaker en links onderaan de brein-pagina getoond. In de achtergrondmodus (`kiosk=1`) blijft het blok verborgen.
 - Geen drempels en geen gevolg voor de tekst: het is een uitlezing, geen laag.
-- **closeness**: alleen op expliciete feedback, niet op aanwezigheid.
+- **closeness**: alleen op expliciete feedback, niet op aanwezigheid. Woorden in `_FEEDBACK_OP`/`_FEEDBACK_NEER` en complimenten (`_COMPLIMENT_VOL`/`_COMPLIMENT_KORT`, korte vorm enkel met een tweede persoon). Verzachter of versterker naast een aanraking komt met `stil` (geen tweede bubbel). Een compliment publiceert `waardering` met `betekenis="uiterlijk"` en antwoordt uit `COMPLIMENT`; feedback draagt `bron="feedback"` zodat awareness het overslaat.
 
 ---
 
