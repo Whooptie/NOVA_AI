@@ -87,6 +87,7 @@ from pathlib import Path
 from core import opstarttijd
 from modules.diagnose import controles, samenvatting, trend
 from modules.diagnose import controles_robuust as robuust
+from modules.diagnose import controles_fleur as fleur_controle
 
 # ----------------------------------------------------------------------------
 # Instellingen
@@ -133,7 +134,7 @@ _VANAF_VOLLEDIG = ("volledig", "alles")
 _STAPPEN = (
     ("gebruik", _ALLE), ("pyflakes", _ALLE), ("radon", _VANAF_VOLLEDIG), ("data", _ALLE), ("log", _ALLE),
     ("backup", _ALLE), ("schijf", _ALLE), ("modules", _ALLE), ("consistentie", _ALLE),
-    ("docs", _ALLE), ("meldingen", _ALLE), ("herstel", _VANAF_VOLLEDIG),
+    ("docs", _ALLE), ("fleur", _ALLE), ("meldingen", _ALLE), ("herstel", _VANAF_VOLLEDIG),
     ("pytest", _VANAF_VOLLEDIG), ("benchmark", _VANAF_VOLLEDIG), ("rommel", ("alles",)),
     ("dode_code", ("alles",)), ("beveiliging", ("alles",)), ("pakketten", ("alles",)),
 )
@@ -543,11 +544,11 @@ def _beoordeel_log(lg, vorig):
 
 _BEOORDELAARS = {"pytest": _beoordeel_pytest, "pyflakes": _beoordeel_pyflakes, "radon": _beoordeel_radon,
                  "data": _beoordeel_data, "log": _beoordeel_log, **controles.BEOORDELAARS,
-                 **robuust.BEOORDELAARS}
+                **robuust.BEOORDELAARS, **fleur_controle.BEOORDELAARS}
 
 # In deze volgorde komen de onderdelen in het rapport en in de lijst met redenen.
 _VOLGORDE = ("pytest", "dekking", "benchmark", "rommel", "pyflakes", "radon", "dode_code", "beveiliging",
-             "pakketten", "data", "consistentie", "docs", "backup", "herstel", "schijf", "modules",
+             "pakketten", "data", "consistentie", "docs", "fleur", "backup", "herstel", "schijf", "modules",
              "meldingen", "gebruik", "log")
 
 
@@ -637,7 +638,7 @@ def _rapport_log(lg):
 
 _RAPPORTEERDERS = {"pytest": _rapport_pytest, "pyflakes": _rapport_pyflakes, "radon": _rapport_radon,
                    "data": _rapport_data, "log": _rapport_log, **controles.RAPPORTEERDERS,
-                   **robuust.RAPPORTEERDERS}
+                   **robuust.RAPPORTEERDERS, **fleur_controle.RAPPORTEERDERS}
 
 
 def maak_rapport(res, vorig=None):
@@ -920,8 +921,12 @@ class Zelftest:
     def _stap_consistentie(self):
         return controles.check_consistentie(self.root)
 
+
     def _stap_docs(self):
         return controles.check_docs(self.root)
+
+    def _stap_fleur(self):
+        return fleur_controle.check_fleur(self.event_bus, self.root)
 
     def _stap_gebruik(self):
         return robuust.check_gebruik(nu=self._klok(), opstart_s=self._opstart_s)

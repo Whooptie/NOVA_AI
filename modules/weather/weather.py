@@ -594,6 +594,7 @@ class WeatherModule:
             tekst = self.maak_ochtend_samenvatting(self.default_city, coords[0], coords[1], nu)
             if not tekst:
                 return None
+            tekst = self._voeg_cyclus_toe(tekst, nu)
 
             self._ochtend_gedaan_op = vandaag
             self._bewaar_ochtend_datum(vandaag)
@@ -602,6 +603,18 @@ class WeatherModule:
         except Exception as e:
             print(f"[weather] ochtendsamenvatting mislukt: {e}")
             return None
+
+    def _voeg_cyclus_toe(self, tekst, nu):
+        """Zet de cyclus-melding van vandaag (als die er is) onder de ochtendsamenvatting.
+        Zonder cyclus-module of zonder melding blijft de tekst onveranderd. Crasht nooit."""
+        try:
+            modules = getattr(self.event_bus, "modules", None)
+            module = modules.get("cyclus") if hasattr(modules, "get") else None
+            extra = module.ochtend_zin(nu) if module is not None else None
+        except Exception as e:
+            print(f"[weather] cyclus-regel voor de ochtend mislukt: {e}")
+            return tekst
+        return f"{tekst}\n{extra}" if extra else tekst
 
     # -----------------------------------------------------
     # Hulpfuncties

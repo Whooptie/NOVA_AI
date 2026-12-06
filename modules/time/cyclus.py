@@ -665,13 +665,15 @@ class CyclusModule:
                 print(f"[CYCLUS] Fout in de meldingenlus (genegeerd): {e}")
             time.sleep(LOOP_SECONDEN)
 
-    def controleer(self, nu=None):
+    def controleer(self, nu=None, verstuur=True, negeer_uren=False):
         """
         Kijkt of er nu een melding moet komen en verstuurt ze (via layer4_response,
         dat ntfy_meldingen naar de gsm doorstuurt). Geeft de verstuurde teksten terug.
+        verstuur=False: alleen de teksten teruggeven (voor het ochtendbericht).
+        negeer_uren=True: ook buiten het meldingsvenster (08:00-21:00) kijken.
         """
         nu = nu or self.klok()
-        if not (MELDING_VAN_UUR <= nu.hour < MELDING_TOT_UUR):
+        if not negeer_uren and not (MELDING_VAN_UUR <= nu.hour < MELDING_TOT_UUR):
             return []
 
         with self.lock:
@@ -709,9 +711,19 @@ class CyclusModule:
             if teksten:
                 self._bewaar()
 
-        for tekst in teksten:
-            self.event_bus.publish("layer4_response", {"text": tekst})
+        if verstuur:
+            for tekst in teksten:
+                self.event_bus.publish("layer4_response", {"text": tekst})
         return teksten
+
+    def ochtend_zin(self, nu=None):
+        """
+        Voor de ochtendsamenvatting (weather.py): de melding(en) van vandaag als gewone tekst, of
+        None als er niets te melden is. Verstuurt zelf niets; de melding wordt wel als 'gemeld'
+        gemarkeerd, zodat ze later op de dag niet nog eens als aparte melding komt.
+        """
+        teksten = self.controleer(nu, verstuur=False, negeer_uren=True)
+        return " ".join(teksten) if teksten else None
 
     def _melding_te_laat(self, vandaag, verwacht, dagen_te_laat, gemeld):
         uitgesteld = self.status.get("uitgesteld_tot")

@@ -63491,6 +63491,166 @@
       }
     ]
   },
+  "maandstonden": {
+    "senses": [
+      {
+        "sense_id": "maandstonden#1",
+        "definition": "Maandstonden is een andere naam voor menstruatie: de bloeding die bij vrouwen ongeveer elke maand optreedt en meestal drie tot zeven dagen duurt.",
+        "pos": "noun",
+        "examples": [
+          "Haar maandstonden komen ongeveer elke vier weken.",
+          "Tijdens de maandstonden hebben sommige vrouwen last van krampen."
+        ],
+        "relations": [
+          {
+            "type": "synonym",
+            "target": "menstruatie",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-06T18:30:00.000000"
+          },
+          {
+            "type": "part_of",
+            "target": "menstruatiecyclus",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-06T18:30:00.000000"
+          },
+          {
+            "type": "related_to",
+            "target": "baarmoeder",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-06T18:30:00.000000"
+          },
+          {
+            "type": "related_to",
+            "target": "vrouw",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-06T18:30:00.000000"
+          },
+          {
+            "type": "related_to",
+            "target": "bloed",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-06T18:30:00.000000"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "audit_log": [],
+        "status": "confirmed"
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-06T18:30:00.000000",
+      "updated_at": "2026-12-06T18:30:00.000000",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-06T18:30:00.000000",
+      "usage_count": 0,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-06T18:30:00.000000",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "maandstonden"
+        },
+        "timestamp": "2026-12-06T18:30:00.000000"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "maandstonden#1",
+        "old_value": null,
+        "new_value": "Maandstonden is een andere naam voor menstruatie: de bloeding die bij vrouwen ongeveer elke maand optreedt en meestal drie tot zeven dagen duurt.",
+        "timestamp": "2026-12-06T18:30:00.000000"
+      }
+    ]
+  },
+  "ongesteld": {
+    "senses": [
+      {
+        "sense_id": "ongesteld#1",
+        "definition": "Ongesteld zijn betekent dat een vrouw haar maandstonden heeft.",
+        "pos": "adj",
+        "examples": [
+          "Ze is vandaag ongesteld.",
+          "Wanneer ze ongesteld is, heeft ze soms buikpijn."
+        ],
+        "relations": [
+          {
+            "type": "related_to",
+            "target": "maandstonden",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-06T18:30:00.000000"
+          },
+          {
+            "type": "related_to",
+            "target": "menstruatie",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-06T18:30:00.000000"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "audit_log": [],
+        "status": "confirmed"
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-06T18:30:00.000000",
+      "updated_at": "2026-12-06T18:30:00.000000",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-06T18:30:00.000000",
+      "usage_count": 0,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-06T18:30:00.000000",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "ongesteld"
+        },
+        "timestamp": "2026-12-06T18:30:00.000000"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "ongesteld#1",
+        "old_value": null,
+        "new_value": "Ongesteld zijn betekent dat een vrouw haar maandstonden heeft.",
+        "timestamp": "2026-12-06T18:30:00.000000"
+      }
+    ]
+  },
   "menstruatie": {
     "senses": [
       {
@@ -63502,6 +63662,14 @@
           "De menstruatie komt ongeveer elke vier weken."
         ],
         "relations": [
+          {
+            "type": "synonym",
+            "target": "maandstonden",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-06T18:30:00.000000"
+          },
           {
             "type": "part_of",
             "target": "menstruatiecyclus",

@@ -1,6 +1,6 @@
 # 🧠 Nova — State of the Project
 
-> Laatste update: 22 november 2026
+> Laatste update: 6 december 2026
 > Doel van dit bestand: altijd als eerste uploaden in een nieuw Claude-gesprek zodat context volledig is.
 
 ---
@@ -800,7 +800,11 @@ Houdt Fleur's maandstonden bij en meldt ze. 100% symbolisch: datums, optellen en
 - **Commando's:** zie `help fleur`. Ze worden door `intent_router.detect_cyclus()` aan de module doorgegeven, vóór `_route_herschrijf`, zonder topic-event.
 - **Meldingen:** achtergrondthread (5 min), 08:00-21:00, vooraf / op de dag / te laat (max. 14 dagen), vruchtbaar venster optioneel.
 - **Nieuw onderdeel voor Fleur?** Voeg een sectie toe aan `SECTIES` in `modules/help/topics/fleur.py`.
-- **Tests:** `test_cyclus.py`, `test_cyclus_router.py`, `test_help_fleur.py`.
+- **Kalender:** `modules/time/fleur_kalender.py` (logt gebeurtenissen met wie begon, soort, reden bij niet doorgegaan en stemming; `fleur inzichten` en `fleur tip` zijn pure telling, geen ML). Data: `data/fleur_kalender.json` (niet op GitHub).
+- **Koppelingen:** ochtendbericht (`cyclus.ochtend_zin()` via `weather.py`), zelftest-stap `fleur` (`modules/diagnose/controles_fleur.py`), semantic-woorden "maandstonden"/"ongesteld", router-pijl `→ cyclus (Fleur)`.
+- **Privé-bestanden buiten git:** `data/cyclus.json`, `data/fleur_kalender.json`, `identity/personality/uncertain_signals.jsonl`, `modules/preferences/sentiment_uncertain.jsonl`, `logs/nova.log`, `logs/handler_fouten.log` (de zelftest controleert dit).
+- **Open:** `git filter-repo` op de geschiedenis (oude commits bevatten nog privé-zinnen) en de repo op private zetten.
+- **Tests:** `test_cyclus.py`, `test_cyclus_router.py`, `test_cyclus_ochtend.py`, `test_fleur_kalender.py`, `test_fleur_kalender_reden.py`, `test_fleur_kalender_router.py`, `test_zelftest_fleur.py`, `test_help_fleur.py`.
 
 ## 💬 `conversation_engine.py` — contextuele fallback-conversatie (Fase 1, afgerond 28 juli 2026)
 

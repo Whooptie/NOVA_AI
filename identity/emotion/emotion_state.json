@@ -6,9 +6,9 @@
     "warmte": 0.6,
     "spanning": 0.3
   },
-  "last_trigger": "frustration",
-  "last_reaction": "droge_opmerking",
-  "last_recovery_hint": "rustig_blijven",
+  "last_trigger": "kilte",
+  "last_reaction": "neutrale_blik",
+  "last_recovery_hint": "even_afstand_nemen",
   "stability": 0.6,
   "volatility": 0.7,
   "regulation": {
@@ -21,7 +21,7 @@
     "threshold": 0.75,
     "signs_active": [],
     "last_overflow_behavior": "lacht_het_weg",
-    "last_trigger_timestamp": 1796553551.908897,
+    "last_trigger_timestamp": 1796581076.5921836,
     "decay_per_minute": 0.07
   },
   "sync": {

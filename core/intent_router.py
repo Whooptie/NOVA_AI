@@ -4031,6 +4031,7 @@ class IntentRouter:
                 continue
             try:
                 if module.verwerk_zin(text):
+                    dbg(f"{C_BLUE}→ {naam} (Fleur){C_RESET}")
                     return True
             except Exception as e:
                 dbg(f"{C_RED}{naam}-fout (genegeerd): {e}{C_RESET}")
@@ -5963,10 +5964,12 @@ class IntentRouter:
 
         # 1 Teach
         if self.handle_teach(text):
+            dbg(f"{C_BLUE}→ teach{C_RESET}")
             return True
 
         # 1B Example
         if self.handle_example(text):
+            dbg(f"{C_BLUE}→ voorbeeldzin (example){C_RESET}")
             return True
 
         # 1C Weerleg (punt 1, verwijderpad concepts.json, 6 augustus
@@ -5975,6 +5978,7 @@ class IntentRouter:
         # maar zelfde volgorde-principe: expliciete kennis-commando's
         # gaan voor de generieke fallback-routing).
         if self.handle_weerleg(text):
+            dbg(f"{C_BLUE}→ weerleg{C_RESET}")
             return True
 
         # 2A Sense-voorkeur commando (Bug #10-fix, stap 7) -- MOET voor
@@ -5984,10 +5988,12 @@ class IntentRouter:
         # worden afgevangen (met een verwarrende foutmelding), nog
         # vóór dit commando de kans krijgt.
         if self.handle_sense_voorkeur(text):
+            dbg(f"{C_BLUE}→ sense-voorkeur{C_RESET}")
             return True
 
         # 2B Preferences (Fase 2: expliciet 'onthoud:'/'vergeet:'-commando)
         if self.handle_preference(text):
+            dbg(f"{C_BLUE}→ preference (onthoud/vergeet){C_RESET}")
             return True
 
         # 2C Help (5 aug 2026) -- verhuisd uit de generieke intent-
@@ -6000,6 +6006,7 @@ class IntentRouter:
         # gewoon het generieke "help".
         if self.detect_help(text):
             topic = getattr(self, "_laatste_help_topic", None)
+            dbg(f"{C_BLUE}→ help{C_RESET}")
             self._emit_topic(f"help_{topic}" if topic else "help", bron="detect")
             return True
 
@@ -6014,6 +6021,7 @@ class IntentRouter:
         # conversie/math verderop in de tabel.
         if self.detect_uitleg(text):
             naam = getattr(self, "_laatste_uitleg_naam", None)
+            dbg(f"{C_BLUE}→ uitleg{C_RESET}")
             self._emit_topic(f"uitleg_{naam}" if naam else "uitleg", bron="detect")
             return True
         return False
