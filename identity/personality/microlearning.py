@@ -295,6 +295,9 @@ class MicroLearning:
             for woord in trefwoorden:
                 patroon = r"(?<!\w)" + re.escape(woord) + r"(?!\w)"
                 for match in re.finditer(patroon, tekst):
+                    if (woord in self._BREDE_WAARDERING
+                            and not re.search(r"(?<!\w)(je|jij|jou|jouw|u)(?!\w)", tekst)):
+                        continue
                     if "niet" not in woord and "geen" not in woord:
                         ervoor = tekst[:match.start()]
                         erna = tekst[match.end():]
@@ -490,6 +493,9 @@ class MicroLearning:
         ("eigen_fout", ("sorry", "mijn fout", "vergeten", "verkeerd")),
         ("omgeving", ("traag", "internet", "server", "crash")),
     )
+
+    # woorden die ook over iets anders kunnen gaan ("mooi weer")
+    _BREDE_WAARDERING = ("mooi", "mooie", "knap", "knappe", "schoon")
 
     def _appraisal_betekenis(self, tekst: str) -> str:
         """Langste treffer wint; bij gelijke lengte de volgorde van de tabel.

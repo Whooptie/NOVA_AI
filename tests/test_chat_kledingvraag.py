@@ -36,3 +36,13 @@ def test_kledingvraag_bij_naakt():
     )()
     c.on_kledingvraag({})
     assert "naakt" in c.event_bus.uit[0][1]["text"]
+
+
+def test_kledingvraag_met_lege_lijst():
+    c = ChatModule.__new__(ChatModule)
+    c.event_bus = NepBus()
+    c.event_bus.modules["kleding"] = type(
+        "K", (), {"snapshot": lambda s: {"items": {}}, "is_naakt": lambda s: False}
+    )()
+    c.on_kledingvraag({})
+    assert "ligt uit" in c.event_bus.uit[0][1]["text"]

@@ -231,3 +231,9 @@ def test_echte_methode_geeft_betekenis_door(event_bus):
 def test_langste_treffer_wint():
     m = MicroLearning.__new__(MicroLearning)
     assert m._appraisal_betekenis("mijn fout, je haar zit mooi") == "eigen_fout"
+
+
+def test_mooi_weer_is_geen_waardering():
+    m = MicroLearning.__new__(MicroLearning)
+    assert m._auto_label("mooi weer vandaag") is None
+    assert m._auto_label("je haar is mooi") == "waardering"

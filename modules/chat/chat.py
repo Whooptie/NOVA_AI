@@ -1054,7 +1054,9 @@ class ChatModule:
             items = kleding.snapshot().get("items", {})
             aan = [i for i, s in items.items() if s != "uit"]
             namen = [f"een {i}" for i in aan]
-            if len(namen) == 1:
+            if not namen:
+                tekst = "Niets, alles ligt uit."
+            elif len(namen) == 1:
                 tekst = f"Enkel {namen[0]}."
             else:
                 tekst = "Ik heb " + ", ".join(namen[:-1]) + f" en {namen[-1]} aan."
