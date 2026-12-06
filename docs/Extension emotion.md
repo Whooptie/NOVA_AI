@@ -164,7 +164,8 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 - **8.4 gemengde emoties**: vaste `PAREN`-lijst met twee combinaties — `uitkijkend`+`zenuwachtig` en `blij`+`onzeker`. Max één paar, eerste treffer wint, nooit vrij mengen.
 - **De winnaar draagt de modus, maar alleen vanuit `vlak`.** `PAAR_MODUS` koppelt elk lid aan een vakje; levert `MODI` al een stand op, dan blijft die staan en is het paar enkel een toevoeging. Anders zou verlegenheid uit de modus verdwijnen precies wanneer ze het sterkst is. Zo blijft `modus` één string en blijft `MODUS_VAST` werken.
 - **Geen paar bij `overprikkeld`**: te veel is te veel. De duurcontrole van 8.2 geldt ook hier — zolang de modus vastzit, verandert het paar niet mee.
-- Publiceert `paar_changed` met `{oud, nieuw}` en staat als lijst in de snapshot, leeg als er geen combinatie is. Buiten `body_state` leest voorlopig nog niets het paar; de tweede helft is dus nog een gegeven, geen toon.
+- Publiceert `paar_changed` met `{oud, nieuw}` en staat als lijst in de snapshot, leeg als er geen combinatie is.
+- **De tweede helft kleurt de stilte.** Is die `zenuwachtig` of `onzeker`, dan komen bij hoge opwinding de aarzelteksten uit `ONZEKER` in plaats van de gewone fragmenten. De winnaar draagt de modus, de tweede helft de toon — meer lezers heeft het paar niet.
 
 **Tests:** tabel-gedreven, één test per modus en per grenscombinatie, echo vervangt in plaats van stapelt, echo wordt bij de eerste aanraking verbruikt, de cap klemt bij een opgeblazen stap, nat-echo alleen op nat-zones, geen publicatie bij gelijke modus, minimumduur blokkeert een wissel, `overprikkeld` mag meteen en blokkeert een voorstel.
 **Gate:** elke modus heeft een minimale duur voor hij wisselt.

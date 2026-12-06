@@ -122,6 +122,14 @@ def fragment(zone, laatste=""):
     return random.choice(rest)
 
 
+ONZEKER = ["Mmm…", "Kweenie…", "Tja…", "Ewa…", "Pff…"]
+
+
+def onzeker(laatste=""):
+    rest = [z for z in ONZEKER if z != laatste] or ONZEKER
+    return random.choice(rest)
+
+
 def instorting(laatste=""):
     rest = [z for z in INSTORTING if z != laatste] or INSTORTING
     return random.choice(rest)

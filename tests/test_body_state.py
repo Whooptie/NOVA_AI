@@ -1213,3 +1213,20 @@ def test_kutje_is_vulva(state):
     s.on_body({"text": "ik raak je kutje aan", "type": "aanraking", "sterkte": 0.5})
     laatste = [d for n, d in bus.events if n == "body_reactie"][-1]
     assert laatste["zone"] == "vulva"
+
+
+def test_paar_kleurt_de_stilte(state_met_klok, monkeypatch):
+    b, _ = state_met_klok
+    monkeypatch.setattr(b, "arousal", lambda: 0.95)
+    monkeypatch.setattr(bs.tekst, "fragment", lambda z, l="": "FRAG")
+    monkeypatch.setattr(bs.tekst, "onzeker", lambda l="": "ONZ")
+    b.persistent["paar"] = ["uitkijkend", "zenuwachtig"]
+    assert b._zin("aanraking", "tepel_links", 0.95, 0.5, 0.95) == "ONZ"
+
+
+def test_zonder_paar_de_gewone_stilte(state_met_klok, monkeypatch):
+    b, _ = state_met_klok
+    monkeypatch.setattr(b, "arousal", lambda: 0.95)
+    monkeypatch.setattr(bs.tekst, "fragment", lambda z, l="": "FRAG")
+    monkeypatch.setattr(bs.tekst, "onzeker", lambda l="": "ONZ")
+    assert b._zin("aanraking", "tepel_links", 0.95, 0.5, 0.95) == "FRAG"

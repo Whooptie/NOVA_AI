@@ -583,6 +583,10 @@ class BodyState:
         self._laatste_zin = zin
         return zin
 
+    def _paar_tweede(self):
+        paar = self.persistent.get("paar") or []
+        return paar[1] if len(paar) > 1 else None
+
     def _zin(self, klasse, zone, bloos=0.0, drempel=0.85, arousal=None):
         # bij een directe aanroep (tests, andere lezers) zelf berekenen
         arousal = self.arousal() if arousal is None else arousal
@@ -591,7 +595,11 @@ class BodyState:
         # extreem verlegen of opgewonden: geen opbouw, alleen een fragment.
         # Pijn is objectief en wint altijd van verlegenheid.
         if max(bloos, arousal) > self.spraak_drempel(drempel, arousal) and klasse not in ("pijn", "te_strak", "climax"):
-            zin = tekst.fragment(zone, laatste)
+            # de tweede helft van een paar kleurt de stilte: aarzelen i.p.v. hijgen
+            if self._paar_tweede() in ("zenuwachtig", "onzeker"):
+                zin = tekst.onzeker(laatste)
+            else:
+                zin = tekst.fragment(zone, laatste)
             self._laatste_zin = zin
             return zin
 
