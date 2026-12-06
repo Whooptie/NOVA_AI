@@ -174,7 +174,9 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ## Fase 9 — laat
 
-- **vitals** (ademhaling/hartslag): pure expressie, alleen als iets het leest.
+- **vitals** (ademhaling/hartslag): pure expressie, geen eigen state. Beide volgen `arousal` en `bloos` en worden nergens opgeslagen.
+- **Lezer**: `brein_toestand()` op `body_state`, opgehaald door de toestandsbewaker en links onderaan de brein-pagina getoond. In de achtergrondmodus (`kiosk=1`) blijft het blok verborgen.
+- Geen drempels en geen gevolg voor de tekst: het is een uitlezing, geen laag.
 - **closeness**: alleen op expliciete feedback, niet op aanwezigheid.
 
 ---

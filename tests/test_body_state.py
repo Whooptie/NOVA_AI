@@ -1230,3 +1230,20 @@ def test_zonder_paar_de_gewone_stilte(state_met_klok, monkeypatch):
     monkeypatch.setattr(bs.tekst, "fragment", lambda z, l="": "FRAG")
     monkeypatch.setattr(bs.tekst, "onzeker", lambda l="": "ONZ")
     assert b._zin("aanraking", "tepel_links", 0.95, 0.5, 0.95) == "FRAG"
+
+
+def test_vitals_volgen_arousal(state_met_klok, monkeypatch):
+    b, _ = state_met_klok
+    monkeypatch.setattr(b, "arousal", lambda: 0.1)
+    laag = b.snapshot()["hartslag"]
+    monkeypatch.setattr(b, "arousal", lambda: 0.9)
+    assert b.snapshot()["hartslag"] > laag
+    assert 55 <= b.snapshot()["hartslag"] <= 140
+
+
+def test_brein_toestand_geeft_alleen_cijfers(state_met_klok, monkeypatch):
+    b, _ = state_met_klok
+    monkeypatch.setattr(b, "arousal", lambda: 0.5)
+    t = b.brein_toestand()
+    assert set(t) == {"ademhaling", "hartslag"}
+    assert t["hartslag"] > t["ademhaling"]

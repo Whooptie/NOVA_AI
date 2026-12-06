@@ -25,6 +25,8 @@
   body.kiosk #hint, body.kiosk #paneel { display: none !important; }              /* achtergrondmodus: alleen het stukje met de aantallen */
   body.kiosk canvas { pointer-events: none; cursor: default; }                    /* achtergrondmodus: slepen, zoomen en tikken doen niets */
   body.kiosk { user-select: none; -webkit-user-select: none; }
+  #vitals { position: fixed; left: 12px; bottom: 34px; font: 12px/1.3 monospace; color: #9fd7ff; opacity: .8; }
+  body.kiosk #vitals { display: none !important; }
   body.kiosk #hud { left: 50%; transform: translateX(-50%); top: 10px; text-align: center; }
   #paneel .ev { color: #7f93bd; word-break: break-word; }
 </style>
@@ -34,6 +36,7 @@
 <div id="hud"><span class="punt" id="punt"></span><span id="status">verbinden…</span>
   <div><span id="tempo">0</span> signalen/s <span class="antwoord" id="antwoord"> · antwoord</span></div>
   <div id="totalen"></div></div>
+<div id="vitals"><span id="adem">14</span> adem/min · <span id="hart">68</span> hart</div>
 <div id="paneel"></div>
 <div id="hint">sleep = draaien (of een bolletje verplaatsen) · wiel/knijp = zoomen naar waar je wijst · shift+sleep = verschuiven · dubbel tik op een bolletje = daaromheen draaien · o = terug · tik op een module: wie luistert waarop · l luisteraars · m lijnen tussen modules · b bestanden · g gok-lijnen (modules die elkaar noemen) · t toestand · c concepten · e events · n namen · r autodraaien · f scherm · h verbergen</div>
 
@@ -533,7 +536,18 @@
   }
 
   // ---- een signaal van de tracer ----
+  function toonVitals(d) {
+    var a = document.getElementById("adem"), h = document.getElementById("hart");
+    if (a) a.textContent = d.ademhaling;
+    if (h) h.textContent = d.hartslag;
+  }
+
   function verwerk(r) {
+    if (r && r.s === "st" && r.st) {
+      for (var k in r.st) {
+        if (r.st[k] && typeof r.st[k].hartslag === "number") { toonVitals(r.st[k]); break; }
+      }
+    }
     teller++;
     if (r.s === "k0") { alert = 1; return; }
     if (r.s === "k1") { return; }
