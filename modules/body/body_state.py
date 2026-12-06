@@ -26,6 +26,9 @@ STATE_PAD = DATA_DIR / "state.json"
 # dezelfde beurt geven elk hun eigen stap, dus de beurt als geheel loopt wel
 # op -- of dat te snel gaat is pas te horen in echte sessies.
 MAX_STAP = 0.15
+# verval per minuut; gedeeld door _decay() en de uitlezing op de brein-pagina
+BLOOS_VERVAL = 0.12
+NAT_VERVAL = 0.03
 # een drempel boven 1.0 haalt de vergelijking tegen bloos/arousal nooit
 SPRAAK_MAX = 0.95
 COMFORT_STAP = 0.02
@@ -230,9 +233,25 @@ class BodyState:
             "hartslag": round(62 + arousal * 45 + bloos * 20),
         }
 
+    def _stilte_minuten(self) -> float:
+        """Minuten sinds het laatste body-event; 0 als er nog geen was."""
+        vorige = float(self.persistent.get("laatste_event_ts", 0.0))
+        if not vorige:
+            return 0.0
+        return max(0.0, (clock.now() - vorige) / 60.0)
+
     def brein_toestand(self) -> dict:
-        """Alleen de vitale cijfers voor de brein-pagina; geen zones of lijsten."""
-        return self._vitals(self.arousal(), float(self.persistent.get("bloos", 0.0)))
+        """Alleen de vitale cijfers voor de brein-pagina; geen zones of lijsten.
+
+        De stilte wordt erop geprojecteerd: `_decay()` loopt enkel bij een
+        event, dus zonder projectie blijft de uitlezing een halve dag op het
+        cijfer van de laatste aanraking staan. Lezen, niet schrijven.
+        """
+        minuten = self._stilte_minuten()
+        bloos = max(
+            0.0, float(self.persistent.get("bloos", 0.0)) - minuten * BLOOS_VERVAL
+        )
+        return self._vitals(self.arousal(minuten), bloos)
 
     def snapshot(self, arousal: float = None) -> dict:
         p = self.persistent
@@ -297,9 +316,12 @@ class BodyState:
         """Vanaf hier verhuld praten in plaats van klinisch benoemen."""
         return max(0.20, 0.5 - arousal * 0.20)
 
-    def arousal(self) -> float:
+    def arousal(self, minuten: float = 0.0) -> float:
         """Afgeleide opwinding: gewogen max over `nat`, gedempt door `bloos`
         en door de meest geoefende zone.
+
+        `minuten` is optioneel: 0 leest de opgeslagen state, een waarde
+        projecteert het verval van die stilte erop (voor de uitlezing).
 
         Niet opgeslagen en geen eigen decay: `nat` draagt het verval al. Een
         tweede opgeslagen waarde zou na een week naast `nat` en `bloos`
@@ -309,7 +331,8 @@ class BodyState:
         nodes = self.map.get("nodes", {})
         gewogen = max(
             (
-                float(waarde) * float(nodes.get(zone, {}).get("gevoeligheid", 0.5))
+                max(0.0, float(waarde) - minuten * NAT_VERVAL)
+                * float(nodes.get(zone, {}).get("gevoeligheid", 0.5))
                 for zone, waarde in nat.items()
                 if float(waarde) > 0
             ),
@@ -567,11 +590,13 @@ class BodyState:
         if minuten <= 0:
             return 0.0
 
-        self.persistent["bloos"] = max(0.0, self.persistent.get("bloos", 0.0) - minuten * 0.12)
+        self.persistent["bloos"] = max(
+            0.0, self.persistent.get("bloos", 0.0) - minuten * BLOOS_VERVAL
+        )
         for z in self.persistent.get("pijn", {}):
             self.persistent["pijn"][z] = max(0.0, self.persistent["pijn"][z] - minuten * 0.05)
         for z in self.persistent.get("nat", {}):
-            self.persistent["nat"][z] = max(0.0, self.persistent["nat"][z] - minuten * 0.03)
+            self.persistent["nat"][z] = max(0.0, self.persistent["nat"][z] - minuten * NAT_VERVAL)
         for z in self.persistent.get("gewend", {}):
             self.persistent["gewend"][z] = max(0.0, self.persistent["gewend"][z] - minuten * 0.05)
         self.persistent["bravoure"] = max(

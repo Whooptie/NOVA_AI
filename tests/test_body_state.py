@@ -691,7 +691,7 @@ class NepCtx:
 def test_geen_initiatief_buiten_can_interrupt(state, monkeypatch):
     s, bus = state
     bus.modules = {"context_manager": NepCtx(False)}
-    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.4)
     s.persistent["telling"]["vagina"] = 2
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
@@ -700,7 +700,7 @@ def test_geen_initiatief_buiten_can_interrupt(state, monkeypatch):
 def test_initiatief_bij_nieuwsgierigheid_boven_comfort(state, monkeypatch):
     s, bus = state
     bus.modules = {"context_manager": NepCtx(True)}
-    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.4)
     s.persistent["telling"]["vagina"] = 2
     s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
@@ -712,7 +712,7 @@ def test_initiatief_bij_nieuwsgierigheid_boven_comfort(state, monkeypatch):
 def test_geen_tweede_initiatief_binnen_het_gat(state, monkeypatch):
     s, bus = state
     bus.modules = {"context_manager": NepCtx(True)}
-    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.4)
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
     s.persistent["telling"]["vagina"] = 2
@@ -723,7 +723,7 @@ def test_geen_tweede_initiatief_binnen_het_gat(state, monkeypatch):
 def test_geen_initiatief_als_het_al_vertrouwd_is(state, monkeypatch):
     s, bus = state
     bus.modules = {"context_manager": NepCtx(True)}
-    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.4)
     s.persistent["comfort_zone"]["vagina"] = 0.7
     s.persistent["telling"]["vagina"] = 2
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
@@ -733,7 +733,7 @@ def test_geen_initiatief_als_het_al_vertrouwd_is(state, monkeypatch):
 def test_geen_initiatief_buiten_de_arousalband(state, monkeypatch):
     s, bus = state
     bus.modules = {"context_manager": NepCtx(True)}
-    monkeypatch.setattr(s, "arousal", lambda: 0.95)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.95)
     s.persistent["telling"]["vagina"] = 2
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
@@ -797,7 +797,7 @@ def test_rem_herhaalt_niet():
 def test_geen_initiatief_bij_de_eerste_aanraking(state, monkeypatch):
     s, bus = state
     bus.modules = {"context_manager": NepCtx(True)}
-    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.4)
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     assert not [d for n, d in bus.events if n == "initiatief_voorstel"]
 
@@ -880,7 +880,7 @@ def test_instorting_wint_van_een_grens(state):
 
 def test_aftercare_opent_bij_hoge_arousal(state, monkeypatch):
     s, bus = state
-    monkeypatch.setattr(s, "arousal", lambda: 0.9)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.9)
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     assert s.persistent["na_tot"] > clock.now()
     assert [d for n, d in bus.events if n == "body_reactie"][-1]["text"] in tekst.GRAP
@@ -888,7 +888,7 @@ def test_aftercare_opent_bij_hoge_arousal(state, monkeypatch):
 
 def test_aftercare_blokkeert_een_voorstel(state, monkeypatch):
     s, bus = state
-    monkeypatch.setattr(s, "arousal", lambda: 0.9)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.9)
     s.persistent["telling"]["vagina"] = 5
     s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
     bus.modules = {"context_manager": NepCtx(True)}
@@ -929,7 +929,7 @@ def test_aftercare_blijft_mogelijk_bij_volle_ervaring(state):
 
 def test_aftercare_blijft_weg_bij_lage_arousal(state, monkeypatch):
     s, _ = state
-    monkeypatch.setattr(s, "arousal", lambda: 0.3)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.3)
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
     assert not s.persistent["na_tot"]
 
@@ -949,7 +949,7 @@ def test_grens_laat_ervaring_en_maagd_staan(state):
 
 def test_geen_initiatief_zonder_context_manager(state, monkeypatch):
     s, bus = state
-    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.4)
     s.persistent["telling"]["vagina"] = 2
     s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
@@ -963,7 +963,7 @@ def test_geen_initiatief_als_can_interrupt_klapt(state, monkeypatch):
 
     s, bus = state
     bus.modules = {"context_manager": Kapot()}
-    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.4)
     s.persistent["telling"]["vagina"] = 2
     s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
@@ -972,7 +972,7 @@ def test_geen_initiatief_als_can_interrupt_klapt(state, monkeypatch):
 
 def test_venster_kan_opnieuw_openen_na_sluiten(state, monkeypatch):
     s, _ = state
-    monkeypatch.setattr(s, "arousal", lambda: 0.9)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.9)
     s.persistent["na_begin"] = clock.now() - 4000
     s.persistent["na_tot"] = clock.now() - 601
     s.on_body({"text": "vagina", "type": "aanraking", "sterkte": 0.5})
@@ -1136,7 +1136,7 @@ def test_echo_wordt_bij_toepassing_verbruikt(state_met_klok):
 def test_overprikkeld_blokkeert_een_voorstel(state, monkeypatch):
     s, bus = state
     bus.modules = {"context_manager": NepCtx(True)}
-    monkeypatch.setattr(s, "arousal", lambda: 0.4)
+    monkeypatch.setattr(s, "arousal", lambda minuten=0.0: 0.4)
     s.persistent["telling"]["vagina"] = 2
     s.persistent["nieuwsgierigheid"]["vagina"] = 0.6
     s.persistent["pijn"]["vagina"] = 0.9
@@ -1153,7 +1153,7 @@ def test_nat_echo_blijft_op_een_zone_zonder_nat(state_met_klok):
 
 def test_paar_zet_open_vanuit_vlak(state_met_klok, monkeypatch):
     b, _ = state_met_klok
-    monkeypatch.setattr(b, "arousal", lambda: 0.45)
+    monkeypatch.setattr(b, "arousal", lambda minuten=0.0: 0.45)
     b.persistent["bloos"] = 0.57
     b.modus()
     assert b.persistent["paar"] == ["uitkijkend", "zenuwachtig"]
@@ -1162,7 +1162,7 @@ def test_paar_zet_open_vanuit_vlak(state_met_klok, monkeypatch):
 
 def test_paar_verlegt_terughoudend_niet(state_met_klok, monkeypatch):
     b, _ = state_met_klok
-    monkeypatch.setattr(b, "arousal", lambda: 0.45)
+    monkeypatch.setattr(b, "arousal", lambda minuten=0.0: 0.45)
     b.persistent["bloos"] = 0.7
     b.modus()
     assert b.persistent["paar"] == ["uitkijkend", "zenuwachtig"]
@@ -1171,7 +1171,7 @@ def test_paar_verlegt_terughoudend_niet(state_met_klok, monkeypatch):
 
 def test_maar_een_paar_en_de_eerste_wint(state_met_klok, monkeypatch):
     b, _ = state_met_klok
-    monkeypatch.setattr(b, "arousal", lambda: 0.58)
+    monkeypatch.setattr(b, "arousal", lambda minuten=0.0: 0.58)
     b.persistent["bloos"] = 0.57
     b.modus()
     assert b.persistent["paar"] == ["uitkijkend", "zenuwachtig"]
@@ -1179,7 +1179,7 @@ def test_maar_een_paar_en_de_eerste_wint(state_met_klok, monkeypatch):
 
 def test_overprikkeld_laat_geen_paar_toe(state_met_klok, monkeypatch):
     b, _ = state_met_klok
-    monkeypatch.setattr(b, "arousal", lambda: 0.45)
+    monkeypatch.setattr(b, "arousal", lambda minuten=0.0: 0.45)
     b.persistent["bloos"] = 0.7
     b.persistent["pijn"]["vagina"] = 0.9
     b.modus()
@@ -1189,12 +1189,12 @@ def test_overprikkeld_laat_geen_paar_toe(state_met_klok, monkeypatch):
 
 def test_paar_valt_weg_zonder_combinatie(state_met_klok, monkeypatch):
     b, _ = state_met_klok
-    monkeypatch.setattr(b, "arousal", lambda: 0.45)
+    monkeypatch.setattr(b, "arousal", lambda minuten=0.0: 0.45)
     b.persistent["bloos"] = 0.7
     b.modus()
     assert b.persistent["paar"]
     b.persistent["modus_ts"] = 0.0
-    monkeypatch.setattr(b, "arousal", lambda: 0.4)
+    monkeypatch.setattr(b, "arousal", lambda minuten=0.0: 0.4)
     b.persistent["bloos"] = 0.2
     b.modus()
     assert b.persistent["paar"] == []
@@ -1202,7 +1202,7 @@ def test_paar_valt_weg_zonder_combinatie(state_met_klok, monkeypatch):
 
 def test_snapshot_draagt_het_paar(state_met_klok, monkeypatch):
     b, _ = state_met_klok
-    monkeypatch.setattr(b, "arousal", lambda: 0.45)
+    monkeypatch.setattr(b, "arousal", lambda minuten=0.0: 0.45)
     b.persistent["bloos"] = 0.7
     b.modus()
     assert b.snapshot()["paar"] == ["uitkijkend", "zenuwachtig"]
@@ -1217,7 +1217,7 @@ def test_kutje_is_vulva(state):
 
 def test_paar_kleurt_de_stilte(state_met_klok, monkeypatch):
     b, _ = state_met_klok
-    monkeypatch.setattr(b, "arousal", lambda: 0.95)
+    monkeypatch.setattr(b, "arousal", lambda minuten=0.0: 0.95)
     monkeypatch.setattr(bs.tekst, "fragment", lambda z, l="": "FRAG")
     monkeypatch.setattr(bs.tekst, "onzeker", lambda l="": "ONZ")
     b.persistent["paar"] = ["uitkijkend", "zenuwachtig"]
@@ -1226,7 +1226,7 @@ def test_paar_kleurt_de_stilte(state_met_klok, monkeypatch):
 
 def test_zonder_paar_de_gewone_stilte(state_met_klok, monkeypatch):
     b, _ = state_met_klok
-    monkeypatch.setattr(b, "arousal", lambda: 0.95)
+    monkeypatch.setattr(b, "arousal", lambda minuten=0.0: 0.95)
     monkeypatch.setattr(bs.tekst, "fragment", lambda z, l="": "FRAG")
     monkeypatch.setattr(bs.tekst, "onzeker", lambda l="": "ONZ")
     assert b._zin("aanraking", "tepel_links", 0.95, 0.5, 0.95) == "FRAG"
@@ -1234,16 +1234,16 @@ def test_zonder_paar_de_gewone_stilte(state_met_klok, monkeypatch):
 
 def test_vitals_volgen_arousal(state_met_klok, monkeypatch):
     b, _ = state_met_klok
-    monkeypatch.setattr(b, "arousal", lambda: 0.1)
+    monkeypatch.setattr(b, "arousal", lambda minuten=0.0: 0.1)
     laag = b.snapshot()["hartslag"]
-    monkeypatch.setattr(b, "arousal", lambda: 0.9)
+    monkeypatch.setattr(b, "arousal", lambda minuten=0.0: 0.9)
     assert b.snapshot()["hartslag"] > laag
     assert 55 <= b.snapshot()["hartslag"] <= 140
 
 
 def test_brein_toestand_geeft_alleen_cijfers(state_met_klok, monkeypatch):
     b, _ = state_met_klok
-    monkeypatch.setattr(b, "arousal", lambda: 0.5)
+    monkeypatch.setattr(b, "arousal", lambda minuten=0.0: 0.5)
     t = b.brein_toestand()
     assert set(t) == {"ademhaling", "hartslag"}
     assert t["hartslag"] > t["ademhaling"]
