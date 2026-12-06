@@ -213,14 +213,16 @@ class BodyState:
     def _opslaan(self, data=None, event_type=None):
         self._store.touch("body")
 
-    def brein_toestand(self) -> dict:
-        """Alleen de vitale cijfers voor de brein-pagina; geen zones of lijsten."""
-        arousal = self.arousal()
-        bloos = float(self.persistent.get("bloos", 0.0))
+    def _vitals(self, arousal: float, bloos: float) -> dict:
+        """Vitale expressie uit arousal en bloos; geen eigen state, één formule."""
         return {
             "ademhaling": round(12 + arousal * 18 + bloos * 6),
             "hartslag": round(62 + arousal * 45 + bloos * 20),
         }
+
+    def brein_toestand(self) -> dict:
+        """Alleen de vitale cijfers voor de brein-pagina; geen zones of lijsten."""
+        return self._vitals(self.arousal(), float(self.persistent.get("bloos", 0.0)))
 
     def snapshot(self, arousal: float = None) -> dict:
         p = self.persistent
@@ -248,8 +250,7 @@ class BodyState:
             # moet de aanleiding en de toestand apart kunnen tonen
             "arousal_actueel": self.arousal(),
             # vitale expressie: volgt arousal en bloos, geen eigen state
-            "ademhaling": round(12 + self.arousal() * 18 + float(p.get("bloos", 0.0)) * 6),
-            "hartslag": round(62 + self.arousal() * 45 + float(p.get("bloos", 0.0)) * 20),
+            **self._vitals(self.arousal(), float(p.get("bloos", 0.0))),
         }
 
     def _publiceer_state(self, arousal: float = None):

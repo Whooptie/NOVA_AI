@@ -4382,6 +4382,16 @@ Volledige suite: 6059 groen, 1 skip. Pyflakes-baseline 73, nul in de nieuwe code
 - **8.4 gemengde emoties** — Eén modus per beurt maakte van elke toestand een vlak vakje. `PAREN` laat twee emoties samen bestaan uit een gesloten lijst, met de eerste als winnaar; `PAAR_MODUS` laat de winnaar het vakje bezetten zodat `modus` één string blijft en `MODUS_VAST` blijft werken. Geen paar bij `overprikkeld`, en de duurcontrole van 8.2 geldt ook voor het paar. Tests: winnaar zet de modus, eerste treffer wint, geen paar bij overprikkeld, paar valt weg, snapshot draagt het paar. De tweede helft kleurt nu de stilte: bij zenuwachtig of onzeker komen aarzelteksten in plaats van de gewone fragmenten.
 - **9 vitals** — Er was geen enkele lichaamsuitlezing. Ademhaling en hartslag komen nu als afgeleide uit `arousal` en `bloos`, via `brein_toestand()` naar de brein-pagina, verborgen in de achtergrondmodus. De eerste opzet zocht op de modulenaam en vond niets; nu zoekt de pagina op het veld zelf. Tests: alleen cijfers, hartslag boven ademhaling, stijgt met arousal.
 
+### Kledingvraag, slipje, kutje, complimenten, stiltes en vitals (2026-12-06)
+Oorzaak: de live ronde van fase 0 tot 8 legde vier gaten bloot. 'Wat draag je' viel op de fallback, 'slipje' en 'kutje' stonden in geen enkele zone, en 'ik vind je mooi' gaf een preference zonder waardering. De emotie-trigger bereikte het lichaam nooit omdat de engine zelf niets publiceert.
+Fix: detect_kledingvraag met eigen intent vooraan in de router, ZONE_WOORDEN uitgebreid, een eigen tak voor de lege kledingstaat met lidwoorden in de opsomming, strikte complimenttrefwoorden voor het model met _BREDE_WAARDERING die een tweede persoon eist, en publicatie van emotion_trigger met bron 'engine' vanuit response_pipeline en microlearning tegen de lus. Het paar kreeg aarzelteksten bij zenuwachtig of onzeker. Vitals kwamen er als afgeleide velden op de brein-pagina, verborgen in kioskmodus, met een haak die op het veld zoekt in plaats van op de modulenaam.
+Tests: test_chat_kledingvraag, test_intent_router_kleding, test_body_tekst, test_emotion_engine_last_trigger, test_microlearning_emotion_koppeling. Suite 6202 groen.
+Live: draagvraag, slipje, kutje en het compliment antwoorden alle vier; de vitals bewegen mee op de volledige pagina.
+
+### Vitals uit één helper (2026-12-06)
+Oorzaak: dezelfde ademhalings- en hartslagformule stond twee keer in body_state.py, in brein_toestand() én in snapshot(). Een latere aanpassing moest dus op twee plaatsen.
+Fix: _vitals(arousal, bloos) als enige plek met de formule; brein_toestand() en snapshot() putten er beide uit. De vitals blijven de actuele arousal volgen, ook wanneer snapshot() een oude arousal meekrijgt.
+Tests: geen nieuwe; bestaande dekking op snapshot en brein_toestand blijft groen. Suite 6202 groen.
 
 ## 6 dec 2026 — Fleur: kalender met reden en stemming, en koppelingen
 - Nieuw: `modules/time/fleur_kalender.py` volledig uitgebreid. Naast "wie begon" en soort nu ook reden bij niet doorgegaan ("fleur niet gedaan want moe"), stemming van Fleur, `fleur inzichten` (weekdag, dagdeel, wie, redenen, stemming, cyclusfase) en `fleur tip` (pas bij minstens 30 logs, en minstens 5 per vak). 100% symbolisch: tellen en vergelijken, geen ML.
