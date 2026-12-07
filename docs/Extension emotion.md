@@ -177,19 +177,21 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 - **vitals** (ademhaling/hartslag): pure expressie, geen eigen state. Beide volgen `arousal` en `bloos` en worden nergens opgeslagen.
 - **Lezer**: `brein_toestand()` op `body_state`, opgehaald door de toestandsbewaker en links onderaan de brein-pagina getoond. In de achtergrondmodus (`kiosk=1`) blijft het blok verborgen.
 - Geen drempels en geen gevolg voor de tekst: het is een uitlezing, geen laag.
-- **closeness**: alleen op expliciete feedback, niet op aanwezigheid. Woorden in `_FEEDBACK_OP`/`_FEEDBACK_NEER` en complimenten (`_COMPLIMENT_VOL`/`_COMPLIMENT_KORT`, korte vorm enkel met een tweede persoon). Verzachter of versterker naast een aanraking komt met `stil` (geen tweede bubbel). Een compliment publiceert `waardering` met `betekenis="uiterlijk"` en antwoordt uit `COMPLIMENT`; feedback draagt `bron="feedback"` zodat awareness het overslaat.
+- **closeness**: alleen op expliciete feedback, niet op aanwezigheid. Woorden in `_FEEDBACK_OP`/`_FEEDBACK_NEER` en complimenten (`_COMPLIMENT_VOL`/`_COMPLIMENT_KORT`, korte vorm enkel met een tweede persoon). Verzachter of versterker naast een aanraking komt met `stil` (geen tweede bubbel). `microlearning.py` publiceert `waardering` met `betekenis="uiterlijk"` (appraisal); de body zet er geen tweede bovenop. Het antwoord komt uit `COMPLIMENT`; feedback draagt `bron="feedback"` zodat awareness het overslaat.
 
 ---
 
-## Fase 10 — autobiografisch geheugen
+## Fase 10 — lichamelijk verhaal-geheugen — KLAAR (10.1)
 
 Doel: gebeurtenissen als één doorlopend verhaal, niet als losse records.
 
 - Data: `data/verhaal.jsonl`, append-only, één regel per betekenisvolle gebeurtenis: `{ts, wat, betrokken, emotie, tag}`.
-- Welke gebeurtenissen een regel worden, bepaalt de bestaande `memory_priority_rules` uit `identity.json`.
-- Hooguit één samenvattende regel per sessie-einde, via sjabloon. Geen generatie.
-- Leespad: `laatste(n)`, `bevat(tag)`. Voedt `datum_terugblik`.
-- Cap: max 20 regels per dag, anders is het geen verhaal meer.
+- Welke gebeurtenissen een regel worden: de tag is het filter, niet `memory_priority_rules` (die zijn te vaag: drie labels zonder drempels). Vast: `climax`, `grens`, `instorting`, `eerste_keer`, `kleding`, `aftercare`. Wat geen tag heeft komt er niet in.
+- Geen sessie-einde: Nova draait 24/7. De afsluitende regel van gisteren komt bij de eerste `intent_body` na middernacht, en alleen als gisteren minstens twee regels had.
+- `herhaling()`: minstens 3 keer in 14 dagen, 7 dagen rust per tag, alleen tussen 09:00 en 21:00, via `verhaal_herinnering` met eigen bron.
+- Leespad: `laatste(n)`, `bevat(tag)`, plus de debug-commando's. Voedt `datum_terugblik`.
+- Cap: max 20 regels per dag, met een teller `overgeslagen` per dag in plaats van stilzwijgend weggooien.
+- `stop`, `wacht`, `au` en `te veel` bereiken de body sinds deze fase; `nee` bewust niet (dat is het antwoord op Nova's eigen vragen).
 
 **Tests:** prioriteitsfilter, geen dubbele regels, reboot-continuïteit, terugblik-venster, dagcap.
 **Gate:** een gebeurtenis zonder tag wordt nooit opgeslagen.
