@@ -112,11 +112,19 @@ class Doelen:
         bezet = {d.get("zone") for d in self._state["open"]}
         telling = body.persistent.get("telling", {}) or {}
 
-        for zone in body.persistent.get("nieuwsgierigheid", {}) or {}:
-            if zone in bezet or telling.get(zone, 0) < 1:
-                continue
-            if body.nieuwsgierigheid(zone) >= NIEUWS_DREMPEL and body.comfort_zone(zone) <= COMFORT_MAX:
-                return "nieuwsgierig", zone
+        kandidaten = [
+            zone for zone in (body.persistent.get("nieuwsgierigheid", {}) or {})
+            if zone not in bezet
+            and telling.get(zone, 0) >= 1
+            and body.nieuwsgierigheid(zone) >= NIEUWS_DREMPEL
+            and body.comfort_zone(zone) <= COMFORT_MAX
+        ]
+        if kandidaten:
+            # de hoogste nieuwsgierigheid wint, bij gelijke stand de laagste
+            # comfort -- anders pakt ze altijd dezelfde zone, puur omdat die
+            # toevallig eerst in de state staat
+            kandidaten.sort(key=lambda z: (-body.nieuwsgierigheid(z), body.comfort_zone(z)))
+            return "nieuwsgierig", kandidaten[0]
 
         ervaring = body.persistent.get("ervaring", {}) or {}
         for (zone, _naam), minimum in body_module.HARDE_GRENS.items():

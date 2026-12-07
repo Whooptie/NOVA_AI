@@ -220,6 +220,15 @@ def test_afleiden_vraagt_een_aanraking(omgeving):
     assert d.afleiden() == ("nieuwsgierig", "rug")
 
 
+def test_hoogste_nieuwsgierigheid_wint(omgeving):
+    d, _, _, _, body = omgeving
+    body.persistent["nieuwsgierigheid"]["rug"] = 0.5
+    body.persistent["telling"]["rug"] = 2
+    body.persistent["nieuwsgierigheid"]["billen"] = 0.8
+    body.persistent["telling"]["billen"] = 2
+    assert d.afleiden() == ("nieuwsgierig", "billen")
+
+
 def test_afleiden_grens_binnen_de_marge(omgeving):
     d, _, _, _, body = omgeving
     body.persistent["ervaring"]["rectum"] = 0.18
