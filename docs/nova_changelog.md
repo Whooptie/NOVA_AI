@@ -4434,4 +4434,15 @@ Tests: geen nieuwe; bestaande dekking op snapshot en brein_toestand blijft groen
 - De afsluiting is idempotent: de regel draagt een `dag`-veld en bestaat er voor die dag al een `tag: "dag"`-regel, dan wordt er niets bijgeschreven. Dat dekt een crash tussen het schrijven en het opslaan van `laatste_dag`.
 - Bewust open gelaten: de tweede lezer in `datum_terugblik`. Dat is een Layer 7-terugblik op woorden uit Kevins berichten; de verhaallijn is daar een betere bron voor, maar de lezer is een eigen blok.
 
+## 🎯 `modules/body/doelen.py` — een open intentie (Fase 11, 7 december 2026)
+
+**Probleem dat dit oplost:** Nova kon alleen reageren. Iets willen dat nog geen vraag is, kon ze niet vasthouden.
+
+**Wat er staat:** state onder `doelen` in de store, max 3 open, elk doel sterft na 3 voorstellen of 3 dagen, 6 uur rust, alleen 09:00-21:00, nooit binnen 10 minuten na een `initiatief_voorstel`. Twee bronnen: `doel: ...` / `ik wil nog eens ...` van Kevin, en haar eigen staat (nieuwsgierigheid boven 0.55 met comfort onder 0.45, of een harde grens binnen 0.05). Hooguit één eigen doel per dag. Ze voert niets uit: voorstel via `body_reactie` met bron `doel`, awareness slaat die bron over. Sluiten met "doel klaar" of "doel laat maar".
+
+**Teksten:** `doelen_tekst.py`, eerste persoon ("mijn rug"), geen herhaling. Een audit van de bestaande body-teksten bevestigde dat die al consequent "mijn" gebruiken en "je" alleen voor Kevins handeling of lichaamsdeel ("met je tong").
+
+**Debug:** `doelen` (alleen lezen) en `doel tick` (forceert één ronde). **Help:** eigen sectie in `topics/lichaam.py`.
+
+**Tests:** 17 in `test_doelen.py`, plus een poort in `test_help_lichaam_herkenning.py`. Suite: 6306 passed, 1 skipped.
 

@@ -198,16 +198,19 @@ Doel: gebeurtenissen als één doorlopend verhaal, niet als losse records.
 
 ---
 
-## Fase 11 — goal engine (klein)
+## Fase 11 — doelen — KLAAR (11.1)
 
 Doel: een open intentie kunnen hebben. `pending_question` is voor gesloten vragen; dit is voor iets willen.
 
-- Data: `data/doelen.json` — `{id, tekst, ontstaan, status, houdbaarheid}`. Max 3 open.
-- Verloopt na de houdbaarheid zonder interactie.
-- Kan alleen voorstellen, nooit uitvoeren. Respecteert `can_interrupt()`.
-- Geen eigen templates buiten een vaste lijst voorstellen.
+- State in de store onder `doelen`, niet in een eigen bestand: `{id, bron, zone, wat, ontstaan, pogingen, laatste_poging_ts}`. Max 3 open; een vierde wordt geweigerd met een zin.
+- Twee bronnen: `intent_doel_nieuw` (Kevin: `doel: ...` of `ik wil nog eens ...`) en haar eigen staat — een zone met nieuwsgierigheid boven 0.55 en comfort onder 0.45, of een harde grens waar ze binnen 0.05 van zit. Nooit uit het lezen van zinnen.
+- Sterft na 3 voorstellen of 3 dagen, wat eerst komt. 6 uur rust, alleen 09:00-21:00, nooit binnen 10 minuten na een `initiatief_voorstel`.
+- Hooguit één eigen doel per dag. Sluiten met "doel klaar" of "doel laat maar".
+- Kan alleen voorstellen, nooit uitvoeren. Respecteert `can_interrupt()` (fail-closed). Voorstel via `body_reactie` met bron `doel`; awareness slaat die bron over.
+- Achtergrondthread elke 300 s; `tick()` los aanroepbaar voor tests en debug.
+- Geen eigen templates buiten `doelen_tekst.py`.
 
-**Tests:** max 3, verlopen, geen voorstel buiten `can_interrupt`, geen dubbel voorstel.
+**Tests:** 17 in `test_doelen.py` — max 3, verlopen, 3 pogingen, venster, `can_interrupt`, wacht op initiatief, rust, afleidingsdrempels, sluiten, één per dag.
 **Gate:** een doel zonder lezer blijft onschadelijk.
 
 ---

@@ -4192,6 +4192,49 @@ class IntentRouter:
         return False
 
     # ---------------------------------------------------------
+    # Doelen (fase 11): een open intentie. Sluiten is een commando,
+    # een nieuw doel is een gezegde. Geen woordgrens-trucs op "doel"
+    # alleen, want dat staat ook in gewone zinnen ("met dat doel").
+    # ---------------------------------------------------------
+    _DOEL_KLAAR = re.compile(r"^(?:dat |dit |het )?doel (?:is )?(?:klaar|bereikt|gedaan)$")
+    _DOEL_LATEN = re.compile(
+        r"^(?:(?:laat|zet) (?:dat |dit |het )?doel (?:maar )?(?:vallen|weg|los)"
+        r"|doel (?:laat maar|weg))$"
+    )
+    _DOEL_NIEUW = re.compile(r"^ik wil (?:graag )?(?:nog )?eens\b")
+
+    def detect_doel(self, text):
+        t = text.lower().strip().rstrip("?.!")
+        if re.match(r"^(wat|hoe|waar|waarom|welke|leg uit|wat is)\b", t):
+            return False
+
+        if self._DOEL_KLAAR.match(t):
+            dbg(f"{C_BLUE}→ doel (klaar){C_RESET}")
+            self.event_bus.publish("intent_doel_klaar", {})
+            self._emit_topic("doel", bron="detect")
+            return True
+        if self._DOEL_LATEN.match(t):
+            dbg(f"{C_BLUE}→ doel (laat maar){C_RESET}")
+            self.event_bus.publish("intent_doel_laat", {})
+            self._emit_topic("doel", bron="detect")
+            return True
+
+        if t.startswith("doel:"):
+            wat = text.strip()[len("doel:"):].strip()
+        elif self._DOEL_NIEUW.match(t):
+            wat = self._DOEL_NIEUW.sub("", text.strip()).strip()
+        else:
+            return False
+        if not wat:
+            return False
+
+        dbg(f"{C_BLUE}→ doel (nieuw): '{wat}'{C_RESET}")
+        self.event_bus.publish("intent_doel_nieuw", {"tekst": wat})
+        self._emit_topic("doel", bron="detect")
+        return True
+
+    
+    # ---------------------------------------------------------
     # Help
     # ---------------------------------------------------------
     def detect_help(self, text):
@@ -4701,6 +4744,7 @@ class IntentRouter:
             ("kleding",          self.detect_kleding),
             ("body",             self.detect_body),
             ("lichaam_feedback", self.detect_lichaam_feedback),
+            ("doel",             self.detect_doel),
         ]
 
     def _build_intent_tabel_deel2(self):

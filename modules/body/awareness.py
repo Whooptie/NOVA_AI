@@ -67,7 +67,7 @@ class Awareness:
         # een rem of een verzachter is geen nieuwe aanraking: de rem-tak
         # stuurt de vorige zone mee, en dan zou awareness daar meteen
         # "daar ben je net geweest" bovenop zetten
-        if data.get("bron") in ("kleding", "awareness", "feedback"):
+        if data.get("bron") in ("kleding", "awareness", "feedback", "doel"):
             return
         if data.get("klasse") == "rem":
             return

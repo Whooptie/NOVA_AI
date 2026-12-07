@@ -80,6 +80,8 @@ class DebugCommands:
             (lambda t: t == "verhaal tags", self._verhaal_tags),
             (lambda t: t.startswith("verhaal tag "), self._verhaal_tag),
             (lambda t: t == "verhaal", self._verhaal),
+            (lambda t: t == "doelen", self._doelen),
+            (lambda t: t == "doel tick", self._doel_tick),
             (lambda t: t == "label status", self._label_status),
             (lambda t: t.startswith("label signaal") or t.startswith("label sentiment"), self._label),
             (lambda t: t == "audit" or t.startswith("audit "), self._audit),
@@ -673,6 +675,37 @@ class DebugCommands:
         print(f"{C_CYAN}--- Tag '{naam}': {len(regels)} regel(s), laatste 20 ---{C_RESET}")
         for regel in regels[-20:]:
             print(f"{C_CYAN}  {self._verhaal_regel(regel)}{C_RESET}")
+
+    # ------------------------------------------------------------------
+    # Fase 11 — doelen, alleen lezen (plus één geforceerde tik)
+    # ------------------------------------------------------------------
+
+    def _doelen(self, user_input):
+        """doelen — de open doelen met hun teller. Wijzigt niets."""
+        module = self.loader.loaded_modules.get("doelen")
+        if module is None:
+            print(f"{C_RED}doelen-module niet gevonden.{C_RESET}")
+            return
+        from modules.body import doelen as doelen_module
+
+        open_ = module.open_doelen()
+        print(f"{C_CYAN}--- Doelen ({len(open_)}/{doelen_module.MAX_OPEN}) ---{C_RESET}")
+        if not open_:
+            print(f"{C_CYAN}  Geen open doelen.{C_RESET}")
+        for d in open_:
+            print(
+                f"{C_CYAN}  {d['id']} | {d['bron']} | zone={d.get('zone') or '-'} | "
+                f"wat={d.get('wat') or '-'} | pogingen={d['pogingen']}{C_RESET}"
+            )
+
+    def _doel_tick(self, user_input):
+        """doel tick — forceert één ronde in plaats van vijf minuten wachten."""
+        module = self.loader.loaded_modules.get("doelen")
+        if module is None:
+            print(f"{C_RED}doelen-module niet gevonden.{C_RESET}")
+            return
+        module.tick(forceer=True)
+        print(f"{C_CYAN}Doel-tik gedraaid (poorten open).{C_RESET}")
 
     def _brein(self, user_input):
         """

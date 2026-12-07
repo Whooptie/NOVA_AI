@@ -87,7 +87,24 @@ TOESTAND = {
     ],
 }
 
-SECTIES = [AANRAKING, TOESTAND, KLEDING, VERHAAL]
+DOELEN = {
+    "kop": "🎯 DOELEN (iets willen, klein gehouden)",
+    "module": "doelen",
+    "commando's": [
+        ("doel: samen douchen", "een doel van jou; ook: ik wil nog eens mijn rug"),
+        ("doel klaar", "sluit het laatste doel dat ze voorstelde"),
+        ("doel laat maar", "sluit het ook, maar zonder dat het gehaald is"),
+        ("doelen", "de open doelen met hun teller (console)"),
+    ],
+    "goed om te weten": [
+        "Max drie open. Een doel sterft na drie voorstellen of drie dagen, wat eerst komt,",
+        "met zes uur rust en alleen tussen 09:00 en 21:00. Ze voert niets uit, ze stelt voor.",
+        "Ze bedenkt er ook zelf, uit haar eigen staat: een zone waar ze nieuwsgierig naar is",
+        "of een grens waar ze bijna aan toe is. Hooguit één zo'n eigen doel per dag.",
+    ],
+}
+
+SECTIES = [AANRAKING, TOESTAND, KLEDING, VERHAAL, DOELEN]
 
 
 def alle_commandos(module=None):

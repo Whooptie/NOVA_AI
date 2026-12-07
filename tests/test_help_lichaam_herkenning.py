@@ -79,6 +79,12 @@ def test_elk_kledingvoorbeeld_komt_door_de_kledingpoort(router):
         router.event_bus.events.clear()
 
 
+def test_elk_doelvoorbeeld_komt_ergens_door(router, debug):
+    for zin in lichaam.alle_commandos("doelen"):
+        assert router.detect_doel(zin) or debug.is_debug_command(zin), zin
+        router.event_bus.events.clear()
+
+
 def test_elk_verhaalvoorbeeld_is_een_debug_commando(debug):
     for zin in lichaam.alle_commandos("verhaal"):
         assert debug.is_debug_command(zin) is True, zin
