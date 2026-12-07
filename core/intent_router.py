@@ -222,13 +222,15 @@ class IntentRouter:
             return False
 
         # "niet harder" is een verzachting, geen versterking
-        zachter = re.search(r"\b(?:niet|geen|minder)\s+(?:zo\s+)?(?:hard|harder|diep|dieper)\b", t) is not None
+        zachter = re.search(
+            r"\b(?:niet|geen|minder)\s+(?:zo\s+)?(?:hard|harder|diep|dieper|snel|sneller)\b", t
+        ) is not None
         diepte = 0.8 if any(w in t for w in ["dieper", "harder", "diep"]) and not zachter else 0.4
         rek = 0.7 if "harder" in t and not zachter else 0.4
 
         if zachter or any(w in t for w in ("zachter", "zacht", "traag", "langzaam")):
             sterkte = 0.25
-        elif any(w in t for w in ("harder", "hard")):
+        elif any(w in t for w in ("harder", "hard", "sneller")):
             sterkte = 0.8
         else:
             sterkte = 0.5

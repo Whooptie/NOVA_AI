@@ -178,3 +178,16 @@ def test_niet_slecht_blijft_positief(router):
 def test_gewone_harder_blijft_hard(router):
     router.detect_body("harder")
     assert router.event_bus.van("intent_body")[0]["sterkte"] == 0.8
+
+
+def test_niet_sneller_is_negatief_en_zacht(router):
+    router.detect_body("niet sneller")
+    feedback = router.event_bus.van("intent_lichaam_feedback")[0]
+    assert feedback["richting"] == "neer"
+    assert router.event_bus.van("intent_body")[0]["sterkte"] == 0.25
+
+
+def test_sneller_alleen_is_een_versterker(router):
+    router.detect_body("sneller")
+    assert router.event_bus.van("intent_body")[0]["sterkte"] == 0.8
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "op"
