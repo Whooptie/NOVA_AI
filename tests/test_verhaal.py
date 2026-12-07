@@ -302,3 +302,24 @@ def test_na_herstart_geen_tweede_afsluiting(verhaal, monkeypatch):
     v2 = vh.Verhaal(FakeBus())
     v2.on_aanraking({})
     assert [r["tag"] for r in _regels(v2)].count("dag") == 1
+
+
+def test_herstart_met_de_echte_store(verhaal):
+    """Zelfde crashscenario, maar nu met de echte store in plaats van een stub."""
+    from core import state_store
+
+    v, _, fake = verhaal
+    for _ in range(2):
+        v.on_reactie({"klasse": "climax"})
+    gisteren = v._state["laatste_dag"]
+    fake.advance(86400)
+    v.on_aanraking({})
+    v._state["laatste_dag"] = gisteren          # crash vóór het opslaan
+    v._store.flush(force=True)
+
+    pad = v._store._pad
+    state_store.STORES.clear()                   # herstart: geheugen leeg
+    v2 = vh.Verhaal(FakeBus(), store=state_store.gedeelde_store(pad))
+    assert v2._state["laatste_dag"] == gisteren
+    v2.on_aanraking({})
+    assert [r["tag"] for r in _regels(v2)].count("dag") == 1

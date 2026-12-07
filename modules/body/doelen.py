@@ -73,6 +73,8 @@ class Doelen:
     # ---------------- opruimen ----------------
     def _opruimen(self):
         nu = clock.now()
+        gewijzigd = False
+
         hou = [
             d for d in self._state["open"]
             if d.get("pogingen", 0) < MAX_POGINGEN
@@ -80,11 +82,25 @@ class Doelen:
         ]
         if len(hou) != len(self._state["open"]):
             self._state["open"] = hou
-            self._store.touch("doelen")
+            gewijzigd = True
+
+        # wijst `laatste` nog naar een opgeruimd doel? Dan antwoordt
+        # "doel klaar" straks alsof er iets gesloten is terwijl er niets
+        # verandert. Losmaken, zodat _sluit() terugvalt op het jongste open doel.
+        laatste = self._state.get("laatste")
+        if laatste and laatste not in {d.get("id") for d in self._state["open"]}:
+            self._state["laatste"] = None
+            gewijzigd = True
 
         grens = clock.lokaal_datum(nu - 3 * 86400).isoformat()
-        for dag in [d for d in self._state["vulling"] if d < grens]:
-            del self._state["vulling"][dag]
+        oud = [d for d in self._state["vulling"] if d < grens]
+        if oud:
+            for dag in oud:
+                del self._state["vulling"][dag]
+            gewijzigd = True
+
+        if gewijzigd:
+            self._store.touch("doelen")
 
     # ---------------- poorten ----------------
     def _kan_onderbreken(self):
@@ -167,6 +183,8 @@ class Doelen:
 
     def _sluit(self, zin):
         laatste = self._state.get("laatste")
+        if laatste and laatste not in {d.get("id") for d in self._state["open"]}:
+            laatste = None
         if laatste is None:
             # nooit iets voorgesteld: dan het jongste open doel, anders
             # sluit "doel klaar" niets terwijl er wel een doel staat

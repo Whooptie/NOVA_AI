@@ -4448,3 +4448,5 @@ Tests: geen nieuwe; bestaande dekking op snapshot en brein_toestand blijft groen
 
 **Tests:** 17 in `test_doelen.py`, plus een poort in `test_help_lichaam_herkenning.py`. Suite: 6306 passed, 1 skipped.
 
+**Tweede reviewronde:** een verlopen doel laat `laatste` niet meer achter — `_opruimen` maakt de verwijzing los en `_sluit` valt terug op het jongste open doel, zodat "doel klaar" niet meer antwoordt alsof er iets gesloten is terwijl er niets verandert. `_opruimen` doet `touch` zodra iets wijzigt, ook als het alleen de dagteller is. De herstarttest bestaat nu ook met de echte store (`flush(force=True)`, `STORES.clear()`, opnieuw inladen) naast de stub-versie.
+

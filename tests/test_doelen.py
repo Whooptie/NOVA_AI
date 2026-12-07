@@ -197,6 +197,19 @@ def test_klaar_zonder_voorstel_sluit_het_open_doel(omgeving):
     assert bus.van("body_reactie")[-1]["text"] in tekst.KLAAR
 
 
+def test_verlopen_laatste_geeft_geen_valse_klaar(omgeving, monkeypatch):
+    monkeypatch.setattr(dl, "LEVEN", 60)
+    d, bus, fake, _, _ = omgeving
+    d.on_nieuw({"tekst": "eerste"})
+    d.tick()
+    fake.advance(120)
+    d.on_nieuw({"tekst": "tweede"})
+    assert d._state["laatste"] is None
+    d.on_klaar({})
+    assert d.open_doelen() == []
+    assert bus.van("body_reactie")[-1]["text"] in tekst.KLAAR
+
+
 def test_klaar_zonder_voorstel_zegt_laat_maar(omgeving):
     d, bus, _, _, _ = omgeving
     d.on_klaar({})
