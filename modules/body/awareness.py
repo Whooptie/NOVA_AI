@@ -64,7 +64,12 @@ class Awareness:
         data = data or {}
         # feedback is geen nieuwe aanraking: hetzelfde plekje telt niet
         # opnieuw, anders zegt ze "daar ben je net geweest" na een compliment
+        # een rem of een verzachter is geen nieuwe aanraking: de rem-tak
+        # stuurt de vorige zone mee, en dan zou awareness daar meteen
+        # "daar ben je net geweest" bovenop zetten
         if data.get("bron") in ("kleding", "awareness", "feedback"):
+            return
+        if data.get("klasse") == "rem":
             return
         zone = data.get("zone")
         if not zone:

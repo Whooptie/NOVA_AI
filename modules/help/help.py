@@ -1,6 +1,6 @@
 # modules/help/help.py
 
-from modules.help.topics import algemeen, schaken, debug, math, semantic, graaf, fleur
+from modules.help.topics import algemeen, schaken, debug, math, semantic, graaf, fleur, lichaam
 
 C_RESET = "\033[0m"
 C_GREEN = "\033[92m"
@@ -41,6 +41,9 @@ class HelpModule:
         elif topic in ("fleur", "cyclus", "maandstonden"):
             # Alles wat Nova voor Fleur bijhoudt (nu: maandstonden en cyclus).
             tekst = fleur.get_help()
+        elif topic in ("lichaam", "body", "verhaal"):
+            # Haar lichaam, kleding en het lichamelijke verhaal (fase 10).
+            tekst = lichaam.get_help()
         else:
             tekst = algemeen.get_help()
 

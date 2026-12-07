@@ -213,12 +213,17 @@ class IntentRouter:
         aanraking = re.search(r"\b(?:raak|aai|wrijf|vrijf|streel|aanraken|steek)", t) is not None
         penetratie = re.search(r"\b(?:erin|dieper|diep|stop mijn|schuif in)\b", t) is not None
         intensiteit = re.search(rf"\b(?:harder|hard|sneller|{self._ZACHT})\b", t) is not None
+        # Remseinen: body_state.on_body() heeft hier een eigen tak voor, maar
+        # die was onbereikbaar omdat een kaal "stop" nergens anders op matcht.
+        # "nee" staat er BEWUST niet bij: dat is ook het antwoord op Nova's
+        # eigen ja/nee-vragen, en die afhandeling staat verderop in route().
+        rem = re.search(r"\b(?:stop|au|wacht|te veel)\b", t) is not None
 
         # "in" samen met een zonennaam is een penetratie
         if not penetratie and re.search(r"\b(?:vagina|clitoris|clit|vulva|tepel|anus|kontgat)\b", t) and re.search(r"\bin\b", t):
             penetratie = True
 
-        if not (aanraking or penetratie or intensiteit):
+        if not (aanraking or penetratie or intensiteit or rem):
             return False
 
         # "niet harder" is een verzachting, geen versterking

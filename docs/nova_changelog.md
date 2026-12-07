@@ -4408,3 +4408,21 @@ Tests: geen nieuwe; bestaande dekking op snapshot en brein_toestand blijft groen
 - Tests: `test_fleur_kalender_reden.py`, `test_cyclus_ochtend.py` (9), `test_zelftest_fleur.py` (21), uitbreiding `test_cyclus.py`. Totaal 6200 geslaagd, 1 overgeslagen.
 - Les: een zoek/vervang die een bestaande methode vervangt in plaats van eraan toe te voegen (`_stap_docs` verdween) gaf 49 rode tests, allemaal door één oorzaak. Check altijd of de oude regels nog staan.
 - Nog open: geschiedenis van de repo opschonen (`git filter-repo`) en de repo op private zetten.
+
+## 📖 `modules/body/verhaal.py` — lichamelijk verhaal-geheugen (Fase 10, 7 december 2026)
+
+**Probleem dat dit oplost:** gebeurtenissen op haar lichaam waren na de beurt weg. Er was geen enkele plek waar "dit is er gebeurd" bleef staan, dus ook niets om later op terug te komen.
+
+**Wat er staat:** `data/verhaal.jsonl`, append-only, één regel per betekenisvolle gebeurtenis. Alleen wat een tag heeft komt erin — de tag is het filter, niet een extra veld. Tags: `climax`, `grens`, `instorting`, `eerste_keer`, `kleding`, `aftercare`. Dagcap 20, met een teller `overgeslagen` per dag in plaats van stilzwijgend weggooien. Geen sessie-einde (Nova draait 24/7): de afsluitende regel van gisteren komt bij de eerste `intent_body` na middernacht, en alleen als gisteren minstens twee regels had. `herhaling()` brengt een frequente tag terug bij een aanraking: minstens 3 keer in 14 dagen, 7 dagen rust per tag, alleen tussen 09:00 en 21:00, via `verhaal_herinnering` met eigen bron. Nooit opruimen.
+
+**Vastgelegd na live testen, alle vier echte fouten:**
+- `module.TAGS` bestond niet op de instantie; de debug-commando's gebruiken nu de modulenamen.
+- `on_kleding` las `stand`, terwijl `kleding.py` `items` publiceert. De kleding-tag vuurde nooit.
+- `stop` bereikte de body nooit: `detect_body()` herkende geen los remwoord, dus de bestaande rem-tak in `body_state.on_body()` was dode code. `stop`, `wacht`, `au` en `te veel` gaan nu door; `nee` bewust niet, dat is het antwoord op Nova's eigen ja/nee-vragen.
+- De rem-tak stuurt de vorige zone mee, waardoor `awareness` er "daar ben je net geweest" bovenop zette. Awareness slaat `klasse == "rem"` nu over.
+
+**Debug:** `verhaal`, `verhaal laatste [n]`, `verhaal vandaag`, `verhaal tags`, `verhaal tag <naam>` — allemaal alleen lezen. **Help:** `help lichaam` (nieuw bestand `topics/lichaam.py`) met een herkenningstest die elke voorbeeldzin door zijn eigen poort haalt, zodat de help-inhoud niet kan afwijken van wat de router doet.
+
+**Tests:** `test_verhaal.py` (17), `test_help_lichaam.py` (4), `test_help_lichaam_herkenning.py` (6), `test_body_complimenten.py` (2 nieuw). Suite: 6285 passed, 1 skipped.
+
+**Nog niet live gezien:** de herinnering zelf (vraagt drie gelijke tags over veertien dagen) en de dagafsluiting (vraagt een daggrens). Beide komen vanzelf langs.

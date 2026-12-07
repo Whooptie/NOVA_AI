@@ -102,6 +102,16 @@ def test_awareness_slaat_feedback_over(tmp_path, monkeypatch):
     assert a.laatste_keer("tepel_links") is None
 
 
+def test_awareness_slaat_rem_over(tmp_path, monkeypatch):
+    """Een rem is geen nieuwe aanraking; de rem-tak stuurt de vorige zone mee."""
+    monkeypatch.setattr(awareness, "STATE_PAD", tmp_path / "state.json")
+    bus = FakeBus()
+    a = awareness.Awareness(bus)
+    a.on_reactie({"text": "x", "zone": "tepel_links"})
+    a.on_reactie({"text": "stop", "zone": "tepel_links", "klasse": "rem"})
+    assert bus.van("body_reactie") == []
+
+
 def test_awareness_telt_aanraking_wel(tmp_path, monkeypatch):
     monkeypatch.setattr(awareness, "STATE_PAD", tmp_path / "state.json")
     bus = FakeBus()

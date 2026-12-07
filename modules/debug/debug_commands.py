@@ -75,6 +75,11 @@ class DebugCommands:
             (lambda t: t.startswith("variant debug"), self._variant_debug),
             (lambda t: t == "datum terugblik", self._datum_terugblik),
             (lambda t: t == "datum terugblik forceer", self._datum_terugblik_forceer),
+            (lambda t: t.startswith("verhaal laatste"), self._verhaal_laatste),
+            (lambda t: t == "verhaal vandaag", self._verhaal_vandaag),
+            (lambda t: t == "verhaal tags", self._verhaal_tags),
+            (lambda t: t.startswith("verhaal tag "), self._verhaal_tag),
+            (lambda t: t == "verhaal", self._verhaal),
             (lambda t: t == "label status", self._label_status),
             (lambda t: t.startswith("label signaal") or t.startswith("label sentiment"), self._label),
             (lambda t: t == "audit" or t.startswith("audit "), self._audit),
@@ -536,6 +541,138 @@ class DebugCommands:
             print(f"{C_CYAN}{trace_overzicht.laatste_tekst(tracer, n, alles)}{C_RESET}")
         else:
             print(f"{C_CYAN}{trace_overzicht.status_tekst(tracer)}{C_RESET}")
+
+    # ------------------------------------------------------------------
+    # Fase 10 — verhaal (lichamelijk geheugen), alleen lezen
+    # ------------------------------------------------------------------
+
+    def _verhaal_module(self):
+        return self.loader.loaded_modules.get("verhaal")
+
+    @staticmethod
+    def _verhaal_regel(regel):
+        """Eén opgeslagen regel als leesbare console-regel."""
+        from datetime import datetime
+
+        try:
+            wanneer = datetime.fromtimestamp(float(regel.get("ts") or 0)).strftime("%d-%m-%Y %H:%M")
+        except (TypeError, ValueError, OSError):
+            wanneer = "?"
+        delen = [wanneer, str(regel.get("tag") or "?")]
+        for sleutel in ("wat", "betrokken", "emotie"):
+            waarde = regel.get(sleutel)
+            if isinstance(waarde, list):
+                waarde = ", ".join(str(w) for w in waarde)
+            if waarde:
+                delen.append(f"{sleutel}={waarde}")
+        return " | ".join(delen)
+
+    def _verhaal(self, user_input):
+        """
+        verhaal
+        Overzicht: aantal regels, per tag, vandaag, en hoeveel er vandaag
+        door de dagcap overgeslagen werden. Wijzigt niets.
+        """
+        module = self._verhaal_module()
+        if module is None:
+            print(f"{C_RED}verhaal-module niet gevonden.{C_RESET}")
+            return
+
+        from collections import Counter
+
+        regels = module.laatste(10_000)
+        vandaag = module.vandaag()
+        print(f"{C_CYAN}--- Verhaal, alleen lezen ---{C_RESET}")
+        print(f"{C_CYAN}  regels totaal: {len(regels)}{C_RESET}")
+        print(
+            f"{C_CYAN}  vandaag: {len(vandaag['regels'])} "
+            f"(overgeslagen door dagcap: {vandaag['overgeslagen']}){C_RESET}"
+        )
+        if not regels:
+            print(f"{C_CYAN}  Nog geen enkele regel.{C_RESET}")
+            return
+        per_tag = Counter(r.get("tag") for r in regels)
+        print(f"{C_CYAN}  per tag: {dict(per_tag)}{C_RESET}")
+        print(f"{C_CYAN}  laatst: {self._verhaal_regel(regels[-1])}{C_RESET}")
+
+    def _verhaal_laatste(self, user_input):
+        """verhaal laatste [n] — de laatste regels, standaard 10, max 500."""
+        module = self._verhaal_module()
+        if module is None:
+            print(f"{C_RED}verhaal-module niet gevonden.{C_RESET}")
+            return
+
+        staart = user_input.lower().strip()[len("verhaal laatste"):].strip()
+        if staart and not staart.isdigit():
+            print(f"{C_RED}Gebruik: verhaal laatste [aantal]{C_RESET}")
+            return
+        n = min(max(int(staart or 10), 1), 500)
+
+        regels = module.laatste(n)
+        if not regels:
+            print(f"{C_CYAN}Nog geen regels.{C_RESET}")
+            return
+        print(f"{C_CYAN}--- Laatste {len(regels)} verhaalregels ---{C_RESET}")
+        for regel in regels:
+            print(f"{C_CYAN}  {self._verhaal_regel(regel)}{C_RESET}")
+
+    def _verhaal_vandaag(self, user_input):
+        """verhaal vandaag — de regels van vandaag plus de overgeslagen teller."""
+        module = self._verhaal_module()
+        if module is None:
+            print(f"{C_RED}verhaal-module niet gevonden.{C_RESET}")
+            return
+
+        vandaag = module.vandaag()
+        print(
+            f"{C_CYAN}--- Vandaag: {len(vandaag['regels'])} regel(s), "
+            f"{vandaag['overgeslagen']} overgeslagen ---{C_RESET}"
+        )
+        for regel in vandaag["regels"]:
+            print(f"{C_CYAN}  {self._verhaal_regel(regel)}{C_RESET}")
+
+    def _verhaal_tags(self, user_input):
+        """verhaal tags — de tags die de module kent, met hun aantal."""
+        module = self._verhaal_module()
+        if module is None:
+            print(f"{C_RED}verhaal-module niet gevonden.{C_RESET}")
+            return
+
+        from collections import Counter
+        from modules.body import verhaal as verhaal_module
+
+        per_tag = Counter(r.get("tag") for r in module.laatste(10_000))
+        print(f"{C_CYAN}--- Bekende tags ---{C_RESET}")
+        for tag in verhaal_module.alle_tags():
+            print(f"{C_CYAN}  {tag}: {per_tag.get(tag, 0)}{C_RESET}")
+
+    def _verhaal_tag(self, user_input):
+        """verhaal tag <naam> — de laatste 20 regels met die tag."""
+        module = self._verhaal_module()
+        if module is None:
+            print(f"{C_RED}verhaal-module niet gevonden.{C_RESET}")
+            return
+
+        naam = user_input.strip()[len("verhaal tag"):].strip().lower()
+        if not naam:
+            print(f"{C_RED}Gebruik: verhaal tag <naam>{C_RESET}")
+            return
+        from modules.body import verhaal as verhaal_module
+
+        if naam not in verhaal_module.alle_tags():
+            print(
+                f"{C_RED}Onbekende tag '{naam}'. "
+                f"Bekend: {', '.join(verhaal_module.alle_tags())}{C_RESET}"
+            )
+            return
+
+        regels = module.bevat(naam)
+        if not regels:
+            print(f"{C_CYAN}Geen regels met tag '{naam}'.{C_RESET}")
+            return
+        print(f"{C_CYAN}--- Tag '{naam}': {len(regels)} regel(s), laatste 20 ---{C_RESET}")
+        for regel in regels[-20:]:
+            print(f"{C_CYAN}  {self._verhaal_regel(regel)}{C_RESET}")
 
     def _brein(self, user_input):
         """
