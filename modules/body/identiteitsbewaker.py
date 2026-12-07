@@ -26,20 +26,22 @@ REGELS_PADDEN = (REGELS_PAD,)
 
 
 def _lees(pad):
+    """Leest een JSON-object. Alles wat geen object is, telt als onleesbaar."""
     try:
         with open(pad, encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
     except (OSError, ValueError):
         return None
+    return data if isinstance(data, dict) else None
 
 
 def controleer_zones(map_pad=None):
     pad = map_pad or MAP_PAD
     data = _lees(pad)
     if data is None:
-        return [f"{pad} ontbreekt of is geen geldige JSON"]
-
-    in_map = set((data.get("nodes") or {}).keys())
+        return [f"{map_pad or MAP_PAD} ontbreekt, is geen geldige JSON of is geen object"]
+    nodes = data.get("nodes") if isinstance(data.get("nodes"), dict) else {}
+    in_map = set(nodes)
     in_code = set(body_module.ZONE_WOORDEN)
 
     return (
@@ -74,13 +76,29 @@ def controleer_echo(regels_pad=None):
         pad = next((p for p in REGELS_PADDEN if p.exists()), REGELS_PADDEN[0])
     data = _lees(pad)
     if data is None:
-        return [f"{pad} ontbreekt of is geen geldige JSON"]
-
-    triggers = set((data.get("mood_shifts") or {}).keys())
+        return [f"{pad} ontbreekt, is geen geldige JSON of is geen object"]
+    shifts = data.get("mood_shifts") if isinstance(data.get("mood_shifts"), dict) else {}
+    triggers = set(shifts)
     return [
         f"ECHO-trigger '{t}' heeft geen regel in emotion_rules.json"
         for t in sorted(set(body_module.ECHO) - triggers)
     ]
+
+
+def controleer_schaduw():
+    """Zones waarvan elk woord al door een eerder woord gevat wordt.
+
+    De router kijkt in volgorde en met substringmatch: een woord dat een
+    eerder woord bevat, haalt zijn eigen zone nooit. Alleen als ALLE woorden
+    van een zone zo verdwijnen, is de zone onbereikbaar.
+    """
+    eerder = []
+    uit = []
+    for zone, woorden in body_module.ZONE_WOORDEN.items():
+        if not any(not any(e in w for e in eerder) for w in woorden):
+            uit.append(f"zone '{zone}' wordt volledig overschaduwd door een eerdere zone")
+        eerder += list(woorden)
+    return uit
 
 
 def controleer():
@@ -88,6 +106,7 @@ def controleer():
         "zones": controleer_zones(),
         "kleding": controleer_kleding(),
         "echo": controleer_echo(),
+        "schaduw": controleer_schaduw(),
     }
 
 

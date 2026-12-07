@@ -4454,11 +4454,28 @@ Tests: geen nieuwe; bestaande dekking op snapshot en brein_toestand blijft groen
 
 ## Fase 12 — identiteitsbewaking (7 december 2026)
 
-- `modules/body/identiteitsbewaker.py`: drie exacte controles — zones in `body_map.json`
+Doel was drift detecteren vóór een mens het merkt. Bewaker, geen functie; hij meldt en
+blokkeert niets.
+
+- `modules/body/identiteitsbewaker.py`: vier exacte controles — zones in `body_map.json`
   die de router nooit kan raken, zones in de code die de kaart mist (stille terugval op
-  comfort 0.5), kledingstukken zonder eigen tekst, en ECHO-triggers zonder regel in
-  `emotion_rules.json`. Meldt alleen, blokkeert niets.
+  comfort 0.5), kledingstukken zonder eigen tekst, ECHO-triggers zonder regel in
+  `emotion_rules.json`, en zones waarvan elk woord door een eerder woord wordt gevat.
+- Eigen zelfteststap `identiteit` in elke modus, beoordeeld als `let_op`, met een vangnet
+  zodat een crash de run niet stopt. Eigen rapportlabel `Bewaker`, want `Identiteit` is al
+  de schemacontrole van `identity.json` in de consistentiestap.
 - Debug: `identiteit check`.
-- Zelftest: eigen stap `identiteit` in elke modus, beoordeeld als `let_op`, met vangnet.
-- 19 kaartzones in `ZONE_WOORDEN` gezet; `slipje` heeft tekst voor uit en aan.
-- 7 tests in `tests/test_zelftest_identiteit.py`, plus de gate `test_echte_data_is_schoon`.
+- `wang` uit de woordenlijst van `gezicht` gehaald en bij `wangen` gezet: `wangen` en
+  `wangen_binnen` waren onbereikbaar door substringmatch. 19 kaartzones in `ZONE_WOORDEN`
+  gezet; `slipje` heeft tekst voor uit en aan.
+- `_lees()` eist nu een JSON-object en `nodes`/`mood_shifts` moeten een object zijn, zodat
+  een lijst een nette melding geeft in plaats van een crash in het losse commando.
+- Roadmap en `body_appearance.json` vallen bewust buiten de controle: de eerste verandert
+  mee met het plan van tien jaar, de tweede geeft te veel ruis voor een exacte vergelijking.
+- 22 tests over `test_identiteitsbewaker.py`, `test_zelftest_identiteit.py` en
+  `test_zone_wangen.py`, plus de gate `test_echte_data_is_schoon`.
+- Vierde controle: zones waarvan elk woord door een eerder woord wordt gevat. `wang` uit
+  `gezicht` gehaald en bij `wangen` gezet; `wangen` en `wangen_binnen` waren onbereikbaar.
+- `_lees()` eist een JSON-object, zodat een lijst een melding geeft in plaats van een crash.
+- 22 tests over drie bestanden.
+  Zelftest op 7 december: alles in orde, `• Bewaker: data en code gelijk.`

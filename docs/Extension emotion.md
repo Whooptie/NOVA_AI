@@ -226,10 +226,10 @@ Doel: drift detecteren voordat een mens het merkt. Een bewaker, geen functie.
 **Tests:** detecteert een bewust ingebouwde afwijking, geen valse meldingen op de bestaande set.
 **Gate:** nul valse meldingen.
 
-**Afgerond 7 december 2026.** Bewaker in `modules/body/identiteitsbewaker.py`, stap `identiteit`
-in de zelftest, `identiteit check` als commando, eigen rapportlabel `Bewaker`. Roadmap en
-`body_appearance.json` vallen buiten de controle (verandert mee met het tienjarenplan,
-respectievelijk te veel ruis). Gate gehaald: nul valse meldingen op de echte data.
+**Afgerond 7 december 2026.** Vier controles in `modules/body/identiteitsbewaker.py`, stap
+`identiteit` in de zelftest, `identiteit check` als commando, eigen rapportlabel `Bewaker`.
+Roadmap en `body_appearance.json` vallen buiten de controle (verandert mee met het
+tienjarenplan, respectievelijk te veel ruis). Gate gehaald: nul valse meldingen op de echte data.
 
 ---
 

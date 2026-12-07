@@ -126,12 +126,14 @@ ZONE_WOORDEN = {
     "buik": ["buik", "navel"],
     "nek": ["nek"],
     "hoofd": ["hoofd"],
-    "gezicht": ["gezicht", "wang"],
+    "gezicht": ["gezicht"],
     "ogen": ["ogen"],
     "lippen": ["lippen", "lip"],
     "mondhoeken": ["mondhoeken", "mondhoek"],
     "wangen_binnen": ["wangen binnen", "binnenkant van mijn wang"],
-    "wangen": ["wangen"],
+    # "wang" dekt ook "wangen"; daarom mag "gezicht" het niet hebben, want
+    # gezicht staat eerder en zou beide specifiekere zones opeten
+    "wangen": ["wang"],
     "tong": ["tong"],
     "oren": ["oren", "oor"],
     "elleboog_binnen": ["elleboog"],
