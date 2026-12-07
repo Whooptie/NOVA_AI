@@ -133,7 +133,9 @@ def test_router_kale_mooie_dag_is_geen_compliment(router):
 
 
 def test_router_verzachter(router):
-    assert router.detect_lichaam_feedback("iets rustiger") is True
+    # een verzachter gaat via het lichaam, niet via de losse feedbackdetector
+    assert router.detect_lichaam_feedback("iets rustiger") is False
+    router.detect_body("iets rustiger")
     assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "neer"
 
 
@@ -219,3 +221,21 @@ def test_trager_alleen_blijft_negatief_en_zacht(router):
 def test_niet_meer_doen_blijft_negatief(router):
     assert router.detect_lichaam_feedback("niet meer doen") is True
     assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "neer"
+
+
+def test_nie_trager_is_ook_een_goedkeuring(router):
+    router.detect_body("nie trager")
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "op"
+    assert router.event_bus.van("intent_body")[0]["sterkte"] == 0.5
+
+
+def test_iets_rustiger_geeft_een_zachte_stap(router):
+    router.detect_body("iets rustiger")
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "neer"
+    assert router.event_bus.van("intent_body")[0]["sterkte"] == 0.25
+
+
+def test_niet_rustiger_is_een_goedkeuring(router):
+    router.detect_body("niet rustiger")
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "op"
+    assert router.event_bus.van("intent_body")[0]["sterkte"] == 0.5
