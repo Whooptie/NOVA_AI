@@ -30,6 +30,23 @@ class NepCtx:
         return self.mag
 
 
+class StubStore:
+    """State die al op schijf stond, zonder de echte store te gebruiken."""
+
+    def __init__(self, state):
+        self._state = state
+        self.touches = 0
+
+    def registreer(self, naam, default):
+        self._state.setdefault(naam, default)
+
+    def get(self, naam):
+        return self._state[naam]
+
+    def touch(self, naam):
+        self.touches += 1
+
+
 class FakeBus:
     def __init__(self):
         self.events = []
@@ -139,6 +156,26 @@ def test_afsluiting_is_idempotent(verhaal):
     v._state["laatste_dag"] = gisteren
     v.on_aanraking({})
     assert [r["tag"] for r in _regels(v)].count("dag") == 1
+
+
+def test_tweede_afsluiting_overleeft_een_herstart(verhaal):
+    """De crash valt tussen het schrijven en het opslaan: na een herstart
+    denkt de state nog dat de dag open is, terwijl de regel er al staat."""
+    import copy
+
+    v, _, fake = verhaal
+    for _ in range(2):
+        v.on_reactie({"klasse": "climax"})
+    gisteren = v._state["laatste_dag"]
+    fake.advance(86400)
+    v.on_aanraking({})
+    assert [r["tag"] for r in _regels(v)].count("dag") == 1
+
+    state = {"verhaal": copy.deepcopy(v._state)}
+    state["verhaal"]["laatste_dag"] = gisteren
+    v2 = vh.Verhaal(FakeBus(), store=StubStore(state))
+    v2.on_aanraking({})
+    assert [r["tag"] for r in _regels(v2)].count("dag") == 1
 
 
 def test_kleding_alleen_bij_uit(verhaal):

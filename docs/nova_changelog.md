@@ -4434,6 +4434,8 @@ Tests: geen nieuwe; bestaande dekking op snapshot en brein_toestand blijft groen
 - De afsluiting is idempotent: de regel draagt een `dag`-veld en bestaat er voor die dag al een `tag: "dag"`-regel, dan wordt er niets bijgeschreven. Dat dekt een crash tussen het schrijven en het opslaan van `laatste_dag`.
 - Bewust open gelaten: de tweede lezer in `datum_terugblik`. Dat is een Layer 7-terugblik op woorden uit Kevins berichten; de verhaallijn is daar een betere bron voor, maar de lezer is een eigen blok.
 
+**Test toegevoegd na review:** een tweede dagafsluiting overleeft een herstart — verse instantie, state van schijf, `laatste_dag` nog op gisteren. De bestaande test zette de state alleen in hetzelfde object terug.
+
 ## 🎯 `modules/body/doelen.py` — een open intentie (Fase 11, 7 december 2026)
 
 **Probleem dat dit oplost:** Nova kon alleen reageren. Iets willen dat nog geen vraag is, kon ze niet vasthouden.
