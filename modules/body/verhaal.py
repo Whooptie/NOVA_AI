@@ -162,15 +162,41 @@ class Verhaal:
             return
         if vorige == vandaag:
             return
-        self._state["laatste_dag"] = vandaag
         if self._state["per_dag"].get(vorige, 0) >= MIN_REGELS_VOOR_AFSLUITING:
-            self._schrijf_afsluiting(vorige)
+            # pas opschuiven als de regel er echt staat: mislukt het
+            # schrijven, dan probeert de volgende aanraking het opnieuw
+            if not self._schrijf_afsluiting(vorige):
+                return
+        self._state["laatste_dag"] = vandaag
         self._store.touch("verhaal")
 
     def _schrijf_afsluiting(self, dag):
-        gisteren = [r for r in self.laatste(400) if _datum(r.get("ts", 0)) == dag]
+        """De samenvattende regel van één dag. True als hij klaar is.
+
+        Valt bewust BUITEN de dagcap: het is er hooguit één per dag, en hem
+        wegduwen omdat de dag vol zat zou juist de afsluiting kosten. Het
+        slechtste geval is dus 21 regels op een dag.
+        """
+        # Zelf lezen in plaats van via laatste(): die geeft [] voor "geen
+        # regels" én voor "bestand onleesbaar", en dan zou een leesfout als
+        # "niets te doen" doorgaan en de dag toch opschuiven.
+        regels = []
+        try:
+            with open(VERHAAL_PAD, "r", encoding="utf-8") as f:
+                for ruw in f:
+                    ruw = ruw.strip()
+                    if not ruw:
+                        continue
+                    try:
+                        regels.append(json.loads(ruw))
+                    except json.JSONDecodeError:
+                        continue
+        except OSError:
+            return False
+
+        gisteren = [r for r in regels if _datum(r.get("ts", 0)) == dag]
         if not gisteren:
-            return
+            return True
         per_tag = {}
         for r in gisteren:
             per_tag[r.get("tag")] = per_tag.get(r.get("tag"), 0) + 1
@@ -183,7 +209,8 @@ class Verhaal:
             with open(VERHAAL_PAD, "a", encoding="utf-8") as f:
                 f.write(json.dumps(regel, ensure_ascii=False) + "\n")
         except OSError:
-            return
+            return False
+        return True
 
     # ---------------- herhaling ----------------
 
@@ -258,8 +285,14 @@ class Verhaal:
     # ---------------- trigger ----------------
 
     def on_aanraking(self, data=None, event_type=None):
-        """De enige ingang voor de dagafsluiting en de herhaling."""
+        """De enige ingang voor de dagafsluiting en de herhaling.
+
+        Een remsein is geen aanraking: de dag sluit er wel op af, maar er
+        komt geen herinnering bovenop een "stop".
+        """
         self._sluit_dag_af()
+        if (data or {}).get("rem"):
+            return
         zin = self.herhaling()
         if zin:
             self.event_bus.publish("verhaal_herinnering", {"text": zin})

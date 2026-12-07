@@ -89,6 +89,45 @@ def test_dagcap_en_teller(verhaal):
     assert v.vandaag()["overgeslagen"] == 3
 
 
+def _events(bus, naam):
+    if hasattr(bus, "van"):
+        return bus.van(naam)
+    return [d for n, d in bus.events if n == naam]
+
+
+def test_rem_geeft_geen_herinnering(verhaal):
+    v, bus, _ = verhaal
+    for _ in range(3):
+        v.on_reactie({"klasse": "climax"})
+    v.on_aanraking({"rem": True})
+    assert _events(bus, "verhaal_herinnering") == []
+
+
+def test_rem_sluit_de_dag_wel_af(verhaal):
+    v, _, fake = verhaal
+    for _ in range(2):
+        v.on_reactie({"klasse": "climax"})
+    fake.advance(86400)
+    v.on_aanraking({"rem": True})
+    assert [r["tag"] for r in _regels(v)].count("dag") == 1
+
+
+def test_mislukte_afsluiting_wordt_opnieuw_geprobeerd(verhaal, tmp_path, monkeypatch):
+    v, _, fake = verhaal
+    for _ in range(2):
+        v.on_reactie({"klasse": "climax"})
+    gisteren = v._state["laatste_dag"]
+    fake.advance(86400)
+
+    monkeypatch.setattr(vh, "VERHAAL_PAD", tmp_path / "nergens" / "verhaal.jsonl")
+    v.on_aanraking({})
+    assert v._state["laatste_dag"] == gisteren
+
+    monkeypatch.setattr(vh, "VERHAAL_PAD", tmp_path / "verhaal.jsonl")
+    v.on_aanraking({})
+    assert [r["tag"] for r in _regels(v)].count("dag") == 1
+
+
 def test_kleding_alleen_bij_uit(verhaal):
     v, _, _ = verhaal
     v.on_kleding({"items": {"hoodie": "aan"}})

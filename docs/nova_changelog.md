@@ -4426,3 +4426,10 @@ Tests: geen nieuwe; bestaande dekking op snapshot en brein_toestand blijft groen
 **Tests:** `test_verhaal.py` (17), `test_help_lichaam.py` (4), `test_help_lichaam_herkenning.py` (6), `test_body_complimenten.py` (2 nieuw). Suite: 6285 passed, 1 skipped.
 
 **Nog niet live gezien:** de herinnering zelf (vraagt drie gelijke tags over veertien dagen) en de dagafsluiting (vraagt een daggrens). Beide komen vanzelf langs.
+
+**Na review verwerkt, vier punten:**
+- Een remsein sluit de dag wel af maar geeft geen herinnering: het `rem`-veld reist mee in `intent_body`, `on_aanraking` kijkt ernaar.
+- Een mislukte afsluiting schuift `laatste_dag` niet op, zodat de volgende aanraking het opnieuw probeert. `_schrijf_afsluiting` leest daarvoor zelf het bestand in plaats van via `laatste()`, want die geeft `[]` voor zowel "geen regels" als "onleesbaar" — een leesfout ging eerst als "niets te doen" door en liet de dag toch opschuiven.
+- De afsluitende regel valt bewust buiten de dagcap: hooguit één per dag, dus 21 in het slechtste geval.
+- Bewust open gelaten: de tweede lezer in `datum_terugblik`. Dat is een Layer 7-terugblik op woorden uit Kevins berichten; de verhaallijn is daar een betere bron voor, maar de lezer is een eigen blok.
+

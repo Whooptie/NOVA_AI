@@ -190,7 +190,7 @@ Doel: gebeurtenissen als één doorlopend verhaal, niet als losse records.
 - Geen sessie-einde: Nova draait 24/7. De afsluitende regel van gisteren komt bij de eerste `intent_body` na middernacht, en alleen als gisteren minstens twee regels had.
 - `herhaling()`: minstens 3 keer in 14 dagen, 7 dagen rust per tag, alleen tussen 09:00 en 21:00, via `verhaal_herinnering` met eigen bron.
 - Leespad: `laatste(n)`, `bevat(tag)`, plus de debug-commando's. Voedt `datum_terugblik`.
-- Cap: max 20 regels per dag, met een teller `overgeslagen` per dag in plaats van stilzwijgend weggooien.
+- Cap: max 20 regels per dag, met een teller `overgeslagen` per dag in plaats van stilzwijgend weggooien. De afsluitende regel valt buiten de cap: hooguit één per dag.
 - `stop`, `wacht`, `au` en `te veel` bereiken de body sinds deze fase; `nee` bewust niet (dat is het antwoord op Nova's eigen vragen).
 
 **Tests:** prioriteitsfilter, geen dubbele regels, reboot-continuïteit, terugblik-venster, dagcap.

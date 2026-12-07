@@ -251,6 +251,9 @@ class IntentRouter:
             "diepte": diepte,
             "rek": rek,
             "text": text,
+            # een remsein is geen aanraking: lezers die op een aanraking
+            # reageren (verhaal) slaan dit over
+            "rem": rem,
         })
         # "iets harder" of "trager" is ook een oordeel: de as verschuift
         # stil mee, zonder tweede bubbel bovenop de aanrakingszin
