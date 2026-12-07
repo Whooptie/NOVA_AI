@@ -197,6 +197,18 @@ def test_klaar_zonder_voorstel_sluit_het_open_doel(omgeving):
     assert bus.van("body_reactie")[-1]["text"] in tekst.KLAAR
 
 
+def test_klaar_na_verloop_sluit_niets_meer(omgeving, monkeypatch):
+    monkeypatch.setattr(dl, "LEVEN", 60)
+    d, bus, fake, _, _ = omgeving
+    d.on_nieuw({"tekst": "iets"})
+    d.tick()
+    fake.advance(120)
+    # geen tick, geen nieuw doel: meteen "klaar" op een verlopen doel
+    d.on_klaar({})
+    assert d.open_doelen() == []
+    assert bus.van("body_reactie")[-1]["text"] in tekst.LATEN
+
+
 def test_verlopen_laatste_geeft_geen_valse_klaar(omgeving, monkeypatch):
     monkeypatch.setattr(dl, "LEVEN", 60)
     d, bus, fake, _, _ = omgeving

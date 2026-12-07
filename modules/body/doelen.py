@@ -182,6 +182,9 @@ class Doelen:
         self._zeg(tekst.bevestig(self._laatste))
 
     def _sluit(self, zin):
+        # eerst opruimen: een doel dat verlopen is hoort niet meer gesloten
+        # te worden alsof het nog liep
+        self._opruimen()
         laatste = self._state.get("laatste")
         if laatste and laatste not in {d.get("id") for d in self._state["open"]}:
             laatste = None
