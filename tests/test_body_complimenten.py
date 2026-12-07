@@ -191,3 +191,31 @@ def test_sneller_alleen_is_een_versterker(router):
     router.detect_body("sneller")
     assert router.event_bus.van("intent_body")[0]["sterkte"] == 0.8
     assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "op"
+
+
+def test_niet_trager_is_een_goedkeuring(router):
+    router.detect_body("niet trager")
+    feedback = router.event_bus.van("intent_lichaam_feedback")[0]
+    assert feedback["richting"] == "op"
+    assert router.event_bus.van("intent_body")[0]["sterkte"] == 0.5
+
+
+def test_niet_zachter_is_een_goedkeuring(router):
+    router.detect_body("niet zachter")
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "op"
+
+
+def test_niet_langzamer_is_een_goedkeuring(router):
+    router.detect_body("niet langzamer")
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "op"
+
+
+def test_trager_alleen_blijft_negatief_en_zacht(router):
+    router.detect_body("trager")
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "neer"
+    assert router.event_bus.van("intent_body")[0]["sterkte"] == 0.25
+
+
+def test_niet_meer_doen_blijft_negatief(router):
+    assert router.detect_lichaam_feedback("niet meer doen") is True
+    assert router.event_bus.van("intent_lichaam_feedback")[0]["richting"] == "neer"

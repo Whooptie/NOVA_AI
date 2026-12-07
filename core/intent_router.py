@@ -212,7 +212,7 @@ class IntentRouter:
             return False
         aanraking = re.search(r"\b(?:raak|aai|wrijf|vrijf|streel|aanraken|steek)", t) is not None
         penetratie = re.search(r"\b(?:erin|dieper|diep|stop mijn|schuif in)\b", t) is not None
-        intensiteit = re.search(r"\b(?:harder|hard|zachter|sneller|trager)\b", t) is not None
+        intensiteit = re.search(r"\b(?:harder|hard|zachter|sneller|trager|langzamer)\b", t) is not None
 
         # "in" samen met een zonennaam is een penetratie
         if not penetratie and re.search(r"\b(?:vagina|clitoris|clit|vulva|tepel|anus|kontgat)\b", t) and re.search(r"\bin\b", t):
@@ -228,7 +228,12 @@ class IntentRouter:
         diepte = 0.8 if any(w in t for w in ["dieper", "harder", "diep"]) and not zachter else 0.4
         rek = 0.7 if "harder" in t and not zachter else 0.4
 
-        if zachter or any(w in t for w in ("zachter", "zacht", "traag", "langzaam")):
+        # "niet trager" houdt de stap waar hij is in plaats van hem te verzachten
+        ontkend = re.search(r"\b(?:niet|geen)\b", t) is not None
+        # stammen, niet de hele woorden: "traag" zit niet in "trager"
+        verzacht = any(w in t for w in ("zacht", "trag", "langz"))
+
+        if zachter or (verzacht and not ontkend):
             sterkte = 0.25
         elif any(w in t for w in ("harder", "hard", "sneller")):
             sterkte = 0.8
@@ -267,10 +272,13 @@ class IntentRouter:
         "dat was leuk", "harder", "sneller",
     )
     _FEEDBACK_NEER = (
-        "laat maar", "niet zo", "te ruw", "iets rustiger", "even niets",
-        "niet meer doen", "dat was te veel", "kalm aan", "minder hard",
-        "voorzichtig", "trager", "langzamer", "zachter",
+        "laat maar", "niet zo", "te ruw", "even niets",
+        "niet meer doen", "dat was te veel", "kalm aan",
+        "voorzichtig",
     )
+    # Zuivere verzachters: alleen negatief als er geen ontkenning voor staat.
+    # "niet trager" vraagt geen vertraging, dat is een goedkeuring.
+    _VERZACHTER = ("trager", "zachter", "langzamer", "rustiger", "minder hard")
     # Een compliment gaat over haar, niet over de aanraking. Voluit
     # altijd; de korte vorm alleen met een tweede persoon erbij, anders
     # is "wat een mooie dag" ook een compliment.
@@ -299,11 +307,17 @@ class IntentRouter:
         return None
 
     def _feedback_woorden(self, t):
-        """(richting, soort) als de zin over de aanraking of over haar gaat."""
+        """(richting, soort) als de zin over de aanraking of over haar gaat.
+
+        Volgorde: commando's die negatief blijven, de vaste uitzonderingen,
+        de verzachters (die een ontkenning omdraaien), dan pas het positieve.
+        """
         if any(z in t for z in self._FEEDBACK_NEER):
             return "neer", "aanraking"
         if any(z in t for z in self._GEEN_NEGATIE):
             return "op", "aanraking"
+        if any(z in t for z in self._VERZACHTER):
+            return ("op" if self._NEGATIE.search(t) else "neer"), "aanraking"
         soort = self._positief_soort(t)
         if soort is None:
             return None
@@ -316,7 +330,7 @@ class IntentRouter:
         if re.search(r"\b(?:raak|aai|wrijf|vrijf|streel|aanraak|steek)", t):
             return False
         # naast een aanraking heeft detect_body() dit al doorgegeven
-        if re.search(r"\b(?:harder|hard|sneller|trager|zachter)\b", t):
+        if re.search(r"\b(?:harder|hard|sneller|trager|zachter|langzamer)\b", t):
             return False
         paar = self._feedback_woorden(t)
         if paar is None:
