@@ -4451,3 +4451,14 @@ Tests: geen nieuwe; bestaande dekking op snapshot en brein_toestand blijft groen
 **Tweede reviewronde:** een verlopen doel laat `laatste` niet meer achter — `_opruimen` maakt de verwijzing los en `_sluit` valt terug op het jongste open doel, zodat "doel klaar" niet meer antwoordt alsof er iets gesloten is terwijl er niets verandert. `_opruimen` doet `touch` zodra iets wijzigt, ook als het alleen de dagteller is. De herstarttest bestaat nu ook met de echte store (`flush(force=True)`, `STORES.clear()`, opnieuw inladen) naast de stub-versie.
 - `_sluit()` ruimt eerst op, zodat een verlopen doel niet alsnog als gehaald gesloten wordt; dan volgt "Laat maar." in plaats van "Klaar dan."
 
+
+## Fase 12 — identiteitsbewaking (7 december 2026)
+
+- `modules/body/identiteitsbewaker.py`: drie exacte controles — zones in `body_map.json`
+  die de router nooit kan raken, zones in de code die de kaart mist (stille terugval op
+  comfort 0.5), kledingstukken zonder eigen tekst, en ECHO-triggers zonder regel in
+  `emotion_rules.json`. Meldt alleen, blokkeert niets.
+- Debug: `identiteit check`.
+- Zelftest: eigen stap `identiteit` in elke modus, beoordeeld als `let_op`, met vangnet.
+- 19 kaartzones in `ZONE_WOORDEN` gezet; `slipje` heeft tekst voor uit en aan.
+- 7 tests in `tests/test_zelftest_identiteit.py`, plus de gate `test_echte_data_is_schoon`.

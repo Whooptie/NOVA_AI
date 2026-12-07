@@ -104,6 +104,10 @@ ZONE_WOORDEN = {
     "rectum": ["rectum"],
     "schaambeen": ["schaambeen"],
     "vulva": ["vulva", "schaam", "kut", "kutje"],
+    "borst_onder": ["onderborst", "borst onder", "onder de borst"],
+    "borst_rechts": ["rechterborst", "borst rechts"],
+    "borst_links": ["linkerborst", "borst links", "borst"],
+    "bekken": ["bekken"],
     "tepel_rechts": ["rechtertepel", "tepel rechts"],
     "tepel_links": ["linkertepel", "tepel links", "tepel"],
     "vagina": ["vagina"],
@@ -116,6 +120,27 @@ ZONE_WOORDEN = {
     "venusheuvel": ["venusheuvel", "short", "shortje"],
     "rug": ["rug"],
     "schouders": ["schouder", "schouders"],
+    # De kaart noemt deze ook; zonder woorden hier is het dode data en valt
+    # een aanraking terug op de vorige zone. Ruimer dan de eerste set, dus
+    # bewust achteraan: wat al een eigen zone heeft, wint altijd eerst.
+    "buik": ["buik", "navel"],
+    "nek": ["nek"],
+    "hoofd": ["hoofd"],
+    "gezicht": ["gezicht", "wang"],
+    "ogen": ["ogen"],
+    "lippen": ["lippen", "lip"],
+    "mondhoeken": ["mondhoeken", "mondhoek"],
+    "wangen_binnen": ["wangen binnen", "binnenkant van mijn wang"],
+    "wangen": ["wangen"],
+    "tong": ["tong"],
+    "oren": ["oren", "oor"],
+    "elleboog_binnen": ["elleboog"],
+    "dij_binnen": ["dij binnen", "binnendij", "binnenkant van mijn dij"],
+    "staartbeen": ["staartbeen"],
+    "perineum": ["perineum", "tussen mijn benen"],
+    "knieen": ["knie", "knieën"],
+    "kuiten": ["kuit", "kuiten"],
+    "enkels": ["enkel", "enkels"],
 }
 
 # Zones zonder maagd-flip, zonder voorkeur en met nauwelijks ervaring.

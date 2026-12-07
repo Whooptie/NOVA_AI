@@ -82,6 +82,7 @@ class DebugCommands:
             (lambda t: t == "verhaal", self._verhaal),
             (lambda t: t == "doelen", self._doelen),
             (lambda t: t == "doel tick", self._doel_tick),
+            (lambda t: t == "identiteit check", self._identiteit_check),
             (lambda t: t == "label status", self._label_status),
             (lambda t: t.startswith("label signaal") or t.startswith("label sentiment"), self._label),
             (lambda t: t == "audit" or t.startswith("audit "), self._audit),
@@ -706,6 +707,19 @@ class DebugCommands:
             return
         module.tick(forceer=True)
         print(f"{C_CYAN}Doel-tik gedraaid (poorten open).{C_RESET}")
+
+    def _identiteit_check(self, user_input):
+        """identiteit check — data tegen wat de code als waarheid gebruikt."""
+        from modules.body import identiteitsbewaker as bewaker
+
+        resultaat = bewaker.controleer()
+        if not bewaker.heeft_bevindingen(resultaat):
+            print(f"{C_CYAN}Geen afwijkingen tussen de data en de code.{C_RESET}")
+            return
+        print(f"{C_RED}--- Afwijkingen ---{C_RESET}")
+        for soort, regels in resultaat.items():
+            for regel in regels:
+                print(f"{C_RED}  [{soort}] {regel}{C_RESET}")
 
     def _brein(self, user_input):
         """

@@ -47,9 +47,9 @@ TRACE_PUNTEN = {
     # de zelftest: elke stap (pyflakes, pytest, backup, ...) krijgt zijn eigen flits met zijn eigen duur.
     # pytest en de andere externe programma's draaien in een apart proces: de stap zelf is dan 1 lange flits.
     "zelftest": ["controleer_nacht", "_stap_gebruik", "_stap_pyflakes", "_stap_radon", "_stap_data", "_stap_log",
-                 "_stap_backup", "_stap_schijf", "_stap_modules", "_stap_consistentie", "_stap_docs", "_stap_fleur",
-                 "_stap_meldingen", "_stap_herstel", "_stap_pytest", "_stap_benchmark", "_stap_rommel",
-                 "_stap_dode_code", "_stap_beveiliging", "_stap_pakketten"],
+                 "_stap_backup", "_stap_schijf", "_stap_modules", "_stap_consistentie", "_stap_identiteit",
+                 "_stap_docs", "_stap_fleur", "_stap_meldingen", "_stap_herstel", "_stap_pytest",
+                 "_stap_benchmark", "_stap_rommel", "_stap_dode_code", "_stap_beveiliging", "_stap_pakketten"],
     "naam_onderhoud": ["check_nieuwe_namen"],
     # rechtstreeks aangeroepen door de router (niet via de EventBus)
     "response_engine": ["generate"],

@@ -215,7 +215,7 @@ Doel: een open intentie kunnen hebben. `pending_question` is voor gesloten vrage
 
 ---
 
-## Fase 12 — identiteitsbewaking
+## Fase 12 — identiteitsbewaking — KLAAR
 
 Doel: drift detecteren voordat een mens het merkt. Een bewaker, geen functie.
 
@@ -225,6 +225,11 @@ Doel: drift detecteren voordat een mens het merkt. Een bewaker, geen functie.
 
 **Tests:** detecteert een bewust ingebouwde afwijking, geen valse meldingen op de bestaande set.
 **Gate:** nul valse meldingen.
+
+**Afgerond 7 december 2026.** Bewaker in `modules/body/identiteitsbewaker.py`, stap `identiteit`
+in de zelftest, `identiteit check` als commando, eigen rapportlabel `Bewaker`. Roadmap en
+`body_appearance.json` vallen buiten de controle (verandert mee met het tienjarenplan,
+respectievelijk te veel ruis). Gate gehaald: nul valse meldingen op de echte data.
 
 ---
 
@@ -241,7 +246,3 @@ Posture, movement en sensory awareness pas ná fase 12, en alleen als de avatar 
 ## Volgorde in één regel
 
 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12.
-
-Fase 0 tot 3 is samen minder werk dan 4 en 5 met tests, en levert meer personage. Als je moet snijden: 9 valt af, dan 8, dan 3.2.
-
-Zeg maar welke fase je eerst wil en ik schrijf de module plus tests uit. Fase 0.1 tot 0.3 is puur mechanisch werk en kan ik meteen neerzetten.

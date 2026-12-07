@@ -21,6 +21,7 @@
 #     - meldingen : komen het levenssignaal en de wekelijkse testmelding nog aan (altijd; zie watchdog.py)
 #     - herstel   : de nieuwste back-up echt terugzetten en doorlichten ('volledig' en 'alles')
 #     - rommel    : rare, lege, enorme en willekeurige invoer op Nova gooien ('alles')
+#     - identiteit: de data tegen de code (zones, kledingteksten, ECHO-triggers; altijd)
 #   Elk resultaat wordt bewaard in data/zelftest_historie.json, zodat Nova kan
 #   zeggen wat er veranderd is sinds de vorige keer.
 #
@@ -41,7 +42,7 @@
 #
 # COMMANDO'S (via modules/debug/debug_commands.py):
 #   zelftest          volledige zelftest (tests, taalbegrip, rooktest, pyflakes, radon, data,
-#                     back-up, schijf, modules, consistentie, documentatie, foutenlog)
+#                     back-up, schijf, modules, consistentie, identiteit, documentatie, foutenlog)
 #   zelftest snel     enkel pyflakes, data, foutenlog en de snelle gezondheidscontroles
 #   zelftest alles    de VOLLEDIGE DIAGNOSE: alles van 'volledig' plus dekking, dode code,
 #                     beveiliging (en pakketten als dat aanstaat). Duurt enkele minuten.
@@ -134,11 +135,13 @@ _VANAF_VOLLEDIG = ("volledig", "alles")
 _STAPPEN = (
     ("gebruik", _ALLE), ("pyflakes", _ALLE), ("radon", _VANAF_VOLLEDIG), ("data", _ALLE), ("log", _ALLE),
     ("backup", _ALLE), ("schijf", _ALLE), ("modules", _ALLE), ("consistentie", _ALLE),
+    ("identiteit", _ALLE),
     ("docs", _ALLE), ("fleur", _ALLE), ("meldingen", _ALLE), ("herstel", _VANAF_VOLLEDIG),
     ("pytest", _VANAF_VOLLEDIG), ("benchmark", _VANAF_VOLLEDIG), ("rommel", ("alles",)),
     ("dode_code", ("alles",)), ("beveiliging", ("alles",)), ("pakketten", ("alles",)),
 )
-_VANGNET = {"data": {"json_gecontroleerd": 0, "json_stuk": [], "db": "niet gecontroleerd"}}
+_VANGNET = {"data": {"json_gecontroleerd": 0, "json_stuk": [], "db": "niet gecontroleerd"},
+            "identiteit": {"zones": [], "kleding": [], "echo": [], "gelukt": True}}
 
 
 # ----------------------------------------------------------------------------
@@ -542,13 +545,25 @@ def _beoordeel_log(lg, vorig):
     return [], opmerkingen, []
 
 
+def _beoordeel_identiteit(idt, vorig):
+    """De bewaker meldt alleen: afwijkingen zijn een opmerking, geen fout."""
+    if not idt.get("gelukt", True):
+        return [], [f"identiteit niet gecontroleerd: {idt.get('reden')}"], []
+    aantal = sum(len(idt.get(soort) or []) for soort in ("zones", "kleding", "echo"))
+    if aantal:
+        return [], [f"identiteit: {_mv(aantal, 'afwijking', 'afwijkingen')} tussen de data en de code"], []
+    return [], [], []
+
+
 _BEOORDELAARS = {"pytest": _beoordeel_pytest, "pyflakes": _beoordeel_pyflakes, "radon": _beoordeel_radon,
-                 "data": _beoordeel_data, "log": _beoordeel_log, **controles.BEOORDELAARS,
+                 "data": _beoordeel_data, "log": _beoordeel_log, "identiteit": _beoordeel_identiteit,
+                 **controles.BEOORDELAARS,
                 **robuust.BEOORDELAARS, **fleur_controle.BEOORDELAARS}
 
 # In deze volgorde komen de onderdelen in het rapport en in de lijst met redenen.
 _VOLGORDE = ("pytest", "dekking", "benchmark", "rommel", "pyflakes", "radon", "dode_code", "beveiliging",
-             "pakketten", "data", "consistentie", "docs", "fleur", "backup", "herstel", "schijf", "modules",
+             "pakketten", "data", "consistentie", "identiteit", "docs", "fleur", "backup", "herstel",
+             "schijf", "modules",
              "meldingen", "gebruik", "log")
 
 
@@ -627,6 +642,18 @@ def _rapport_data(da):
     return [tekst + f"; databank: {da.get('db')}."]
 
 
+def _rapport_identiteit(idt):
+    """Eigen label: 'Identiteit' is al de schemacontrole van identity.json."""
+    if not idt.get("gelukt", True):
+        return [f"\u2022 Bewaker: niet gecontroleerd ({idt.get('reden')})."]
+    regels = []
+    for soort in ("zones", "kleding", "echo"):
+        regels += [f"    - [{soort}] {r}" for r in (idt.get(soort) or [])[:3]]
+    if not regels:
+        return ["\u2022 Bewaker: data en code gelijk."]
+    return ["\u2022 Bewaker: afwijkingen tussen de data en de code."] + regels
+
+
 def _rapport_log(lg):
     if not lg.get("gelukt"):
         return [f"\u2022 Foutenlog: {lg.get('reden')}."]
@@ -637,7 +664,8 @@ def _rapport_log(lg):
 
 
 _RAPPORTEERDERS = {"pytest": _rapport_pytest, "pyflakes": _rapport_pyflakes, "radon": _rapport_radon,
-                   "data": _rapport_data, "log": _rapport_log, **controles.RAPPORTEERDERS,
+                   "data": _rapport_data, "log": _rapport_log, "identiteit": _rapport_identiteit,
+                   **controles.RAPPORTEERDERS,
                    **robuust.RAPPORTEERDERS, **fleur_controle.RAPPORTEERDERS}
 
 
@@ -920,6 +948,13 @@ class Zelftest:
 
     def _stap_consistentie(self):
         return controles.check_consistentie(self.root)
+
+    def _stap_identiteit(self):
+        """Data tegen wat de code als waarheid gebruikt. Meldt alleen, blokkeert niets."""
+        from modules.body import identiteitsbewaker as bewaker
+        res = bewaker.controleer()
+        res["gelukt"] = True
+        return res
 
 
     def _stap_docs(self):

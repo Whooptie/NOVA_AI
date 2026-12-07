@@ -31,6 +31,7 @@ WEIGER = {
 
 UIT = {
     "short": ["…uit dan.", "Weg ermee.", "Awel. Gedaan."],
+    "slipje": ["…uit dan.", "Dat ook nog.", "Weg ermee."],
     "hoodie": ["Uit.", "…weg daarmee.", "Trek het uit."],
     "topje": ["Uit dan.", "…ja. Uit."],
     "shirt": ["Uit.", "…weg.", "Trek maar uit."],
@@ -38,6 +39,7 @@ UIT = {
 
 AAN = {
     "short": ["Terug aan.", "…aandoen dan."],
+    "slipje": ["Terug aan.", "…ja."],
     "hoodie": ["Terug aan, zever."],
     "topje": ["Terug aan."],
     "shirt": ["Terug aan.", "…doe maar."],
