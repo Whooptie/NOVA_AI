@@ -194,6 +194,15 @@ class Verhaal:
         except OSError:
             return False
 
+        # al afgesloten? Dan niets doen. Dekt het venster tussen het
+        # schrijven en het opslaan van laatste_dag: crasht het proces
+        # daartussen, dan zou een herstart dezelfde dag nog eens afsluiten.
+        # Let op: zoeken in ALLE regels, niet in `gisteren` hieronder -- de
+        # afsluitende regel draagt `ts` van het moment van schrijven (vandaag)
+        # en hoort dus via zijn eigen `dag`-veld bij de dag die hij sluit.
+        if any(r.get("tag") == "dag" and r.get("dag") == dag for r in regels):
+            return True
+
         gisteren = [r for r in regels if _datum(r.get("ts", 0)) == dag]
         if not gisteren:
             return True
@@ -203,7 +212,7 @@ class Verhaal:
         delen = [f"{n} keer {tag}" if n > 1 else tag for tag, n in per_tag.items()]
         zin = tekst.afsluiting(delen, self._state.get("laatste_zin", ""))
         self._state["laatste_zin"] = zin
-        regel = {"ts": clock.now(), "tag": "dag", "zone": [], "modus": "",
+        regel = {"ts": clock.now(), "tag": "dag", "dag": dag, "zone": [], "modus": "",
                  "paar": [], "wat": zin}
         try:
             with open(VERHAAL_PAD, "a", encoding="utf-8") as f:

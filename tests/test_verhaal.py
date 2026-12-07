@@ -128,6 +128,19 @@ def test_mislukte_afsluiting_wordt_opnieuw_geprobeerd(verhaal, tmp_path, monkeyp
     assert [r["tag"] for r in _regels(v)].count("dag") == 1
 
 
+def test_afsluiting_is_idempotent(verhaal):
+    v, _, fake = verhaal
+    for _ in range(2):
+        v.on_reactie({"klasse": "climax"})
+    gisteren = v._state["laatste_dag"]
+    fake.advance(86400)
+    v.on_aanraking({})
+    # crash vóór het opslaan: de state denkt nog dat de dag open is
+    v._state["laatste_dag"] = gisteren
+    v.on_aanraking({})
+    assert [r["tag"] for r in _regels(v)].count("dag") == 1
+
+
 def test_kleding_alleen_bij_uit(verhaal):
     v, _, _ = verhaal
     v.on_kleding({"items": {"hoodie": "aan"}})
