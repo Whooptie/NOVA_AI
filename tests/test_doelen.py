@@ -205,18 +205,19 @@ def test_klaar_zonder_voorstel_zegt_laat_maar(omgeving):
 
 def test_afleiden_alleen_boven_de_drempel(omgeving):
     d, _, _, _, body = omgeving
-    body.persistent["nieuwsgierigheid"]["rug"] = 0.5
+    body.persistent["nieuwsgierigheid"]["rug"] = 0.3
     body.persistent["telling"]["rug"] = 3
     assert d.afleiden() is None
-    body.persistent["nieuwsgierigheid"]["rug"] = 0.9
+    body.persistent["nieuwsgierigheid"]["rug"] = 0.6
     assert d.afleiden() == ("nieuwsgierig", "rug")
 
 
-def test_afleiden_vraagt_twee_aanrakingen(omgeving):
+def test_afleiden_vraagt_een_aanraking(omgeving):
     d, _, _, _, body = omgeving
     body.persistent["nieuwsgierigheid"]["rug"] = 0.9
-    body.persistent["telling"]["rug"] = 1
     assert d.afleiden() is None
+    body.persistent["telling"]["rug"] = 1
+    assert d.afleiden() == ("nieuwsgierig", "rug")
 
 
 def test_afleiden_grens_binnen_de_marge(omgeving):
@@ -227,20 +228,24 @@ def test_afleiden_grens_binnen_de_marge(omgeving):
     assert d.afleiden() is None
 
 
-def test_een_afleiding_per_dag(omgeving):
+def test_hooguit_twee_eigen_doelen_per_dag(omgeving):
     d, _, fake, _, body = omgeving
-    body.persistent["nieuwsgierigheid"]["rug"] = 0.9
-    body.persistent["telling"]["rug"] = 3
-    d.tick()
-    assert _open(d) == ["nieuwsgierig"]
-    body.persistent["nieuwsgierigheid"]["billen"] = 0.9
-    body.persistent["telling"]["billen"] = 3
-    fake.advance(3600)
-    d.tick()
-    assert len(d.open_doelen()) == 1
-    fake.advance(86400)
-    d.tick()
+    for zone in ("rug", "billen", "benen"):
+        body.persistent["nieuwsgierigheid"][zone] = 0.9
+        body.persistent["telling"][zone] = 3
+    # binnen dezelfde dag blijven: aanvullen wacht niet op de rusttijd
+    for _ in range(3):
+        d.tick()
+        fake.advance(60)
     assert len(d.open_doelen()) == 2
+
+
+def test_dubbel_doel_wordt_geweigerd(omgeving):
+    d, bus, _, _, _ = omgeving
+    d.on_nieuw({"tekst": "samen douchen"})
+    d.on_nieuw({"tekst": "Samen douchen"})
+    assert len(d.open_doelen()) == 1
+    assert bus.van("body_reactie")[-1]["text"] in tekst.BESTAAT
 
 
 def test_tick_zonder_iets_doet_niets(omgeving):

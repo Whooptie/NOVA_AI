@@ -30,17 +30,20 @@ RUST = 6 * 3600
 STIL = (9, 21)
 WACHT_INITIATIEF = 600
 TIK = 300
-NIEUWS_DREMPEL = 0.55
-COMFORT_MAX = 0.45
+NIEUWS_DREMPEL = 0.40
+COMFORT_MAX = 0.60
 GRENS_MARGE = 0.05
+# hooguit zoveel eigen doelen per dag
+VULLING_DAG = 2
 
 
 class Doelen:
     def __init__(self, event_bus, store=None, thread=True):
         self.event_bus = event_bus
         self._store = store or state_store.gedeelde_store(STATE_PAD)
-        self._store.registreer("doelen", {"open": [], "laatste_vulling": "", "laatste": None})
+        self._store.registreer("doelen", {"open": [], "vulling": {}, "laatste": None})
         self._state = self._store.get("doelen")
+        self._state.setdefault("vulling", {})
         self._laatste = ""
         self._stop = threading.Event()
         self._thread = None
@@ -79,6 +82,10 @@ class Doelen:
             self._state["open"] = hou
             self._store.touch("doelen")
 
+        grens = clock.lokaal_datum(nu - 3 * 86400).isoformat()
+        for dag in [d for d in self._state["vulling"] if d < grens]:
+            del self._state["vulling"][dag]
+
     # ---------------- poorten ----------------
     def _kan_onderbreken(self):
         ctx = (getattr(self.event_bus, "modules", {}) or {}).get("context_manager")
@@ -106,7 +113,7 @@ class Doelen:
         telling = body.persistent.get("telling", {}) or {}
 
         for zone in body.persistent.get("nieuwsgierigheid", {}) or {}:
-            if zone in bezet or telling.get(zone, 0) < 2:
+            if zone in bezet or telling.get(zone, 0) < 1:
                 continue
             if body.nieuwsgierigheid(zone) >= NIEUWS_DREMPEL and body.comfort_zone(zone) <= COMFORT_MAX:
                 return "nieuwsgierig", zone
@@ -130,6 +137,14 @@ class Doelen:
         if len(self._state["open"]) >= MAX_OPEN:
             self._zeg(tekst.vol(self._laatste))
             return
+        bestaand = {
+            (d.get("wat") or "").strip().lower()
+            for d in self._state["open"] if d.get("wat")
+        }
+        if wat.lower() in bestaand:
+            self._zeg(tekst.bestaat(self._laatste))
+            return
+
         self._state["open"].append({
             "id": uuid.uuid4().hex[:8],
             "bron": "expliciet",
@@ -187,7 +202,7 @@ class Doelen:
         if len(self._state["open"]) >= MAX_OPEN:
             return
         dag = clock.lokaal_datum(clock.now()).isoformat()
-        if self._state.get("laatste_vulling") == dag:
+        if self._state["vulling"].get(dag, 0) >= VULLING_DAG:
             return
         gevonden = self.afleiden()
         if gevonden is None:
@@ -202,7 +217,7 @@ class Doelen:
             "pogingen": 0,
             "laatste_poging_ts": 0.0,
         })
-        self._state["laatste_vulling"] = dag
+        self._state["vulling"][dag] = self._state["vulling"].get(dag, 0) + 1
         self._store.touch("doelen")
 
     def tick(self, forceer=False):

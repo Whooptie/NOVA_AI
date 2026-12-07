@@ -29,6 +29,7 @@ VOORSTEL = {
 }
 
 BEVESTIG = ["Genoteerd.", "…staat erbij.", "Oké."]
+BESTAAT = ["Die staat er al.", "…staat er al op.", "Heb ik al."]
 VOL = ["Drie is genoeg voor nu.", "…drie, meer niet."]
 KLAAR = ["Klaar dan.", "Zie je wel.", "…dat was het."]
 LATEN = ["Laat maar.", "…goed, laten dan."]
@@ -50,6 +51,10 @@ def voorstel(bron, zone=None, wat=None, laatste=""):
 
 def bevestig(laatste=""):
     return _kies(BEVESTIG, laatste)
+
+
+def bestaat(laatste=""):
+    return _kies(BESTAAT, laatste)
 
 
 def vol(laatste=""):
