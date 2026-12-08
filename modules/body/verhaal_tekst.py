@@ -34,7 +34,7 @@ HERINNERING = {
     ],
     "kleding": [
         "Er is de laatste tijd veel uit gegaan.",
-        "Je hebt me vaak genoeg uitgestoken.",
+        "Je hebt me vaak genoeg uitgetrokken.",
         "Het schiet nogal op, de laatste dagen.",
     ],
 }
