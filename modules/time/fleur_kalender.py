@@ -609,6 +609,17 @@ class FleurKalender:
     # ------------------------------------------------------------------
     # binnenkomend bericht
     # ------------------------------------------------------------------
+
+    def _toon_pijl(self):
+        """De router geeft hier een functie mee die de blauwe pijl toont; zo komt
+        hij vóór het antwoord. Zonder router (tests) gebeurt er niets."""
+        pijl = getattr(self, "pijl", None)
+        if pijl:
+            try:
+                pijl()
+            except Exception:
+                pass
+                
     def verwerk_zin(self, tekst):
         if not isinstance(tekst, str):
             return False
@@ -623,6 +634,7 @@ class FleurKalender:
             antwoord = self._lees(t, vraagteken)
         if antwoord is None:
             return False
+        self._toon_pijl()
         self.event_bus.publish("chat_response", {"text": antwoord, "instant": True})
         return True
 

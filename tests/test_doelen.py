@@ -60,6 +60,9 @@ def omgeving(tmp_path, monkeypatch):
         if dl.STIL[0] <= clock.lokaal_uur(clock.now()) < dl.STIL[1]:
             break
         fake.advance(3600)
+    # standaard is haar lichaam vandaag aangeraakt; tests die dat niet
+    # willen, zetten laatste_event_ts zelf terug
+    body.persistent["laatste_event_ts"] = clock.now()
     yield d, bus, fake, ctx, body
     clock.reset()
 
@@ -91,21 +94,27 @@ def test_verlopen_doel_verdwijnt(omgeving):
     assert d.open_doelen() == []
 
 
-def _volgende_kans(fake):
-    """Rust voorbij, en de klok terug binnen 09:00-21:00."""
+def _volgende_kans(fake, body=None):
+    """Rust voorbij, de klok terug binnen 09:00-21:00, en weer een aanraking.
+
+    Zonder dat laatste schuift zes uur op en landt de tik op de volgende
+    dag, waar de dagpoort hem tegenhoudt.
+    """
     fake.advance(dl.RUST + 1)
     while not (dl.STIL[0] <= clock.lokaal_uur(clock.now()) < dl.STIL[1]):
         fake.advance(3600)
+    if body is not None:
+        body.persistent["laatste_event_ts"] = clock.now()
 
 
 def test_na_drie_pogingen_sterft_het(omgeving, monkeypatch):
     # leeftijd ruim zetten, zodat alleen het aantal pogingen telt
     monkeypatch.setattr(dl, "LEVEN", 30 * 86400)
-    d, _, fake, _, _ = omgeving
+    d, _, fake, _, body = omgeving
     d.on_nieuw({"tekst": "iets"})
     for _ in range(3):
         d.tick()
-        _volgende_kans(fake)
+        _volgende_kans(fake, body)
     d.tick()
     assert d.open_doelen() == []
 
@@ -286,3 +295,40 @@ def test_tick_zonder_iets_doet_niets(omgeving):
     d, bus, _, _, _ = omgeving
     d.tick()
     assert bus.van("body_reactie") == []
+
+
+def test_geen_voorstel_zonder_aanraking_vandaag(omgeving):
+    d, bus, _, _, body = omgeving
+    body.persistent["laatste_event_ts"] = 0.0
+    body.persistent["nieuwsgierigheid"]["rug"] = 0.8
+    body.persistent["telling"]["rug"] = 3
+    d.tick()
+    assert bus.van("body_reactie") == []
+    assert d.open_doelen() == []
+
+
+def test_geen_voorstel_na_een_aanraking_van_een_andere_dag(omgeving):
+    d, bus, _, _, body = omgeving
+    body.persistent["laatste_event_ts"] = clock.now() - 86400
+    body.persistent["nieuwsgierigheid"]["rug"] = 0.8
+    body.persistent["telling"]["rug"] = 3
+    d.tick()
+    assert bus.van("body_reactie") == []
+
+
+def test_aanraking_vandaag_laat_wel_door(omgeving):
+    d, bus, _, _, body = omgeving
+    body.persistent["laatste_event_ts"] = clock.now() - 3600
+    body.persistent["nieuwsgierigheid"]["rug"] = 0.8
+    body.persistent["telling"]["rug"] = 3
+    d.tick()
+    assert bus.van("body_reactie")[-1]["zone"] == "rug"
+
+
+def test_geforceerde_tik_negeert_de_dagpoort(omgeving):
+    d, bus, _, _, body = omgeving
+    body.persistent["laatste_event_ts"] = 0.0
+    body.persistent["nieuwsgierigheid"]["rug"] = 0.8
+    body.persistent["telling"]["rug"] = 3
+    d.tick(forceer=True)
+    assert bus.van("body_reactie")

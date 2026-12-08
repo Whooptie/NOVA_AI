@@ -4,6 +4,7 @@ import time
 import pytest
 
 from core import clock
+from modules.body import kleding
 from core.state_store import StateStore
 from modules.body.kleding import Kleding, _valideer
 from modules.body.kleding_tekst import KOUD
@@ -574,3 +575,8 @@ def test_slipje_dempt_minder_dan_de_short(k):
     met_short = kl.drempel_bonus("vulva")
     kl.on_intent({"item": "short", "actie": "uit"})
     assert kl.demping("vulva") < met_short
+
+
+def test_ontbrekend_bestand_geeft_een_duidelijke_fout(tmp_path):
+    with pytest.raises(ValueError, match="ontbreekt in data/"):
+        kleding._laad_data(tmp_path / "kleding.json")

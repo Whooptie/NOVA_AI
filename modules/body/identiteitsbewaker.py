@@ -1,7 +1,8 @@
 """Bewaker: vergelijkt de data met wat de code als waarheid gebruikt.
 
-Meldt alleen, blokkeert niets. Vijf controles. De eerste vier zijn exact en
-zonder interpretatie; de vijfde is een tekstcontrole op body_state.py:
+Meldt alleen, blokkeert niets. Zes controles. De eerste vier zijn exact en
+zonder interpretatie; de vijfde is een tekstcontrole op body_state.py, de
+zesde kijkt of de inrichtingsbestanden bestaan:
 
 - zones die de router nooit kan raken (staan in de map, niet in de code)
 - zones die de code kent maar de map mist -- die vallen stil terug op
@@ -19,6 +20,10 @@ from modules.body import verhaal as verhaal_module
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
 MAP_PAD = DATA_DIR / "body_map.json"
 BODY_PAD = Path(body_module.__file__)
+
+# Inrichting, geen sessie: deze bestanden zijn de kaart en de kast. Zonder
+# één ervan laadt de module die ze leest niet eens.
+VERPLICHT = ("body_map.json", "body_appearance.json", "kleding.json")
 # De emotieregels staan niet per se onder data/; beide logische plaatsen
 # worden geprobeerd voordat de bewaker "ontbreekt" meldt.
 REGELS_PAD = (
@@ -123,8 +128,18 @@ def controleer_tags():
     ]
 
 
+def controleer_bestanden():
+    """De inrichtingsbestanden moeten er staan, los van de sessiebestanden."""
+    return [
+        f"inrichtingsbestand data/{naam} ontbreekt"
+        for naam in VERPLICHT
+        if not (DATA_DIR / naam).is_file()
+    ]
+
+
 def controleer():
     return {
+        "bestanden": controleer_bestanden(),
         "zones": controleer_zones(),
         "kleding": controleer_kleding(),
         "echo": controleer_echo(),

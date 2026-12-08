@@ -4140,8 +4140,8 @@ class IntentRouter:
             if module is None:
                 continue
             try:
+                module.pijl = lambda naam=naam: dbg(f"{C_BLUE}→ {naam} (Fleur){C_RESET}")
                 if module.verwerk_zin(text):
-                    dbg(f"{C_BLUE}→ {naam} (Fleur){C_RESET}")
                     return True
             except Exception as e:
                 dbg(f"{C_RED}{naam}-fout (genegeerd): {e}{C_RESET}")
@@ -6107,6 +6107,28 @@ class IntentRouter:
     # ---------------------------------------------------------
     # Stap 2: expliciete commando's (0 t/m 2D)
     # ---------------------------------------------------------
+    def _pijl_voor_commando(self, text):
+        """Toont de blauwe pijl VOOR het commando draait, zodat hij tussen
+        "Ontvangen" en Nova's antwoord staat (net als bij tijd en weer).
+        De voorwaarden spiegelen die van handle_teach/-example/-weerleg/
+        -sense_voorkeur/-preference, zodat de pijl alleen komt als dat
+        commando de zin ook echt afhandelt."""
+        tl = text.strip().lower()
+        if text.startswith("teach ") and len(text.split(maxsplit=2)) == 3:
+            label = "teach"
+        elif text.startswith("example "):
+            label = "voorbeeldzin (example)"
+        elif tl.startswith(("weerleg:", "weerleg ", "verwijder definitief:", "verwijder definitief ")):
+            label = "weerleg"
+        elif tl.startswith(("onthoud sense ", "onthoud betekenis ")):
+            label = "sense-voorkeur"
+        elif tl.startswith(("onthoud:", "onthoud ", "vergeet:", "vergeet ",
+                            "wis definitief:", "wis definitief ")):
+            label = "preference (onthoud/vergeet)"
+        else:
+            return
+        dbg(f"{C_BLUE}→ {label}{C_RESET}")
+
     def _route_commando(self, text):
         # 0 Reboot (altijd als allereerste gecontroleerd, voorrang op alles)
         if self.detect_reboot(text):
@@ -6117,14 +6139,14 @@ class IntentRouter:
         if self.detect_handler_fouten(text):
             return True
 
+        self._pijl_voor_commando(text)
+
         # 1 Teach
         if self.handle_teach(text):
-            dbg(f"{C_BLUE}→ teach{C_RESET}")
             return True
 
         # 1B Example
         if self.handle_example(text):
-            dbg(f"{C_BLUE}→ voorbeeldzin (example){C_RESET}")
             return True
 
         # 1C Weerleg (punt 1, verwijderpad concepts.json, 6 augustus
@@ -6133,7 +6155,6 @@ class IntentRouter:
         # maar zelfde volgorde-principe: expliciete kennis-commando's
         # gaan voor de generieke fallback-routing).
         if self.handle_weerleg(text):
-            dbg(f"{C_BLUE}→ weerleg{C_RESET}")
             return True
 
         # 2A Sense-voorkeur commando (Bug #10-fix, stap 7) -- MOET voor
@@ -6143,12 +6164,10 @@ class IntentRouter:
         # worden afgevangen (met een verwarrende foutmelding), nog
         # vóór dit commando de kans krijgt.
         if self.handle_sense_voorkeur(text):
-            dbg(f"{C_BLUE}→ sense-voorkeur{C_RESET}")
             return True
 
         # 2B Preferences (Fase 2: expliciet 'onthoud:'/'vergeet:'-commando)
         if self.handle_preference(text):
-            dbg(f"{C_BLUE}→ preference (onthoud/vergeet){C_RESET}")
             return True
 
         # 2C Help (5 aug 2026) -- verhuisd uit de generieke intent-
@@ -6161,7 +6180,6 @@ class IntentRouter:
         # gewoon het generieke "help".
         if self.detect_help(text):
             topic = getattr(self, "_laatste_help_topic", None)
-            dbg(f"{C_BLUE}→ help{C_RESET}")
             self._emit_topic(f"help_{topic}" if topic else "help", bron="detect")
             return True
 
@@ -6176,7 +6194,6 @@ class IntentRouter:
         # conversie/math verderop in de tabel.
         if self.detect_uitleg(text):
             naam = getattr(self, "_laatste_uitleg_naam", None)
-            dbg(f"{C_BLUE}→ uitleg{C_RESET}")
             self._emit_topic(f"uitleg_{naam}" if naam else "uitleg", bron="detect")
             return True
         return False

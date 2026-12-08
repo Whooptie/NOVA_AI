@@ -562,6 +562,16 @@ class CyclusModule:
         except Exception:
             return False
 
+    def _toon_pijl(self):
+        """De router geeft hier een functie mee die de blauwe pijl toont; zo komt
+        hij vóór het antwoord. Zonder router (tests) gebeurt er niets."""
+        pijl = getattr(self, "pijl", None)
+        if pijl:
+            try:
+                pijl()
+            except Exception:
+                pass
+
     def verwerk_zin(self, tekst):
         """
         Probeert een zin als cyclus-commando te lezen. Geeft True terug als de zin
@@ -584,6 +594,7 @@ class CyclusModule:
         antwoord = self._lees_commando(t, is_vraag)
         if antwoord is None:
             return False
+        self._toon_pijl()
         self.event_bus.publish("layer4_response", {"text": antwoord})
         return True
 

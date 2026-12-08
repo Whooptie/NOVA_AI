@@ -2,8 +2,10 @@
 
 Max drie open, elk doel sterft na drie voorstellen of drie dagen, zes uur
 rust tussen twee voorstellen, alleen tussen 09:00 en 21:00, en nooit
-bovenop een initiatiefvoorstel van het lichaam. Ze voert niets uit: het
-enige wat ze doet is voorstellen, via `body_reactie` met bron "doel".
+bovenop een initiatiefvoorstel van het lichaam. Een dag waarop hij haar
+lichaam niet heeft aangeraakt levert geen voorstel op: dan blijft het stil
+en wacht het doel op een volgende aanraking. Ze voert niets uit: het enige
+wat ze doet is voorstellen, via `body_reactie` met bron "doel".
 
 Twee bronnen: een expliciete zin van Kevin (`intent_doel_nieuw`), en haar
 eigen lichaam — een zone waar ze nieuwsgierig naar is, of een grens waar ze
@@ -111,6 +113,16 @@ class Doelen:
             return bool(ctx.can_interrupt())
         except Exception:
             return False
+
+    def _vandaag_gevoeld(self):
+        """Is haar lichaam vandaag al aangeraakt? Anders gaat er niets af."""
+        body = self._body()
+        if body is None:
+            return False
+        laatste = float(body.persistent.get("laatste_event_ts", 0.0))
+        if not laatste:
+            return False
+        return clock.lokaal_datum(laatste) == clock.lokaal_datum(clock.now())
 
     def _wacht_nog(self):
         body = self._body()
@@ -258,6 +270,9 @@ class Doelen:
         """
         self._opruimen()
         if not (STIL[0] <= clock.lokaal_uur(clock.now()) < STIL[1]):
+            return
+        # geen aanraking vandaag: geen voorstel, ook geen nieuw doel
+        if not forceer and not self._vandaag_gevoeld():
             return
         if not forceer and not self._kan_onderbreken():
             return

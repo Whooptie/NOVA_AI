@@ -91,8 +91,14 @@ def _valideer(data):
 
 
 def _laad_data(pad=DATA_PAD):
-    with open(pad, encoding="utf-8") as bestand:
-        return _valideer(json.load(bestand))
+    try:
+        with open(pad, encoding="utf-8") as bestand:
+            return _valideer(json.load(bestand))
+    except FileNotFoundError:
+        raise ValueError(
+            f"{Path(pad).name} ontbreekt in data/ -- zet het terug uit een back-up; "
+            "zonder dat bestand kent de module geen kledingstukken"
+        ) from None
 
 
 class Kleding:

@@ -141,8 +141,8 @@ _STAPPEN = (
     ("dode_code", ("alles",)), ("beveiliging", ("alles",)), ("pakketten", ("alles",)),
 )
 _VANGNET = {"data": {"json_gecontroleerd": 0, "json_stuk": [], "db": "niet gecontroleerd"},
-            "identiteit": {"zones": [], "kleding": [], "echo": [], "schaduw": [], "tags": [],
-                           "gelukt": True}}
+            "identiteit": {"bestanden": [], "zones": [], "kleding": [], "echo": [], "schaduw": [],
+                           "tags": [], "gelukt": True}}
 
 
 # ----------------------------------------------------------------------------
@@ -550,7 +550,8 @@ def _beoordeel_identiteit(idt, vorig):
     """De bewaker meldt alleen: afwijkingen zijn een opmerking, geen fout."""
     if not idt.get("gelukt", True):
         return [], [f"identiteit niet gecontroleerd: {idt.get('reden')}"], []
-    aantal = sum(len(idt.get(soort) or []) for soort in ("zones", "kleding", "echo", "schaduw", "tags"))
+    aantal = sum(len(idt.get(soort) or [])
+                 for soort in ("bestanden", "zones", "kleding", "echo", "schaduw", "tags"))
     if aantal:
         return [], [f"identiteit: {_mv(aantal, 'afwijking', 'afwijkingen')} tussen de data en de code"], []
     return [], [], []
@@ -648,7 +649,7 @@ def _rapport_identiteit(idt):
     if not idt.get("gelukt", True):
         return [f"\u2022 Bewaker: niet gecontroleerd ({idt.get('reden')})."]
     regels = []
-    for soort in ("zones", "kleding", "echo", "schaduw", "tags"):
+    for soort in ("bestanden", "zones", "kleding", "echo", "schaduw", "tags"):
         regels += [f"    - [{soort}] {r}" for r in (idt.get(soort) or [])[:3]]
     if not regels:
         return ["\u2022 Bewaker: data en code gelijk."]

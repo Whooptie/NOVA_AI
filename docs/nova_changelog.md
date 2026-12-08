@@ -4479,6 +4479,33 @@ blokkeert niets.
   zodat een instorting tijdens een climax als instorting bewaard blijft.
 - Eerste `kleding_changed` is een nulmeting: zonder vorige stand schrijft hij geen regel
   meer voor elk stuk dat al uit stond.
+- Zesde controle: de inrichtingsbestanden (`body_map.json`, `body_appearance.json`,
+  `kleding.json`) moeten bestaan. Aanleiding: bij een state-reset werd `kleding.json`
+  gewist, waarna de module niet meer laadde. Inrichting is geen sessiegeheugen.
 - 28 tests over `test_identiteitsbewaker.py`, `test_zelftest_identiteit.py` en
   `test_zone_wangen.py`, plus de gate `test_echte_data_is_schoon`.
 - Zelftest op 7 december: alles in orde, `• Bewaker: data en code gelijk.`
+
+## 23 nov tot 8 dec 2026 — Punt 42: definities, voorbeeldzinnen en woordsoort voor de lege woorden
+
+- Aanleiding: na het vullen van `causes` en `used_for` (100 en 100) bleven ±150 eindpunten en onderwerpen als lege woorden achter (`definition: "unknown"`).
+- Aanpak: per woord `teach <woord> <definitie>`, twee keer `example <woord> <zin>` en `teach <woord> noun|verb`, in batches van 20 woorden. `teach` bevestigt stil, de bron is `user`, de status wordt `confirmed`.
+- Meting (GitHub): 156 lege woorden op 26 november, 151 met de strengere telling, 94 op 27 november, 67 op 8 december (batch 8), 46 op 8 december (batch 10; 1477 concepten). Alle gecontroleerde woorden: `confirmed`, bron `user`, 2 voorbeeldzinnen, juiste woordsoort.
+- Bijproduct: `teach` leidt uit de definitie een `is_a` af, die `unverified` blijft (bv. `vuurtoren` wordt `is_a gebouw` en `brandwond` wordt `is_a beschadiging`). Zwak: `zeef is_a schaal` (weerlegd), `gieten is_a vloeistof`, `rook is_a wolk`, `smog is_a mengsel`, `bezem is_a stok`.
+- **Bug gevonden en opgelost (27 nov 2026):** `teach roken ...` ging naar `rok#2` (het kledingstuk), omdat `_normalize_plural_if_noun` in `core/semantic.py` "roken" als meervoud van "rok" las. Oplossing: een woord dat al een sense met `pos == "verb"` heeft, wordt nooit meer genormaliseerd. Daardoor moet bij werkwoorden eerst `teach X verb` en daarna pas de definitie (getest met `wegen`, `kammen`, `tekenen`, `dweilen`, `scheppen`: `weg`, `kam`, `teken`, `dweil` en `schep` bleven ongemoeid). De verkeerde sense is opgeruimd met `weerleg betekenis: rok 2`. Er is nog geen test voor deze bugfix.
+- Les: `weerleg concept:` neemt maar één woord (`weerleg concept: vorm van het aardoppervlak` geeft "Gebruik: …"); een regel twee keer plakken geeft één samengestelde voorbeeldzin (bij `printen` met de hand hersteld).
+- Nieuw werkpunt: 83 (nieuwe woorden leren uit definities en voorbeeldzinnen).
+- Nog open: meervouden en meerwoord-concepten zonder definitie; de afgeleide `is_a`-relaties nog bevestigen of weerleggen.
+- Teststand na de bugfix (8 december 2026, server): 6349 geslaagd, 2 overgeslagen (waarvan 38 in `test_meervoud70.py`, 3 nieuw).
+
+## Doelen alleen op een dag met aanraking (8 december 2026)
+
+Live viel het op dat een doel vijf minuten na een herstart uit het niets kwam, terwijl
+Kevin alleen naar de zelftestregel zat te kijken. `tick()` heeft nu een dagpoort:
+`_vandaag_gevoeld()` kijkt naar `laatste_event_ts` en laat niets door als haar lichaam die
+dag niet is aangeraakt. Een open doel blijft dan gewoon staan tot de volgende aanraking, en
+verdwijnt nog steeds na drie pogingen of drie dagen. `doel tick` (forceer) gaat erlangs,
+zodat het debugcommando blijft werken.
+
+Vier tests: geen aanraking, aanraking van een andere dag, aanraking vandaag, en de
+geforceerde tik.

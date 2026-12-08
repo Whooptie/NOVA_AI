@@ -162,3 +162,38 @@ def test_enkelvoud_wiel_auto_blijft_een_andere_vraag(omgeving):
     """'hoort een wiel bij een auto' wordt NIET naar is_a gezet (kan part_of zijn)."""
     (antwoord,) = _stel(omgeving, "hoort een wiel bij een auto")
     assert not any("is een auto" in a and a.startswith("Ja") for a in antwoord)
+
+
+# ---------------------------------------------------------------- werkwoord blijft werkwoord (27 nov 2026)
+def _maak_rok_en_roken(sem, pos_roken="verb"):
+    """'rok' is een kledingstuk; 'roken' staat als leeg werkwoord-concept klaar."""
+    sem.sense_engine.add_sense("rok", "een kledingstuk", source="user", confidence=1.0, pos="noun")
+    sem.sense_engine.add_sense("roken", "unknown", source="auto", confidence=0.1, pos=pos_roken)
+
+
+def test_werkwoord_met_bestaand_stamwoord_wordt_niet_platgeslagen(omgeving):
+    # Bug van 27 november 2026: "roken" werd "rok" omdat 'rok' al een concept was.
+    _, sem = omgeving
+    _maak_rok_en_roken(sem)
+    te = sem.teach_engine
+    assert te._normalize_plural_if_noun("roken", "noun") == "roken"
+    # een echt meervoud blijft werken
+    assert te._normalize_plural_if_noun("honden", "noun") == "hond"
+
+
+def test_zonder_werkwoordsmarkering_blijft_het_oude_gedrag(omgeving):
+    # Geen 'roken'-concept met pos verb: de bestaande meervoudsregel mag gewoon werken.
+    _, sem = omgeving
+    sem.sense_engine.add_sense("rok", "een kledingstuk", source="user", confidence=1.0, pos="noun")
+    assert sem.teach_engine._normalize_plural_if_noun("roken", "noun") == "rok"
+
+
+def test_teach_van_werkwoord_raakt_het_stamwoord_niet(omgeving):
+    _, sem = omgeving
+    _maak_rok_en_roken(sem)
+    sem.teach_engine.teach("roken", "Roken is het inademen van de rook van een sigaret.")
+    rok = sem.store.get_concept("rok")["senses"]
+    roken = sem.store.get_concept("roken")["senses"]
+    assert len(rok) == 1 and rok[0]["definition"] == "een kledingstuk"
+    assert roken[0]["definition"].startswith("Roken is het inademen")
+    assert roken[0]["pos"] == "verb"

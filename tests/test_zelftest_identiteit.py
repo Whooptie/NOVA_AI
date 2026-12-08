@@ -11,7 +11,7 @@ def test_identiteit_draait_in_elke_modus():
 def test_stap_geeft_de_vijf_controles():
     res = Zelftest._stap_identiteit(object())
     assert res["gelukt"] is True
-    assert {"zones", "kleding", "echo", "schaduw", "tags"} <= set(res)
+    assert {"bestanden", "zones", "kleding", "echo", "schaduw", "tags"} <= set(res)
 
 
 def test_schone_identiteit_is_ok():
@@ -137,3 +137,21 @@ def test_tag_zonder_klasse_wordt_gemeld(monkeypatch):
 
 def test_echte_tags_hebben_een_klasse():
     assert bw.controleer_tags() == []
+
+
+def test_ontbrekend_inrichtingsbestand_wordt_gemeld(tmp_path, monkeypatch):
+    monkeypatch.setattr(bw, "DATA_DIR", tmp_path)
+    regels = bw.controleer_bestanden()
+    assert len(regels) == len(bw.VERPLICHT)
+    assert all("ontbreekt" in r for r in regels)
+
+
+def test_een_ontbrekend_bestand_is_genoeg_voor_een_melding(tmp_path, monkeypatch):
+    monkeypatch.setattr(bw, "DATA_DIR", tmp_path)
+    (tmp_path / "body_map.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "body_appearance.json").write_text("{}", encoding="utf-8")
+    assert bw.controleer_bestanden() == ["inrichtingsbestand data/kleding.json ontbreekt"]
+
+
+def test_echte_inrichting_is_compleet():
+    assert bw.controleer_bestanden() == []

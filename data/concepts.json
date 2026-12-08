@@ -13848,7 +13848,8 @@
           "De hond blafte naar de postbode.",
           "Mijn hond wil elke dag wandelen.",
           "Door hun langdurige samenleving met mensen hebben honden zich zowel lichamelijk als gedragsmatig aangepast aan een door mensen gedomineerde omgeving.",
-          "Zo zijn zij beter dan andere hondachtigen in staat om een koolhydraatrijk dieet te verteren."
+          "Zo zijn zij beter dan andere hondachtigen in staat om een koolhydraatrijk dieet te verteren.",
+          "Een hond blaft"
         ],
         "relations": [
           {
@@ -13960,7 +13961,7 @@
     ],
     "metadata": {
       "created_at": "2026-06-27T18:58:08.343041",
-      "updated_at": "2026-10-19T18:17:04.633774",
+      "updated_at": "2026-12-08T19:02:50.903694",
       "sources": [
         "user"
       ],
@@ -140213,6 +140214,54 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-12-05T17:07:36.671389"
+      }
+    ]
+  },
+  "fase": {
+    "senses": [
+      {
+        "sense_id": "fase#1",
+        "definition": "unknown",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "unverified",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-08T19:03:02.195145",
+      "updated_at": "2026-12-08T19:03:02.196187",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-08T19:03:02.196187",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-08T19:03:02.196187",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "fase"
+        },
+        "timestamp": "2026-12-08T19:03:02.195181"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "fase#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-08T19:03:02.196183"
       }
     ]
   }
