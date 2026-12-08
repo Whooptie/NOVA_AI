@@ -126580,28 +126580,35 @@
     "senses": [
       {
         "sense_id": "bodemverlies#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Bodemverlies is het verdwijnen van de bovenste laag grond, bijvoorbeeld door erosie.",
+        "pos": "noun",
+        "examples": [
+          "Door bodemverlies werd het veld onvruchtbaar.",
+          "Bomen helpen tegen bodemverlies."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:27:44.564664",
-      "updated_at": "2026-11-17T19:27:44.564961",
+      "updated_at": "2026-12-08T18:55:53.623454",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:27:44.564961",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:54:41.776517",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:27:44.564961",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:54:41.776517",
+          "confidence": 1.0
         }
       ]
     },
@@ -126621,6 +126628,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:27:44.564959"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "bodemverlies#1",
+        "old_value": "unknown",
+        "new_value": "Bodemverlies is het verdwijnen van de bovenste laag grond, bijvoorbeeld door erosie.",
+        "timestamp": "2026-12-08T18:54:41.776512"
       }
     ]
   },
@@ -129596,28 +129611,44 @@
     "senses": [
       {
         "sense_id": "ziekte#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
-        "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "definition": "Een ziekte is een toestand waarin je lichaam niet goed werkt en je je ziek voelt.",
+        "pos": "noun",
+        "examples": [
+          "Door de ziekte moest hij lang thuisblijven.",
+          "De arts onderzocht de ziekte."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "toestand",
+            "confidence": 0.9,
+            "source": "auto_extract",
+            "status": "unverified",
+            "created_at": "2026-12-08T18:52:46.136288"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:36:12.845652",
-      "updated_at": "2026-11-17T19:36:12.845954",
+      "updated_at": "2026-12-08T18:55:21.173934",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:36:12.845954",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:52:46.040196",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:36:12.845954",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:52:46.040196",
+          "confidence": 1.0
         }
       ]
     },
@@ -129637,6 +129668,25 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:36:12.845952"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "ziekte#1",
+        "old_value": "unknown",
+        "new_value": "Een ziekte is een toestand waarin je lichaam niet goed werkt en je je ziek voelt.",
+        "timestamp": "2026-12-08T18:52:46.040190"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "ziekte#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestand",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-08T18:52:46.136320"
       }
     ]
   },
@@ -130122,28 +130172,35 @@
     "senses": [
       {
         "sense_id": "zonnebrand#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Zonnebrand is een rode, pijnlijke huid doordat je te lang in de zon bent geweest.",
+        "pos": "noun",
+        "examples": [
+          "Ze kreeg zonnebrand op haar schouders.",
+          "Zonnebrandcrème beschermt tegen zonnebrand."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:37:23.620259",
-      "updated_at": "2026-11-17T19:37:23.620495",
+      "updated_at": "2026-12-08T18:55:24.770317",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:37:23.620495",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:52:58.236882",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:37:23.620495",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:52:58.236882",
+          "confidence": 1.0
         }
       ]
     },
@@ -130163,6 +130220,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:37:23.620493"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "zonnebrand#1",
+        "old_value": "unknown",
+        "new_value": "Zonnebrand is een rode, pijnlijke huid doordat je te lang in de zon bent geweest.",
+        "timestamp": "2026-12-08T18:52:58.236877"
       }
     ]
   },
@@ -130401,28 +130466,44 @@
     "senses": [
       {
         "sense_id": "voorwerp#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
-        "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "definition": "Een voorwerp is een ding dat je kunt zien en vastpakken.",
+        "pos": "noun",
+        "examples": [
+          "Er lag een vreemd voorwerp op tafel.",
+          "Hij gooide een voorwerp door de kamer."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "ding",
+            "confidence": 0.9,
+            "source": "auto_extract",
+            "status": "unverified",
+            "created_at": "2026-12-08T18:53:10.769945"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:33:26.236517",
-      "updated_at": "2026-11-21T18:33:26.237432",
+      "updated_at": "2026-12-08T18:55:28.336967",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:33:26.237432",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:53:10.675740",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:33:26.237432",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:53:10.675740",
+          "confidence": 1.0
         }
       ]
     },
@@ -130442,6 +130523,25 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:33:26.237429"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "voorwerp#1",
+        "old_value": "unknown",
+        "new_value": "Een voorwerp is een ding dat je kunt zien en vastpakken.",
+        "timestamp": "2026-12-08T18:53:10.675734"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "voorwerp#1",
+        "relation": {
+          "type": "is_a",
+          "target": "ding",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-08T18:53:10.769978"
       }
     ]
   },
@@ -130560,28 +130660,35 @@
     "senses": [
       {
         "sense_id": "organisme#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Een organisme is een levend wezen, zoals een plant, een dier of een bacterie.",
+        "pos": "noun",
+        "examples": [
+          "Een bacterie is een organisme met maar één cel.",
+          "Elk organisme heeft voedsel nodig."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:36:53.643011",
-      "updated_at": "2026-11-21T18:36:53.643321",
+      "updated_at": "2026-12-08T18:55:31.636177",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:36:53.643321",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:53:26.957414",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:36:53.643321",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:53:26.957414",
+          "confidence": 1.0
         }
       ]
     },
@@ -130601,6 +130708,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:36:53.643319"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "organisme#1",
+        "old_value": "unknown",
+        "new_value": "Een organisme is een levend wezen, zoals een plant, een dier of een bacterie.",
+        "timestamp": "2026-12-08T18:53:26.957409"
       }
     ]
   },
@@ -136636,28 +136751,35 @@
     "senses": [
       {
         "sense_id": "wateroverlast#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Wateroverlast is hinder of schade doordat er te veel water is op een plek waar het niet hoort.",
+        "pos": "noun",
+        "examples": [
+          "Door de hevige regenval was er wateroverlast in de kelder.",
+          "De gemeente nam maatregelen tegen de wateroverlast."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:06:18.124328",
-      "updated_at": "2026-11-21T19:06:18.124646",
+      "updated_at": "2026-12-08T18:55:35.201781",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:06:18.124646",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:53:38.815671",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:06:18.124646",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:53:38.815671",
+          "confidence": 1.0
         }
       ]
     },
@@ -136677,6 +136799,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:06:18.124644"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "wateroverlast#1",
+        "old_value": "unknown",
+        "new_value": "Wateroverlast is hinder of schade doordat er te veel water is op een plek waar het niet hoort.",
+        "timestamp": "2026-12-08T18:53:38.815665"
       }
     ]
   },
@@ -136684,28 +136814,35 @@
     "senses": [
       {
         "sense_id": "stroomuitval#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Stroomuitval is het plotseling wegvallen van de elektriciteit.",
+        "pos": "noun",
+        "examples": [
+          "Bij stroomuitval gingen alle lichten uit.",
+          "De stroomuitval duurde twee uur."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:06:26.760451",
-      "updated_at": "2026-11-21T19:06:26.760847",
+      "updated_at": "2026-12-08T18:55:38.892260",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:06:26.760847",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:53:52.523916",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:06:26.760847",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:53:52.523916",
+          "confidence": 1.0
         }
       ]
     },
@@ -136725,6 +136862,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:06:26.760845"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "stroomuitval#1",
+        "old_value": "unknown",
+        "new_value": "Stroomuitval is het plotseling wegvallen van de elektriciteit.",
+        "timestamp": "2026-12-08T18:53:52.523910"
       }
     ]
   },
@@ -136819,28 +136964,35 @@
     "senses": [
       {
         "sense_id": "afkoeling#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Afkoeling is het kouder worden van iets.",
+        "pos": "noun",
+        "examples": [
+          "De afkoeling van de soep duurde lang.",
+          "Na de afkoeling kun je de taart eten."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:06:35.288230",
-      "updated_at": "2026-11-21T19:06:35.288426",
+      "updated_at": "2026-12-08T18:55:42.772657",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:06:35.288426",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:54:04.619772",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:06:35.288426",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:54:04.619772",
+          "confidence": 1.0
         }
       ]
     },
@@ -136860,6 +137012,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:06:35.288424"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "afkoeling#1",
+        "old_value": "unknown",
+        "new_value": "Afkoeling is het kouder worden van iets.",
+        "timestamp": "2026-12-08T18:54:04.619767"
       }
     ]
   },
@@ -137186,28 +137346,44 @@
     "senses": [
       {
         "sense_id": "verstikking#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
-        "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "definition": "Verstikking is een toestand waarin je niet kunt ademen door gebrek aan lucht.",
+        "pos": "noun",
+        "examples": [
+          "Rook kan verstikking veroorzaken.",
+          "Hij redde het kind van verstikking."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "toestand",
+            "confidence": 0.9,
+            "source": "auto_extract",
+            "status": "unverified",
+            "created_at": "2026-12-08T18:54:16.783412"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:07:00.569929",
-      "updated_at": "2026-11-21T19:07:00.570231",
+      "updated_at": "2026-12-08T18:55:46.182626",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:07:00.570231",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:54:16.692318",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:07:00.570231",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:54:16.692318",
+          "confidence": 1.0
         }
       ]
     },
@@ -137227,6 +137403,25 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:07:00.570229"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "verstikking#1",
+        "old_value": "unknown",
+        "new_value": "Verstikking is een toestand waarin je niet kunt ademen door gebrek aan lucht.",
+        "timestamp": "2026-12-08T18:54:16.692313"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "verstikking#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestand",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-08T18:54:16.783445"
       }
     ]
   },
@@ -138146,28 +138341,44 @@
     "senses": [
       {
         "sense_id": "vertraging#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
-        "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "definition": "Vertraging is een situatie waarin iets later gebeurt dan gepland.",
+        "pos": "noun",
+        "examples": [
+          "De trein had tien minuten vertraging.",
+          "Door de vertraging miste ze haar afspraak."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "situatie",
+            "confidence": 0.9,
+            "source": "auto_extract",
+            "status": "unverified",
+            "created_at": "2026-12-08T18:54:29.949488"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:08:09.938555",
-      "updated_at": "2026-11-21T19:08:09.939017",
+      "updated_at": "2026-12-08T18:55:49.606525",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:08:09.939017",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:54:29.859505",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:08:09.939017",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:54:29.859505",
+          "confidence": 1.0
         }
       ]
     },
@@ -138187,6 +138398,25 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:08:09.939015"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "vertraging#1",
+        "old_value": "unknown",
+        "new_value": "Vertraging is een situatie waarin iets later gebeurt dan gepland.",
+        "timestamp": "2026-12-08T18:54:29.859495"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "vertraging#1",
+        "relation": {
+          "type": "is_a",
+          "target": "situatie",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-08T18:54:29.949519"
       }
     ]
   },
@@ -139316,28 +139546,44 @@
     "senses": [
       {
         "sense_id": "feestdag#1",
-        "definition": "unknown",
+        "definition": "Een feestdag is een dag waarop mensen iets vieren en vaak niet werken.",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "examples": [
+          "Kerstmis is een feestdag.",
+          "Op een feestdag zijn de winkels gesloten."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "dag",
+            "confidence": 0.9,
+            "source": "auto_extract",
+            "status": "unverified",
+            "created_at": "2026-12-08T18:54:55.192168"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-28T11:06:42.701289",
-      "updated_at": "2026-11-28T11:06:42.702681",
+      "updated_at": "2026-12-08T18:55:57.029982",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-28T11:06:42.702681",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:54:55.096461",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-28T11:06:42.702681",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:54:55.096461",
+          "confidence": 1.0
         }
       ]
     },
@@ -139357,6 +139603,25 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-28T11:06:42.702679"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "feestdag#1",
+        "old_value": "unknown",
+        "new_value": "Een feestdag is een dag waarop mensen iets vieren en vaak niet werken.",
+        "timestamp": "2026-12-08T18:54:55.096455"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "feestdag#1",
+        "relation": {
+          "type": "is_a",
+          "target": "dag",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-08T18:54:55.192203"
       }
     ]
   },
@@ -139508,28 +139773,35 @@
     "senses": [
       {
         "sense_id": "cyclus#1",
-        "definition": "unknown",
+        "definition": "Een cyclus is een reeks gebeurtenissen die zich steeds herhaalt.",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De cyclus van de seizoenen herhaalt zich elk jaar.",
+          "Het water doorloopt een cyclus."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-30T06:45:42.458228",
-      "updated_at": "2026-11-30T06:45:42.460125",
+      "updated_at": "2026-12-08T18:56:00.568191",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-30T06:45:42.460125",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:55:07.245040",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-30T06:45:42.460125",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:55:07.245040",
+          "confidence": 1.0
         }
       ]
     },
@@ -139549,6 +139821,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-30T06:45:42.460122"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "cyclus#1",
+        "old_value": "unknown",
+        "new_value": "Een cyclus is een reeks gebeurtenissen die zich steeds herhaalt.",
+        "timestamp": "2026-12-08T18:55:07.245034"
       }
     ]
   },
