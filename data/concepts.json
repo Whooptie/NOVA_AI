@@ -124813,28 +124813,35 @@
     "senses": [
       {
         "sense_id": "schroeven#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Schroeven is iets vastdraaien of losdraaien met een schroef.",
+        "pos": "verb",
+        "examples": [
+          "Hij gaat de plank aan de muur schroeven.",
+          "Ze moet de kast aan elkaar schroeven."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:25:18.490729",
-      "updated_at": "2026-11-17T19:25:18.490991",
+      "updated_at": "2026-12-08T16:48:57.815494",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:25:18.490991",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:48:46.805456",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:25:18.490991",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:48:46.805456",
+          "confidence": 1.0
         }
       ]
     },
@@ -124854,6 +124861,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:25:18.490989"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "schroeven#1",
+        "old_value": "unknown",
+        "new_value": "Schroeven is iets vastdraaien of losdraaien met een schroef.",
+        "timestamp": "2026-12-08T16:48:46.805450"
       }
     ]
   },
@@ -124967,28 +124982,35 @@
     "senses": [
       {
         "sense_id": "vastklemmen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Vastklemmen is iets stevig vasthouden of vastzetten met een klem.",
+        "pos": "verb",
+        "examples": [
+          "Hij moet het hout vastklemmen voor hij gaat zagen.",
+          "Ze gaat de tekening op de plank vastklemmen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:25:27.322793",
-      "updated_at": "2026-11-17T19:25:27.323067",
+      "updated_at": "2026-12-08T16:49:15.587066",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:25:27.323067",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:49:03.285051",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:25:27.323067",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:49:03.285051",
+          "confidence": 1.0
         }
       ]
     },
@@ -125008,6 +125030,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:25:27.323065"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "vastklemmen#1",
+        "old_value": "unknown",
+        "new_value": "Vastklemmen is iets stevig vasthouden of vastzetten met een klem.",
+        "timestamp": "2026-12-08T16:49:03.285044"
       }
     ]
   },
@@ -125271,28 +125301,35 @@
     "senses": [
       {
         "sense_id": "naaien#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Naaien is stoffen aan elkaar maken met naald en draad of een naaimachine.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat een jurk naaien.",
+          "Hij moet een knoop aan zijn jas naaien."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:25:45.930828",
-      "updated_at": "2026-11-17T19:25:45.931045",
+      "updated_at": "2026-12-08T16:49:33.487966",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:25:45.931045",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:49:23.090673",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:25:45.931045",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:49:23.090673",
+          "confidence": 1.0
         }
       ]
     },
@@ -125312,6 +125349,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:25:45.931043"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "naaien#1",
+        "old_value": "unknown",
+        "new_value": "Naaien is stoffen aan elkaar maken met naald en draad of een naaimachine.",
+        "timestamp": "2026-12-08T16:49:23.090667"
       }
     ]
   },
@@ -125425,28 +125470,35 @@
     "senses": [
       {
         "sense_id": "navigeren#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Navigeren is de weg bepalen en volgen naar een bestemming.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat met een kaart navigeren.",
+          "De kapitein moet het schip door de nacht navigeren."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:25:52.872003",
-      "updated_at": "2026-11-17T19:25:52.872291",
+      "updated_at": "2026-12-08T16:49:51.364133",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:25:52.872291",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:49:39.662392",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:25:52.872291",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:49:39.662392",
+          "confidence": 1.0
         }
       ]
     },
@@ -125466,6 +125518,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:25:52.872288"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "navigeren#1",
+        "old_value": "unknown",
+        "new_value": "Navigeren is de weg bepalen en volgen naar een bestemming.",
+        "timestamp": "2026-12-08T16:49:39.662386"
       }
     ]
   },
@@ -125579,28 +125639,35 @@
     "senses": [
       {
         "sense_id": "vergroten#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Vergroten is iets groter of breder maken.",
+        "pos": "verb",
+        "examples": [
+          "Ze laat de foto vergroten.",
+          "Met een loep kun je kleine letters vergroten."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:26:01.057754",
-      "updated_at": "2026-11-17T19:26:01.058013",
+      "updated_at": "2026-12-08T16:50:14.005245",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:26:01.058013",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:50:00.480331",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:26:01.058013",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:50:00.480331",
+          "confidence": 1.0
         }
       ]
     },
@@ -125620,6 +125687,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:26:01.058011"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "vergroten#1",
+        "old_value": "unknown",
+        "new_value": "Vergroten is iets groter of breder maken.",
+        "timestamp": "2026-12-08T16:50:00.480324"
       }
     ]
   },
@@ -126041,28 +126116,35 @@
     "senses": [
       {
         "sense_id": "verwarmen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Verwarmen is iets warm of warmer maken.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de soep verwarmen.",
+          "De kachel moet de kamer verwarmen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:26:40.415882",
-      "updated_at": "2026-11-17T19:26:40.416113",
+      "updated_at": "2026-12-08T16:50:28.136707",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:26:40.416113",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:50:18.961583",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:26:40.416113",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:50:18.961583",
+          "confidence": 1.0
         }
       ]
     },
@@ -126082,6 +126164,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:26:40.416110"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "verwarmen#1",
+        "old_value": "unknown",
+        "new_value": "Verwarmen is iets warm of warmer maken.",
+        "timestamp": "2026-12-08T16:50:18.961577"
       }
     ]
   },
@@ -127951,28 +128041,35 @@
     "senses": [
       {
         "sense_id": "verlichten#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Verlichten is licht geven aan een plaats of aan iets.",
+        "pos": "verb",
+        "examples": [
+          "Een kaars kan de kamer verlichten.",
+          "Ze hangen lampjes op om de tuin te verlichten."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:33:39.586171",
-      "updated_at": "2026-11-17T19:33:39.586608",
+      "updated_at": "2026-12-08T16:50:46.891265",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:33:39.586608",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:50:36.616545",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:33:39.586608",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:50:36.616545",
+          "confidence": 1.0
         }
       ]
     },
@@ -127992,6 +128089,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:33:39.586606"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "verlichten#1",
+        "old_value": "unknown",
+        "new_value": "Verlichten is licht geven aan een plaats of aan iets.",
+        "timestamp": "2026-12-08T16:50:36.616533"
       }
     ]
   },
@@ -128693,28 +128798,35 @@
     "senses": [
       {
         "sense_id": "stofzuigen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Stofzuigen is vuil en stof van de vloer opzuigen met een stofzuiger.",
+        "pos": "verb",
+        "examples": [
+          "Ze moet de woonkamer stofzuigen.",
+          "Hij gaat vandaag het tapijt stofzuigen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:35:21.463728",
-      "updated_at": "2026-11-17T19:35:21.463994",
+      "updated_at": "2026-12-08T16:51:01.940135",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-17T19:35:21.463994",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:50:52.180802",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:35:21.463994",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:50:52.180802",
+          "confidence": 1.0
         }
       ]
     },
@@ -128734,6 +128846,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:35:21.463992"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "stofzuigen#1",
+        "old_value": "unknown",
+        "new_value": "Stofzuigen is vuil en stof van de vloer opzuigen met een stofzuiger.",
+        "timestamp": "2026-12-08T16:50:52.180796"
       }
     ]
   },
@@ -130329,28 +130449,35 @@
     "senses": [
       {
         "sense_id": "versieren#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Versieren is iets mooier maken met decoratie.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de kerstboom versieren.",
+          "Hij wil de zaal versieren voor het feest."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:33:44.334951",
-      "updated_at": "2026-11-21T18:33:44.335774",
+      "updated_at": "2026-12-08T16:51:17.059847",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:33:44.335774",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:51:07.323426",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:33:44.335774",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:51:07.323426",
+          "confidence": 1.0
         }
       ]
     },
@@ -130370,6 +130497,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:33:44.335772"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "versieren#1",
+        "old_value": "unknown",
+        "new_value": "Versieren is iets mooier maken met decoratie.",
+        "timestamp": "2026-12-08T16:51:07.323420"
       }
     ]
   },
@@ -130883,28 +131018,35 @@
     "senses": [
       {
         "sense_id": "zitten#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Zitten is met je billen op een stoel of ander oppervlak rusten.",
+        "pos": "verb",
+        "examples": [
+          "Ze wil even op de bank zitten.",
+          "Hij moet de hele dag op kantoor zitten."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:50:40.086525",
-      "updated_at": "2026-11-21T18:50:40.086821",
+      "updated_at": "2026-12-08T16:51:32.183934",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:50:40.086821",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:51:22.158284",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:50:40.086821",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:51:22.158284",
+          "confidence": 1.0
         }
       ]
     },
@@ -130924,6 +131066,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:50:40.086818"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "zitten#1",
+        "old_value": "unknown",
+        "new_value": "Zitten is met je billen op een stoel of ander oppervlak rusten.",
+        "timestamp": "2026-12-08T16:51:22.158279"
       }
     ]
   },
@@ -130931,28 +131081,35 @@
     "senses": [
       {
         "sense_id": "opbergen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Opbergen is iets op een vaste plaats leggen zodat het netjes blijft.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de kleren in de kast opbergen.",
+          "Hij moet het gereedschap opbergen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:51:01.205492",
-      "updated_at": "2026-11-21T18:51:01.205814",
+      "updated_at": "2026-12-08T16:51:47.668033",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:51:01.205814",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:51:36.798395",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:51:01.205814",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:51:36.798395",
+          "confidence": 1.0
         }
       ]
     },
@@ -130972,6 +131129,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:51:01.205812"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "opbergen#1",
+        "old_value": "unknown",
+        "new_value": "Opbergen is iets op een vaste plaats leggen zodat het netjes blijft.",
+        "timestamp": "2026-12-08T16:51:36.798390"
       }
     ]
   },
@@ -131066,28 +131231,35 @@
     "senses": [
       {
         "sense_id": "dragen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Dragen is iets vasthouden of op je lichaam hebben terwijl je je verplaatst.",
+        "pos": "verb",
+        "examples": [
+          "Ze moet de zware tas dragen.",
+          "Hij gaat een warme jas dragen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:51:08.828836",
-      "updated_at": "2026-11-21T18:51:08.829070",
+      "updated_at": "2026-12-08T16:52:16.909079",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:51:08.829070",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:51:59.736905",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:51:08.829070",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:51:59.736905",
+          "confidence": 1.0
         }
       ]
     },
@@ -131107,6 +131279,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:51:08.829068"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "dragen#1",
+        "old_value": "unknown",
+        "new_value": "Dragen is iets vasthouden of op je lichaam hebben terwijl je je verplaatst.",
+        "timestamp": "2026-12-08T16:51:59.736899"
       }
     ]
   },
@@ -131114,28 +131294,35 @@
     "senses": [
       {
         "sense_id": "beschermen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Beschermen is zorgen dat iets of iemand niet beschadigd wordt.",
+        "pos": "verb",
+        "examples": [
+          "Een helm kan je hoofd beschermen.",
+          "Ze wil haar huid beschermen tegen de zon."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:51:23.549615",
-      "updated_at": "2026-11-21T18:51:23.549913",
+      "updated_at": "2026-12-08T16:52:30.414713",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:51:23.549913",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:52:21.628894",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:51:23.549913",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:52:21.628894",
+          "confidence": 1.0
         }
       ]
     },
@@ -131155,6 +131342,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:51:23.549911"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "beschermen#1",
+        "old_value": "unknown",
+        "new_value": "Beschermen is zorgen dat iets of iemand niet beschadigd wordt.",
+        "timestamp": "2026-12-08T16:52:21.628889"
       }
     ]
   },
@@ -131442,28 +131637,35 @@
     "senses": [
       {
         "sense_id": "afdrogen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Afdrogen is iets droog maken met een doek.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de borden afdrogen.",
+          "Na het douchen moet je jezelf afdrogen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:52:51.075672",
-      "updated_at": "2026-11-21T18:52:51.075901",
+      "updated_at": "2026-12-08T16:52:44.899118",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:52:51.075901",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:52:35.180586",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:52:51.075901",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:52:35.180586",
+          "confidence": 1.0
         }
       ]
     },
@@ -131483,6 +131685,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:52:51.075899"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "afdrogen#1",
+        "old_value": "unknown",
+        "new_value": "Afdrogen is iets droog maken met een doek.",
+        "timestamp": "2026-12-08T16:52:35.180581"
       }
     ]
   },
@@ -131490,28 +131700,35 @@
     "senses": [
       {
         "sense_id": "wekken#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Wekken is iemand wakker maken.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat haar broer om zeven uur wekken.",
+          "De wekker moet hem om zes uur wekken."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:53:00.024164",
-      "updated_at": "2026-11-21T18:53:00.024452",
+      "updated_at": "2026-12-08T16:52:57.803970",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:53:00.024452",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:52:49.478973",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:53:00.024452",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:52:49.478973",
+          "confidence": 1.0
         }
       ]
     },
@@ -131531,6 +131748,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:53:00.024450"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "wekken#1",
+        "old_value": "unknown",
+        "new_value": "Wekken is iemand wakker maken.",
+        "timestamp": "2026-12-08T16:52:49.478967"
       }
     ]
   },
@@ -131707,28 +131932,35 @@
     "senses": [
       {
         "sense_id": "verplaatsen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Verplaatsen is iets van de ene plaats naar de andere brengen.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de kast naar de andere muur verplaatsen.",
+          "Hij moet de auto verplaatsen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:53:19.668987",
-      "updated_at": "2026-11-21T18:53:19.669238",
+      "updated_at": "2026-12-08T16:53:14.058594",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:53:19.669238",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:53:04.361239",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:53:19.669238",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:53:04.361239",
+          "confidence": 1.0
         }
       ]
     },
@@ -131748,6 +131980,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:53:19.669236"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "verplaatsen#1",
+        "old_value": "unknown",
+        "new_value": "Verplaatsen is iets van de ene plaats naar de andere brengen.",
+        "timestamp": "2026-12-08T16:53:04.361233"
       }
     ]
   },
@@ -131755,28 +131995,35 @@
     "senses": [
       {
         "sense_id": "begieten#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Begieten is water over planten of grond gieten.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de planten begieten.",
+          "Hij vergeet de bloemen te begieten."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:53:28.458957",
-      "updated_at": "2026-11-21T18:53:28.459314",
+      "updated_at": "2026-12-08T16:53:27.062024",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:53:28.459314",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:53:18.455591",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:53:28.459314",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:53:18.455591",
+          "confidence": 1.0
         }
       ]
     },
@@ -131796,6 +132043,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:53:28.459312"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "begieten#1",
+        "old_value": "unknown",
+        "new_value": "Begieten is water over planten of grond gieten.",
+        "timestamp": "2026-12-08T16:53:18.455585"
       }
     ]
   },
@@ -132020,28 +132275,35 @@
     "senses": [
       {
         "sense_id": "vallen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Vallen is door de zwaartekracht naar beneden gaan.",
+        "pos": "verb",
+        "examples": [
+          "Pas op, anders ga je vallen.",
+          "De appel gaat van de boom vallen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:54:33.973599",
-      "updated_at": "2026-11-21T18:54:33.973950",
+      "updated_at": "2026-12-08T16:53:39.735938",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:54:33.973950",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:53:31.687370",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:54:33.973950",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:53:31.687370",
+          "confidence": 1.0
         }
       ]
     },
@@ -132061,6 +132323,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:54:33.973948"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "vallen#1",
+        "old_value": "unknown",
+        "new_value": "Vallen is door de zwaartekracht naar beneden gaan.",
+        "timestamp": "2026-12-08T16:53:31.687365"
       }
     ]
   },
@@ -132290,28 +132560,35 @@
     "senses": [
       {
         "sense_id": "zweten#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Zweten is vocht door je huid afgeven, vooral bij warmte of inspanning.",
+        "pos": "verb",
+        "examples": [
+          "Ze begon te zweten na de lange wandeling.",
+          "Hij moet zweten tijdens de training."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:54:52.666789",
-      "updated_at": "2026-11-21T18:54:52.667040",
+      "updated_at": "2026-12-08T16:53:54.235363",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T18:54:52.667040",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:53:45.458687",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:54:52.667040",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:53:45.458687",
+          "confidence": 1.0
         }
       ]
     },
@@ -132331,6 +132608,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:54:52.667037"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "zweten#1",
+        "old_value": "unknown",
+        "new_value": "Zweten is vocht door je huid afgeven, vooral bij warmte of inspanning.",
+        "timestamp": "2026-12-08T16:53:45.458681"
       }
     ]
   },
@@ -133155,28 +133440,35 @@
     "senses": [
       {
         "sense_id": "scheppen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Scheppen is iets met een schep of lepel oppakken en verplaatsen.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat zand in de emmer scheppen.",
+          "Hij moet de soep in de kommen scheppen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:00:35.419518",
-      "updated_at": "2026-11-21T19:00:35.419824",
+      "updated_at": "2026-12-08T16:54:15.617489",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:00:35.419824",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T16:53:58.563661",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:00:35.419824",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T16:53:58.563661",
+          "confidence": 1.0
         }
       ]
     },
@@ -133196,6 +133488,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:00:35.419821"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "scheppen#1",
+        "old_value": "unknown",
+        "new_value": "Scheppen is iets met een schep of lepel oppakken en verplaatsen.",
+        "timestamp": "2026-12-08T16:53:58.563655"
       }
     ]
   },
