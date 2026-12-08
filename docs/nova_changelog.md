@@ -4472,10 +4472,12 @@ blokkeert niets.
   een lijst een nette melding geeft in plaats van een crash in het losse commando.
 - Roadmap en `body_appearance.json` vallen bewust buiten de controle: de eerste verandert
   mee met het plan van tien jaar, de tweede geeft te veel ruis voor een exacte vergelijking.
-- 22 tests over `test_identiteitsbewaker.py`, `test_zelftest_identiteit.py` en
+- Vijfde controle: elke tag in `verhaal.TAGS` moet een klasse zijn die `body_state.py` echt
+  publiceert. Zo kwam `instorting` boven: die tag was dood omdat `klasse` de waarde nooit
+  kreeg. `body_reactie` draagt nu een eigen `instorting`-veld en dat wint van de klasse,
+  zodat een instorting tijdens een climax als instorting bewaard blijft.
+- Eerste `kleding_changed` is een nulmeting: zonder vorige stand schrijft hij geen regel
+  meer voor elk stuk dat al uit stond.
+- 28 tests over `test_identiteitsbewaker.py`, `test_zelftest_identiteit.py` en
   `test_zone_wangen.py`, plus de gate `test_echte_data_is_schoon`.
-- Vierde controle: zones waarvan elk woord door een eerder woord wordt gevat. `wang` uit
-  `gezicht` gehaald en bij `wangen` gezet; `wangen` en `wangen_binnen` waren onbereikbaar.
-- `_lees()` eist een JSON-object, zodat een lijst een melding geeft in plaats van een crash.
-- 22 tests over drie bestanden.
-  Zelftest op 7 december: alles in orde, `• Bewaker: data en code gelijk.`
+- Zelftest op 7 december: alles in orde, `• Bewaker: data en code gelijk.`

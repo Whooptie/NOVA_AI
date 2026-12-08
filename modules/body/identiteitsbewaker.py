@@ -1,6 +1,6 @@
 """Bewaker: vergelijkt de data met wat de code als waarheid gebruikt.
 
-Meldt alleen, blokkeert niets. Drie controles, alle drie exact en zonder
+Meldt alleen, blokkeert niets. Vier controles, alle vier exact en zonder
 interpretatie:
 
 - zones die de router nooit kan raken (staan in de map, niet in de code)
@@ -14,9 +14,11 @@ from pathlib import Path
 
 from modules.body import body_state as body_module
 from modules.body import kleding_tekst
+from modules.body import verhaal as verhaal_module
 
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
 MAP_PAD = DATA_DIR / "body_map.json"
+BODY_PAD = Path(body_module.__file__)
 # De emotieregels staan niet per se onder data/; beide logische plaatsen
 # worden geprobeerd voordat de bewaker "ontbreekt" meldt.
 REGELS_PAD = (
@@ -101,12 +103,31 @@ def controleer_schaduw():
     return uit
 
 
+def controleer_tags():
+    """Elke tag moet een klasse zijn die body_state.py echt publiceert.
+
+    Anders staat de tag in TAGS zonder dat iets hem ooit zet, en dan is de
+    filter onbereikbaar. Grof maar eerlijk: het letterlijke klassewoord moet
+    in het bestand staan.
+    """
+    try:
+        bron = BODY_PAD.read_text(encoding="utf-8")
+    except OSError:
+        return [f"{BODY_PAD} niet te lezen"]
+    return [
+        f"tag '{tag}' heeft geen klasse '{klasse}' in body_state.py"
+        for tag, klasse in sorted(verhaal_module.TAGS.items())
+        if f'"{klasse}"' not in bron
+    ]
+
+
 def controleer():
     return {
         "zones": controleer_zones(),
         "kleding": controleer_kleding(),
         "echo": controleer_echo(),
         "schaduw": controleer_schaduw(),
+        "tags": controleer_tags(),
     }
 
 

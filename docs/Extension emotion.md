@@ -172,7 +172,7 @@ Doel: iets dat in een scène kan veranderen zonder het lichaam te wijzigen.
 
 ---
 
-## Fase 9 — KLAAR (9.1 en 9.2)
+## Fase 9 — laat (9.1 en 9.2) — KLAAR
 
 - **vitals** (ademhaling/hartslag): pure expressie, geen eigen state. Beide volgen `arousal` en `bloos` en worden nergens opgeslagen.
 - **Lezer**: `brein_toestand()` op `body_state`, opgehaald door de toestandsbewaker en links onderaan de brein-pagina getoond. In de achtergrondmodus (`kiosk=1`) blijft het blok verborgen.

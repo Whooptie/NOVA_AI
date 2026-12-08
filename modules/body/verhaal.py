@@ -132,7 +132,8 @@ class Verhaal:
 
     def on_reactie(self, data=None, event_type=None):
         data = data or {}
-        tag = TAGS.get(data.get("klasse"))
+        # een instorting wint van de klasse: de zin is dan de instortingszin
+        tag = "instorting" if data.get("instorting") else TAGS.get(data.get("klasse"))
         if tag:
             self._schrijf(tag, data)
 
@@ -141,6 +142,12 @@ class Verhaal:
         # kleding.py publiceert "items"; "stand" is de oudere, lossere vorm
         stand = (data or {}).get("items") or (data or {}).get("stand") or {}
         vorige = self._state.get("kleding") or {}
+        if not vorige:
+            # eerste keer: dit is de nulmeting, geen gebeurtenis. Anders
+            # schrijft de eerste stand een regel voor elk stuk dat al uit is.
+            self._state["kleding"] = dict(stand)
+            self._store.touch("verhaal")
+            return
         uit = [item for item, toestand in stand.items()
                if toestand == "uit" and vorige.get(item) != "uit"]
         self._state["kleding"] = dict(stand)

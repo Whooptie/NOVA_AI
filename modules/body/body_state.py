@@ -1000,7 +1000,7 @@ class BodyState:
         self._opslaan()
         self._publiceer_state(arousal)
         self.event_bus.publish("body_reactie", {
-            "text": zin, "zone": zone, "klasse": klasse,
+            "text": zin, "zone": zone, "klasse": klasse, "instorting": instorting,
         })
 
         if not stand:

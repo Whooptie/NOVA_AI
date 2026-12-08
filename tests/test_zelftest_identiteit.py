@@ -11,7 +11,7 @@ def test_identiteit_draait_in_elke_modus():
 def test_stap_geeft_de_vier_controles():
     res = Zelftest._stap_identiteit(object())
     assert res["gelukt"] is True
-    assert {"zones", "kleding", "echo", "schaduw"} <= set(res)
+    assert {"zones", "kleding", "echo", "schaduw", "tags"} <= set(res)
 
 
 def test_schone_identiteit_is_ok():
@@ -68,3 +68,72 @@ def test_schaduw_laat_een_deels_bedekte_zone_staan(monkeypatch):
 
 def test_echte_router_heeft_geen_schaduw():
     assert bw.controleer_schaduw() == []
+
+
+class NepStore:
+    def __init__(self):
+        self.data = {}
+
+    def registreer(self, naam, standaard):
+        self.data.setdefault(naam, dict(standaard))
+
+    def get(self, naam):
+        return self.data[naam]
+
+    def touch(self, naam):
+        pass
+
+
+class NepBus:
+    def __init__(self):
+        self.modules = {}
+        self.gepubliceerd = []
+
+    def subscribe(self, *args, **kwargs):
+        pass
+
+    def publish(self, naam, data=None):
+        self.gepubliceerd.append((naam, data))
+
+
+def _verhaal(tmp_path, monkeypatch):
+    from modules.body import verhaal
+    monkeypatch.setattr(verhaal, "VERHAAL_PAD", tmp_path / "verhaal.jsonl")
+    return verhaal.Verhaal(NepBus(), store=NepStore())
+
+
+def test_instorting_wint_van_de_klasse(tmp_path, monkeypatch):
+    v = _verhaal(tmp_path, monkeypatch)
+    v.on_reactie({"zone": "clitoris", "klasse": "climax", "instorting": True})
+    assert [r["tag"] for r in v.laatste(5)] == ["instorting"]
+
+
+def test_zonder_instorting_blijft_climax_de_tag(tmp_path, monkeypatch):
+    v = _verhaal(tmp_path, monkeypatch)
+    v.on_reactie({"zone": "clitoris", "klasse": "climax"})
+    assert [r["tag"] for r in v.laatste(5)] == ["climax"]
+
+
+def test_eerste_kledingstand_schrijft_geen_regel(tmp_path, monkeypatch):
+    v = _verhaal(tmp_path, monkeypatch)
+    v.on_kleding({"items": {"short": "uit", "hoodie": "uit", "topje": "aan"}})
+    assert v.laatste(5) == []
+
+
+def test_tweede_kledingstand_schrijft_alleen_het_verschil(tmp_path, monkeypatch):
+    v = _verhaal(tmp_path, monkeypatch)
+    v.on_kleding({"items": {"short": "uit", "topje": "aan"}})
+    v.on_kleding({"items": {"short": "uit", "hoodie": "uit", "topje": "aan"}})
+    regels = v.laatste(5)
+    assert len(regels) == 1
+    assert regels[0]["tag"] == "kleding"
+    assert regels[0]["betrokken"] == ["hoodie"]
+
+
+def test_tag_zonder_klasse_wordt_gemeld(monkeypatch):
+    monkeypatch.setattr(bw.verhaal_module, "TAGS", {"zweef": "zweef"})
+    assert bw.controleer_tags() == ["tag 'zweef' heeft geen klasse 'zweef' in body_state.py"]
+
+
+def test_echte_tags_hebben_een_klasse():
+    assert bw.controleer_tags() == []
