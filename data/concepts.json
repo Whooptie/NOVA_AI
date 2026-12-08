@@ -133870,28 +133870,35 @@
     "senses": [
       {
         "sense_id": "uitgummen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Uitgummen is iets wegvegen met een gum.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de fout uitgummen.",
+          "Hij moet de potloodlijn uitgummen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:01:23.555770",
-      "updated_at": "2026-11-21T19:01:23.556050",
+      "updated_at": "2026-12-08T18:49:54.072991",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:01:23.556050",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:49:45.732442",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:01:23.556050",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:49:45.732442",
+          "confidence": 1.0
         }
       ]
     },
@@ -133911,6 +133918,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:01:23.556048"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "uitgummen#1",
+        "old_value": "unknown",
+        "new_value": "Uitgummen is iets wegvegen met een gum.",
+        "timestamp": "2026-12-08T18:49:45.732432"
       }
     ]
   },
@@ -134218,28 +134233,35 @@
     "senses": [
       {
         "sense_id": "vasthouden#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Vasthouden is iets met je handen of armen vastpakken en niet loslaten.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de leiding vasthouden.",
+          "Hij moet het kind goed vasthouden."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:01:48.963154",
-      "updated_at": "2026-11-21T19:01:48.963434",
+      "updated_at": "2026-12-08T18:49:41.882858",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:01:48.963434",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:49:30.644479",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:01:48.963434",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:49:30.644479",
+          "confidence": 1.0
         }
       ]
     },
@@ -134259,6 +134281,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:01:48.963431"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "vasthouden#1",
+        "old_value": "unknown",
+        "new_value": "Vasthouden is iets met je handen of armen vastpakken en niet loslaten.",
+        "timestamp": "2026-12-08T18:49:30.644468"
       }
     ]
   },
@@ -134435,28 +134465,35 @@
     "senses": [
       {
         "sense_id": "verduisteren#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Verduisteren is een ruimte donker maken door licht tegen te houden",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de slaapkamer verduisteren met dikke gordijnen.",
+          "Hij wil het raam verduisteren voor de film."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:02:06.244701",
-      "updated_at": "2026-11-21T19:02:06.244974",
+      "updated_at": "2026-12-08T18:47:59.815554",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:02:06.244974",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:47:50.868902",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:02:06.244974",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:47:50.868902",
+          "confidence": 1.0
         }
       ]
     },
@@ -134476,6 +134513,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:02:06.244972"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "verduisteren#1",
+        "old_value": "unknown",
+        "new_value": "Verduisteren is een ruimte donker maken door licht tegen te houden",
+        "timestamp": "2026-12-08T18:47:50.868897"
       }
     ]
   },
@@ -134483,28 +134528,35 @@
     "senses": [
       {
         "sense_id": "warmhouden#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Warmhouden is zorgen dat iets niet afkoelt.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat de soep warmhouden in de pan.",
+          "Een dikke trui kan je warmhouden."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:02:22.890248",
-      "updated_at": "2026-11-21T19:02:22.890500",
+      "updated_at": "2026-12-08T18:48:12.951893",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:02:22.890500",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:48:04.402020",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:02:22.890500",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:48:04.402020",
+          "confidence": 1.0
         }
       ]
     },
@@ -134524,6 +134576,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:02:22.890498"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "warmhouden#1",
+        "old_value": "unknown",
+        "new_value": "Warmhouden is zorgen dat iets niet afkoelt.",
+        "timestamp": "2026-12-08T18:48:04.402014"
       }
     ]
   },
@@ -134637,28 +134697,35 @@
     "senses": [
       {
         "sense_id": "overnachten#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Overnachten is een nacht ergens slapen.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaan in een hotel overnachten.",
+          "Hij mag bij zijn vriend overnachten."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:02:32.332869",
-      "updated_at": "2026-11-21T19:02:32.333210",
+      "updated_at": "2026-12-08T18:48:28.199188",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:02:32.333210",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:48:17.333152",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:02:32.333210",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:48:17.333152",
+          "confidence": 1.0
         }
       ]
     },
@@ -134678,6 +134745,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:02:32.333208"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "overnachten#1",
+        "old_value": "unknown",
+        "new_value": "Overnachten is een nacht ergens slapen.",
+        "timestamp": "2026-12-08T18:48:17.333141"
       }
     ]
   },
@@ -135472,28 +135547,35 @@
     "senses": [
       {
         "sense_id": "roosteren#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Roosteren is eten garen of bruin maken met droge hitte.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat een boterham roosteren.",
+          "Hij wil kastanjes roosteren boven het vuur."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:03:36.379639",
-      "updated_at": "2026-11-21T19:03:36.379877",
+      "updated_at": "2026-12-08T18:48:46.003220",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:03:36.379877",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:48:36.535599",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:03:36.379877",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:48:36.535599",
+          "confidence": 1.0
         }
       ]
     },
@@ -135513,6 +135595,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:03:36.379875"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "roosteren#1",
+        "old_value": "unknown",
+        "new_value": "Roosteren is eten garen of bruin maken met droge hitte.",
+        "timestamp": "2026-12-08T18:48:36.535593"
       }
     ]
   },
@@ -135655,28 +135745,35 @@
     "senses": [
       {
         "sense_id": "fotograferen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Fotograferen is een foto maken met een camera.",
+        "pos": "verb",
+        "examples": [
+          "Ze gaat het landschap fotograferen.",
+          "Hij houdt van fotograferen tijdens zijn reizen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:04:05.105688",
-      "updated_at": "2026-11-21T19:04:05.105989",
+      "updated_at": "2026-12-08T18:49:00.234166",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:04:05.105989",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:48:50.887249",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:04:05.105989",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:48:50.887249",
+          "confidence": 1.0
         }
       ]
     },
@@ -135696,6 +135793,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:04:05.105987"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "fotograferen#1",
+        "old_value": "unknown",
+        "new_value": "Fotograferen is een foto maken met een camera.",
+        "timestamp": "2026-12-08T18:48:50.887243"
       }
     ]
   },
@@ -135829,28 +135934,35 @@
     "senses": [
       {
         "sense_id": "bedienen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Bedienen is een apparaat of machine laten werken of iemand van eten en drinken voorzien.",
+        "pos": "verb",
+        "examples": [
+          "Ze leert de machine bedienen.",
+          "De ober moet de gasten bedienen."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:04:32.436990",
-      "updated_at": "2026-11-21T19:04:32.437305",
+      "updated_at": "2026-12-08T18:49:14.232725",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:04:32.437305",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:49:06.104056",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:04:32.437305",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:49:06.104056",
+          "confidence": 1.0
         }
       ]
     },
@@ -135870,6 +135982,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:04:32.437303"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "bedienen#1",
+        "old_value": "unknown",
+        "new_value": "Bedienen is een apparaat of machine laten werken of iemand van eten en drinken voorzien.",
+        "timestamp": "2026-12-08T18:49:06.104051"
       }
     ]
   },
@@ -136027,28 +136147,35 @@
     "senses": [
       {
         "sense_id": "niezen#1",
-        "definition": "unknown",
-        "pos": null,
-        "examples": [],
+        "definition": "Niezen is plotseling lucht door je neus naar buiten blazen, vaak door een prikkeling.",
+        "pos": "verb",
+        "examples": [
+          "Ze moet niezen van het stof.",
+          "Hij begon te niezen door de hooikoorts."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:05:01.237019",
-      "updated_at": "2026-11-21T19:05:01.237333",
+      "updated_at": "2026-12-08T18:49:26.540180",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:05:01.237333",
-      "usage_count": 1,
+      "last_used_at": "2026-12-08T18:49:18.228406",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:05:01.237333",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-08T18:49:18.228406",
+          "confidence": 1.0
         }
       ]
     },
@@ -136068,6 +136195,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:05:01.237331"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "niezen#1",
+        "old_value": "unknown",
+        "new_value": "Niezen is plotseling lucht door je neus naar buiten blazen, vaak door een prikkeling.",
+        "timestamp": "2026-12-08T18:49:18.228400"
       }
     ]
   },
