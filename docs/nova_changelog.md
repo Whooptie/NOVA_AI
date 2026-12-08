@@ -4457,10 +4457,11 @@ Tests: geen nieuwe; bestaande dekking op snapshot en brein_toestand blijft groen
 Doel was drift detecteren vóór een mens het merkt. Bewaker, geen functie; hij meldt en
 blokkeert niets.
 
-- `modules/body/identiteitsbewaker.py`: vier exacte controles — zones in `body_map.json`
-  die de router nooit kan raken, zones in de code die de kaart mist (stille terugval op
-  comfort 0.5), kledingstukken zonder eigen tekst, ECHO-triggers zonder regel in
-  `emotion_rules.json`, en zones waarvan elk woord door een eerder woord wordt gevat.
+- `modules/body/identiteitsbewaker.py`: vijf controles — zones in `body_map.json` die de
+  router nooit kan raken, zones in de code die de kaart mist (stille terugval op comfort
+  0.5), kledingstukken zonder eigen tekst, ECHO-triggers zonder regel in
+  `emotion_rules.json`, zones waarvan elk woord door een eerder woord wordt gevat, en tags
+  in `verhaal.TAGS` zonder tegenhanger in `body_state.py`.
 - Eigen zelfteststap `identiteit` in elke modus, beoordeeld als `let_op`, met een vangnet
   zodat een crash de run niet stopt. Eigen rapportlabel `Bewaker`, want `Identiteit` is al
   de schemacontrole van `identity.json` in de consistentiestap.

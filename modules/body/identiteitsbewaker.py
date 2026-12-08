@@ -1,7 +1,7 @@
 """Bewaker: vergelijkt de data met wat de code als waarheid gebruikt.
 
-Meldt alleen, blokkeert niets. Vier controles, alle vier exact en zonder
-interpretatie:
+Meldt alleen, blokkeert niets. Vijf controles. De eerste vier zijn exact en
+zonder interpretatie; de vijfde is een tekstcontrole op body_state.py:
 
 - zones die de router nooit kan raken (staan in de map, niet in de code)
 - zones die de code kent maar de map mist -- die vallen stil terug op
@@ -104,11 +104,13 @@ def controleer_schaduw():
 
 
 def controleer_tags():
-    """Elke tag moet een klasse zijn die body_state.py echt publiceert.
+    """Elke tag moet iets zijn dat body_state.py echt publiceert: een klasse,
+    of een eigen veld op body_reactie (`instorting`).
 
     Anders staat de tag in TAGS zonder dat iets hem ooit zet, en dan is de
-    filter onbereikbaar. Grof maar eerlijk: het letterlijke klassewoord moet
-    in het bestand staan.
+    filter onbereikbaar. Grof maar eerlijk: het letterlijke woord moet in het
+    bestand staan, dus een vermelding in commentaar telt ook mee. Wie het
+    strenger wil, moet de tag via een echte aanraking door body_state jagen.
     """
     try:
         bron = BODY_PAD.read_text(encoding="utf-8")

@@ -8,7 +8,7 @@ def test_identiteit_draait_in_elke_modus():
     assert dict(_STAPPEN)["identiteit"] == ("snel", "volledig", "alles")
 
 
-def test_stap_geeft_de_vier_controles():
+def test_stap_geeft_de_vijf_controles():
     res = Zelftest._stap_identiteit(object())
     assert res["gelukt"] is True
     assert {"zones", "kleding", "echo", "schaduw", "tags"} <= set(res)
