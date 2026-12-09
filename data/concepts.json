@@ -123301,28 +123301,34 @@
     "senses": [
       {
         "sense_id": "hijsen#1",
-        "definition": "unknown",
-        "pos": "noun",
-        "examples": [],
+        "definition": "iets zwaars omhoog trekken met een touw of een kraan",
+        "pos": "verb",
+        "examples": [
+          "De arbeiders hijsen de balk met een kraan omhoog."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-10-31T20:44:35.491865",
-      "updated_at": "2026-10-31T20:44:35.492103",
+      "updated_at": "2026-12-09T19:58:56.520153",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-10-31T20:44:35.492103",
-      "usage_count": 1,
+      "last_used_at": "2026-12-09T19:58:51.021905",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-31T20:44:35.492103",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-09T19:58:51.021905",
+          "confidence": 1.0
         }
       ]
     },
@@ -123342,6 +123348,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-10-31T20:44:35.492100"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "hijsen#1",
+        "old_value": "unknown",
+        "new_value": "iets zwaars omhoog trekken met een touw of een kraan",
+        "timestamp": "2026-12-09T19:58:51.021893"
       }
     ]
   },
@@ -123349,28 +123363,34 @@
     "senses": [
       {
         "sense_id": "context#1",
-        "definition": "unknown",
+        "definition": "de omstandigheden of de tekst eromheen waardoor je iets goed begrijpt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Zonder de context snap je de grap niet."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-02T17:15:55.624937",
-      "updated_at": "2026-11-02T17:15:55.625422",
+      "updated_at": "2026-12-09T19:59:07.861518",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-02T17:15:55.625422",
-      "usage_count": 1,
+      "last_used_at": "2026-12-09T19:59:02.172011",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-02T17:15:55.625422",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-09T19:59:02.172011",
+          "confidence": 1.0
         }
       ]
     },
@@ -123390,6 +123410,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-02T17:15:55.625420"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "context#1",
+        "old_value": "unknown",
+        "new_value": "de omstandigheden of de tekst eromheen waardoor je iets goed begrijpt",
+        "timestamp": "2026-12-09T19:59:02.172005"
       }
     ]
   },
@@ -123543,28 +123571,34 @@
     "senses": [
       {
         "sense_id": "naam#1",
-        "definition": "unknown",
+        "definition": "het woord waarmee je iemand of iets noemt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Haar naam staat op de deur."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-03T12:27:10.229481",
-      "updated_at": "2026-11-03T12:27:10.231842",
+      "updated_at": "2026-12-09T19:59:17.584736",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-03T12:27:10.231842",
-      "usage_count": 1,
+      "last_used_at": "2026-12-09T19:59:13.084515",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-03T12:27:10.231842",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-09T19:59:13.084515",
+          "confidence": 1.0
         }
       ]
     },
@@ -123584,6 +123618,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-03T12:27:10.231839"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "naam#1",
+        "old_value": "unknown",
+        "new_value": "het woord waarmee je iemand of iets noemt",
+        "timestamp": "2026-12-09T19:59:13.084509"
       }
     ]
   },
@@ -123591,28 +123633,34 @@
     "senses": [
       {
         "sense_id": "onderhoud#1",
-        "definition": "unknown",
+        "definition": "het nakijken en herstellen van iets zodat het blijft werken",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De fiets heeft onderhoud nodig."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-03T12:27:10.308986",
-      "updated_at": "2026-11-03T12:27:10.309458",
+      "updated_at": "2026-12-09T19:59:26.704298",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-03T12:27:10.309458",
-      "usage_count": 1,
+      "last_used_at": "2026-12-09T19:59:22.373853",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-03T12:27:10.309458",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-09T19:59:22.373853",
+          "confidence": 1.0
         }
       ]
     },
@@ -123632,6 +123680,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-03T12:27:10.309456"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "onderhoud#1",
+        "old_value": "unknown",
+        "new_value": "het nakijken en herstellen van iets zodat het blijft werken",
+        "timestamp": "2026-12-09T19:59:22.373847"
       }
     ]
   },
@@ -130374,28 +130430,34 @@
     "senses": [
       {
         "sense_id": "steek#1",
-        "definition": "unknown",
+        "definition": "een scherpe pijn die plots komt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Hij voelde een steek in zijn zij."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-19T19:11:26.553915",
-      "updated_at": "2026-11-19T19:11:26.556777",
+      "updated_at": "2026-12-09T20:00:10.683516",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-19T19:11:26.556777",
-      "usage_count": 1,
+      "last_used_at": "2026-12-09T20:00:06.670312",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-11-19T19:11:26.556777",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-09T20:00:06.670312",
+          "confidence": 1.0
         }
       ]
     },
@@ -130415,6 +130477,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-19T19:11:26.556774"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "steek#1",
+        "old_value": "unknown",
+        "new_value": "een scherpe pijn die plots komt",
+        "timestamp": "2026-12-09T20:00:06.670307"
       }
     ]
   },
@@ -140037,28 +140107,43 @@
     "senses": [
       {
         "sense_id": "shirt#1",
-        "definition": "unknown",
+        "definition": "een kledingstuk voor je bovenlijf met korte of lange mouwen",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "examples": [
+          "Hij draagt een rood shirt."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "kledingstuk",
+            "confidence": 0.9,
+            "source": "auto_extract",
+            "status": "unverified",
+            "created_at": "2026-12-09T19:59:42.918585"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-12-04T19:34:08.380409",
-      "updated_at": "2026-12-04T19:34:08.380783",
+      "updated_at": "2026-12-09T19:59:47.591247",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-04T19:34:08.380783",
-      "usage_count": 1,
+      "last_used_at": "2026-12-09T19:59:42.828092",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-04T19:34:08.380783",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-09T19:59:42.828092",
+          "confidence": 1.0
         }
       ]
     },
@@ -140078,6 +140163,25 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-12-04T19:34:08.380779"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "shirt#1",
+        "old_value": "unknown",
+        "new_value": "een kledingstuk voor je bovenlijf met korte of lange mouwen",
+        "timestamp": "2026-12-09T19:59:42.828087"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "shirt#1",
+        "relation": {
+          "type": "is_a",
+          "target": "kledingstuk",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-09T19:59:42.918616"
       }
     ]
   },
@@ -140133,28 +140237,34 @@
     "senses": [
       {
         "sense_id": "slip#1",
-        "definition": "unknown",
+        "definition": "een kort kledingstuk dat je onder je andere kleren draagt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Ze trok een schone slip aan."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-12-04T19:34:58.854612",
-      "updated_at": "2026-12-04T19:34:58.855541",
+      "updated_at": "2026-12-09T20:00:02.315673",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-04T19:34:58.855541",
-      "usage_count": 1,
+      "last_used_at": "2026-12-09T19:59:55.557982",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-04T19:34:58.855541",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-09T19:59:55.557982",
+          "confidence": 1.0
         }
       ]
     },
@@ -140174,6 +140284,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-12-04T19:34:58.855537"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "slip#1",
+        "old_value": "unknown",
+        "new_value": "een kort kledingstuk dat je onder je andere kleren draagt",
+        "timestamp": "2026-12-09T19:59:55.557976"
       }
     ]
   },
@@ -140229,28 +140347,34 @@
     "senses": [
       {
         "sense_id": "fase#1",
-        "definition": "unknown",
+        "definition": "een periode of stap in een ontwikkeling",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De bouw van het huis zit in de laatste fase."
+        ],
         "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-12-08T19:03:02.195145",
-      "updated_at": "2026-12-08T19:03:02.196187",
+      "updated_at": "2026-12-09T19:59:35.626717",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-08T19:03:02.196187",
-      "usage_count": 1,
+      "last_used_at": "2026-12-09T19:59:30.910694",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-08T19:03:02.196187",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-09T19:59:30.910694",
+          "confidence": 1.0
         }
       ]
     },
@@ -140270,6 +140394,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-12-08T19:03:02.196183"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "fase#1",
+        "old_value": "unknown",
+        "new_value": "een periode of stap in een ontwikkeling",
+        "timestamp": "2026-12-09T19:59:30.910687"
       }
     ]
   },
