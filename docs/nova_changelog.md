@@ -4509,3 +4509,29 @@ zodat het debugcommando blijft werken.
 
 Vier tests: geen aanraking, aanraking van een andere dag, aanraking vandaag, en de
 geforceerde tik.
+
+## Punt 83: nieuwe woorden uit definities en voorbeeldzinnen (9 december 2026)
+
+Kevin vroeg of Nova nieuwe woorden kan leren uit de definities en voorbeeldzinnen die hij
+aanleert. Een woord meteen als concept opslaan zou rommelwoorden opleveren (`aja`, `slaan`,
+`spijkers`), dus is het een teller met bevestiging geworden (route 2).
+
+- Nieuw: `modules/knowledge/woord_kandidaten.py`. Luistert op de events `teach_concept` en
+  `teach_example`, telt per woord in hoeveel verschillende teksten het voorkomt en stelt het
+  voor vanaf 2 teksten. Filter: zelfde regels als `_auto_learn_from_sentence`, plus een
+  controle dat het geen meervoud van een bestaand concept is (via
+  `_normalize_plural_if_noun`). Opslag in `data/woord_kandidaten.json`.
+- `core/intent_router.py`: nieuwe `detect_woord_kandidaten` (stap 2E4 in `route()`) voor
+  `nieuwe woorden`, `neem woord N over`, `neem alle woorden over` en `laat woord N vallen`.
+  Bewust een eigen formulering, zodat `neem 2 over` van `knowledge_proposals.py` niet
+  verstoord wordt.
+- `modules/help/topics/semantic.py`: de nieuwe commando's staan in de helptekst.
+- Tests: `tests/test_woord_kandidaten.py` (27 tests: tellen, drempel, filter, meervoud,
+  events, tonen, overnemen, vallen laten, bewaren, kapot bestand, snoeien, router).
+- Live bevestigd na `/reboot`: `woord_kandidaten` staat op OK bij het opstarten; zes
+  `example`-zinnen gaven `1. toestand (3x)` bij `nieuwe woorden`.
+- Les: bij het plakken van een testbestand brak één regel in tweeën
+  (`SyntaxError`, regel 211); `python -m py_compile <bestand>` vindt zoiets meteen.
+- Live bevestigd op 9 december 2026: `neem woord 1 over` maakte het lege concept `toestand`, en `laat woord 1 
+  vallen` haalde `kuil` weg zonder dat het terugkwam.
+- Teststand (9 december 2026, server): 6381 geslaagd, 1 overgeslagen.

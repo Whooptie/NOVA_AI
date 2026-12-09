@@ -3147,6 +3147,47 @@ class IntentRouter:
                 return True
         return False
 
+    # ---------------------------------------------------------
+    # Woordkandidaten (punt 83): nieuwe woorden uit definities en
+    # voorbeeldzinnen. De teller en de voorstellen zitten in
+    # modules/knowledge/woord_kandidaten.py; hier staan alleen de commando's.
+    # Bewust "woord"/"woorden" in de zin, zodat ze niet botsen met
+    # "neem N over" en "laat N vallen" van knowledge_proposals.py.
+    # ---------------------------------------------------------
+    _WK_TOON = re.compile(
+        r"^(?:nieuwe woorden|woordkandidaten|toon (?:de )?woordkandidaten|"
+        r"welke nieuwe woorden (?:heb je|zijn er))$")
+    _WK_NEEM = re.compile(r"^neem woord (\d{1,3}) over$")
+    _WK_NEEM_ALLES = re.compile(r"^neem alle (?:nieuwe )?woorden over$")
+    _WK_VALLEN = re.compile(r"^laat woord (\d{1,3}) vallen$")
+
+    def detect_woord_kandidaten(self, text):
+        if self.event_bus.modules.get("woord_kandidaten") is None:
+            return False
+        t = text.lower().strip().rstrip("?.! ")
+        if self._WK_TOON.match(t):
+            dbg(f"{C_BLUE}→ intent_woord_kandidaten_toon{C_RESET}")
+            self.event_bus.publish("intent_woord_kandidaten_toon", {})
+            return True
+        m = self._WK_NEEM.match(t)
+        if m:
+            dbg(f"{C_BLUE}→ intent_woord_kandidaten_neem{C_RESET}")
+            self.event_bus.publish("intent_woord_kandidaten_neem",
+                                   {"nummer": int(m.group(1)), "alles": False})
+            return True
+        if self._WK_NEEM_ALLES.match(t):
+            dbg(f"{C_BLUE}→ intent_woord_kandidaten_neem{C_RESET}")
+            self.event_bus.publish("intent_woord_kandidaten_neem",
+                                   {"nummer": None, "alles": True})
+            return True
+        m = self._WK_VALLEN.match(t)
+        if m:
+            dbg(f"{C_BLUE}→ intent_woord_kandidaten_vallen{C_RESET}")
+            self.event_bus.publish("intent_woord_kandidaten_vallen",
+                                   {"nummer": int(m.group(1))})
+            return True
+        return False
+
     def detect_hypothese(self, text):
         hyp = self.event_bus.modules.get("hypothese")
         if hyp is None:
@@ -6248,6 +6289,10 @@ class IntentRouter:
         # 2E3 Terugblikken (case-based, idee 3) -- "heb ik dit al eens
         # gevraagd", "wanneer vroeg ik dat laatst", aan/uit-commando.
         if self.detect_case_herinnering(text):
+            return True
+
+        # 2E4 Woordkandidaten (punt 83) -- "nieuwe woorden", "neem woord 2 over".
+        if self.detect_woord_kandidaten(text):
             return True
 
         # 2F Causale check (Semantic Fase 8.2, 11 oktober 2026) -- MOET

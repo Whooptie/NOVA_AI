@@ -30933,7 +30933,8 @@
         "pos": "noun",
         "examples": [
           "De vulkaan barstte na jaren van rust plots uit.",
-          "Rondom de vulkaan lag een dikke laag as."
+          "Rondom de vulkaan lag een dikke laag as.",
+          "Een vulkaan heeft een kuil bovenaan."
         ],
         "relations": [
           {
@@ -30961,7 +30962,7 @@
     ],
     "metadata": {
       "created_at": "2026-07-11T20:45:30.083084",
-      "updated_at": "2026-11-21T19:09:50.762668",
+      "updated_at": "2026-12-09T18:19:02.631706",
       "sources": [
         "auto"
       ],
@@ -126791,7 +126792,8 @@
         "pos": "noun",
         "examples": [
           "Hij had koorts en bleef in bed.",
-          "De koorts zakte na een paar dagen."
+          "De koorts zakte na een paar dagen.",
+          "Koorts is een teken dat het lichaam een infectie bestrijdt."
         ],
         "relations": [],
         "source": "user",
@@ -126802,7 +126804,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:27:57.934276",
-      "updated_at": "2026-11-27T20:43:08.240174",
+      "updated_at": "2026-12-09T18:14:14.518971",
       "sources": [
         "auto"
       ],
@@ -129616,7 +129618,8 @@
         "pos": "noun",
         "examples": [
           "Door de ziekte moest hij lang thuisblijven.",
-          "De arts onderzocht de ziekte."
+          "De arts onderzocht de ziekte.",
+          "Een ziekte is een toestand van het lichaam."
         ],
         "relations": [
           {
@@ -129636,7 +129639,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:36:12.845652",
-      "updated_at": "2026-12-08T18:55:21.173934",
+      "updated_at": "2026-12-09T18:14:03.318017",
       "sources": [
         "auto"
       ],
@@ -136606,7 +136609,8 @@
         "pos": "noun",
         "examples": [
           "Na de lange wandeling had ze veel honger.",
-          "Honger maakt je prikkelbaar."
+          "Honger maakt je prikkelbaar.",
+          "Honger is een toestand waarin je eten nodig hebt."
         ],
         "relations": [],
         "source": "user",
@@ -136617,7 +136621,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:06:08.380639",
-      "updated_at": "2026-11-27T20:42:49.633216",
+      "updated_at": "2026-12-09T18:14:24.306797",
       "sources": [
         "auto"
       ],
@@ -137351,7 +137355,8 @@
         "pos": "noun",
         "examples": [
           "Rook kan verstikking veroorzaken.",
-          "Hij redde het kind van verstikking."
+          "Hij redde het kind van verstikking.",
+          "Bij verstikking is het lichaam in gevaar."
         ],
         "relations": [
           {
@@ -137371,7 +137376,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:07:00.569929",
-      "updated_at": "2026-12-08T18:55:46.182626",
+      "updated_at": "2026-12-09T18:14:09.595537",
       "sources": [
         "auto"
       ],
@@ -137569,7 +137574,8 @@
         "pos": "noun",
         "examples": [
           "De wond werd gereinigd en verbonden.",
-          "Zijn wond genas langzaam."
+          "Zijn wond genas langzaam.",
+          "Een wond is een beschadiging van het lichaam."
         ],
         "relations": [
           {
@@ -137597,7 +137603,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:07:22.550740",
-      "updated_at": "2026-11-27T20:26:46.481897",
+      "updated_at": "2026-12-09T18:14:19.692061",
       "sources": [
         "auto"
       ],
@@ -138346,7 +138352,8 @@
         "pos": "noun",
         "examples": [
           "De trein had tien minuten vertraging.",
-          "Door de vertraging miste ze haar afspraak."
+          "Door de vertraging miste ze haar afspraak.",
+          "Vertraging is een toestand waarin iets te laat is."
         ],
         "relations": [
           {
@@ -138366,7 +138373,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:08:09.938555",
-      "updated_at": "2026-12-08T18:55:49.606525",
+      "updated_at": "2026-12-09T18:14:28.319858",
       "sources": [
         "auto"
       ],
@@ -139120,7 +139127,8 @@
         "pos": "noun",
         "examples": [
           "De vulkaan had een diepe krater.",
-          "De meteoriet maakte een krater in het veld."
+          "De meteoriet maakte een krater in het veld.",
+          "Een krater is een kuil in de grond"
         ],
         "relations": [],
         "source": "user",
@@ -139131,7 +139139,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:09:03.153195",
-      "updated_at": "2026-11-27T20:43:11.763631",
+      "updated_at": "2026-12-09T18:18:56.897727",
       "sources": [
         "auto"
       ],
@@ -140262,6 +140270,114 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-12-08T19:03:02.196183"
+      }
+    ]
+  },
+  "toestand": {
+    "senses": [
+      {
+        "sense_id": "toestand#1",
+        "definition": "De toestand van een dynamisch systeem is de informatie die men over dat systeem moet hebben om het gedrag ervan in de nabije toekomst te kunnen voorspellen. Bijvoorbeeld, als men van een vrij vallende appel, of van een planeet uit het zonnestelsel, de positie en de snelheid kan meten op een bepaald ogenblik, dan kan men voorspellen waar de appel zich op de volgende tijdstippen zal bevinden.",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "wikipedia",
+        "confidence": 0.8,
+        "status": "unverified",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-09T18:18:09.116897",
+      "updated_at": "2026-12-09T18:18:35.351250",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-09T18:18:35.351250",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-09T18:18:09.117835",
+          "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-09T18:18:35.351250",
+          "confidence": 0.8
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "toestand"
+        },
+        "timestamp": "2026-12-09T18:18:09.116903"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "toestand#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-09T18:18:09.117830"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "wikipedia",
+        "sense_id": "toestand#1",
+        "old_value": "unknown",
+        "new_value": "De toestand van een dynamisch systeem is de informatie die men over dat systeem moet hebben om het gedrag ervan in de nabije toekomst te kunnen voorspellen. Bijvoorbeeld, als men van een vrij vallende appel, of van een planeet uit het zonnestelsel, de positie en de snelheid kan meten op een bepaald ogenblik, dan kan men voorspellen waar de appel zich op de volgende tijdstippen zal bevinden.",
+        "timestamp": "2026-12-09T18:18:35.351245"
+      }
+    ]
+  },
+  "word": {
+    "senses": [
+      {
+        "sense_id": "word#1",
+        "definition": "unknown",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "unverified",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-09T18:19:28.168586",
+      "updated_at": "2026-12-09T18:19:28.168895",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-09T18:19:28.168895",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-09T18:19:28.168895",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "word"
+        },
+        "timestamp": "2026-12-09T18:19:28.168597"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "word#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-09T18:19:28.168891"
       }
     ]
   }

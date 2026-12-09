@@ -1,6 +1,6 @@
 # 🧠 Nova — State of the Project
 
-> Laatste update: 8 december 2026
+> Laatste update: 9 december 2026
 > Doel van dit bestand: altijd als eerste uploaden in een nieuw Claude-gesprek zodat context volledig is.
 
 ---
@@ -1216,7 +1216,6 @@ Nova kan brutaal en Brugs praten. **Standaard UIT**; `brugs aan` / `brugs uit` /
     - **Opties**: (a) één normalisatiestap vóór de tabel (dubbele letters samentrekken, bekende omdraaiingen (b) fuzzy match per detector, (c) enkel een handvol veelgemaakte typo's letterlijk opnemen.
     - **Afweging**: (a) raakt alles tegelijk en is voorspelbaar; (b) geeft valse treffers bij korte woorden; (c) is klein maar groeit aan.
     - **Nog open**: waar het hoort — in de voorbewerking of per detector.
-83. 🟢 **Nieuwe woorden leren uit definities en voorbeeldzinnen (idee, 8 december 2026).** Nu haalt `teach` uit een definitie alleen een `is_a`-relatie (`_auto_extract_is_a` in `core/semantic.py`) en uit `example` niets; de andere woorden in de zin worden geen concept, en zelfs het doelwoord van zo'n `is_a` bestaat niet altijd (`toestand`, `situatie`, `ding` en `beschadiging` zijn geen concepten terwijl er relaties naar wijzen). **Haalbaar met pure symbolische Python, geen ML.** Voorstel: (a) na `teach` of `example` de inhoudswoorden uit de zin halen (zonder stopwoorden, functiewoorden en vervoegde vormen) en als kandidaat bewaren, niet meteen als concept; (b) alleen kandidaten die in meerdere definities of voorbeeldzinnen terugkomen; (c) de kandidaten via `knowledge_proposals` aan Kevin voorleggen (`ja`/`nee`), zodat er geen rommelwoorden bijkomen zoals `aja`, `slaan` en `spijkers`. **Bestaande onderdelen (nagekeken 8 december 2026):** `simplemma` (lemmatizer op woordenlijst, geen ML) zit al in `core/concept_hint.py` en `modules/chat/response_pipeline.py`, en `_auto_learn_from_sentence()` maakt al lege concepten uit fallback-zinnen met een filter (3 letters, geen stopwoord, `simplemma.is_known`, geen vervoegde vorm op -e, `detect_pos() == "noun"`, nog geen concept). Die route draait niet op `teach`/`example`. Bewust wordt een lemma nooit opgeslagen (fiets/fietsen, vergiet/vergieten), alleen gebruikt om te beoordelen. `knowledge_proposals.py` is voor relatievoorstellen uit Wikipedia en niet geschikt voor losse woorden. **Voorstel:** dezelfde filter hergebruiken op `teach`- en `example`-tekst, met een teller (alleen woorden die in 2 of meer teksten voorkomen) en een `ja`/`nee`-vraag, in plaats van meteen een concept aan te maken.
 84. 🟢 **`concept_hint.py` aanscherpen (ChatGPT, 8 december 2026).** De graaf telt alle relaties in beide richtingen en neemt ook `unverified` mee. Tweerichting is bij een afstandsmeting juist gewenst (het gaat om associatie, niet om logica); `unverified` meetellen kan verkeerde hints geven. Voorstel: eerst meten met de benchmark hoeveel hints via een `unverified`-relatie komen; pas daarna `unverified` uitsluiten of lager laten wegen. Pure symbolische Python.
 85. 🟡 **Kennisverrijking: nieuwe woorden ontdekken uit bestaande definities en voorbeeldzinnen (ChatGPT, 8 december 2026).** Kandidaatwoorden die in meerdere definities voorkomen maar nog geen concept zijn, tellen en voorstellen; nooit toevoegen zonder bevestiging van Kevin. Bouwt voort op `simplemma`, `auto_learn_filter.py`, `knowledge_proposals.py` en `kennisgaten_log`. **Haalbaar met pure symbolische Python** (tellen en filteren). Zelfstandig naamwoord of werkwoord onderscheiden: met heuristieken alleen deels betrouwbaar ("de/het" ervoor, "te" + werkwoord); betrouwbaar vereist spaCy als externe specialist.
 86. 🟡 **Case-based redeneren (ChatGPT, 8 december 2026).** Een eerdere situatie terugvinden en vergelijken met de huidige: overeenkomsten en verschillen, wat toen werkte, veranderde omstandigheden. Bouwt voort op `case_herinnering.py` en het geheugen. **Haalbaar met pure symbolische Python** (gelijkenis op kenmerken, geen ML). Eerst bepalen welke kenmerken een "situatie" vormen.
@@ -1356,7 +1355,7 @@ Ondanks de naam is `layer4_response` intussen **niet meer exclusief voor Layer 4
 
 ## 🧪 tests/ — pytest-testsuite (sinds 8 augustus 2026)
 
-**Stand 8 december 2026: 6349 tests groen, 2 overgeslagen.** Dit getal is een momentopname; de actuele stand staat bij de laatste entry in `nova_changelog.md`.
+**Stand 9 december 2026: 6381 tests groen, 1 overgeslagen.** Dit getal is een momentopname; de actuele stand staat bij de laatste entry in `nova_changelog.md`.
 
 **Draaien** (vanuit de project-root in de `nova-ai`-container op battleserver, bewerken via VSCode over SSH):
 - Alles: `pytest tests/` (of `pytest tests/ -v` voor een regel per test)

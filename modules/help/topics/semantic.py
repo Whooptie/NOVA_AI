@@ -152,6 +152,8 @@ def get_help():
   heb ik dit al eens gevraagd           (over je vorige vraag; ook: vroeg ik dit al eens)
   wanneer vroeg ik dat laatst
   stop met terugblikken                 (Nova blikt dan niet meer vanzelf terug; blijft bewaard)
+  nieuwe woorden                        (woorden die vaak in je definities en voorbeeldzinnen staan en nog geen concept zijn)
+  neem woord 2 over / neem alle woorden over / laat woord 2 vallen
   blik weer terug
 
 🕸️ KENNISGRAAF (alles over de graaf: typ help graaf)
