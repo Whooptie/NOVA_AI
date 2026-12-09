@@ -4532,6 +4532,6 @@ aanleert. Een woord meteen als concept opslaan zou rommelwoorden opleveren (`aja
   `example`-zinnen gaven `1. toestand (3x)` bij `nieuwe woorden`.
 - Les: bij het plakken van een testbestand brak één regel in tweeën
   (`SyntaxError`, regel 211); `python -m py_compile <bestand>` vindt zoiets meteen.
-- Live bevestigd op 9 december 2026: `neem woord 1 over` maakte het lege concept `toestand`, en `laat woord 1 
-  vallen` haalde `kuil` weg zonder dat het terugkwam.
+- Live bevestigd: `neem woord 1 over` en `laat woord 1 vallen` werken zoals bedoeld.
+- Nog open: eventueel een eenmalig script
 - Teststand (9 december 2026, server): 6381 geslaagd, 1 overgeslagen.
