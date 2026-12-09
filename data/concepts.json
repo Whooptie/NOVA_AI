@@ -129760,13 +129760,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-17T19:36:18.958018",
-      "updated_at": "2026-11-17T19:36:18.958297",
+      "updated_at": "2026-12-09T20:03:40.043730",
       "sources": [
         "auto"
       ],
@@ -129795,6 +129795,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-17T19:36:18.958295"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "brandwonden#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:03:40.043724"
       }
     ]
   },
@@ -130388,13 +130396,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-19T18:58:32.432178",
-      "updated_at": "2026-11-19T18:58:32.432899",
+      "updated_at": "2026-12-09T20:05:05.690054",
       "sources": [
         "auto"
       ],
@@ -130423,6 +130431,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-19T18:58:32.432896"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "harder#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:05:05.690051"
       }
     ]
   },
@@ -130498,13 +130514,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-19T19:12:09.238865",
-      "updated_at": "2026-11-19T19:12:09.239099",
+      "updated_at": "2026-12-09T20:05:16.203811",
       "sources": [
         "auto"
       ],
@@ -130533,6 +130549,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-19T19:12:09.239097"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "diep#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:05:16.203806"
       }
     ]
   },
@@ -132620,13 +132644,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:54:43.157294",
-      "updated_at": "2026-11-21T18:54:43.157494",
+      "updated_at": "2026-12-09T20:04:04.699438",
       "sources": [
         "auto"
       ],
@@ -132655,6 +132679,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:54:43.157492"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "rillingen#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:04:04.699433"
       }
     ]
   },
@@ -133375,13 +133407,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T18:56:04.450482",
-      "updated_at": "2026-11-21T18:56:04.450806",
+      "updated_at": "2026-12-09T20:03:52.545029",
       "sources": [
         "auto"
       ],
@@ -133410,6 +133442,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T18:56:04.450804"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "golven#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:03:52.545025"
       }
     ]
   },
@@ -137859,13 +137899,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:07:30.543452",
-      "updated_at": "2026-11-21T19:07:30.543723",
+      "updated_at": "2026-12-09T20:04:00.002235",
       "sources": [
         "auto"
       ],
@@ -137894,6 +137934,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:07:30.543721"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "blaren#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:04:00.002231"
       }
     ]
   },
@@ -139263,13 +139311,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-21T19:09:10.690426",
-      "updated_at": "2026-11-21T19:09:10.690800",
+      "updated_at": "2026-12-09T20:03:56.302279",
       "sources": [
         "auto"
       ],
@@ -139298,6 +139346,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-21T19:09:10.690797"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "getijden#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:03:56.302274"
       }
     ]
   },
@@ -139714,13 +139770,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-28T13:29:43.295089",
-      "updated_at": "2026-11-28T13:29:43.296015",
+      "updated_at": "2026-12-09T20:04:50.833697",
       "sources": [
         "auto"
       ],
@@ -139749,6 +139805,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-28T13:29:43.296013"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "draag#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:04:50.833693"
       }
     ]
   },
@@ -139762,13 +139826,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-28T18:35:01.424429",
-      "updated_at": "2026-11-28T18:35:01.425412",
+      "updated_at": "2026-12-09T20:03:48.143953",
       "sources": [
         "auto"
       ],
@@ -139797,6 +139861,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-28T18:35:01.425410"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "gelijkenissen#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:03:48.143948"
       }
     ]
   },
@@ -139810,13 +139882,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-28T18:45:29.234827",
-      "updated_at": "2026-11-28T18:45:29.235775",
+      "updated_at": "2026-12-09T20:03:44.186176",
       "sources": [
         "auto"
       ],
@@ -139845,6 +139917,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-28T18:45:29.235771"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "gevolgen#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:03:44.186172"
       }
     ]
   },
@@ -139921,13 +140001,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-30T13:08:39.283640",
-      "updated_at": "2026-11-30T13:08:39.284085",
+      "updated_at": "2026-12-09T20:05:21.283102",
       "sources": [
         "auto"
       ],
@@ -139956,6 +140036,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-30T13:08:39.284082"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "poepie#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:05:21.283098"
       }
     ]
   },
@@ -139969,13 +140057,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-11-30T13:08:39.376236",
-      "updated_at": "2026-11-30T13:08:39.376484",
+      "updated_at": "2026-12-09T20:04:41.021763",
       "sources": [
         "auto"
       ],
@@ -140004,6 +140092,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-11-30T13:08:39.376482"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "begon#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:04:41.021759"
       }
     ]
   },
@@ -140017,13 +140113,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-12-01T18:24:45.333040",
-      "updated_at": "2026-12-01T18:24:45.334394",
+      "updated_at": "2026-12-09T20:05:25.068320",
       "sources": [
         "auto"
       ],
@@ -140052,6 +140148,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-12-01T18:24:45.334390"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "tetjes#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:05:25.068316"
       }
     ]
   },
@@ -140065,13 +140169,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-12-04T19:34:08.289609",
-      "updated_at": "2026-12-04T19:34:08.290977",
+      "updated_at": "2026-12-09T20:05:29.202628",
       "sources": [
         "auto"
       ],
@@ -140100,6 +140204,14 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-12-04T19:34:08.290973"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "men#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:05:29.202624"
       }
     ]
   },
@@ -140411,22 +140523,36 @@
         "sense_id": "toestand#1",
         "definition": "De toestand van een dynamisch systeem is de informatie die men over dat systeem moet hebben om het gedrag ervan in de nabije toekomst te kunnen voorspellen. Bijvoorbeeld, als men van een vrij vallende appel, of van een planeet uit het zonnestelsel, de positie en de snelheid kan meten op een bepaald ogenblik, dan kan men voorspellen waar de appel zich op de volgende tijdstippen zal bevinden.",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De toestand van de patiënt is stabiel."
+        ],
         "relations": [],
         "source": "wikipedia",
         "confidence": 0.8,
-        "status": "unverified",
+        "status": "rejected",
+        "audit_log": []
+      },
+      {
+        "sense_id": "toestand#2",
+        "definition": "de manier waarop iets of iemand er op een bepaald moment aan toe is",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-12-09T18:18:09.116897",
-      "updated_at": "2026-12-09T18:18:35.351250",
+      "updated_at": "2026-12-09T20:01:45.979212",
       "sources": [
-        "auto"
+        "auto",
+        "user"
       ],
-      "last_used_at": "2026-12-09T18:18:35.351250",
-      "usage_count": 2,
+      "last_used_at": "2026-12-09T20:01:42.026344",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-09T18:18:09.117835",
@@ -140435,6 +140561,10 @@
         {
           "timestamp": "2026-12-09T18:18:35.351250",
           "confidence": 0.8
+        },
+        {
+          "timestamp": "2026-12-09T20:01:42.026344",
+          "confidence": 1.0
         }
       ]
     },
@@ -140462,6 +140592,22 @@
         "old_value": "unknown",
         "new_value": "De toestand van een dynamisch systeem is de informatie die men over dat systeem moet hebben om het gedrag ervan in de nabije toekomst te kunnen voorspellen. Bijvoorbeeld, als men van een vrij vallende appel, of van een planeet uit het zonnestelsel, de positie en de snelheid kan meten op een bepaald ogenblik, dan kan men voorspellen waar de appel zich op de volgende tijdstippen zal bevinden.",
         "timestamp": "2026-12-09T18:18:35.351245"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "toestand#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:01:34.904790"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "toestand#2",
+        "old_value": null,
+        "new_value": "de manier waarop iets of iemand er op een bepaald moment aan toe is",
+        "timestamp": "2026-12-09T20:01:42.026338"
       }
     ]
   },
@@ -140475,13 +140621,13 @@
         "relations": [],
         "source": "auto",
         "confidence": 0.1,
-        "status": "unverified",
+        "status": "rejected",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-12-09T18:19:28.168586",
-      "updated_at": "2026-12-09T18:19:28.168895",
+      "updated_at": "2026-12-09T20:04:54.478917",
       "sources": [
         "auto"
       ],
@@ -140510,6 +140656,314 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-12-09T18:19:28.168891"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "word#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-09T20:04:54.478911"
+      }
+    ]
+  },
+  "gevolg": {
+    "senses": [
+      {
+        "sense_id": "gevolg#1",
+        "definition": "wat er gebeurt doordat iets anders eerst gebeurd is",
+        "pos": "noun",
+        "examples": [
+          "Het gevolg van de storm was een omgevallen boom."
+        ],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-09T20:02:11.854743",
+      "updated_at": "2026-12-09T20:02:16.029781",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-09T20:02:11.855497",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-09T20:02:11.855497",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "gevolg"
+        },
+        "timestamp": "2026-12-09T20:02:11.854749"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "gevolg#1",
+        "old_value": null,
+        "new_value": "wat er gebeurt doordat iets anders eerst gebeurd is",
+        "timestamp": "2026-12-09T20:02:11.855491"
+      }
+    ]
+  },
+  "gelijkenis": {
+    "senses": [
+      {
+        "sense_id": "gelijkenis#1",
+        "definition": "het feit dat twee dingen of mensen op elkaar lijken",
+        "pos": "noun",
+        "examples": [
+          "Er is een grote gelijkenis tussen de twee broers."
+        ],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-09T20:02:20.457927",
+      "updated_at": "2026-12-09T20:02:25.337444",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-09T20:02:20.458711",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-09T20:02:20.458711",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "gelijkenis"
+        },
+        "timestamp": "2026-12-09T20:02:20.457934"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "gelijkenis#1",
+        "old_value": null,
+        "new_value": "het feit dat twee dingen of mensen op elkaar lijken",
+        "timestamp": "2026-12-09T20:02:20.458706"
+      }
+    ]
+  },
+  "golf": {
+    "senses": [
+      {
+        "sense_id": "golf#1",
+        "definition": "een bewegende verheffing op het water",
+        "pos": "noun",
+        "examples": [
+          "Een grote golf sloeg tegen de kust."
+        ],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-09T20:02:30.100583",
+      "updated_at": "2026-12-09T20:02:34.322488",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-09T20:02:30.100793",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-09T20:02:30.100793",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "golf"
+        },
+        "timestamp": "2026-12-09T20:02:30.100587"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "golf#1",
+        "old_value": null,
+        "new_value": "een bewegende verheffing op het water",
+        "timestamp": "2026-12-09T20:02:30.100788"
+      }
+    ]
+  },
+  "getij": {
+    "senses": [
+      {
+        "sense_id": "getij#1",
+        "definition": "het stijgen en dalen van de zee door de aantrekkingskracht van de maan",
+        "pos": "noun",
+        "examples": [
+          "Bij laag getij kun je ver over het strand lopen."
+        ],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-09T20:02:38.781034",
+      "updated_at": "2026-12-09T20:02:42.902063",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-09T20:02:38.781263",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-09T20:02:38.781263",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "getij"
+        },
+        "timestamp": "2026-12-09T20:02:38.781040"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "getij#1",
+        "old_value": null,
+        "new_value": "het stijgen en dalen van de zee door de aantrekkingskracht van de maan",
+        "timestamp": "2026-12-09T20:02:38.781258"
+      }
+    ]
+  },
+  "blaar": {
+    "senses": [
+      {
+        "sense_id": "blaar#1",
+        "definition": "een met vocht gevulde bult op je huid door wrijving of hitte",
+        "pos": "noun",
+        "examples": [
+          "Door de nieuwe schoenen kreeg ze een blaar op haar hiel."
+        ],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-09T20:02:47.468958",
+      "updated_at": "2026-12-09T20:02:52.062416",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-09T20:02:47.469185",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-09T20:02:47.469185",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "blaar"
+        },
+        "timestamp": "2026-12-09T20:02:47.468964"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "blaar#1",
+        "old_value": null,
+        "new_value": "een met vocht gevulde bult op je huid door wrijving of hitte",
+        "timestamp": "2026-12-09T20:02:47.469175"
+      }
+    ]
+  },
+  "rilling": {
+    "senses": [
+      {
+        "sense_id": "rilling#1",
+        "definition": "een korte trilling van je lichaam door kou of angst",
+        "pos": "noun",
+        "examples": [
+          "Een rilling liep over zijn rug."
+        ],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-09T20:02:57.072136",
+      "updated_at": "2026-12-09T20:03:01.129139",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-09T20:02:57.072402",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-09T20:02:57.072402",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "rilling"
+        },
+        "timestamp": "2026-12-09T20:02:57.072142"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "rilling#1",
+        "old_value": null,
+        "new_value": "een korte trilling van je lichaam door kou of angst",
+        "timestamp": "2026-12-09T20:02:57.072397"
       }
     ]
   }
