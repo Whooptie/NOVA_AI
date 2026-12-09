@@ -14696,10 +14696,11 @@
           {
             "type": "is_a",
             "target": "apparaat",
-            "confidence": 0.8,
-            "source": "wikipedia",
+            "confidence": 1.0,
+            "source": "user",
             "created_at": "2026-06-27T19:05:44.415112",
-            "status": "unverified"
+            "status": "confirmed",
+            "oorspronkelijke_bron": "wikipedia"
           },
           {
             "type": "has_part",
@@ -14926,7 +14927,7 @@
     ],
     "metadata": {
       "created_at": "2026-06-27T19:05:44.416115",
-      "updated_at": "2026-06-27T19:05:44.416115",
+      "updated_at": "2026-12-09T20:18:49.699206",
       "sources": [
         "user"
       ],
@@ -14955,6 +14956,19 @@
         "old_value": null,
         "new_value": "Een computer is een apparaat waarmee gegevens volgens formele procedures (algoritmen) kunnen worden verwerkt.",
         "timestamp": "2026-06-27T19:05:44.416115"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "computer#1",
+        "relation": {
+          "type": "is_a",
+          "target": "apparaat"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.8,
+        "timestamp": "2026-12-09T20:18:49.699210"
       }
     ]
   },
@@ -14972,10 +14986,11 @@
           {
             "type": "is_a",
             "target": "hemellichaam",
-            "confidence": 0.8,
-            "source": "wikipedia",
+            "confidence": 1.0,
+            "source": "user",
             "created_at": "2026-06-27T19:05:57.120363",
-            "status": "unverified"
+            "status": "confirmed",
+            "oorspronkelijke_bron": "wikipedia"
           }
         ],
         "source": "wikipedia",
@@ -14986,7 +15001,7 @@
     ],
     "metadata": {
       "created_at": "2026-06-27T19:05:57.120363",
-      "updated_at": "2026-06-27T19:05:57.121357",
+      "updated_at": "2026-12-09T20:18:35.029814",
       "sources": [
         "user"
       ],
@@ -15015,6 +15030,19 @@
         "old_value": null,
         "new_value": "Een planeet is een hemellichaam dat zich om een ster beweegt.",
         "timestamp": "2026-06-27T19:05:57.121357"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "planeet#1",
+        "relation": {
+          "type": "is_a",
+          "target": "hemellichaam"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.8,
+        "timestamp": "2026-12-09T20:18:35.029818"
       }
     ]
   },
@@ -15345,10 +15373,11 @@
           {
             "type": "is_a",
             "target": "zitmeubel",
-            "confidence": 0.8,
-            "source": "wikipedia",
+            "confidence": 1.0,
+            "source": "user",
             "created_at": "2026-06-29T17:42:58.029225",
-            "status": "unverified"
+            "status": "confirmed",
+            "oorspronkelijke_bron": "wikipedia"
           }
         ],
         "source": "wikipedia",
@@ -15359,7 +15388,7 @@
     ],
     "metadata": {
       "created_at": "2026-06-29T17:42:58.029225",
-      "updated_at": "2026-06-29T17:42:58.030234",
+      "updated_at": "2026-12-09T20:18:15.863069",
       "sources": [
         "user"
       ],
@@ -15388,6 +15417,19 @@
         "old_value": null,
         "new_value": "Een zitbank is een zitmeubel dat plaats biedt aan meer dan één persoon.",
         "timestamp": "2026-06-29T17:42:58.030234"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "zitbank#1",
+        "relation": {
+          "type": "is_a",
+          "target": "zitmeubel"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.8,
+        "timestamp": "2026-12-09T20:18:15.863073"
       }
     ]
   },
@@ -15646,10 +15688,11 @@
           {
             "type": "is_a",
             "target": "bestuursvorm",
-            "confidence": 0.8,
-            "source": "wikipedia",
+            "confidence": 1.0,
+            "source": "user",
             "created_at": "2026-06-29T18:20:52.412906",
-            "status": "unverified"
+            "status": "confirmed",
+            "oorspronkelijke_bron": "wikipedia"
           },
           {
             "type": "related_to",
@@ -15692,7 +15735,7 @@
     ],
     "metadata": {
       "created_at": "2026-06-29T18:20:52.412906",
-      "updated_at": "2026-06-29T18:20:52.412906",
+      "updated_at": "2026-12-09T20:18:46.038747",
       "sources": [
         "user"
       ],
@@ -15721,6 +15764,19 @@
         "old_value": null,
         "new_value": "Democratie is een bestuursvorm, waarin de wil van het volk de enige bron is van legitieme machtsuitoefening.",
         "timestamp": "2026-06-29T18:20:52.412906"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "democratie#1",
+        "relation": {
+          "type": "is_a",
+          "target": "bestuursvorm"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.8,
+        "timestamp": "2026-12-09T20:18:46.038750"
       }
     ]
   },
@@ -15745,10 +15801,11 @@
           {
             "type": "is_a",
             "target": "luchtvaartuig",
-            "confidence": 0.8,
-            "source": "wikipedia",
+            "confidence": 1.0,
+            "source": "user",
             "created_at": "2026-06-29T18:21:37.185926",
-            "status": "unverified"
+            "status": "confirmed",
+            "oorspronkelijke_bron": "wikipedia"
           }
         ],
         "source": "wikipedia",
@@ -15764,7 +15821,7 @@
     ],
     "metadata": {
       "created_at": "2026-06-29T18:21:37.185926",
-      "updated_at": "2026-10-11T17:57:14.639884",
+      "updated_at": "2026-12-09T20:18:26.447252",
       "sources": [
         "user"
       ],
@@ -15801,6 +15858,19 @@
         "old_value": null,
         "new_value": 1903,
         "timestamp": "2026-10-11T17:57:14.639880"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "vliegtuig#1",
+        "relation": {
+          "type": "is_a",
+          "target": "luchtvaartuig"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.8,
+        "timestamp": "2026-12-09T20:18:26.447256"
       }
     ]
   },
@@ -15817,10 +15887,11 @@
           {
             "type": "is_a",
             "target": "voertuig",
-            "confidence": 0.9,
-            "source": "auto_extract",
+            "confidence": 1.0,
+            "source": "user",
             "created_at": "2026-06-29T18:23:14.598637",
-            "status": "unverified"
+            "status": "confirmed",
+            "oorspronkelijke_bron": "auto_extract"
           },
           {
             "type": "related_to",
@@ -15849,7 +15920,7 @@
     ],
     "metadata": {
       "created_at": "2026-06-29T18:23:14.593519",
-      "updated_at": "2026-10-20T17:47:48.634944",
+      "updated_at": "2026-12-09T20:22:13.962207",
       "sources": [
         "user"
       ],
@@ -15934,6 +16005,19 @@
         "new_value": "confirmed",
         "old_confidence": 0.6,
         "timestamp": "2026-10-20T17:47:48.634950"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "luchtvaartuig#1",
+        "relation": {
+          "type": "is_a",
+          "target": "voertuig"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:22:13.962211"
       }
     ]
   },
@@ -16218,9 +16302,10 @@
             "type": "is_a",
             "target": "programmeertaal",
             "confidence": 1.0,
-            "source": "auto_extract",
+            "source": "user",
             "created_at": "2026-07-02T11:50:21.407071",
-            "status": "unverified"
+            "status": "confirmed",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "auto_extract",
@@ -16276,7 +16361,7 @@
     ],
     "metadata": {
       "created_at": "2026-07-02T11:50:21.398848",
-      "updated_at": "2026-10-11T17:44:31.216944",
+      "updated_at": "2026-12-09T20:29:47.571918",
       "sources": [
         "user"
       ],
@@ -16429,6 +16514,19 @@
         ],
         "new_value": [],
         "timestamp": "2026-10-11T17:44:31.216939"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "python#1",
+        "relation": {
+          "type": "is_a",
+          "target": "programmeertaal"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 1.0,
+        "timestamp": "2026-12-09T20:29:47.571921"
       }
     ]
   },
@@ -16445,10 +16543,11 @@
           {
             "type": "is_a",
             "target": "beer",
-            "confidence": 0.8,
-            "source": "wikipedia",
+            "confidence": 1.0,
+            "source": "user",
             "created_at": "2026-07-03T17:47:35.763145",
-            "status": "unverified"
+            "status": "confirmed",
+            "oorspronkelijke_bron": "wikipedia"
           }
         ],
         "source": "wikipedia",
@@ -16459,7 +16558,7 @@
     ],
     "metadata": {
       "created_at": "2026-07-03T11:48:22.331904",
-      "updated_at": "2026-07-03T17:47:35.763145",
+      "updated_at": "2026-12-09T20:18:38.697557",
       "sources": [
         "user"
       ],
@@ -16488,6 +16587,19 @@
         "old_value": null,
         "new_value": "De Maleise beer of honingbeer is een beer uit Zuidoost-Azië.",
         "timestamp": "2026-07-03T11:48:22.333899"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "honingbeer#1",
+        "relation": {
+          "type": "is_a",
+          "target": "beer"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.8,
+        "timestamp": "2026-12-09T20:18:38.697562"
       }
     ]
   },
@@ -28362,7 +28474,7 @@
             "confidence": 0.8,
             "source": "wikipedia",
             "created_at": "2026-07-08T19:17:58.063114",
-            "status": "unverified"
+            "status": "rejected"
           }
         ],
         "source": "wikipedia",
@@ -28402,7 +28514,7 @@
     ],
     "metadata": {
       "created_at": "2026-07-08T19:17:58.063114",
-      "updated_at": "2026-07-08T19:17:58.065115",
+      "updated_at": "2026-12-09T20:18:30.233608",
       "sources": [
         "user"
       ],
@@ -28431,6 +28543,19 @@
         "old_value": null,
         "new_value": "Een rust is een teken dat in de muzieknotatie gebruikt wordt om een stilte van een bepaalde duur weer te geven.",
         "timestamp": "2026-07-08T19:17:58.065115"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "rust#1",
+        "relation": {
+          "type": "is_a",
+          "target": "teken"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:18:30.233613"
       }
     ]
   },
@@ -37306,10 +37431,11 @@
           {
             "type": "is_a",
             "target": "snaarinstrument",
-            "confidence": 0.8,
-            "source": "wikipedia",
-            "status": "unverified",
-            "created_at": "2026-08-08T18:14:27.166906"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-08-08T18:14:27.166906",
+            "oorspronkelijke_bron": "wikipedia"
           },
           {
             "type": "used_for",
@@ -37328,7 +37454,7 @@
     ],
     "metadata": {
       "created_at": "2026-08-08T18:14:27.166906",
-      "updated_at": "2026-11-21T19:03:58.260469",
+      "updated_at": "2026-12-09T20:18:42.477179",
       "sources": [
         "wikipedia"
       ],
@@ -37393,6 +37519,19 @@
           "confidence": 1.0
         },
         "timestamp": "2026-11-21T19:03:58.260466"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "gitaar#1",
+        "relation": {
+          "type": "is_a",
+          "target": "snaarinstrument"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.8,
+        "timestamp": "2026-12-09T20:18:42.477182"
       }
     ]
   },
@@ -37710,10 +37849,11 @@
           {
             "type": "is_a",
             "target": "sport",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-08-15T18:23:40.384660"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-08-15T18:23:40.384660",
+            "oorspronkelijke_bron": "auto_extract"
           },
           {
             "type": "related_to",
@@ -37737,7 +37877,7 @@
     ],
     "metadata": {
       "created_at": "2026-08-15T18:23:40.362454",
-      "updated_at": "2026-10-11T17:57:53.088489",
+      "updated_at": "2026-12-09T20:27:58.997301",
       "sources": [
         "user"
       ],
@@ -37774,6 +37914,19 @@
         "old_value": null,
         "new_value": 1863,
         "timestamp": "2026-10-11T17:57:53.088485"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "voetbal#1",
+        "relation": {
+          "type": "is_a",
+          "target": "sport"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:27:58.997305"
       }
     ]
   },
@@ -37791,10 +37944,11 @@
           {
             "type": "is_a",
             "target": "plaats",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-08-15T18:24:23.707440"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-08-15T18:24:23.707440",
+            "oorspronkelijke_bron": "auto_extract"
           },
           {
             "type": "part_of",
@@ -37821,7 +37975,7 @@
     ],
     "metadata": {
       "created_at": "2026-08-15T18:24:23.665549",
-      "updated_at": "2026-08-15T18:24:23.666890",
+      "updated_at": "2026-12-09T20:25:53.660339",
       "sources": [
         "user"
       ],
@@ -37850,6 +38004,19 @@
         "old_value": null,
         "new_value": "een plaats waar veel mensen wonen",
         "timestamp": "2026-08-15T18:24:23.666890"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "stad#1",
+        "relation": {
+          "type": "is_a",
+          "target": "plaats"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:25:53.660342"
       }
     ]
   },
@@ -123938,7 +124105,7 @@
             "target": "stuk",
             "confidence": 0.8,
             "source": "wikipedia",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-15T14:37:37.745864"
           },
           {
@@ -123966,7 +124133,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-13T19:52:43.623581",
-      "updated_at": "2026-11-21T18:45:18.231106",
+      "updated_at": "2026-12-09T20:18:21.349771",
       "sources": [
         "auto"
       ],
@@ -124076,6 +124243,19 @@
           "confidence": 1.0
         },
         "timestamp": "2026-11-21T18:45:18.231104"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "zaag#1",
+        "relation": {
+          "type": "is_a",
+          "target": "stuk"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:18:21.349776"
       }
     ]
   },
@@ -124614,10 +124794,11 @@
           {
             "type": "is_a",
             "target": "gereedschap",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-21T19:20:16.138795"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-21T19:20:16.138795",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -124628,7 +124809,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:25:10.095633",
-      "updated_at": "2026-11-21T19:29:24.037046",
+      "updated_at": "2026-12-09T20:24:05.575330",
       "sources": [
         "auto"
       ],
@@ -124695,6 +124876,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:20:16.138812"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "schaar#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gereedschap"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:24:05.575334"
       }
     ]
   },
@@ -124783,10 +124977,11 @@
           {
             "type": "is_a",
             "target": "gereedschap",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-21T19:25:13.800345"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-21T19:25:13.800345",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -124797,7 +124992,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:25:18.408754",
-      "updated_at": "2026-11-21T19:30:43.473567",
+      "updated_at": "2026-12-09T20:23:57.645785",
       "sources": [
         "auto"
       ],
@@ -124864,6 +125059,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:25:13.800360"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "schroevendraaier#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gereedschap"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:23:57.645788"
       }
     ]
   },
@@ -124952,10 +125160,11 @@
           {
             "type": "is_a",
             "target": "gereedschap",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-21T19:20:37.533829"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-21T19:20:37.533829",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -124966,7 +125175,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:25:27.239402",
-      "updated_at": "2026-11-21T19:29:28.984159",
+      "updated_at": "2026-12-09T20:25:46.700799",
       "sources": [
         "auto"
       ],
@@ -125033,6 +125242,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:20:37.533846"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "tang#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gereedschap"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:25:46.700802"
       }
     ]
   },
@@ -125121,10 +125343,11 @@
           {
             "type": "is_a",
             "target": "gereedschap",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-21T19:20:56.443767"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-21T19:20:56.443767",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -125135,7 +125358,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:25:34.719542",
-      "updated_at": "2026-11-21T19:29:33.077551",
+      "updated_at": "2026-12-09T20:20:21.787546",
       "sources": [
         "auto"
       ],
@@ -125202,6 +125425,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:20:56.443786"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "boor#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gereedschap"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:20:21.787549"
       }
     ]
   },
@@ -125440,10 +125676,11 @@
           {
             "type": "is_a",
             "target": "instrument",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-21T19:21:36.265350"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-21T19:21:36.265350",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -125454,7 +125691,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:25:52.792334",
-      "updated_at": "2026-11-21T19:29:41.382779",
+      "updated_at": "2026-12-09T20:22:24.322384",
       "sources": [
         "auto"
       ],
@@ -125521,6 +125758,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:21:36.265366"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "kompas#1",
+        "relation": {
+          "type": "is_a",
+          "target": "instrument"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:22:24.322388"
       }
     ]
   },
@@ -125609,10 +125859,11 @@
           {
             "type": "is_a",
             "target": "instrument",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-21T19:21:50.734745"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-21T19:21:50.734745",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -125623,7 +125874,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:26:00.972831",
-      "updated_at": "2026-11-21T19:29:59.968562",
+      "updated_at": "2026-12-09T20:22:06.184718",
       "sources": [
         "auto"
       ],
@@ -125690,6 +125941,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:21:50.734765"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "microscoop#1",
+        "relation": {
+          "type": "is_a",
+          "target": "instrument"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:22:06.184721"
       }
     ]
   },
@@ -125778,10 +126042,11 @@
           {
             "type": "is_a",
             "target": "instrument",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-21T19:22:08.908788"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-21T19:22:08.908788",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -125792,7 +126057,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:26:09.395196",
-      "updated_at": "2026-11-21T19:30:01.130056",
+      "updated_at": "2026-12-09T20:25:43.018232",
       "sources": [
         "auto"
       ],
@@ -125859,6 +126124,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:22:08.908807"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "telescoop#1",
+        "relation": {
+          "type": "is_a",
+          "target": "instrument"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:25:43.018235"
       }
     ]
   },
@@ -125934,7 +126212,7 @@
             "target": "voorwerp",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-21T19:22:25.589175"
           }
         ],
@@ -125946,7 +126224,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:26:33.133535",
-      "updated_at": "2026-11-21T19:30:07.101300",
+      "updated_at": "2026-12-09T20:22:09.651762",
       "sources": [
         "auto"
       ],
@@ -126013,6 +126291,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:22:25.589191"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "magneet#1",
+        "relation": {
+          "type": "is_a",
+          "target": "voorwerp"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:22:09.651766"
       }
     ]
   },
@@ -126088,8 +126379,16 @@
             "target": "toestel",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-21T19:22:41.876884"
+          },
+          {
+            "type": "is_a",
+            "target": "apparaat",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-09T20:22:56.173412"
           }
         ],
         "source": "user",
@@ -126100,12 +126399,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:26:40.329120",
-      "updated_at": "2026-11-21T19:30:11.116810",
+      "updated_at": "2026-12-09T20:22:56.173426",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:22:41.788608",
-      "usage_count": 3,
+      "last_used_at": "2026-12-09T20:22:56.173426",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:26:40.329419",
@@ -126117,6 +126416,10 @@
         },
         {
           "timestamp": "2026-11-21T19:22:41.788608",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-09T20:22:56.173426",
           "confidence": 1.0
         }
       ]
@@ -126167,6 +126470,30 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:22:41.876898"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "kachel#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestel"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:22:31.628503"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "kachel#1",
+        "relation": {
+          "type": "is_a",
+          "target": "apparaat",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-09T20:22:56.173419"
       }
     ]
   },
@@ -126257,8 +126584,16 @@
             "target": "toestel",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-21T19:23:10.055464"
+          },
+          {
+            "type": "is_a",
+            "target": "instrument",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-09T20:28:08.890528"
           }
         ],
         "source": "user",
@@ -126269,12 +126604,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:26:47.188585",
-      "updated_at": "2026-11-21T19:30:15.378512",
+      "updated_at": "2026-12-09T20:28:08.890542",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-21T19:23:09.968958",
-      "usage_count": 3,
+      "last_used_at": "2026-12-09T20:28:08.890542",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:26:47.188864",
@@ -126286,6 +126621,10 @@
         },
         {
           "timestamp": "2026-11-21T19:23:09.968958",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-09T20:28:08.890542",
           "confidence": 1.0
         }
       ]
@@ -126336,6 +126675,30 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:23:10.055478"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "weegschaal#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestel"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:27:48.050787"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "weegschaal#1",
+        "relation": {
+          "type": "is_a",
+          "target": "instrument",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-09T20:28:08.890535"
       }
     ]
   },
@@ -126478,10 +126841,11 @@
           {
             "type": "is_a",
             "target": "oogst",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-27T20:41:25.312033"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-27T20:41:25.312033",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -126492,7 +126856,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:27:34.256384",
-      "updated_at": "2026-11-27T20:43:18.843979",
+      "updated_at": "2026-12-09T20:24:27.937488",
       "sources": [
         "auto"
       ],
@@ -126544,6 +126908,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:41:25.312050"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "misoogst#1",
+        "relation": {
+          "type": "is_a",
+          "target": "oogst"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:24:27.937492"
       }
     ]
   },
@@ -127038,7 +127415,7 @@
             "target": "reactie",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-27T20:17:15.119473"
           }
         ],
@@ -127050,7 +127427,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:28:06.456654",
-      "updated_at": "2026-11-27T20:19:52.778637",
+      "updated_at": "2026-12-09T20:24:20.699535",
       "sources": [
         "auto"
       ],
@@ -127117,6 +127494,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:17:15.119493"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "ontsteking#1",
+        "relation": {
+          "type": "is_a",
+          "target": "reactie"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:24:20.699539"
       }
     ]
   },
@@ -127142,10 +127532,11 @@
           {
             "type": "is_a",
             "target": "vuur",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-26T22:37:39.110481"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-26T22:37:39.110481",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -127156,7 +127547,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:28:13.533152",
-      "updated_at": "2026-11-26T22:43:02.592958",
+      "updated_at": "2026-12-09T20:20:17.432752",
       "sources": [
         "auto"
       ],
@@ -127223,6 +127614,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-26T22:37:39.110498"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "brand#1",
+        "relation": {
+          "type": "is_a",
+          "target": "vuur"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:20:17.432756"
       }
     ]
   },
@@ -127242,7 +127646,7 @@
             "target": "wolk",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-27T20:41:50.751222"
           }
         ],
@@ -127254,7 +127658,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:28:13.616024",
-      "updated_at": "2026-11-27T20:43:31.747368",
+      "updated_at": "2026-12-09T20:24:13.364291",
       "sources": [
         "auto"
       ],
@@ -127306,6 +127710,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:41:50.751239"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "rook#1",
+        "relation": {
+          "type": "is_a",
+          "target": "wolk"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:24:13.364295"
       }
     ]
   },
@@ -127759,7 +128176,7 @@
             "target": "mengsel",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-27T20:42:02.963208"
           }
         ],
@@ -127771,7 +128188,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:28:46.767527",
-      "updated_at": "2026-11-27T20:43:39.353738",
+      "updated_at": "2026-12-09T20:26:00.455393",
       "sources": [
         "auto"
       ],
@@ -127823,6 +128240,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:42:02.963226"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "smog#1",
+        "relation": {
+          "type": "is_a",
+          "target": "mengsel"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:26:00.455397"
       }
     ]
   },
@@ -127926,10 +128356,11 @@
           {
             "type": "is_a",
             "target": "neerslag",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-12-09T20:07:59.707766"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-09T20:07:59.707766",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -127940,7 +128371,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:29:03.625666",
-      "updated_at": "2026-12-09T20:08:03.985268",
+      "updated_at": "2026-12-09T20:18:07.169233",
       "sources": [
         "auto"
       ],
@@ -127992,6 +128423,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-12-09T20:07:59.707798"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "asregen#1",
+        "relation": {
+          "type": "is_a",
+          "target": "neerslag"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:18:07.169237"
       }
     ]
   },
@@ -128293,10 +128737,11 @@
           {
             "type": "is_a",
             "target": "instrument",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-21T19:23:41.585992"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-21T19:23:41.585992",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -128307,7 +128752,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:34:37.014450",
-      "updated_at": "2026-11-21T19:30:23.585725",
+      "updated_at": "2026-12-09T20:25:35.153071",
       "sources": [
         "auto"
       ],
@@ -128374,6 +128819,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:23:41.586009"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "verrekijker#1",
+        "relation": {
+          "type": "is_a",
+          "target": "instrument"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:25:35.153074"
       }
     ]
   },
@@ -128709,7 +129167,7 @@
             "target": "vloeistof",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-29T19:34:04.017945"
           }
         ],
@@ -128721,7 +129179,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:34:57.839406",
-      "updated_at": "2026-11-29T19:34:18.930662",
+      "updated_at": "2026-12-09T20:22:42.664736",
       "sources": [
         "auto"
       ],
@@ -128773,6 +129231,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-29T19:34:04.017982"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "gieten#1",
+        "relation": {
+          "type": "is_a",
+          "target": "vloeistof"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:22:42.664739"
       }
     ]
   },
@@ -129715,10 +130186,11 @@
           {
             "type": "is_a",
             "target": "toestand",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-12-08T18:52:46.136288"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-08T18:52:46.136288",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -129729,7 +130201,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:36:12.845652",
-      "updated_at": "2026-12-09T18:14:03.318017",
+      "updated_at": "2026-12-09T20:27:36.212083",
       "sources": [
         "auto"
       ],
@@ -129781,6 +130253,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-12-08T18:52:46.136320"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "ziekte#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestand"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:27:36.212086"
       }
     ]
   },
@@ -130038,7 +130523,7 @@
             "target": "stof",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-27T20:25:40.532982"
           }
         ],
@@ -130050,7 +130535,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:37:10.593108",
-      "updated_at": "2026-11-27T20:26:57.725040",
+      "updated_at": "2026-12-09T20:27:32.709499",
       "sources": [
         "auto"
       ],
@@ -130117,6 +130602,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:25:40.532998"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "zuur#1",
+        "relation": {
+          "type": "is_a",
+          "target": "stof"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:27:32.709503"
       }
     ]
   },
@@ -130610,7 +131108,7 @@
             "target": "ding",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-12-08T18:53:10.769945"
           }
         ],
@@ -130622,7 +131120,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T18:33:26.236517",
-      "updated_at": "2026-12-08T18:55:28.336967",
+      "updated_at": "2026-12-09T20:27:55.413469",
       "sources": [
         "auto"
       ],
@@ -130674,6 +131172,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-12-08T18:53:10.769978"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "voorwerp#1",
+        "relation": {
+          "type": "is_a",
+          "target": "ding"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:27:55.413473"
       }
     ]
   },
@@ -130921,10 +131432,11 @@
           {
             "type": "is_a",
             "target": "eetgerei",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-21T19:15:35.201689"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-21T19:15:35.201689",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -130935,7 +131447,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T18:50:18.637882",
-      "updated_at": "2026-11-21T19:19:12.622559",
+      "updated_at": "2026-12-09T20:22:17.507094",
       "sources": [
         "auto"
       ],
@@ -131002,6 +131514,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:15:35.201704"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "lepel#1",
+        "relation": {
+          "type": "is_a",
+          "target": "eetgerei"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:22:17.507098"
       }
     ]
   },
@@ -131027,10 +131552,11 @@
           {
             "type": "is_a",
             "target": "eetgerei",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-21T19:19:39.700389"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-21T19:19:39.700389",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -131041,7 +131567,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T18:50:25.858624",
-      "updated_at": "2026-11-21T19:29:15.640161",
+      "updated_at": "2026-12-09T20:27:51.852875",
       "sources": [
         "auto"
       ],
@@ -131108,6 +131634,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:19:39.700404"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "vork#1",
+        "relation": {
+          "type": "is_a",
+          "target": "eetgerei"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:27:51.852878"
       }
     ]
   },
@@ -131711,7 +132250,7 @@
             "target": "stof",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-22T19:15:20.038296"
           }
         ],
@@ -131723,7 +132262,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T18:51:45.323010",
-      "updated_at": "2026-11-22T19:17:47.845064",
+      "updated_at": "2026-12-09T20:27:39.943535",
       "sources": [
         "auto"
       ],
@@ -131790,6 +132329,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-22T19:15:20.038312"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "zeep#1",
+        "relation": {
+          "type": "is_a",
+          "target": "stof"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:27:39.943539"
       }
     ]
   },
@@ -132030,8 +132582,16 @@
             "target": "toestel",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-22T19:12:05.480261"
+          },
+          {
+            "type": "is_a",
+            "target": "gereedschap",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-09T20:22:49.727333"
           }
         ],
         "source": "user",
@@ -132042,12 +132602,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T18:53:06.822581",
-      "updated_at": "2026-11-22T19:16:27.203041",
+      "updated_at": "2026-12-09T20:22:49.727346",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-22T19:12:05.388311",
-      "usage_count": 3,
+      "last_used_at": "2026-12-09T20:22:49.727346",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:53:06.822906",
@@ -132059,6 +132619,10 @@
         },
         {
           "timestamp": "2026-11-22T19:12:05.388311",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-09T20:22:49.727346",
           "confidence": 1.0
         }
       ]
@@ -132109,6 +132673,30 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-22T19:12:05.480280"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "ladder#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestel"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:22:20.915048"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "ladder#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gereedschap",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-09T20:22:49.727339"
       }
     ]
   },
@@ -132325,8 +132913,16 @@
             "target": "toestel",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-22T19:13:06.402591"
+          },
+          {
+            "type": "is_a",
+            "target": "machine",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-09T20:24:33.606982"
           }
         ],
         "source": "user",
@@ -132337,12 +132933,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T18:53:38.392956",
-      "updated_at": "2026-11-22T19:16:44.414109",
+      "updated_at": "2026-12-09T20:24:33.606996",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-22T19:13:06.309227",
-      "usage_count": 3,
+      "last_used_at": "2026-12-09T20:24:33.606996",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:53:38.393242",
@@ -132354,6 +132950,10 @@
         },
         {
           "timestamp": "2026-11-22T19:13:06.309227",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-09T20:24:33.606996",
           "confidence": 1.0
         }
       ]
@@ -132404,6 +133004,30 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-22T19:13:06.402608"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "naaimachine#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestel"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:24:24.723017"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "naaimachine#1",
+        "relation": {
+          "type": "is_a",
+          "target": "machine",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-09T20:24:33.606989"
       }
     ]
   },
@@ -133362,10 +133986,11 @@
           {
             "type": "is_a",
             "target": "beschadiging",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-27T20:39:03.007505"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-27T20:39:03.007505",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -133376,7 +134001,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T18:55:57.213955",
-      "updated_at": "2026-11-27T20:42:40.946763",
+      "updated_at": "2026-12-09T20:19:57.881633",
       "sources": [
         "auto"
       ],
@@ -133428,6 +134053,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:39:03.007522"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "gehoorschade#1",
+        "relation": {
+          "type": "is_a",
+          "target": "beschadiging"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:19:57.881636"
       }
     ]
   },
@@ -133509,10 +134147,11 @@
           {
             "type": "is_a",
             "target": "gereedschap",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-22T19:13:37.485015"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-22T19:13:37.485015",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -133523,7 +134162,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:00:27.140828",
-      "updated_at": "2026-11-22T19:16:52.979999",
+      "updated_at": "2026-12-09T20:25:57.006880",
       "sources": [
         "auto"
       ],
@@ -133590,6 +134229,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-22T19:13:37.485036"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "spade#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gereedschap"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:25:57.006884"
       }
     ]
   },
@@ -133615,10 +134267,11 @@
           {
             "type": "is_a",
             "target": "gereedschap",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-27T20:18:12.244190"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-27T20:18:12.244190",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -133629,7 +134282,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:00:35.335039",
-      "updated_at": "2026-11-27T20:20:03.381058",
+      "updated_at": "2026-12-09T20:24:01.491398",
       "sources": [
         "auto"
       ],
@@ -133696,6 +134349,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:18:12.244208"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "schep#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gereedschap"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:24:01.491404"
       }
     ]
   },
@@ -133784,10 +134450,11 @@
           {
             "type": "is_a",
             "target": "schrijfinstrument",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-22T19:08:14.275658"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-22T19:08:14.275658",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -133798,7 +134465,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:00:51.515052",
-      "updated_at": "2026-11-22T19:15:50.780586",
+      "updated_at": "2026-12-09T20:20:35.948517",
       "sources": [
         "auto"
       ],
@@ -133865,6 +134532,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-22T19:08:14.275673"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "balpen#1",
+        "relation": {
+          "type": "is_a",
+          "target": "schrijfinstrument"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:20:35.948521"
       }
     ]
   },
@@ -134577,10 +135257,11 @@
           {
             "type": "is_a",
             "target": "sluiting",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-27T20:17:43.291904"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-27T20:17:43.291904",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -134591,7 +135272,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:01:57.380600",
-      "updated_at": "2026-11-27T20:19:56.359997",
+      "updated_at": "2026-12-09T20:24:16.722412",
       "sources": [
         "auto"
       ],
@@ -134658,6 +135339,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:17:43.291922"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "ritssluiting#1",
+        "relation": {
+          "type": "is_a",
+          "target": "sluiting"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:24:16.722416"
       }
     ]
   },
@@ -134872,10 +135566,11 @@
           {
             "type": "is_a",
             "target": "onderkomen",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-21T19:25:31.764144"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-21T19:25:31.764144",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -134886,7 +135581,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:02:32.249762",
-      "updated_at": "2026-11-22T19:07:24.017183",
+      "updated_at": "2026-12-09T20:25:38.853464",
       "sources": [
         "auto"
       ],
@@ -134953,6 +135648,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-21T19:25:31.764165"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "tent#1",
+        "relation": {
+          "type": "is_a",
+          "target": "onderkomen"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:25:38.853468"
       }
     ]
   },
@@ -135041,10 +135749,11 @@
           {
             "type": "is_a",
             "target": "tas",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-22T19:13:22.350772"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-22T19:13:22.350772",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -135055,7 +135764,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:02:39.460803",
-      "updated_at": "2026-11-22T19:16:48.361346",
+      "updated_at": "2026-12-09T20:24:09.682045",
       "sources": [
         "auto"
       ],
@@ -135122,6 +135831,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-22T19:13:22.350791"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "rugzak#1",
+        "relation": {
+          "type": "is_a",
+          "target": "tas"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:24:09.682048"
       }
     ]
   },
@@ -135149,7 +135871,7 @@
             "target": "stok",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-22T19:08:40.955366"
           }
         ],
@@ -135161,7 +135883,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:03:03.262639",
-      "updated_at": "2026-11-22T19:15:55.012385",
+      "updated_at": "2026-12-09T20:20:31.972632",
       "sources": [
         "auto"
       ],
@@ -135228,6 +135950,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-22T19:08:40.955383"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "bezem#1",
+        "relation": {
+          "type": "is_a",
+          "target": "stok"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:20:31.972636"
       }
     ]
   },
@@ -135553,10 +136288,11 @@
           {
             "type": "is_a",
             "target": "keukenapparaat",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-22T19:08:56.847310"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-22T19:08:56.847310",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -135567,7 +136303,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:03:27.795986",
-      "updated_at": "2026-11-22T19:15:59.272912",
+      "updated_at": "2026-12-09T20:20:25.798926",
       "sources": [
         "auto"
       ],
@@ -135634,6 +136370,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-22T19:08:56.847328"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "blender#1",
+        "relation": {
+          "type": "is_a",
+          "target": "keukenapparaat"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:20:25.798931"
       }
     ]
   },
@@ -135722,10 +136471,11 @@
           {
             "type": "is_a",
             "target": "keukenapparaat",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-22T19:09:37.173391"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-22T19:09:37.173391",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -135736,7 +136486,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:03:36.289293",
-      "updated_at": "2026-11-22T19:16:04.378558",
+      "updated_at": "2026-12-09T20:20:05.758123",
       "sources": [
         "auto"
       ],
@@ -135803,6 +136553,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-22T19:09:37.173408"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "broodrooster#1",
+        "relation": {
+          "type": "is_a",
+          "target": "keukenapparaat"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:20:05.758126"
       }
     ]
   },
@@ -136483,10 +137246,11 @@
           {
             "type": "is_a",
             "target": "allergie",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-27T20:40:00.534928"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-27T20:40:00.534928",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -136497,7 +137261,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:05:07.446926",
-      "updated_at": "2026-11-27T20:42:57.345136",
+      "updated_at": "2026-12-09T20:22:35.231848",
       "sources": [
         "auto"
       ],
@@ -136549,6 +137313,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:40:00.534946"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "hooikoorts#1",
+        "relation": {
+          "type": "is_a",
+          "target": "allergie"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:22:35.231852"
       }
     ]
   },
@@ -136663,8 +137440,16 @@
             "target": "situatie",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-27T20:24:36.455469"
+          },
+          {
+            "type": "is_a",
+            "target": "toestand",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-09T20:28:54.662219"
           }
         ],
         "source": "user",
@@ -136675,12 +137460,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:06:08.291124",
-      "updated_at": "2026-11-27T20:26:39.202996",
+      "updated_at": "2026-12-09T20:28:54.662234",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-27T20:24:36.369357",
-      "usage_count": 3,
+      "last_used_at": "2026-12-09T20:28:54.662234",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:06:08.291412",
@@ -136692,6 +137477,10 @@
         },
         {
           "timestamp": "2026-11-27T20:24:36.369357",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-09T20:28:54.662234",
           "confidence": 1.0
         }
       ]
@@ -136742,6 +137531,30 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:24:36.455487"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "voedseltekort#1",
+        "relation": {
+          "type": "is_a",
+          "target": "situatie"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:28:02.890845"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "voedseltekort#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestand",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-09T20:28:54.662226"
       }
     ]
   },
@@ -137409,8 +138222,16 @@
             "target": "situatie",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-27T20:25:52.138482"
+          },
+          {
+            "type": "is_a",
+            "target": "toestand",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-09T20:28:33.102581"
           }
         ],
         "source": "user",
@@ -137421,12 +138242,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:07:00.482626",
-      "updated_at": "2026-11-27T20:27:01.979431",
+      "updated_at": "2026-12-09T20:28:33.102594",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-27T20:25:52.043899",
-      "usage_count": 3,
+      "last_used_at": "2026-12-09T20:28:33.102594",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:07:00.482902",
@@ -137438,6 +138259,10 @@
         },
         {
           "timestamp": "2026-11-27T20:25:52.043899",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-09T20:28:33.102594",
           "confidence": 1.0
         }
       ]
@@ -137488,6 +138313,30 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:25:52.138498"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "zuurstoftekort#1",
+        "relation": {
+          "type": "is_a",
+          "target": "situatie"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:27:27.983337"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "zuurstoftekort#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestand",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-09T20:28:33.102587"
       }
     ]
   },
@@ -137506,10 +138355,11 @@
           {
             "type": "is_a",
             "target": "toestand",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-12-08T18:54:16.783412"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-08T18:54:16.783412",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -137520,7 +138370,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:07:00.569929",
-      "updated_at": "2026-12-09T18:14:09.595537",
+      "updated_at": "2026-12-09T20:25:30.894626",
       "sources": [
         "auto"
       ],
@@ -137572,6 +138422,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-12-08T18:54:16.783445"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "verstikking#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestand"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:25:30.894630"
       }
     ]
   },
@@ -137733,10 +138596,11 @@
           {
             "type": "is_a",
             "target": "beschadiging",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-27T20:25:01.858436"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-27T20:25:01.858436",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -137747,7 +138611,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:07:22.550740",
-      "updated_at": "2026-12-09T18:14:19.692061",
+      "updated_at": "2026-12-09T20:27:43.952935",
       "sources": [
         "auto"
       ],
@@ -137814,6 +138678,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:25:01.858456"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "wond#1",
+        "relation": {
+          "type": "is_a",
+          "target": "beschadiging"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:27:43.952938"
       }
     ]
   },
@@ -137839,10 +138716,11 @@
           {
             "type": "is_a",
             "target": "beschadiging",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-27T20:14:53.935022"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-27T20:14:53.935022",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -137853,7 +138731,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:07:30.452702",
-      "updated_at": "2026-11-27T20:19:23.291630",
+      "updated_at": "2026-12-09T20:20:09.972403",
       "sources": [
         "auto"
       ],
@@ -137920,6 +138798,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:14:53.935039"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "brandwond#1",
+        "relation": {
+          "type": "is_a",
+          "target": "beschadiging"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:20:09.972408"
       }
     ]
   },
@@ -138412,10 +139303,11 @@
           {
             "type": "is_a",
             "target": "onderbreking",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-27T20:23:00.897565"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-27T20:23:00.897565",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -138426,7 +139318,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:08:09.852379",
-      "updated_at": "2026-11-27T20:26:12.611946",
+      "updated_at": "2026-12-09T20:25:50.188775",
       "sources": [
         "auto"
       ],
@@ -138493,6 +139385,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:23:00.897582"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "storing#1",
+        "relation": {
+          "type": "is_a",
+          "target": "onderbreking"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:25:50.188778"
       }
     ]
   },
@@ -138513,8 +139418,16 @@
             "target": "situatie",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-12-08T18:54:29.949488"
+          },
+          {
+            "type": "is_a",
+            "target": "toestand",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-09T20:26:35.351543"
           }
         ],
         "source": "user",
@@ -138525,12 +139438,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:08:09.938555",
-      "updated_at": "2026-12-09T18:14:28.319858",
+      "updated_at": "2026-12-09T20:26:35.351556",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-08T18:54:29.859505",
-      "usage_count": 2,
+      "last_used_at": "2026-12-09T20:26:35.351556",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:08:09.939017",
@@ -138538,6 +139451,10 @@
         },
         {
           "timestamp": "2026-12-08T18:54:29.859505",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-09T20:26:35.351556",
           "confidence": 1.0
         }
       ]
@@ -138577,6 +139494,30 @@
           "confidence": 0.9
         },
         "timestamp": "2026-12-08T18:54:29.949519"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "vertraging#1",
+        "relation": {
+          "type": "is_a",
+          "target": "situatie"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:25:25.319761"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "vertraging#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestand",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-09T20:26:35.351549"
       }
     ]
   },
@@ -138839,10 +139780,11 @@
           {
             "type": "is_a",
             "target": "plant",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-11-27T20:14:40.034671"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-11-27T20:14:40.034671",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -138853,7 +139795,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:08:31.322414",
-      "updated_at": "2026-11-27T20:19:19.959189",
+      "updated_at": "2026-12-09T20:20:13.500803",
       "sources": [
         "auto"
       ],
@@ -138920,6 +139862,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:14:40.034688"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "brandnetel#1",
+        "relation": {
+          "type": "is_a",
+          "target": "plant"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:20:13.500808"
       }
     ]
   },
@@ -139557,8 +140512,16 @@
             "target": "situatie",
             "confidence": 0.9,
             "source": "auto_extract",
-            "status": "unverified",
+            "status": "rejected",
             "created_at": "2026-11-27T20:39:43.603404"
+          },
+          {
+            "type": "is_a",
+            "target": "ramp",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-09T20:23:02.460324"
           }
         ],
         "source": "user",
@@ -139569,12 +140532,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:09:33.980473",
-      "updated_at": "2026-11-27T20:42:53.293411",
+      "updated_at": "2026-12-09T20:23:02.460337",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-27T20:39:43.517814",
-      "usage_count": 2,
+      "last_used_at": "2026-12-09T20:23:02.460337",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:09:33.980775",
@@ -139582,6 +140545,10 @@
         },
         {
           "timestamp": "2026-11-27T20:39:43.517814",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-09T20:23:02.460337",
           "confidence": 1.0
         }
       ]
@@ -139621,6 +140588,30 @@
           "confidence": 0.9
         },
         "timestamp": "2026-11-27T20:39:43.603421"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "hongersnood#1",
+        "relation": {
+          "type": "is_a",
+          "target": "situatie"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-09T20:22:39.266411"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "hongersnood#1",
+        "relation": {
+          "type": "is_a",
+          "target": "ramp",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-09T20:23:02.460331"
       }
     ]
   },
@@ -139725,10 +140716,11 @@
           {
             "type": "is_a",
             "target": "dag",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-12-08T18:54:55.192168"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-08T18:54:55.192168",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -139739,7 +140731,7 @@
     ],
     "metadata": {
       "created_at": "2026-11-28T11:06:42.701289",
-      "updated_at": "2026-12-08T18:55:57.029982",
+      "updated_at": "2026-12-09T20:20:01.940545",
       "sources": [
         "auto"
       ],
@@ -139791,6 +140783,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-12-08T18:54:55.192203"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "feestdag#1",
+        "relation": {
+          "type": "is_a",
+          "target": "dag"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:20:01.940549"
       }
     ]
   },
@@ -140262,10 +141267,11 @@
           {
             "type": "is_a",
             "target": "kledingstuk",
-            "confidence": 0.9,
-            "source": "auto_extract",
-            "status": "unverified",
-            "created_at": "2026-12-09T19:59:42.918585"
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-09T19:59:42.918585",
+            "oorspronkelijke_bron": "auto_extract"
           }
         ],
         "source": "user",
@@ -140276,7 +141282,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-04T19:34:08.380409",
-      "updated_at": "2026-12-09T19:59:47.591247",
+      "updated_at": "2026-12-09T20:23:53.733482",
       "sources": [
         "auto"
       ],
@@ -140328,6 +141334,19 @@
           "confidence": 0.9
         },
         "timestamp": "2026-12-09T19:59:42.918616"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "shirt#1",
+        "relation": {
+          "type": "is_a",
+          "target": "kledingstuk"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-09T20:23:53.733485"
       }
     ]
   },
@@ -141020,6 +142039,102 @@
         "old_value": null,
         "new_value": "een korte trilling van je lichaam door kou of angst",
         "timestamp": "2026-12-09T20:02:57.072397"
+      }
+    ]
+  },
+  "ramp": {
+    "senses": [
+      {
+        "sense_id": "ramp#1",
+        "definition": "unknown",
+        "pos": null,
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "unverified",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-09T20:23:00.178609",
+      "updated_at": "2026-12-09T20:23:00.179428",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-09T20:23:00.179428",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-09T20:23:00.179428",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "ramp"
+        },
+        "timestamp": "2026-12-09T20:23:00.178613"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "ramp#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-09T20:23:00.179423"
+      }
+    ]
+  },
+  "machine": {
+    "senses": [
+      {
+        "sense_id": "machine#1",
+        "definition": "unknown",
+        "pos": null,
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "unverified",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-09T20:24:31.210433",
+      "updated_at": "2026-12-09T20:24:31.211055",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-09T20:24:31.211055",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-09T20:24:31.211055",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "machine"
+        },
+        "timestamp": "2026-12-09T20:24:31.210437"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "machine#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-09T20:24:31.211049"
       }
     ]
   }

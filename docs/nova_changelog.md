@@ -4486,7 +4486,7 @@ blokkeert niets.
   `test_zone_wangen.py`, plus de gate `test_echte_data_is_schoon`.
 - Zelftest op 7 december: alles in orde, `• Bewaker: data en code gelijk.`
 
-## 23 nov tot 8 dec 2026 — Punt 42: definities, voorbeeldzinnen en woordsoort voor de lege woorden
+## 23 nov tot 9 dec 2026 — Punt 42: definities, voorbeeldzinnen en woordsoort voor de lege woorden
 
 - Aanleiding: na het vullen van `causes` en `used_for` (100 en 100) bleven ±150 eindpunten en onderwerpen als lege woorden achter (`definition: "unknown"`).
 - Aanpak: per woord `teach <woord> <definitie>`, twee keer `example <woord> <zin>` en `teach <woord> noun|verb`, in batches van 20 woorden. `teach` bevestigt stil, de bron is `user`, de status wordt `confirmed`.
@@ -4497,6 +4497,12 @@ blokkeert niets.
 - Nieuw werkpunt: 83 (nieuwe woorden leren uit definities en voorbeeldzinnen).
 - Nog open: meervouden en meerwoord-concepten zonder definitie; de afgeleide `is_a`-relaties nog bevestigen of weerleggen.
 - Teststand na de bugfix (8 december 2026, server): 6349 geslaagd, 2 overgeslagen (waarvan 38 in `test_meervoud70.py`, 3 nieuw).
+- Laatste batches (9 december 2026): `hijsen` (met `verb`), `context`, `naam`, `onderhoud`, `fase`, `shirt`, `slip`, `steek`, `trek` en `asregen` kregen een definitie en een voorbeeldzin. `toestand` had door een vraag `wat is een toestand` een Wikipedia-betekenis gekregen; die is met `weerleg betekenis: toestand 1` afgewezen en vervangen door een eigen definitie. Meervouden zonder enkelvoud zijn als enkelvoud geleerd (`gevolg`, `gelijkenis`, `golf`, `getij`, `blaar`, `rilling`) en de lege meervouden zijn geweerlegd. De rommel uit het automatisch leren (`aja`, `spijkers`, `slaan`, `gebeurt`, `stopt`, `krijgt`, `begon`, `leg`, `draag`, `word`, `draai`, `sorteer`, `harder`, `diep`, `poepie`, `tetjes`, `men`, `vogelµ`, `mooi`) is ook geweerlegd.
+- Eindstand: nog 7 lege woorden, allemaal concepten met spaties (zie `nova_state.md`, punt 42). 1486 concepten in totaal.
+- Les: telde ik eerst 48 lege woorden, dan waren er 37 daarvan al volledig geweerlegd; tel altijd alleen de betekenissen die niet afgewezen zijn.
+- Les: een `example` na `weerleg betekenis: X 1` en een nieuwe `teach` kan bij de afgewezen betekenis terechtkomen (`toestand#1` heeft het voorbeeld, `toestand#2` niet). Cosmetisch, het antwoord gebruikt de juiste definitie.
+- Controle van de afgeleide `is_a`-relaties (9 december 2026): alle 61 onbevestigde relaties nagekeken (ongeveer 40 bevestigd, 14 afgewezen, 8 vervangen). Dit is vrijwel geheel werk van `_auto_extract_is_a`, dat het eerste woord na "een" in een definitie als `is_a` neemt; vage doelwoorden (`situatie`, `toestel`, `stof`, `ding`, `voorwerp`) moesten daardoor vaak worden afgewezen.
+- Les: afgewezen betekenissen verschijnen nog in de keuzelijst bij een woord met meerdere betekenissen (`toestand` toonde de Wikipedia-betekenis die was afgewezen); dit is het open punt 28 uit de lijst.
 
 ## Doelen alleen op een dag met aanraking (8 december 2026)
 
