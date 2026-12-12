@@ -21,6 +21,8 @@ import urllib.parse
 import urllib.error
 from datetime import datetime
 
+from core.vage_doelwoorden import VAGE_DOELWOORDEN
+
 # Wikipedia API instellingen
 WIKI_API = "https://nl.wikipedia.org/api/rest_v1/page/summary/"
 WIKI_CONFIDENCE = 0.8  # Wikipedia is betrouwbaar maar niet perfect
@@ -249,7 +251,11 @@ class WikipediaTeacher:
                 except IndexError:
                     continue
                 stopwords = {"de", "het", "een", "ook", "wel", "niet", "van", "en", "of"}
-                if target and target not in stopwords and target not in bijvoeglijk and len(target) > 2:
+                # Punt 26, vervolg (12 december 2026): ook de vage doelwoorden
+                # ("een plek ...", "een deel ...") geven geen is_a, net als in
+                # core/semantic.py (_auto_extract_is_a).
+                if (target and target not in stopwords and target not in bijvoeglijk
+                        and len(target) > 2 and target not in VAGE_DOELWOORDEN):
                     relations.append({
                         "type": "is_a",
                         "target": target,

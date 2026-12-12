@@ -4545,6 +4545,18 @@ aanleert. Een woord meteen als concept opslaan zou rommelwoorden opleveren (`aja
 - Nog open: eventueel een eenmalig script
 - Teststand (9 december 2026, server): 6381 geslaagd, 1 overgeslagen.
 
+## Gedeelde lijst met vage doelwoorden (12 december 2026)
+
+**Aanleiding:** `plek` bleek een vaag doelwoord te zijn (`beschadiging is een plek`), en dat moest in `core/semantic.py` apart worden bijgezet. `wikipedia_teacher.py` (`_extract_relations`) had helemaal geen filter voor vage woorden, alleen een lijstje bijvoeglijke woorden: een Wikipedia-definitie als "Een kust is een plek waar ..." gaf nog steeds `kust is_a plek`.
+
+**Nieuw `core/vage_doelwoorden.py`:** `VAGE_DOELWOORDEN` (situatie, toestel, stof, ding, voorwerp, teken, stuk, object, zaak, middel, manier, plek, plaats, deel, aantal, groep), `BIJVOEGLIJKE_DOELWOORDEN`, `STOPWOORDEN_DOELWOORD` en `is_vaag_doelwoord()`. Eén plek om een woord toe te voegen.
+- `core/semantic.py` (`_auto_extract_is_a`): gebruikt de gedeelde lijst in plaats van een eigen set.
+- `modules/knowledge/wikipedia_teacher.py` (`_extract_relations`): geeft geen `is_a` meer naar een vaag doelwoord.
+- `modules/knowledge/knowledge_extractor.py` (`_zoek_is_a`): `doel in VAGE_DOELWOORDEN` naast de bestaande `self.vage_woorden`.
+- Bewust niet gedaan: de lijst `vage_woorden` in `data/extractie_regels.json` uitbreiden. Die filtert ook het onderwerp en het doel van `part_of`, `causes` en `used_for`, en dan zou `extraheer stof` of "onderdeel van een groep" niets meer vinden.
+
+**Tests:** `tests/test_vage_doelwoorden_wikipedia.py` (38). Zonder de fix falen 6 daarvan. `test_knowledge_extractor.py` (73) slaagt ongewijzigd. Volledige suite: 6459 geslaagd, 1 overgeslagen.
+
 ## Eenmalig importscript voor woordkandidaten en `plek` als vaag woord (12 december 2026)
 
 **Aanleiding:** punt 85 (a). De teller in `modules/knowledge/woord_kandidaten.py` telt alleen wat vanaf nu geleerd wordt. De bestaande 4443 teksten (definities en voorbeeldzinnen in `concepts.json`) zaten er nog niet in.

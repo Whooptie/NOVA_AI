@@ -38,6 +38,8 @@ import re
 from pathlib import Path
 
 
+from core.vage_doelwoorden import VAGE_DOELWOORDEN
+
 MODEL_NAAM = "nl_core_news_sm"
 MAX_TEKENS = 5000  # we lezen enkel een inleiding, nooit een heel artikel
 
@@ -353,7 +355,7 @@ class KnowledgeExtractor:
                 doel = d.text.lower()
                 if not self._heeft_lidwoord(d, toegestaan):
                     continue
-                if doel in self.vage_woorden:
+                if doel in self.vage_woorden or doel in VAGE_DOELWOORDEN:
                     continue
                 if doel == frase or doel == subjs[0].text.lower():
                     continue

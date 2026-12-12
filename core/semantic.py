@@ -2567,9 +2567,10 @@ class TeachEngine:
         # afgeleide is_a-relaties moest bijna een kwart worden afgewezen omdat
         # het eerste woord na "een" te algemeen was ("een toestel waarmee ...").
         # Zo'n woord zegt niets over wat iets IS, dus we leiden het niet af.
-        vaag = {"situatie", "toestel", "stof", "ding", "voorwerp", "teken",
-                "stuk", "object", "zaak", "middel", "manier", "plek", "plaats",
-                "deel", "aantal", "groep"}
+        # De lijst staat sinds 12 december 2026 in core/vage_doelwoorden.py
+        # (gedeeld met wikipedia_teacher.py).
+        from core.vage_doelwoorden import VAGE_DOELWOORDEN
+        vaag = VAGE_DOELWOORDEN
 
         # Voorzetsel-achtige woorden waarop een relatieve bijzin kan
         # volgen — inclusief de samengestelde "waar+voorzetsel"-vormen
