@@ -137569,7 +137569,16 @@
           "Honger maakt je prikkelbaar.",
           "Honger is een toestand waarin je eten nodig hebt."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "toestand",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-12T14:05:56.428744"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -137578,12 +137587,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:06:08.380639",
-      "updated_at": "2026-12-09T18:14:24.306797",
+      "updated_at": "2026-12-12T14:05:56.428765",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-27T20:39:30.805800",
-      "usage_count": 2,
+      "last_used_at": "2026-12-12T14:05:56.428765",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:06:08.380966",
@@ -137591,6 +137600,10 @@
         },
         {
           "timestamp": "2026-11-27T20:39:30.805800",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-12T14:05:56.428765",
           "confidence": 1.0
         }
       ]
@@ -137619,6 +137632,17 @@
         "old_value": "unknown",
         "new_value": "Honger is het gevoel dat je eten nodig hebt.",
         "timestamp": "2026-11-27T20:39:30.805798"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "honger#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestand",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-12T14:05:56.428755"
       }
     ]
   },
@@ -142135,6 +142159,783 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-12-09T20:24:31.211049"
+      }
+    ]
+  },
+  "asbak": {
+    "senses": [
+      {
+        "sense_id": "asbak#1",
+        "definition": "een toestel waarmee je as opvangt",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T14:04:16.362628",
+      "updated_at": "2026-12-12T14:04:16.363258",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-12T14:04:16.363258",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T14:04:16.363258",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "asbak"
+        },
+        "timestamp": "2026-12-12T14:04:16.362634"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "asbak#1",
+        "old_value": null,
+        "new_value": "een toestel waarmee je as opvangt",
+        "timestamp": "2026-12-12T14:04:16.363253"
+      }
+    ]
+  },
+  "reeks": {
+    "senses": [
+      {
+        "sense_id": "reeks#1",
+        "definition": "een aantal dingen die na elkaar komen in een vaste volgorde",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T15:16:33.089427",
+      "updated_at": "2026-12-12T15:16:42.813762",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-12T15:16:42.813762",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T15:16:33.090347",
+          "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-12T15:16:42.813762",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "reeks"
+        },
+        "timestamp": "2026-12-12T15:16:33.089433"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "reeks#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-12T15:16:33.090342"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "reeks#1",
+        "old_value": "unknown",
+        "new_value": "een aantal dingen die na elkaar komen in een vaste volgorde",
+        "timestamp": "2026-12-12T15:16:42.813757"
+      }
+    ]
+  },
+  "glas": {
+    "senses": [
+      {
+        "sense_id": "glas#1",
+        "definition": "een hard, doorzichtig materiaal dat breekt als je er te hard op slaat",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T15:16:33.185605",
+      "updated_at": "2026-12-12T15:16:48.424129",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-12T15:16:48.424129",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T15:16:33.185951",
+          "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-12T15:16:48.424129",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "glas"
+        },
+        "timestamp": "2026-12-12T15:16:33.185612"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "glas#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-12T15:16:33.185947"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "glas#1",
+        "old_value": "unknown",
+        "new_value": "een hard, doorzichtig materiaal dat breekt als je er te hard op slaat",
+        "timestamp": "2026-12-12T15:16:48.424124"
+      }
+    ]
+  },
+  "bord": {
+    "senses": [
+      {
+        "sense_id": "bord#1",
+        "definition": "een plat voorwerp om eten op te leggen, of een speelbord voor een spel",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T15:16:33.284258",
+      "updated_at": "2026-12-12T15:16:53.213471",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-12T15:16:53.213471",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T15:16:33.284673",
+          "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-12T15:16:53.213471",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "bord"
+        },
+        "timestamp": "2026-12-12T15:16:33.284265"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "bord#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-12T15:16:33.284670"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "bord#1",
+        "old_value": "unknown",
+        "new_value": "een plat voorwerp om eten op te leggen, of een speelbord voor een spel",
+        "timestamp": "2026-12-12T15:16:53.213465"
+      }
+    ]
+  },
+  "dorp": {
+    "senses": [
+      {
+        "sense_id": "dorp#1",
+        "definition": "een kleine plaats met huizen en meestal een kerk",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T15:16:33.379673",
+      "updated_at": "2026-12-12T15:16:59.687005",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-12T15:16:59.687005",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T15:16:33.379985",
+          "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-12T15:16:59.687005",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "dorp"
+        },
+        "timestamp": "2026-12-12T15:16:33.379681"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "dorp#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-12T15:16:33.379981"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "dorp#1",
+        "old_value": "unknown",
+        "new_value": "een kleine plaats met huizen en meestal een kerk",
+        "timestamp": "2026-12-12T15:16:59.686999"
+      }
+    ]
+  },
+  "groep": {
+    "senses": [
+      {
+        "sense_id": "groep#1",
+        "definition": "een aantal mensen, dieren of dingen die bij elkaar horen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T15:16:33.474654",
+      "updated_at": "2026-12-12T15:17:08.008381",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-12T15:17:08.008381",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T15:16:33.474937",
+          "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-12T15:17:08.008381",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "groep"
+        },
+        "timestamp": "2026-12-12T15:16:33.474662"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "groep#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-12T15:16:33.474933"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "groep#1",
+        "old_value": "unknown",
+        "new_value": "een aantal mensen, dieren of dingen die bij elkaar horen",
+        "timestamp": "2026-12-12T15:17:08.008376"
+      }
+    ]
+  },
+  "hoeveelheid": {
+    "senses": [
+      {
+        "sense_id": "hoeveelheid#1",
+        "definition": "hoeveel of hoe veel van iets er is",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T15:16:33.570634",
+      "updated_at": "2026-12-12T15:17:13.041178",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-12T15:17:13.041178",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T15:16:33.571086",
+          "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-12T15:17:13.041178",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "hoeveelheid"
+        },
+        "timestamp": "2026-12-12T15:16:33.570648"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "hoeveelheid#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-12T15:16:33.571083"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "hoeveelheid#1",
+        "old_value": "unknown",
+        "new_value": "hoeveel of hoe veel van iets er is",
+        "timestamp": "2026-12-12T15:17:13.041172"
+      }
+    ]
+  },
+  "kust": {
+    "senses": [
+      {
+        "sense_id": "kust#1",
+        "definition": "het stuk land langs de zee",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T15:16:33.665984",
+      "updated_at": "2026-12-12T15:17:17.792460",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-12T15:17:17.792460",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T15:16:33.666303",
+          "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-12T15:17:17.792460",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "kust"
+        },
+        "timestamp": "2026-12-12T15:16:33.665992"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "kust#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-12T15:16:33.666299"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "kust#1",
+        "old_value": "unknown",
+        "new_value": "het stuk land langs de zee",
+        "timestamp": "2026-12-12T15:17:17.792455"
+      }
+    ]
+  },
+  "romp": {
+    "senses": [
+      {
+        "sense_id": "romp#1",
+        "definition": "het lichaam zonder hoofd, armen en benen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T15:16:33.760647",
+      "updated_at": "2026-12-12T15:17:23.576320",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-12T15:17:23.576320",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T15:16:33.760899",
+          "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-12T15:17:23.576320",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "romp"
+        },
+        "timestamp": "2026-12-12T15:16:33.760655"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "romp#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-12T15:16:33.760895"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "romp#1",
+        "old_value": "unknown",
+        "new_value": "het lichaam zonder hoofd, armen en benen",
+        "timestamp": "2026-12-12T15:17:23.576315"
+      }
+    ]
+  },
+  "beschadiging": {
+    "senses": [
+      {
+        "sense_id": "beschadiging#1",
+        "definition": "een plek waar iets kapot of minder goed is gemaakt",
+        "pos": "noun",
+        "examples": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "plek",
+            "confidence": 0.9,
+            "source": "auto_extract",
+            "status": "rejected",
+            "created_at": "2026-12-12T15:17:29.763519"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T15:16:33.855375",
+      "updated_at": "2026-12-12T15:18:35.988789",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-12T15:17:29.666328",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T15:16:33.855887",
+          "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-12T15:17:29.666328",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "beschadiging"
+        },
+        "timestamp": "2026-12-12T15:16:33.855382"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "beschadiging#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-12T15:16:33.855881"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "beschadiging#1",
+        "old_value": "unknown",
+        "new_value": "een plek waar iets kapot of minder goed is gemaakt",
+        "timestamp": "2026-12-12T15:17:29.666321"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "beschadiging#1",
+        "relation": {
+          "type": "is_a",
+          "target": "plek",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-12T15:17:29.763557"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "beschadiging#1",
+        "relation": {
+          "type": "is_a",
+          "target": "plek"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "afgewezen via onzekerheidslijst",
+        "timestamp": "2026-12-12T15:18:35.988793"
+      }
+    ]
+  },
+  "opening": {
+    "senses": [
+      {
+        "sense_id": "opening#1",
+        "definition": "een gat of ruimte waar je of iets door kan",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T15:16:33.951630",
+      "updated_at": "2026-12-12T15:17:34.131594",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-12T15:17:34.131594",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T15:16:33.951942",
+          "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-12T15:17:34.131594",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "opening"
+        },
+        "timestamp": "2026-12-12T15:16:33.951637"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "opening#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-12T15:16:33.951938"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "opening#1",
+        "old_value": "unknown",
+        "new_value": "een gat of ruimte waar je of iets door kan",
+        "timestamp": "2026-12-12T15:17:34.131588"
+      }
+    ]
+  },
+  "wijs": {
+    "senses": [
+      {
+        "sense_id": "wijs#1",
+        "definition": "unknown",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "unverified",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T15:18:24.858602",
+      "updated_at": "2026-12-12T15:18:24.859005",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-12T15:18:24.859005",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T15:18:24.859005",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "wijs"
+        },
+        "timestamp": "2026-12-12T15:18:24.858612"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "wijs#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-12T15:18:24.859002"
+      }
+    ]
+  },
+  "koffer": {
+    "senses": [
+      {
+        "sense_id": "koffer#1",
+        "definition": "een plek om kleren in te stoppen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-12T19:03:36.221852",
+      "updated_at": "2026-12-12T19:03:36.222329",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-12T19:03:36.222329",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-12T19:03:36.222329",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "koffer"
+        },
+        "timestamp": "2026-12-12T19:03:36.221859"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "koffer#1",
+        "old_value": null,
+        "new_value": "een plek om kleren in te stoppen",
+        "timestamp": "2026-12-12T19:03:36.222322"
       }
     ]
   }

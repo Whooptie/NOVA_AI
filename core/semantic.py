@@ -1089,7 +1089,7 @@ class RelationEngine:
             if not sense:
                 return False
         else:
-            real_senses = [s for s in senses if s.get("definition") != "unknown"]
+            real_senses = [s for s in senses if s.get("definition") != "unknown" and s.get("status") != "rejected"]
             if real_senses:
                 sense = max(real_senses, key=lambda s: s.get("confidence", 0))
             else:
@@ -2563,6 +2563,13 @@ class TeachEngine:
         stopwords = {"de", "het", "een", "ook", "wel", "niet", "van", "en", "of"}
         bijvoeglijk = {"groot", "klein", "lang", "breed", "hoog", "laag", "oud",
                        "nieuw", "goed", "slecht", "bekend", "veel", "weinig"}
+        # Punt 26 (9 december 2026): vage doelwoorden. Bij de controle van 61
+        # afgeleide is_a-relaties moest bijna een kwart worden afgewezen omdat
+        # het eerste woord na "een" te algemeen was ("een toestel waarmee ...").
+        # Zo'n woord zegt niets over wat iets IS, dus we leiden het niet af.
+        vaag = {"situatie", "toestel", "stof", "ding", "voorwerp", "teken",
+                "stuk", "object", "zaak", "middel", "manier", "plek", "plaats",
+                "deel", "aantal", "groep"}
 
         # Voorzetsel-achtige woorden waarop een relatieve bijzin kan
         # volgen — inclusief de samengestelde "waar+voorzetsel"-vormen
@@ -2617,7 +2624,7 @@ class TeachEngine:
 
         if not target:
             return
-        if target in stopwords or target in bijvoeglijk or len(target) <= 2:
+        if target in stopwords or target in bijvoeglijk or target in vaag or len(target) <= 2:
             return
         if target == word:
             return
@@ -2861,7 +2868,7 @@ class RelationFlowEngine:
 
         # 1. Subject-senses ophalen
         subject_senses = self.sense_engine.get_senses(subject)
-        subject_real = [s for s in subject_senses if s.get("definition") != "unknown"]
+        subject_real = [s for s in subject_senses if s.get("definition") != "unknown" and s.get("status") != "rejected"]
 
         # 1A. Sense-choice voor subject
         if len(subject_real) > 1:
@@ -2878,7 +2885,7 @@ class RelationFlowEngine:
 
         # 2. Object-senses ophalen
         object_senses = self.sense_engine.get_senses(obj)
-        object_real = [s for s in object_senses if s.get("definition") != "unknown"]
+        object_real = [s for s in object_senses if s.get("definition") != "unknown" and s.get("status") != "rejected"]
 
         # 2A. Sense-choice voor object
         if len(object_real) > 1:
@@ -2917,7 +2924,7 @@ class RelationFlowEngine:
         word = self.pending_relation[target]
 
         senses = self.sense_engine.get_senses(word)
-        real_senses = [s for s in senses if s.get("definition") != "unknown"]
+        real_senses = [s for s in senses if s.get("definition") != "unknown" and s.get("status") != "rejected"]
 
         if idx < 0 or idx >= len(real_senses):
             self._send_chat("Dat nummer staat niet in de lijst. Kies opnieuw.")
@@ -2930,7 +2937,7 @@ class RelationFlowEngine:
         if state == "sense_choice_subject":
             obj = self.pending_relation["object"]
             object_senses = self.sense_engine.get_senses(obj)
-            object_real = [s for s in object_senses if s.get("definition") != "unknown"]
+            object_real = [s for s in object_senses if s.get("definition") != "unknown" and s.get("status") != "rejected"]
 
             if len(object_real) > 1:
                 self.pending_relation["state"] = "sense_choice_object"

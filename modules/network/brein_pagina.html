@@ -394,6 +394,10 @@
     }
     for (var w = 0; w < 120; w++) eilandStap(1 - w / 400);              // eerst even laten zakken, de rest zie je gebeuren
     eiland.iter = 120;
+    if (kiosk) {                                                        // achtergrondmodus: meteen helemaal laten zakken, ook als de pagina daarna gepauzeerd wordt
+      for (; eiland.iter < eiland.max; eiland.iter++) eilandStap(Math.max(0.15, 1 - eiland.iter / eiland.max));
+      eilandNormaliseer();
+    }
     bruggen.forEach(function (naam) { maakBrug(alias[naam], 2); });      // de gok op de broncode: wie noemt de concepten?
   }
 

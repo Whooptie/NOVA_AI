@@ -4280,6 +4280,9 @@ Gebouwd op de live breinpagina (poort 8770). Alles blijft PUUR SYMBOLISCH: allee
 - **Hulpbestanden als bolletjes (2 dec 2026)**: nieuw `core/trace_hulpen.py`. Elk geladen project-bestand dat nog geen bolletje had (bijvoorbeeld `self_query`, `forecast`, `controles`, `graph_data`) krijgt er automatisch een, met de losse functies erin gevolgd (ook privé-functies met een keuzewoord, die een treffer krijgen). De groep is de map. Bestanden die al een bolletje hebben, het meetsysteem zelf (`trace_*`, `tracer`, `event_bus`, `module_loader`, `brein_stream`) en generators blijven buiten beeld. Klassen worden NIET omhuld: dat gold voor het hele programma en verstoorde `test_trace_router` als `main()` in een andere test draaide. Aangeroepen vanuit `main.py` na `installeer_trace_auto`. Gemeten in een testomgeving: 28 extra bestanden en 161 functies. Beperking: bestanden die pas later worden geladen (bijvoorbeeld `concept_hint`, `twijfel_labeler`, `llm_bridge`) krijgen pas een bolletje na een herstart waarbij ze al geladen zijn. Tests: 11 in `tests/test_trace_hulpen.py`.
 - **Totalen in de HUD**: onder "signalen/s" staat een regel met het aantal modules, bestanden, functies, events, concepten en relaties die de pagina kent (elke seconde bijgewerkt).
 - **Achtergrondmodus (`&kiosk=1` achter de link)**: voor Lively Wallpaper op Windows 11. Alleen het HUD-stukje met de aantallen blijft zichtbaar, bovenaan in het midden; hint en infopaneel zijn verborgen, het canvas reageert niet meer op slepen, zoomen of tikken en toetsen doen niets. De wolken blijven vanzelf draaien. Zonder `&kiosk=1` werkt alles zoals eerst. Het token staat in de link die Lively bewaart; de tracer staat aan zolang de pagina open staat.
+- **Zuinige achtergrondmodus (3 dec 2026)**: met `&kiosk=1` tekent de pagina 20 beelden per seconde in plaats van 60 (`KIOSK_FPS`), op de gewone resolutie (`DPR` 1) en zonder de sterlijnen van de EventBus. Dit is bedoeld voor de batterij van de laptop met Lively Wallpaper. Zonder `&kiosk=1` verandert er niets. In Lively kan "pauzeren op batterij" extra helpen.
+- **Eiland meteen klaar in de achtergrondmodus (9 dec 2026)**: bij het laden rekent de pagina in de achtergrondmodus het hele concepten-eiland in één keer door (alle 360 stappen en het gelijktrekken), zodat de vorm en de losse concepten er ook zijn als Lively de pagina meteen pauzeert. Eerder bleef het eiland dan in een tussenstadium (een ronde bol zonder losse concepten). Beperking: de pagina doet er bij het openen een seconde of twee langer over.
+- **Verversen**: de pagina ontvangt signalen ongeveer 12 keer per seconde, concepten en relaties elke 5 seconden, en herverbindt zichzelf na 2 seconden als de verbinding wegvalt. Nieuwe modules, bestanden en hulpbestanden komen alleen binnen bij (her)verbinden; verdwenen bolletjes blijven staan tot je de pagina herlaadt.
 
 ## 30 nov en 2 dec 2026 — Nova's lichaam: fundament tot geoefendheid
 
@@ -4541,3 +4544,43 @@ aanleert. Een woord meteen als concept opslaan zou rommelwoorden opleveren (`aja
 - Live bevestigd: `neem woord 1 over` en `laat woord 1 vallen` werken zoals bedoeld.
 - Nog open: eventueel een eenmalig script
 - Teststand (9 december 2026, server): 6381 geslaagd, 1 overgeslagen.
+
+## Eenmalig importscript voor woordkandidaten en `plek` als vaag woord (12 december 2026)
+
+**Aanleiding:** punt 85 (a). De teller in `modules/knowledge/woord_kandidaten.py` telt alleen wat vanaf nu geleerd wordt. De bestaande 4443 teksten (definities en voorbeeldzinnen in `concepts.json`) zaten er nog niet in.
+
+**Meting:** door alle teksten gewoon door de teller te halen kwamen er 2357 kandidaten uit. Een deel daarvan was ruis: werkwoordsvormen (`groeit`), bijvoeglijke woorden (`klein`) en functiewoorden (`zoals`). Dat is niet te beoordelen.
+
+**Nieuw `tools/woorden_importeren.py`** (100% symbolisch, tellen en lemmatiseren met simplemma): een woord blijft alleen over als het in minstens 2 teksten staat, in minstens 2 daarvan en in de helft van zijn teksten direct na een lidwoord, geen vervoegd werkwoord of infinitief is, geen bijvoeglijk woord is (een vorm op -e wijst naar de stam) en niet op de lijst met vage woorden staat (`deel`, `stuk`, `manier`, `punt`, ...). Proefrun zonder opties, `--schrijf` voegt samen met `data/woord_kandidaten.json` (atomair, eerder afgewezen woorden worden overgeslagen). Het script werkt op een tijdelijke kopie en schrijft nooit in `concepts.json`.
+- Resultaat op de echte data: 162 woorden, bijna allemaal echte zelfstandige naamwoorden (glas, bord, dorp, kust, romp, plank, taart). Een paar niet-naamwoorden en meervouden glippen erdoor (`eigen`, `allebei`, `gebogen`, `warmer`, `deeltjes`); die haal je weg met `laat woord N vallen`.
+- Live: na `--schrijf` en `/reboot` kwam `nieuwe woorden` met de lijst; `eigen` is vervallen, de overige 10 van de eerste lijst zijn met `neem alle woorden over` overgenomen en met `teach` ingevuld (reeks, glas, bord, dorp, groep, hoeveelheid, kust, romp, beschadiging, opening).
+- Beperking: een woord als `feest` of `rand` kan afvallen als het ook als bijvoeglijke vorm herkend wordt. Liever een woord te weinig dan 900 te veel.
+
+**`core/semantic.py` (`_auto_extract_is_a`):** `plek`, `deel` en `aantal` toegevoegd aan de `vaag`-lijst. Live gezien: `teach beschadiging een plek waar iets kapot ... is gemaakt` gaf `beschadiging is een plek`. Na de fix en een reboot gaf `teach koffer een plek om kleren in te stoppen` geen onbevestigde relatie meer.
+
+**Tests:** `tests/test_woorden_importeren.py` (22) en 4 nieuwe parametrisaties in `tests/test_vage_doelwoorden_en_keuzelijst.py` (nu 18). Volledige suite: 6421 geslaagd, 1 overgeslagen.
+
+## Vage is_a-doelwoorden en de keuzelijst (12 december 2026)
+
+Bij de controle van 61 afgeleide `is_a`-relaties (9 december) moesten er 14 worden afgewezen,
+bijna allemaal omdat het eerste woord na "een" in de definitie te vaag was (`situatie`,
+`toestel`, `stof`, `ding`, `voorwerp`, `teken`, `stuk`). Daarbij viel ook op dat Nova bij
+`vertraging is een toestand` nog de afgewezen Wikipedia-betekenis van `toestand` aanbood.
+
+- `core/semantic.py`, `_auto_extract_is_a`: nieuwe lijst `vaag` (situatie, toestel, stof,
+  ding, voorwerp, teken, stuk, object, zaak, middel, manier). Zo'n woord wordt niet meer als
+  `is_a`-doelwoord afgeleid. Bestaande relaties blijven staan; afgeleide relaties blijven
+  `unverified`.
+- `core/semantic.py`, `RelationFlowEngine` (`start_relation_flow`, `handle_sense_choice`) en
+  `add_relation`: afgewezen betekenissen (`status == "rejected"`) komen niet meer in de
+  keuzelijst en tellen niet mee bij het nummer. Blijft er één echte betekenis over, dan vraagt
+  Nova niet meer "welke bedoel je?" en gaat ze meteen naar de bevestiging.
+- Tests: `tests/test_vage_doelwoorden_en_keuzelijst.py` (14 tests: zeven vage doelwoorden, de
+  vorm "is een X", concrete doelwoorden werken nog, de relatie blijft `unverified`, afgewezen
+  betekenis niet in de lijst, twee echte betekenissen geven nog steeds een vraag, het nummer
+  klopt met de getoonde lijst). Zonder de fix falen 10 van de 14.
+- Les: bij een zoek/vervang-blok dat op twee plekken voorkomt kan de editor de vervanging
+  midden in een regel plakken; een regel met `sed -i 'Ns/.*/…/'` herstellen werkt zonder
+  editor.
+- Nog open: `wikipedia_teacher.py` en `extraheer` voegen relaties toe zonder dit filter.
+- Teststand (12 december 2026, server): 6395 geslaagd, 1 overgeslagen.
