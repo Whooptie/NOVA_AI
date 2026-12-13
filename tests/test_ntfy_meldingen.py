@@ -693,3 +693,26 @@ class TestEchteClientBridge:
         echte_bridge._laatste_activity_tijd = time.time()
         assert module.verwerk_bericht(BERICHT, is_hoofdthread=False) is True
         assert len(post.aanroepen) == 2
+
+
+# ----------------------------------------------------------------
+# 13 december 2026: "welkom terug"-samenvatting niet nog eens naar de gsm
+# ----------------------------------------------------------------
+
+class TestNietNaarGsm:
+    def test_gemarkeerd_bericht_gaat_niet_naar_de_gsm(self):
+        # Laptop vergrendeld zou normaal wel naar de gsm gaan (zie hierboven).
+        module, _, post, _ = maak(FakeBridge(activiteit="afwezig"))
+        bericht = {"text": "Welkom terug! Terwijl je weg was: ...", "niet_naar_gsm": True}
+        assert module.verwerk_bericht(bericht, is_hoofdthread=False) is False
+        assert post.aanroepen == []
+
+    def test_zelfde_situatie_zonder_markering_gaat_wel_naar_de_gsm(self):
+        module, _, post, _ = maak(FakeBridge(activiteit="afwezig"))
+        assert module.verwerk_bericht(BERICHT, is_hoofdthread=False) is True
+        assert len(post.aanroepen) == 1
+
+    def test_markering_false_telt_niet(self):
+        module, _, post, _ = maak(FakeBridge(activiteit="afwezig"))
+        bericht = {"text": "Let op: mist.", "niet_naar_gsm": False}
+        assert module.verwerk_bericht(bericht, is_hoofdthread=False) is True

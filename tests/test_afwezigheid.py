@@ -636,3 +636,31 @@ def test_volledige_keten(bus, afw, klok):
     assert len(getoond) == 1
     assert "Je was 40 minuten weg." in getoond[0]
     assert "Onweer verwacht vanavond." in getoond[0]
+
+
+# ==================================================================
+# 13 december 2026: de samenvatting hoort NIET nog eens naar de gsm
+# ==================================================================
+# De bewaarde berichten kreeg de gsm al toen ze ontstonden (ntfy_meldingen.py).
+# De "welkom terug"-tekst is bedoeld voor het laptopscherm; ze is daarom
+# gemarkeerd met "niet_naar_gsm", en ntfy_meldingen.py slaat die over.
+
+def _chat_responses(bus):
+    return [d for t, d in bus.gepubliceerd if t == "chat_response"]
+
+
+def test_welkom_terug_is_gemarkeerd_als_niet_naar_de_gsm(bus, afw, klok):
+    _detected(bus, "afwezig")
+    afw.onderschep_bericht({"text": "Let op: er wordt mist verwacht"}, is_hoofdthread=False)
+    klok.verder(30)
+    _detected(bus, "coding")
+    antwoorden = _chat_responses(bus)
+    assert antwoorden and antwoorden[-1].get("niet_naar_gsm") is True
+    assert "Let op: er wordt mist verwacht" in antwoorden[-1]["text"]
+
+
+def test_praten_tijdens_afwezigheid_is_ook_gemarkeerd(bus, afw):
+    _detected(bus, "afwezig")
+    afw.onderschep_bericht({"text": "Weerwaarschuwing"}, is_hoofdthread=False)
+    bus.publish("raw_user_message", {"text": "hey"})
+    assert _chat_responses(bus)[-1].get("niet_naar_gsm") is True

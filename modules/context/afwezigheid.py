@@ -276,7 +276,10 @@ class AfwezigheidModule:
             # Vóór het publiceren vastleggen (niet binnen de lock publiceren: deadlock-les).
             with self._lock:
                 self._laatste_welkom = nu
-            self.event_bus.publish("chat_response", {"text": tekst})
+            # Niet naar de gsm (13 december 2026): de bewaarde berichten in
+            # deze tekst kreeg de gsm al toen ze ontstonden; dit is bedoeld
+            # voor het laptopscherm (zie ntfy_meldingen.py, "niet_naar_gsm").
+            self.event_bus.publish("chat_response", {"text": tekst, "niet_naar_gsm": True})
 
     def _on_user_message(self, data, event_type=None):
         """
@@ -298,7 +301,8 @@ class AfwezigheidModule:
         lijst = self._formuleer_lijst(berichten, weggevallen, nu)
         if lijst:
             self.event_bus.publish("chat_response", {
-                "text": "Terwijl je laptop vergrendeld is, had ik nog dit voor je:" + lijst
+                "text": "Terwijl je laptop vergrendeld is, had ik nog dit voor je:" + lijst,
+                "niet_naar_gsm": True,
             })
 
     # ------------------------------------------------------------

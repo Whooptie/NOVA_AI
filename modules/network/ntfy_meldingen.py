@@ -273,6 +273,12 @@ class NtfyMeldingen:
             return False
         tekst = tekst.strip()
 
+        # 13 december 2026: een bericht dat zichzelf als "niet naar de gsm"
+        # markeert (de "welkom terug"-samenvatting van afwezigheid.py, met
+        # berichten die de gsm al kreeg) wordt niet nog eens gepusht.
+        if data.get("niet_naar_gsm"):
+            return False
+
         naar_gsm, reden = self.beslis(is_hoofdthread)
         if not naar_gsm:
             if not is_hoofdthread:

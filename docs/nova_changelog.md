@@ -4545,6 +4545,20 @@ aanleert. Een woord meteen als concept opslaan zou rommelwoorden opleveren (`aja
 - Nog open: eventueel een eenmalig script
 - Teststand (9 december 2026, server): 6381 geslaagd, 1 overgeslagen.
 
+## Welkom-terug-samenvatting niet nog eens naar de gsm (13 december 2026)
+
+**Aanleiding:** na een nacht met vergrendelde laptop kreeg Kevin bij het ontgrendelen op zijn gsm een "welkom terug"-bericht met daarin het 05:50- en het 06:00-bericht. Die twee berichten had de gsm al op die tijden gekregen, dus ze stonden dubbel op de telefoon. Inhoudelijk klopte alles: "8 uur en 7 minuten weg" is de tijd dat de laptop vergrendeld was, en de bewaarde berichten staan met hun tijdstip in de lijst.
+
+**Oorzaak:** `ntfy_meldingen.py` stuurt elk bericht dat niet uit de hoofdthread komt naar de gsm, tenzij Kevin actief op de laptop is, en bij twijfel gaat het wel naar de gsm. De "welkom terug"-tekst wordt gemaakt zodra de laptop ontgrendeld wordt, nog voordat de laptop verse activiteitsdata heeft gemeld. Dan is er twijfel, dus ging ze naar de gsm. Er zat geen fout in een van beide modules apart; het was een gat tussen die twee.
+
+**Fix:**
+- `modules/context/afwezigheid.py`: de "welkom terug"-tekst en de tekst "Terwijl je laptop vergrendeld is, had ik nog dit voor je" worden gepubliceerd met `"niet_naar_gsm": True`.
+- `modules/network/ntfy_meldingen.py` (`verwerk_bericht`): een bericht met `niet_naar_gsm` wordt niet gepusht. Berichten zonder die markering, zoals een weerbericht tijdens het vergrendelen, gaan nog steeds naar de gsm.
+
+**Tests:** 3 nieuwe in `tests/test_ntfy_meldingen.py` (gemarkeerd, niet gemarkeerd, markering `False`) en 2 in `tests/test_afwezigheid.py`. Zonder de fix in `ntfy_meldingen.py` faalt de test voor het gemarkeerde bericht. Volledige suite: 6464 geslaagd, 1 overgeslagen.
+
+**Live bevestigd (13 december 2026):** laptop vergrendeld en weer ontgrendeld; de samenvatting verscheen op de laptop en de gsm bleef stil.
+
 ## Gedeelde lijst met vage doelwoorden (12 december 2026)
 
 **Aanleiding:** `plek` bleek een vaag doelwoord te zijn (`beschadiging is een plek`), en dat moest in `core/semantic.py` apart worden bijgezet. `wikipedia_teacher.py` (`_extract_relations`) had helemaal geen filter voor vage woorden, alleen een lijstje bijvoeglijke woorden: een Wikipedia-definitie als "Een kust is een plek waar ..." gaf nog steeds `kust is_a plek`.
