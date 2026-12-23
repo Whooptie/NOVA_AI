@@ -218,3 +218,63 @@ def test_andere_commando_s_blijven_ongemoeid(zin):
     r = IntentRouter
     assert not (r._WK_TOON.match(t) or r._WK_NEEM.match(t)
                 or r._WK_NEEM_ALLES.match(t) or r._WK_VALLEN.match(t))
+
+
+# ---------------------------------------------------------------- woord is intussen een concept
+def _zet_kandidaat(module, woord, aantal=3):
+    module.data["kandidaten"][woord] = {
+        "teksten": [f"tekst {i} met {woord}" for i in range(aantal)],
+        "voorbeeld": f"Een voorbeeld met {woord}.",
+        "eerste": 1.0,
+    }
+
+
+def test_woord_dat_intussen_een_concept_is_staat_niet_meer_in_de_lijst(omgeving):
+    """Live gezien (18 december 2026): woorden die met 'teach' waren geleerd
+    (zonder eerst 'neem woord N over') bleven in 'nieuwe woorden' staan."""
+    _, sem, module, _, _ = omgeving
+    _zet_kandidaat(module, "boterham")
+    _zet_kandidaat(module, "dorp")
+    assert module.voorstellen() == ["boterham", "dorp"]
+
+    sem.sense_engine.add_sense("boterham", "een sneetje brood met beleg", source="user", confidence=1.0)
+    assert module.voorstellen() == ["dorp"]
+
+
+def test_nieuwe_woorden_toont_een_geleerd_woord_niet_meer(omgeving):
+    bus, sem, module, antwoorden, _ = omgeving
+    _zet_kandidaat(module, "boterham")
+    _zet_kandidaat(module, "dorp")
+    sem.sense_engine.add_sense("boterham", "een sneetje brood met beleg", source="user", confidence=1.0)
+    bus.publish("intent_woord_kandidaten_toon", {})
+    tekst = antwoorden[-1]
+    assert "dorp" in tekst
+    assert "boterham" not in tekst
+    assert tekst.count("1. ") == 1 and "2. " not in tekst
+
+
+def test_nummers_kloppen_na_het_overslaan_van_een_concept(omgeving):
+    """Het getoonde nummer moet bij het juiste woord horen."""
+    bus, sem, module, antwoorden, _ = omgeving
+    _zet_kandidaat(module, "boterham", aantal=5)
+    _zet_kandidaat(module, "dorp", aantal=4)
+    _zet_kandidaat(module, "kust", aantal=3)
+    sem.sense_engine.add_sense("boterham", "een sneetje brood", source="user", confidence=1.0)
+    bus.publish("intent_woord_kandidaten_toon", {})
+    bus.publish("intent_woord_kandidaten_vallen", {"nummer": 1})
+    assert "dorp" in module.data["afgewezen"]
+    assert "kust" not in module.data["afgewezen"]
+
+
+def test_woord_zonder_concept_blijft_gewoon_voorgesteld(omgeving):
+    _, _, module, _, _ = omgeving
+    _zet_kandidaat(module, "kust")
+    assert module.voorstellen() == ["kust"]
+
+
+def test_zonder_semantic_blijft_alles_voorgesteld(tmp_path):
+    """Zonder sem kan de teller niet controleren; dan blijft alles zichtbaar."""
+    bus = EventBus()
+    module = wk.WoordKandidaten(bus, sem=None, pad=tmp_path / "wk.json", nu=lambda: 1000.0)
+    _zet_kandidaat(module, "kust")
+    assert module.voorstellen() == ["kust"]

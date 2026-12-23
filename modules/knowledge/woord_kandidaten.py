@@ -143,6 +143,13 @@ class WoordKandidaten:
         except Exception:
             return False
 
+    def _is_al_concept(self, woord):
+        """True als het woord (of zijn enkelvoud) nu al een concept is."""
+        if self._heeft_concept(woord):
+            return True
+        enkel = self._enkelvoud(woord)
+        return enkel != woord and self._heeft_concept(enkel)
+
     def _enkelvoud(self, woord):
         """Enkel om te beoordelen of we dit woord al kennen als meervoud."""
         try:
@@ -236,9 +243,15 @@ class WoordKandidaten:
     # Voorstellen tonen en beslissen
     # ---------------------------------------------------------
     def voorstellen(self):
-        """Woorden die in minstens DREMPEL teksten stonden, meest voorkomend eerst."""
+        """Woorden die in minstens DREMPEL teksten stonden, meest voorkomend eerst.
+
+        Woorden die ondertussen een concept zijn geworden (bv. met 'teach' geleerd
+        zonder eerst 'neem woord N over') worden overgeslagen: de teller keek
+        daar alleen bij het tellen naar, niet meer bij het tonen van de lijst
+        (18 december 2026)."""
         k = self.data["kandidaten"]
-        woorden = [w for w, i in k.items() if len(i["teksten"]) >= DREMPEL]
+        woorden = [w for w, i in k.items()
+                   if len(i["teksten"]) >= DREMPEL and not self._is_al_concept(w)]
         woorden.sort(key=lambda w: (-len(k[w]["teksten"]), w))
         return woorden[:MAX_VOORSTELLEN]
 
