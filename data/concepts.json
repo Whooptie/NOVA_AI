@@ -144276,5 +144276,4044 @@
         "timestamp": "2026-12-18T19:29:20.934113"
       }
     ]
+  },
+  "bundel": {
+    "senses": [
+      {
+        "sense_id": "bundel#1",
+        "definition": "een aantal dingen die samengebonden zijn",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:14:01.985235",
+      "updated_at": "2026-12-24T18:14:01.986195",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:14:01.986195",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:14:01.986195",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "bundel"
+        },
+        "timestamp": "2026-12-24T18:14:01.985241"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "bundel#1",
+        "old_value": null,
+        "new_value": "een aantal dingen die samengebonden zijn",
+        "timestamp": "2026-12-24T18:14:01.986187"
+      }
+    ]
+  },
+  "centrum": {
+    "senses": [
+      {
+        "sense_id": "centrum#1",
+        "definition": "het midden van iets",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "centrum#2",
+        "definition": "het drukke deel van een stad, met winkels, cafés en restaurants",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:14:02.206486",
+      "updated_at": "2026-12-24T18:14:52.576347",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:14:52.576347",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:14:02.206697",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:14:52.576347",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "centrum"
+        },
+        "timestamp": "2026-12-24T18:14:02.206491"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "centrum#1",
+        "old_value": null,
+        "new_value": "het midden van iets",
+        "timestamp": "2026-12-24T18:14:02.206692"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "centrum#2",
+        "old_value": null,
+        "new_value": "het drukke deel van een stad, met winkels, cafés en restaurants",
+        "timestamp": "2026-12-24T18:14:52.576342"
+      }
+    ]
+  },
+  "doek": {
+    "senses": [
+      {
+        "sense_id": "doek#1",
+        "definition": "een stuk stof om iets mee af te drogen of af te dekken",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:14:02.418735",
+      "updated_at": "2026-12-24T18:14:02.419019",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:14:02.419019",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:14:02.419019",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "doek"
+        },
+        "timestamp": "2026-12-24T18:14:02.418742"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "doek#1",
+        "old_value": null,
+        "new_value": "een stuk stof om iets mee af te drogen of af te dekken",
+        "timestamp": "2026-12-24T18:14:02.419012"
+      }
+    ]
+  },
+  "gedrag": {
+    "senses": [
+      {
+        "sense_id": "gedrag#1",
+        "definition": "de manier waarop iemand of iets zich gedraagt",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:14:02.656912",
+      "updated_at": "2026-12-24T18:14:02.657179",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:14:02.657179",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:14:02.657179",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "gedrag"
+        },
+        "timestamp": "2026-12-24T18:14:02.656918"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "gedrag#1",
+        "old_value": null,
+        "new_value": "de manier waarop iemand of iets zich gedraagt",
+        "timestamp": "2026-12-24T18:14:02.657172"
+      }
+    ]
+  },
+  "hoek": {
+    "senses": [
+      {
+        "sense_id": "hoek#1",
+        "definition": "de plek waar twee lijnen of twee muren elkaar ontmoeten",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "hoek#2",
+        "definition": "de ruimte tussen twee lijnen die in een punt samenkomen, gemeten in graden",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:14:02.908527",
+      "updated_at": "2026-12-24T18:14:54.052262",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:14:54.052262",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:14:02.908747",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:14:54.052262",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "hoek"
+        },
+        "timestamp": "2026-12-24T18:14:02.908532"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "hoek#1",
+        "old_value": null,
+        "new_value": "de plek waar twee lijnen of twee muren elkaar ontmoeten",
+        "timestamp": "2026-12-24T18:14:02.908742"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "hoek#2",
+        "old_value": null,
+        "new_value": "de ruimte tussen twee lijnen die in een punt samenkomen, gemeten in graden",
+        "timestamp": "2026-12-24T18:14:54.052256"
+      }
+    ]
+  },
+  "hoogte": {
+    "senses": [
+      {
+        "sense_id": "hoogte#1",
+        "definition": "hoe hoog iets is of hoe ver iets boven de grond zit",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:14:03.149628",
+      "updated_at": "2026-12-24T18:14:03.149935",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:14:03.149935",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:14:03.149935",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "hoogte"
+        },
+        "timestamp": "2026-12-24T18:14:03.149634"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "hoogte#1",
+        "old_value": null,
+        "new_value": "hoe hoog iets is of hoe ver iets boven de grond zit",
+        "timestamp": "2026-12-24T18:14:03.149928"
+      }
+    ]
+  },
+  "lijn": {
+    "senses": [
+      {
+        "sense_id": "lijn#1",
+        "definition": "een dunne streep die van het ene punt naar het andere loopt",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "lijn#2",
+        "definition": "de vaste route van een bus, tram of trein",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "lijn#3",
+        "definition": "de regel tekst op een pagina of een scherm",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:14:03.377532",
+      "updated_at": "2026-12-24T18:14:53.075410",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:14:53.075410",
+      "usage_count": 3,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:14:03.377769",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:14:52.821446",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:14:53.075410",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "lijn"
+        },
+        "timestamp": "2026-12-24T18:14:03.377537"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "lijn#1",
+        "old_value": null,
+        "new_value": "een dunne streep die van het ene punt naar het andere loopt",
+        "timestamp": "2026-12-24T18:14:03.377764"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "lijn#2",
+        "old_value": null,
+        "new_value": "de vaste route van een bus, tram of trein",
+        "timestamp": "2026-12-24T18:14:52.821441"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "lijn#3",
+        "old_value": null,
+        "new_value": "de regel tekst op een pagina of een scherm",
+        "timestamp": "2026-12-24T18:14:53.075404"
+      }
+    ]
+  },
+  "medicijn": {
+    "senses": [
+      {
+        "sense_id": "medicijn#1",
+        "definition": "iets wat je inneemt om beter te worden of een ziekte tegen te gaan",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:14:04.334687",
+      "updated_at": "2026-12-24T18:14:04.334910",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:14:04.334910",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:14:04.334910",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "medicijn"
+        },
+        "timestamp": "2026-12-24T18:14:04.334693"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "medicijn#1",
+        "old_value": null,
+        "new_value": "iets wat je inneemt om beter te worden of een ziekte tegen te gaan",
+        "timestamp": "2026-12-24T18:14:04.334904"
+      }
+    ]
+  },
+  "kern": {
+    "senses": [
+      {
+        "sense_id": "kern#1",
+        "definition": "het belangrijkste deel van iets, waar de rest omheen zit",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "kern#2",
+        "definition": "het binnenste deel van een atoom of een cel",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:24:59.953738",
+      "updated_at": "2026-12-24T18:25:00.188747",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:25:00.188747",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:24:59.953998",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:25:00.188747",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "kern"
+        },
+        "timestamp": "2026-12-24T18:24:59.953743"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "kern#1",
+        "old_value": null,
+        "new_value": "het belangrijkste deel van iets, waar de rest omheen zit",
+        "timestamp": "2026-12-24T18:24:59.953993"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "kern#2",
+        "old_value": null,
+        "new_value": "het binnenste deel van een atoom of een cel",
+        "timestamp": "2026-12-24T18:25:00.188742"
+      }
+    ]
+  },
+  "systeem": {
+    "senses": [
+      {
+        "sense_id": "systeem#1",
+        "definition": "alle delen samen die met elkaar samenwerken om iets te doen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:25:00.417950",
+      "updated_at": "2026-12-24T18:25:00.418248",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:25:00.418248",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:25:00.418248",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "systeem"
+        },
+        "timestamp": "2026-12-24T18:25:00.417955"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "systeem#1",
+        "old_value": null,
+        "new_value": "alle delen samen die met elkaar samenwerken om iets te doen",
+        "timestamp": "2026-12-24T18:25:00.418241"
+      }
+    ]
+  },
+  "vlies": {
+    "senses": [
+      {
+        "sense_id": "vlies#1",
+        "definition": "een dun laagje dat iets bedekt of omhult",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:25:00.660456",
+      "updated_at": "2026-12-24T18:25:00.660690",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:25:00.660690",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:25:00.660690",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "vlies"
+        },
+        "timestamp": "2026-12-24T18:25:00.660461"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "vlies#1",
+        "old_value": null,
+        "new_value": "een dun laagje dat iets bedekt of omhult",
+        "timestamp": "2026-12-24T18:25:00.660684"
+      }
+    ]
+  },
+  "aantal": {
+    "senses": [
+      {
+        "sense_id": "aantal#1",
+        "definition": "het getal dat zegt hoeveel van iets er is",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:25:00.895685",
+      "updated_at": "2026-12-24T18:25:00.895912",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:25:00.895912",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:25:00.895912",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "aantal"
+        },
+        "timestamp": "2026-12-24T18:25:00.895690"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "aantal#1",
+        "old_value": null,
+        "new_value": "het getal dat zegt hoeveel van iets er is",
+        "timestamp": "2026-12-24T18:25:00.895906"
+      }
+    ]
+  },
+  "afwas": {
+    "senses": [
+      {
+        "sense_id": "afwas#1",
+        "definition": "de borden, glazen en pannen die je na het eten moet schoonmaken",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:25:01.127865",
+      "updated_at": "2026-12-24T18:25:01.128123",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:25:01.128123",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:25:01.128123",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "afwas"
+        },
+        "timestamp": "2026-12-24T18:25:01.127870"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "afwas#1",
+        "old_value": null,
+        "new_value": "de borden, glazen en pannen die je na het eten moet schoonmaken",
+        "timestamp": "2026-12-24T18:25:01.128118"
+      }
+    ]
+  },
+  "baan": {
+    "senses": [
+      {
+        "sense_id": "baan#1",
+        "definition": "het werk waarvoor je betaald wordt",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "baan#2",
+        "definition": "de weg of het pad dat iets volgt, zoals een planeet om de zon",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "baan#3",
+        "definition": "een afgebakend stuk grond waarop je kunt sporten of racen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:25:01.362265",
+      "updated_at": "2026-12-24T18:25:01.836602",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:25:01.836602",
+      "usage_count": 3,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:25:01.362551",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:25:01.594626",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:25:01.836602",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "baan"
+        },
+        "timestamp": "2026-12-24T18:25:01.362270"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "baan#1",
+        "old_value": null,
+        "new_value": "het werk waarvoor je betaald wordt",
+        "timestamp": "2026-12-24T18:25:01.362546"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "baan#2",
+        "old_value": null,
+        "new_value": "de weg of het pad dat iets volgt, zoals een planeet om de zon",
+        "timestamp": "2026-12-24T18:25:01.594622"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "baan#3",
+        "old_value": null,
+        "new_value": "een afgebakend stuk grond waarop je kunt sporten of racen",
+        "timestamp": "2026-12-24T18:25:01.836597"
+      }
+    ]
+  },
+  "beslissing": {
+    "senses": [
+      {
+        "sense_id": "beslissing#1",
+        "definition": "de keuze die je maakt nadat je hebt nagedacht",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:25:02.608558",
+      "updated_at": "2026-12-24T18:25:02.608751",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:25:02.608751",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:25:02.608751",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "beslissing"
+        },
+        "timestamp": "2026-12-24T18:25:02.608565"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "beslissing#1",
+        "old_value": null,
+        "new_value": "de keuze die je maakt nadat je hebt nagedacht",
+        "timestamp": "2026-12-24T18:25:02.608745"
+      }
+    ]
+  },
+  "deel": {
+    "senses": [
+      {
+        "sense_id": "deel#1",
+        "definition": "wat samen met andere delen een geheel vormt",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:25:59.457332",
+      "updated_at": "2026-12-24T18:25:59.457543",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:25:59.457543",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:25:59.457543",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "deel"
+        },
+        "timestamp": "2026-12-24T18:25:59.457336"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "deel#1",
+        "old_value": null,
+        "new_value": "wat samen met andere delen een geheel vormt",
+        "timestamp": "2026-12-24T18:25:59.457538"
+      }
+    ]
+  },
+  "stuk": {
+    "senses": [
+      {
+        "sense_id": "stuk#1",
+        "definition": "een los gedeelte van iets groters",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:25:59.678411",
+      "updated_at": "2026-12-24T18:25:59.678625",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:25:59.678625",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:25:59.678625",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "stuk"
+        },
+        "timestamp": "2026-12-24T18:25:59.678448"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "stuk#1",
+        "old_value": null,
+        "new_value": "een los gedeelte van iets groters",
+        "timestamp": "2026-12-24T18:25:59.678620"
+      }
+    ]
+  },
+  "bloedcel": {
+    "senses": [
+      {
+        "sense_id": "bloedcel#1",
+        "definition": "een heel kleine cel die in je bloed zit en een taak heeft",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:25:59.902156",
+      "updated_at": "2026-12-24T18:25:59.902377",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:25:59.902377",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:25:59.902377",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "bloedcel"
+        },
+        "timestamp": "2026-12-24T18:25:59.902186"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "bloedcel#1",
+        "old_value": null,
+        "new_value": "een heel kleine cel die in je bloed zit en een taak heeft",
+        "timestamp": "2026-12-24T18:25:59.902371"
+      }
+    ]
+  },
+  "borstkas": {
+    "senses": [
+      {
+        "sense_id": "borstkas#1",
+        "definition": "het deel van je lichaam tussen je hals en je middel, met de ribben eromheen, waarin je longen en je hart zitten",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:26:00.136626",
+      "updated_at": "2026-12-24T18:26:00.136820",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:26:00.136820",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:26:00.136820",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "borstkas"
+        },
+        "timestamp": "2026-12-24T18:26:00.136634"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "borstkas#1",
+        "old_value": null,
+        "new_value": "het deel van je lichaam tussen je hals en je middel, met de ribben eromheen, waarin je longen en je hart zitten",
+        "timestamp": "2026-12-24T18:26:00.136814"
+      }
+    ]
+  },
+  "bovenarm": {
+    "senses": [
+      {
+        "sense_id": "bovenarm#1",
+        "definition": "het deel van je arm tussen je schouder en je elleboog, met het opperarmbeen en de bovenarmspier",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:26:00.402596",
+      "updated_at": "2026-12-24T18:26:00.402797",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:26:00.402797",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:26:00.402797",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "bovenarm"
+        },
+        "timestamp": "2026-12-24T18:26:00.402601"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "bovenarm#1",
+        "old_value": null,
+        "new_value": "het deel van je arm tussen je schouder en je elleboog, met het opperarmbeen en de bovenarmspier",
+        "timestamp": "2026-12-24T18:26:00.402791"
+      }
+    ]
+  },
+  "brandweer": {
+    "senses": [
+      {
+        "sense_id": "brandweer#1",
+        "definition": "de mensen die branden blussen en mensen in nood helpen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:26:00.648261",
+      "updated_at": "2026-12-24T18:26:00.648480",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:26:00.648480",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:26:00.648480",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "brandweer"
+        },
+        "timestamp": "2026-12-24T18:26:00.648266"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "brandweer#1",
+        "old_value": null,
+        "new_value": "de mensen die branden blussen en mensen in nood helpen",
+        "timestamp": "2026-12-24T18:26:00.648475"
+      }
+    ]
+  },
+  "buitenkant": {
+    "senses": [
+      {
+        "sense_id": "buitenkant#1",
+        "definition": "de kant van iets die je van buiten ziet",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:26:00.879865",
+      "updated_at": "2026-12-24T18:26:00.880102",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:26:00.880102",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:26:00.880102",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "buitenkant"
+        },
+        "timestamp": "2026-12-24T18:26:00.879870"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "buitenkant#1",
+        "old_value": null,
+        "new_value": "de kant van iets die je van buiten ziet",
+        "timestamp": "2026-12-24T18:26:00.880098"
+      }
+    ]
+  },
+  "deelnemer": {
+    "senses": [
+      {
+        "sense_id": "deelnemer#1",
+        "definition": "iemand die meedoet aan iets",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:26:01.104732",
+      "updated_at": "2026-12-24T18:26:01.104994",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:26:01.104994",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:26:01.104994",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "deelnemer"
+        },
+        "timestamp": "2026-12-24T18:26:01.104738"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "deelnemer#1",
+        "old_value": null,
+        "new_value": "iemand die meedoet aan iets",
+        "timestamp": "2026-12-24T18:26:01.104988"
+      }
+    ]
+  },
+  "eenheid": {
+    "senses": [
+      {
+        "sense_id": "eenheid#1",
+        "definition": "wat je gebruikt om iets te meten, zoals een meter, een kilo of een seconde",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:26:01.705616",
+      "updated_at": "2026-12-24T18:26:01.705880",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:26:01.705880",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:26:01.705880",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "eenheid"
+        },
+        "timestamp": "2026-12-24T18:26:01.705621"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "eenheid#1",
+        "old_value": null,
+        "new_value": "wat je gebruikt om iets te meten, zoals een meter, een kilo of een seconde",
+        "timestamp": "2026-12-24T18:26:01.705874"
+      }
+    ]
+  },
+  "kant": {
+    "senses": [
+      {
+        "sense_id": "kant#1",
+        "definition": "de zijde van iets, zoals de linkerkant of de achterkant",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:27:02.730203",
+      "updated_at": "2026-12-24T18:27:02.730513",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:27:02.730513",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:27:02.730513",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "kant"
+        },
+        "timestamp": "2026-12-24T18:27:02.730208"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "kant#1",
+        "old_value": null,
+        "new_value": "de zijde van iets, zoals de linkerkant of de achterkant",
+        "timestamp": "2026-12-24T18:27:02.730504"
+      }
+    ]
+  },
+  "garage": {
+    "senses": [
+      {
+        "sense_id": "garage#1",
+        "definition": "de ruimte bij een huis waar je een auto in zet",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "garage#2",
+        "definition": "de werkplaats waar auto's worden nagekeken en gerepareerd",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:27:02.965855",
+      "updated_at": "2026-12-24T18:27:03.222453",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:27:03.222453",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:27:02.966885",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:27:03.222453",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "garage"
+        },
+        "timestamp": "2026-12-24T18:27:02.965861"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "garage#1",
+        "old_value": null,
+        "new_value": "de ruimte bij een huis waar je een auto in zet",
+        "timestamp": "2026-12-24T18:27:02.966880"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "garage#2",
+        "old_value": null,
+        "new_value": "de werkplaats waar auto's worden nagekeken en gerepareerd",
+        "timestamp": "2026-12-24T18:27:03.222448"
+      }
+    ]
+  },
+  "golflengte": {
+    "senses": [
+      {
+        "sense_id": "golflengte#1",
+        "definition": "de afstand tussen twee toppen van een golf, bijvoorbeeld van licht of geluid",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:27:03.465826",
+      "updated_at": "2026-12-24T18:27:03.466099",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:27:03.466099",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:27:03.466099",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "golflengte"
+        },
+        "timestamp": "2026-12-24T18:27:03.465831"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "golflengte#1",
+        "old_value": null,
+        "new_value": "de afstand tussen twee toppen van een golf, bijvoorbeeld van licht of geluid",
+        "timestamp": "2026-12-24T18:27:03.466093"
+      }
+    ]
+  },
+  "kerstboom": {
+    "senses": [
+      {
+        "sense_id": "kerstboom#1",
+        "definition": "de versierde boom die mensen met Kerstmis in huis zetten",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:27:03.727947",
+      "updated_at": "2026-12-24T18:27:03.728226",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:27:03.728226",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:27:03.728226",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "kerstboom"
+        },
+        "timestamp": "2026-12-24T18:27:03.727955"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "kerstboom#1",
+        "old_value": null,
+        "new_value": "de versierde boom die mensen met Kerstmis in huis zetten",
+        "timestamp": "2026-12-24T18:27:03.728219"
+      }
+    ]
+  },
+  "keukenapparaat": {
+    "senses": [
+      {
+        "sense_id": "keukenapparaat#1",
+        "definition": "een apparaat dat je in de keuken gebruikt om eten te bereiden",
+        "pos": "noun",
+        "examples": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "apparaat",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T18:27:04.086929",
+            "oorspronkelijke_bron": "auto_extract"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:27:03.986611",
+      "updated_at": "2026-12-24T18:36:12.912493",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:27:03.986833",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:27:03.986833",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "keukenapparaat"
+        },
+        "timestamp": "2026-12-24T18:27:03.986616"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "keukenapparaat#1",
+        "old_value": null,
+        "new_value": "een apparaat dat je in de keuken gebruikt om eten te bereiden",
+        "timestamp": "2026-12-24T18:27:03.986827"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "keukenapparaat#1",
+        "relation": {
+          "type": "is_a",
+          "target": "apparaat",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-24T18:27:04.086967"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "keukenapparaat#1",
+        "relation": {
+          "type": "is_a",
+          "target": "apparaat"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-24T18:36:12.912497"
+      }
+    ]
+  },
+  "klas": {
+    "senses": [
+      {
+        "sense_id": "klas#1",
+        "definition": "de leerlingen die samen les krijgen van dezelfde leraar",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "klas#2",
+        "definition": "het lokaal waar de leerlingen les krijgen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:27:04.329464",
+      "updated_at": "2026-12-24T18:27:04.585539",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:27:04.585539",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:27:04.329697",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:27:04.585539",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "klas"
+        },
+        "timestamp": "2026-12-24T18:27:04.329469"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "klas#1",
+        "old_value": null,
+        "new_value": "de leerlingen die samen les krijgen van dezelfde leraar",
+        "timestamp": "2026-12-24T18:27:04.329690"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "klas#2",
+        "old_value": null,
+        "new_value": "het lokaal waar de leerlingen les krijgen",
+        "timestamp": "2026-12-24T18:27:04.585535"
+      }
+    ]
+  },
+  "kramp": {
+    "senses": [
+      {
+        "sense_id": "kramp#1",
+        "definition": "de pijn die je voelt als een spier zich plotseling aanspant en niet loslaat",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:27:05.967194",
+      "updated_at": "2026-12-24T18:27:05.967466",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:27:05.967466",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:27:05.967466",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "kramp"
+        },
+        "timestamp": "2026-12-24T18:27:05.967199"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "kramp#1",
+        "old_value": null,
+        "new_value": "de pijn die je voelt als een spier zich plotseling aanspant en niet loslaat",
+        "timestamp": "2026-12-24T18:27:05.967459"
+      }
+    ]
+  },
+  "melodie": {
+    "senses": [
+      {
+        "sense_id": "melodie#1",
+        "definition": "de reeks tonen die je kunt zingen of neuriën",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:28:25.506902",
+      "updated_at": "2026-12-24T18:28:25.507155",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:28:25.507155",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:28:25.507155",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "melodie"
+        },
+        "timestamp": "2026-12-24T18:28:25.506907"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "melodie#1",
+        "old_value": null,
+        "new_value": "de reeks tonen die je kunt zingen of neuriën",
+        "timestamp": "2026-12-24T18:28:25.507145"
+      }
+    ]
+  },
+  "mengsel": {
+    "senses": [
+      {
+        "sense_id": "mengsel#1",
+        "definition": "wat je krijgt als je twee of meer dingen door elkaar doet",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:28:25.741979",
+      "updated_at": "2026-12-24T18:28:25.742285",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:28:25.742285",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:28:25.742285",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "mengsel"
+        },
+        "timestamp": "2026-12-24T18:28:25.741984"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "mengsel#1",
+        "old_value": null,
+        "new_value": "wat je krijgt als je twee of meer dingen door elkaar doet",
+        "timestamp": "2026-12-24T18:28:25.742278"
+      }
+    ]
+  },
+  "mening": {
+    "senses": [
+      {
+        "sense_id": "mening#1",
+        "definition": "wat je denkt of vindt over iets",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:28:25.983990",
+      "updated_at": "2026-12-24T18:28:25.984295",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:28:25.984295",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:28:25.984295",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "mening"
+        },
+        "timestamp": "2026-12-24T18:28:25.983995"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "mening#1",
+        "old_value": null,
+        "new_value": "wat je denkt of vindt over iets",
+        "timestamp": "2026-12-24T18:28:25.984290"
+      }
+    ]
+  },
+  "museum": {
+    "senses": [
+      {
+        "sense_id": "museum#1",
+        "definition": "het gebouw waar je kunstwerken of oude voorwerpen kunt bekijken",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:28:26.224370",
+      "updated_at": "2026-12-24T18:28:26.224622",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:28:26.224622",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:28:26.224622",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "museum"
+        },
+        "timestamp": "2026-12-24T18:28:26.224375"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "museum#1",
+        "old_value": null,
+        "new_value": "het gebouw waar je kunstwerken of oude voorwerpen kunt bekijken",
+        "timestamp": "2026-12-24T18:28:26.224617"
+      }
+    ]
+  },
+  "ondersoort": {
+    "senses": [
+      {
+        "sense_id": "ondersoort#1",
+        "definition": "een groep dieren of planten die binnen één soort net iets anders zijn dan de rest",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:28:26.476621",
+      "updated_at": "2026-12-24T18:28:26.476845",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:28:26.476845",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:28:26.476845",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "ondersoort"
+        },
+        "timestamp": "2026-12-24T18:28:26.476626"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "ondersoort#1",
+        "old_value": null,
+        "new_value": "een groep dieren of planten die binnen één soort net iets anders zijn dan de rest",
+        "timestamp": "2026-12-24T18:28:26.476840"
+      }
+    ]
+  },
+  "onderzoek": {
+    "senses": [
+      {
+        "sense_id": "onderzoek#1",
+        "definition": "het zoeken naar nieuwe kennis, of het nauwkeurig bekijken van iets",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:28:26.752093",
+      "updated_at": "2026-12-24T18:28:26.752414",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:28:26.752414",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:28:26.752414",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "onderzoek"
+        },
+        "timestamp": "2026-12-24T18:28:26.752098"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "onderzoek#1",
+        "old_value": null,
+        "new_value": "het zoeken naar nieuwe kennis, of het nauwkeurig bekijken van iets",
+        "timestamp": "2026-12-24T18:28:26.752408"
+      }
+    ]
+  },
+  "ontwikkeling": {
+    "senses": [
+      {
+        "sense_id": "ontwikkeling#1",
+        "definition": "het langzaam groter, beter of anders worden van iets",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:28:26.995887",
+      "updated_at": "2026-12-24T18:28:26.996181",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:28:26.996181",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:28:26.996181",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "ontwikkeling"
+        },
+        "timestamp": "2026-12-24T18:28:26.995894"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "ontwikkeling#1",
+        "old_value": null,
+        "new_value": "het langzaam groter, beter of anders worden van iets",
+        "timestamp": "2026-12-24T18:28:26.996172"
+      }
+    ]
+  },
+  "opdracht": {
+    "senses": [
+      {
+        "sense_id": "opdracht#1",
+        "definition": "wat iemand je vraagt of zegt te doen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:28:30.507621",
+      "updated_at": "2026-12-24T18:28:30.507844",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:28:30.507844",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:28:30.507844",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "opdracht"
+        },
+        "timestamp": "2026-12-24T18:28:30.507625"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "opdracht#1",
+        "old_value": null,
+        "new_value": "wat iemand je vraagt of zegt te doen",
+        "timestamp": "2026-12-24T18:28:30.507838"
+      }
+    ]
+  },
+  "pagina": {
+    "senses": [
+      {
+        "sense_id": "pagina#1",
+        "definition": "één kant van een blad in een boek, schrift of krant",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "pagina#2",
+        "definition": "een scherm op internet met tekst en plaatjes",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:29:38.058179",
+      "updated_at": "2026-12-24T18:29:38.310062",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:29:38.310062",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:29:38.058482",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:29:38.310062",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "pagina"
+        },
+        "timestamp": "2026-12-24T18:29:38.058184"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "pagina#1",
+        "old_value": null,
+        "new_value": "één kant van een blad in een boek, schrift of krant",
+        "timestamp": "2026-12-24T18:29:38.058477"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "pagina#2",
+        "old_value": null,
+        "new_value": "een scherm op internet met tekst en plaatjes",
+        "timestamp": "2026-12-24T18:29:38.310059"
+      }
+    ]
+  },
+  "perzik": {
+    "senses": [
+      {
+        "sense_id": "perzik#1",
+        "definition": "een vrucht met een zachte, behaarde schil, zacht oranje vruchtvlees en een grote pit",
+        "pos": "noun",
+        "examples": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "vrucht",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T18:29:38.663988",
+            "oorspronkelijke_bron": "auto_extract"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:29:38.564327",
+      "updated_at": "2026-12-24T18:36:11.229986",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:29:38.564563",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:29:38.564563",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "perzik"
+        },
+        "timestamp": "2026-12-24T18:29:38.564332"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "perzik#1",
+        "old_value": null,
+        "new_value": "een vrucht met een zachte, behaarde schil, zacht oranje vruchtvlees en een grote pit",
+        "timestamp": "2026-12-24T18:29:38.564559"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "perzik#1",
+        "relation": {
+          "type": "is_a",
+          "target": "vrucht",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-24T18:29:38.664015"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "perzik#1",
+        "relation": {
+          "type": "is_a",
+          "target": "vrucht"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-24T18:36:11.229989"
+      }
+    ]
+  },
+  "plein": {
+    "senses": [
+      {
+        "sense_id": "plein#1",
+        "definition": "een open plek in een stad of dorp, omringd door huizen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:29:38.923957",
+      "updated_at": "2026-12-24T18:29:38.924223",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:29:38.924223",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:29:38.924223",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "plein"
+        },
+        "timestamp": "2026-12-24T18:29:38.923962"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "plein#1",
+        "old_value": null,
+        "new_value": "een open plek in een stad of dorp, omringd door huizen",
+        "timestamp": "2026-12-24T18:29:38.924216"
+      }
+    ]
+  },
+  "proces": {
+    "senses": [
+      {
+        "sense_id": "proces#1",
+        "definition": "een reeks stappen of veranderingen die na elkaar gebeuren",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:29:39.187150",
+      "updated_at": "2026-12-24T18:29:39.187509",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:29:39.187509",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:29:39.187509",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "proces"
+        },
+        "timestamp": "2026-12-24T18:29:39.187157"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "proces#1",
+        "old_value": null,
+        "new_value": "een reeks stappen of veranderingen die na elkaar gebeuren",
+        "timestamp": "2026-12-24T18:29:39.187492"
+      }
+    ]
+  },
+  "project": {
+    "senses": [
+      {
+        "sense_id": "project#1",
+        "definition": "wat je plant en in een bepaalde tijd uitvoert om een doel te bereiken",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:29:39.448876",
+      "updated_at": "2026-12-24T18:29:39.449128",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:29:39.449128",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:29:39.449128",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "project"
+        },
+        "timestamp": "2026-12-24T18:29:39.448881"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "project#1",
+        "old_value": null,
+        "new_value": "wat je plant en in een bepaalde tijd uitvoert om een doel te bereiken",
+        "timestamp": "2026-12-24T18:29:39.449117"
+      }
+    ]
+  },
+  "ruimte": {
+    "senses": [
+      {
+        "sense_id": "ruimte#1",
+        "definition": "de plek waar iets in past of waar je je kunt bewegen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "ruimte#2",
+        "definition": "het gebied buiten de aarde, waar de sterren en planeten zijn",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:29:39.711342",
+      "updated_at": "2026-12-24T18:29:39.963905",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:29:39.963905",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:29:39.711568",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:29:39.963905",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "ruimte"
+        },
+        "timestamp": "2026-12-24T18:29:39.711347"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "ruimte#1",
+        "old_value": null,
+        "new_value": "de plek waar iets in past of waar je je kunt bewegen",
+        "timestamp": "2026-12-24T18:29:39.711563"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "ruimte#2",
+        "old_value": null,
+        "new_value": "het gebied buiten de aarde, waar de sterren en planeten zijn",
+        "timestamp": "2026-12-24T18:29:39.963902"
+      }
+    ]
+  },
+  "salade": {
+    "senses": [
+      {
+        "sense_id": "salade#1",
+        "definition": "een gerecht van rauwe of gekookte groenten, vaak met een saus",
+        "pos": "noun",
+        "examples": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "gerecht",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T18:29:40.831448",
+            "oorspronkelijke_bron": "auto_extract"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:29:40.731861",
+      "updated_at": "2026-12-24T18:36:09.535835",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:29:40.732141",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:29:40.732141",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "salade"
+        },
+        "timestamp": "2026-12-24T18:29:40.731868"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "salade#1",
+        "old_value": null,
+        "new_value": "een gerecht van rauwe of gekookte groenten, vaak met een saus",
+        "timestamp": "2026-12-24T18:29:40.732132"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "salade#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gerecht",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-24T18:29:40.831474"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "salade#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gerecht"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-24T18:36:09.535839"
+      }
+    ]
+  },
+  "schrift": {
+    "senses": [
+      {
+        "sense_id": "schrift#1",
+        "definition": "het boekje met lege bladen waarin je schrijft",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "schrift#2",
+        "definition": "de tekens waarmee een taal wordt opgeschreven",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:33:39.024283",
+      "updated_at": "2026-12-24T18:33:39.264444",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:33:39.264444",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:33:39.024552",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:33:39.264444",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "schrift"
+        },
+        "timestamp": "2026-12-24T18:33:39.024289"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "schrift#1",
+        "old_value": null,
+        "new_value": "het boekje met lege bladen waarin je schrijft",
+        "timestamp": "2026-12-24T18:33:39.024545"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "schrift#2",
+        "old_value": null,
+        "new_value": "de tekens waarmee een taal wordt opgeschreven",
+        "timestamp": "2026-12-24T18:33:39.264440"
+      }
+    ]
+  },
+  "symbool": {
+    "senses": [
+      {
+        "sense_id": "symbool#1",
+        "definition": "een afbeelding of teken dat voor iets anders staat",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:33:39.515881",
+      "updated_at": "2026-12-24T18:33:39.516165",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:33:39.516165",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:33:39.516165",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "symbool"
+        },
+        "timestamp": "2026-12-24T18:33:39.515886"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "symbool#1",
+        "old_value": null,
+        "new_value": "een afbeelding of teken dat voor iets anders staat",
+        "timestamp": "2026-12-24T18:33:39.516159"
+      }
+    ]
+  },
+  "vensterbank": {
+    "senses": [
+      {
+        "sense_id": "vensterbank#1",
+        "definition": "de plank onder een raam, aan de binnenkant van het huis",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:33:39.762055",
+      "updated_at": "2026-12-24T18:33:39.762335",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:33:39.762335",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:33:39.762335",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "vensterbank"
+        },
+        "timestamp": "2026-12-24T18:33:39.762060"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "vensterbank#1",
+        "old_value": null,
+        "new_value": "de plank onder een raam, aan de binnenkant van het huis",
+        "timestamp": "2026-12-24T18:33:39.762329"
+      }
+    ]
+  },
+  "verbinding": {
+    "senses": [
+      {
+        "sense_id": "verbinding#1",
+        "definition": "wat twee dingen met elkaar verbindt, zoals een weg of een draad",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "verbinding#2",
+        "definition": "de manier waarop apparaten met elkaar of met internet contact hebben",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:33:40.020309",
+      "updated_at": "2026-12-24T18:33:40.282119",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:33:40.282119",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:33:40.020561",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:33:40.282119",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "verbinding"
+        },
+        "timestamp": "2026-12-24T18:33:40.020314"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "verbinding#1",
+        "old_value": null,
+        "new_value": "wat twee dingen met elkaar verbindt, zoals een weg of een draad",
+        "timestamp": "2026-12-24T18:33:40.020554"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "verbinding#2",
+        "old_value": null,
+        "new_value": "de manier waarop apparaten met elkaar of met internet contact hebben",
+        "timestamp": "2026-12-24T18:33:40.282114"
+      }
+    ]
+  },
+  "verdieping": {
+    "senses": [
+      {
+        "sense_id": "verdieping#1",
+        "definition": "alle kamers van een gebouw die op dezelfde hoogte liggen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:33:40.552628",
+      "updated_at": "2026-12-24T18:33:40.552908",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:33:40.552908",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:33:40.552908",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "verdieping"
+        },
+        "timestamp": "2026-12-24T18:33:40.552633"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "verdieping#1",
+        "old_value": null,
+        "new_value": "alle kamers van een gebouw die op dezelfde hoogte liggen",
+        "timestamp": "2026-12-24T18:33:40.552902"
+      }
+    ]
+  },
+  "volgorde": {
+    "senses": [
+      {
+        "sense_id": "volgorde#1",
+        "definition": "de manier waarop dingen na elkaar komen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:33:40.811248",
+      "updated_at": "2026-12-24T18:33:40.811477",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:33:40.811477",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:33:40.811477",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "volgorde"
+        },
+        "timestamp": "2026-12-24T18:33:40.811256"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "volgorde#1",
+        "old_value": null,
+        "new_value": "de manier waarop dingen na elkaar komen",
+        "timestamp": "2026-12-24T18:33:40.811470"
+      }
+    ]
+  },
+  "volk": {
+    "senses": [
+      {
+        "sense_id": "volk#1",
+        "definition": "alle mensen die bij een land of een groep horen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:33:41.078823",
+      "updated_at": "2026-12-24T18:33:41.079091",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:33:41.079091",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:33:41.079091",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "volk"
+        },
+        "timestamp": "2026-12-24T18:33:41.078830"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "volk#1",
+        "old_value": null,
+        "new_value": "alle mensen die bij een land of een groep horen",
+        "timestamp": "2026-12-24T18:33:41.079086"
+      }
+    ]
+  },
+  "aanrecht": {
+    "senses": [
+      {
+        "sense_id": "aanrecht#1",
+        "definition": "het werkblad in de keuken waarop je eten klaarmaakt en afwast",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:33:42.445326",
+      "updated_at": "2026-12-24T18:33:42.445618",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:33:42.445618",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:33:42.445618",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "aanrecht"
+        },
+        "timestamp": "2026-12-24T18:33:42.445331"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "aanrecht#1",
+        "old_value": null,
+        "new_value": "het werkblad in de keuken waarop je eten klaarmaakt en afwast",
+        "timestamp": "2026-12-24T18:33:42.445612"
+      }
+    ]
+  },
+  "manier": {
+    "senses": [
+      {
+        "sense_id": "manier#1",
+        "definition": "de wijze waarop iets gebeurt of gedaan wordt",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:35:06.058558",
+      "updated_at": "2026-12-24T18:35:06.058809",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:35:06.058809",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:35:06.058809",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "manier"
+        },
+        "timestamp": "2026-12-24T18:35:06.058565"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "manier#1",
+        "old_value": null,
+        "new_value": "de wijze waarop iets gebeurt of gedaan wordt",
+        "timestamp": "2026-12-24T18:35:06.058801"
+      }
+    ]
+  },
+  "afbeelding": {
+    "senses": [
+      {
+        "sense_id": "afbeelding#1",
+        "definition": "een plaatje, tekening of foto die je kunt bekijken",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:35:06.309570",
+      "updated_at": "2026-12-24T18:35:06.309881",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:35:06.309881",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:35:06.309881",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "afbeelding"
+        },
+        "timestamp": "2026-12-24T18:35:06.309578"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "afbeelding#1",
+        "old_value": null,
+        "new_value": "een plaatje, tekening of foto die je kunt bekijken",
+        "timestamp": "2026-12-24T18:35:06.309875"
+      }
+    ]
+  },
+  "artikel": {
+    "senses": [
+      {
+        "sense_id": "artikel#1",
+        "definition": "een geschreven stuk tekst in een krant, tijdschrift of op een website",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:35:06.552853",
+      "updated_at": "2026-12-24T18:35:06.553083",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:35:06.553083",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:35:06.553083",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "artikel"
+        },
+        "timestamp": "2026-12-24T18:35:06.552858"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "artikel#1",
+        "old_value": null,
+        "new_value": "een geschreven stuk tekst in een krant, tijdschrift of op een website",
+        "timestamp": "2026-12-24T18:35:06.553077"
+      }
+    ]
+  },
+  "basket": {
+    "senses": [
+      {
+        "sense_id": "basket#1",
+        "definition": "de ring met een net waar je de bal in gooit bij basketbal",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:35:06.819773",
+      "updated_at": "2026-12-24T18:35:06.820083",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:35:06.820083",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:35:06.820083",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "basket"
+        },
+        "timestamp": "2026-12-24T18:35:06.819782"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "basket#1",
+        "old_value": null,
+        "new_value": "de ring met een net waar je de bal in gooit bij basketbal",
+        "timestamp": "2026-12-24T18:35:06.820075"
+      }
+    ]
+  },
+  "bedrijf": {
+    "senses": [
+      {
+        "sense_id": "bedrijf#1",
+        "definition": "een organisatie waar mensen werken om iets te maken of te verkopen",
+        "pos": "noun",
+        "examples": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "organisatie",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T18:35:07.175777",
+            "oorspronkelijke_bron": "auto_extract"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:35:07.069684",
+      "updated_at": "2026-12-24T18:36:16.008659",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:35:07.070060",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:35:07.070060",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "bedrijf"
+        },
+        "timestamp": "2026-12-24T18:35:07.069693"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "bedrijf#1",
+        "old_value": null,
+        "new_value": "een organisatie waar mensen werken om iets te maken of te verkopen",
+        "timestamp": "2026-12-24T18:35:07.070041"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "bedrijf#1",
+        "relation": {
+          "type": "is_a",
+          "target": "organisatie",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-24T18:35:07.175807"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "bedrijf#1",
+        "relation": {
+          "type": "is_a",
+          "target": "organisatie"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-24T18:36:16.008663"
+      }
+    ]
+  },
+  "beschrijving": {
+    "senses": [
+      {
+        "sense_id": "beschrijving#1",
+        "definition": "wat je vertelt of schrijft over hoe iets eruitziet of is",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:35:07.425060",
+      "updated_at": "2026-12-24T18:35:07.425461",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:35:07.425461",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:35:07.425461",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "beschrijving"
+        },
+        "timestamp": "2026-12-24T18:35:07.425067"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "beschrijving#1",
+        "old_value": null,
+        "new_value": "wat je vertelt of schrijft over hoe iets eruitziet of is",
+        "timestamp": "2026-12-24T18:35:07.425453"
+      }
+    ]
+  },
+  "bijenvolk": {
+    "senses": [
+      {
+        "sense_id": "bijenvolk#1",
+        "definition": "alle bijen die samen in één nest of kast leven met een koningin",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:35:08.825148",
+      "updated_at": "2026-12-24T18:35:08.825455",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:35:08.825455",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:35:08.825455",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "bijenvolk"
+        },
+        "timestamp": "2026-12-24T18:35:08.825153"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "bijenvolk#1",
+        "old_value": null,
+        "new_value": "alle bijen die samen in één nest of kast leven met een koningin",
+        "timestamp": "2026-12-24T18:35:08.825448"
+      }
+    ]
+  },
+  "bladgroente": {
+    "senses": [
+      {
+        "sense_id": "bladgroente#1",
+        "definition": "een groente met bladeren die je eet, zoals sla of spinazie",
+        "pos": "noun",
+        "examples": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "groente",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T18:37:19.588516",
+            "oorspronkelijke_bron": "auto_extract"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:37:19.492743",
+      "updated_at": "2026-12-24T18:37:47.455939",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:37:19.492938",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:37:19.492938",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "bladgroente"
+        },
+        "timestamp": "2026-12-24T18:37:19.492748"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "bladgroente#1",
+        "old_value": null,
+        "new_value": "een groente met bladeren die je eet, zoals sla of spinazie",
+        "timestamp": "2026-12-24T18:37:19.492932"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "bladgroente#1",
+        "relation": {
+          "type": "is_a",
+          "target": "groente",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-24T18:37:19.588542"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "bladgroente#1",
+        "relation": {
+          "type": "is_a",
+          "target": "groente"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-24T18:37:47.455944"
+      }
+    ]
+  },
+  "bron": {
+    "senses": [
+      {
+        "sense_id": "bron#1",
+        "definition": "de plek waar water uit de grond komt",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "bron#2",
+        "definition": "de plek of persoon waar je informatie vandaan hebt",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:37:19.843010",
+      "updated_at": "2026-12-24T18:37:20.097360",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:37:20.097360",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:37:19.843268",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:37:20.097360",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "bron"
+        },
+        "timestamp": "2026-12-24T18:37:19.843014"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "bron#1",
+        "old_value": null,
+        "new_value": "de plek waar water uit de grond komt",
+        "timestamp": "2026-12-24T18:37:19.843258"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "bron#2",
+        "old_value": null,
+        "new_value": "de plek of persoon waar je informatie vandaan hebt",
+        "timestamp": "2026-12-24T18:37:20.097355"
+      }
+    ]
+  },
+  "buidel": {
+    "senses": [
+      {
+        "sense_id": "buidel#1",
+        "definition": "de zak aan de buik van een kangoeroe waarin het jong zit",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:37:20.357079",
+      "updated_at": "2026-12-24T18:37:20.357358",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:37:20.357358",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:37:20.357358",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "buidel"
+        },
+        "timestamp": "2026-12-24T18:37:20.357083"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "buidel#1",
+        "old_value": null,
+        "new_value": "de zak aan de buik van een kangoeroe waarin het jong zit",
+        "timestamp": "2026-12-24T18:37:20.357352"
+      }
+    ]
+  },
+  "deuk": {
+    "senses": [
+      {
+        "sense_id": "deuk#1",
+        "definition": "een holle plek in een hard voorwerp na een klap",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:37:20.623588",
+      "updated_at": "2026-12-24T18:37:20.623857",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:37:20.623857",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:37:20.623857",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "deuk"
+        },
+        "timestamp": "2026-12-24T18:37:20.623595"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "deuk#1",
+        "old_value": null,
+        "new_value": "een holle plek in een hard voorwerp na een klap",
+        "timestamp": "2026-12-24T18:37:20.623850"
+      }
+    ]
+  },
+  "dienst": {
+    "senses": [
+      {
+        "sense_id": "dienst#1",
+        "definition": "werk dat je voor iemand doet, of iets wat een bedrijf aanbiedt",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:37:20.888643",
+      "updated_at": "2026-12-24T18:37:20.888915",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:37:20.888915",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:37:20.888915",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "dienst"
+        },
+        "timestamp": "2026-12-24T18:37:20.888649"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "dienst#1",
+        "old_value": null,
+        "new_value": "werk dat je voor iemand doet, of iets wat een bedrijf aanbiedt",
+        "timestamp": "2026-12-24T18:37:20.888910"
+      }
+    ]
+  },
+  "dijk": {
+    "senses": [
+      {
+        "sense_id": "dijk#1",
+        "definition": "een hoge wal van aarde of steen die het water tegenhoudt",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:37:22.248773",
+      "updated_at": "2026-12-24T18:37:22.249026",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:37:22.249026",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:37:22.249026",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "dijk"
+        },
+        "timestamp": "2026-12-24T18:37:22.248777"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "dijk#1",
+        "old_value": null,
+        "new_value": "een hoge wal van aarde of steen die het water tegenhoudt",
+        "timestamp": "2026-12-24T18:37:22.249022"
+      }
+    ]
+  },
+  "fietser": {
+    "senses": [
+      {
+        "sense_id": "fietser#1",
+        "definition": "iemand die op een fiets rijdt",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:38:50.890339",
+      "updated_at": "2026-12-24T18:38:50.890627",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:38:50.890627",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:38:50.890627",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "fietser"
+        },
+        "timestamp": "2026-12-24T18:38:50.890344"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "fietser#1",
+        "old_value": null,
+        "new_value": "iemand die op een fiets rijdt",
+        "timestamp": "2026-12-24T18:38:50.890621"
+      }
+    ]
+  },
+  "fruitboom": {
+    "senses": [
+      {
+        "sense_id": "fruitboom#1",
+        "definition": "een boom met fruit eraan, zoals een appelboom of perenboom",
+        "pos": "noun",
+        "examples": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "boom",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T18:38:51.226403",
+            "oorspronkelijke_bron": "auto_extract"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:38:51.130809",
+      "updated_at": "2026-12-24T18:39:24.962762",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:38:51.131087",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:38:51.131087",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "fruitboom"
+        },
+        "timestamp": "2026-12-24T18:38:51.130814"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "fruitboom#1",
+        "old_value": null,
+        "new_value": "een boom met fruit eraan, zoals een appelboom of perenboom",
+        "timestamp": "2026-12-24T18:38:51.131083"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "fruitboom#1",
+        "relation": {
+          "type": "is_a",
+          "target": "boom",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-24T18:38:51.226433"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "fruitboom#1",
+        "relation": {
+          "type": "is_a",
+          "target": "boom"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-24T18:39:24.962765"
+      }
+    ]
+  },
+  "gemoedstoestand": {
+    "senses": [
+      {
+        "sense_id": "gemoedstoestand#1",
+        "definition": "hoe je je voelt op een bepaald moment",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:38:51.480964",
+      "updated_at": "2026-12-24T18:38:51.481251",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:38:51.481251",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:38:51.481251",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "gemoedstoestand"
+        },
+        "timestamp": "2026-12-24T18:38:51.480968"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "gemoedstoestand#1",
+        "old_value": null,
+        "new_value": "hoe je je voelt op een bepaald moment",
+        "timestamp": "2026-12-24T18:38:51.481247"
+      }
+    ]
+  },
+  "gereedschapskist": {
+    "senses": [
+      {
+        "sense_id": "gereedschapskist#1",
+        "definition": "een kist waarin je gereedschap bewaart",
+        "pos": "noun",
+        "examples": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "kist",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T18:38:51.832674",
+            "oorspronkelijke_bron": "auto_extract"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:38:51.727804",
+      "updated_at": "2026-12-24T18:39:19.384856",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:38:51.728136",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:38:51.728136",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "gereedschapskist"
+        },
+        "timestamp": "2026-12-24T18:38:51.727809"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "gereedschapskist#1",
+        "old_value": null,
+        "new_value": "een kist waarin je gereedschap bewaart",
+        "timestamp": "2026-12-24T18:38:51.728130"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "gereedschapskist#1",
+        "relation": {
+          "type": "is_a",
+          "target": "kist",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-24T18:38:51.832699"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "gereedschapskist#1",
+        "relation": {
+          "type": "is_a",
+          "target": "kist"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-24T18:39:19.384859"
+      }
+    ]
+  },
+  "instelling": {
+    "senses": [
+      {
+        "sense_id": "instelling#1",
+        "definition": "de stand waarop iets staat ingesteld, zoals bij een apparaat",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      },
+      {
+        "sense_id": "instelling#2",
+        "definition": "een organisatie zoals een school of een ziekenhuis",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T18:38:52.088627",
+      "updated_at": "2026-12-24T18:38:54.742634",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T18:38:54.742634",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T18:38:52.088897",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T18:38:54.742634",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "instelling"
+        },
+        "timestamp": "2026-12-24T18:38:52.088635"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "instelling#1",
+        "old_value": null,
+        "new_value": "de stand waarop iets staat ingesteld, zoals bij een apparaat",
+        "timestamp": "2026-12-24T18:38:52.088890"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "instelling#2",
+        "old_value": null,
+        "new_value": "een organisatie zoals een school of een ziekenhuis",
+        "timestamp": "2026-12-24T18:38:54.742628"
+      }
+    ]
   }
 }
