@@ -21,7 +21,7 @@
     "threshold": 0.75,
     "signs_active": [],
     "last_overflow_behavior": "iets_sneller_pratend",
-    "last_trigger_timestamp": 1798145586.2774312,
+    "last_trigger_timestamp": 1798146328.7509086,
     "decay_per_minute": 0.07
   },
   "sync": {

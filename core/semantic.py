@@ -2845,9 +2845,39 @@ class RelationFlowEngine:
         self.event_bus = event_bus
         self.pending_relation = None
 
-    def start_relation_flow(self, subject, relation_type, obj):
+    def _sense_id_met_nummer(self, word, nummer):
+        """sense_id van betekenis <nummer> van <word> (bv. "baan#2"), of None
+        als die niet bestaat, afgewezen is of nog geen echte definitie heeft."""
+        gezocht = f"{word.strip().lower()}#{nummer}"
+        for s in self.sense_engine.get_senses(word):
+            if (s.get("sense_id") == gezocht and s.get("status") != "rejected"
+                    and s.get("definition") != "unknown"):
+                return s["sense_id"]
+        return None
+
+    def start_relation_flow(self, subject, relation_type, obj,
+                            subject_nr=None, object_nr=None):
         subject = subject.strip()
         obj = obj.strip()
+
+        # 24 december 2026: "baan#2 is een weg" kiest zelf betekenis 2 van baan
+        # (en "... is een bank#1" betekenis 1 van bank), zonder de vraag
+        # "welke betekenis bedoel je?". Bestaat die betekenis niet, dan stopt het hier.
+        subject_sense_vast = None
+        object_sense_vast = None
+        for woord, nr, rol in ((subject, subject_nr, "subject"), (obj, object_nr, "object")):
+            if not nr:
+                continue
+            sid = self._sense_id_met_nummer(woord, nr)
+            if sid is None:
+                self.pending_relation = None
+                self._send_chat(f"'{woord}' heeft geen actieve betekenis {nr}. "
+                                f"Ik heb niets opgeslagen.")
+                return
+            if rol == "subject":
+                subject_sense_vast = sid
+            else:
+                object_sense_vast = sid
 
         # Eerder afgewezen? Dan niet opnieuw vragen, maar zeggen waarom.
         if self.relation_engine.is_afgewezen(subject, relation_type, obj):
@@ -2872,7 +2902,9 @@ class RelationFlowEngine:
         subject_real = [s for s in subject_senses if s.get("definition") != "unknown" and s.get("status") != "rejected"]
 
         # 1A. Sense-choice voor subject
-        if len(subject_real) > 1:
+        if subject_sense_vast:
+            self.pending_relation["subject_sense_id"] = subject_sense_vast
+        elif len(subject_real) > 1:
             self.pending_relation["state"] = "sense_choice_subject"
             self._ask_sense_choice(subject, subject_real, target="subject")
             return
@@ -2889,7 +2921,9 @@ class RelationFlowEngine:
         object_real = [s for s in object_senses if s.get("definition") != "unknown" and s.get("status") != "rejected"]
 
         # 2A. Sense-choice voor object
-        if len(object_real) > 1:
+        if object_sense_vast:
+            self.pending_relation["object_sense_id"] = object_sense_vast
+        elif len(object_real) > 1:
             self.pending_relation["state"] = "sense_choice_object"
             self._ask_sense_choice(obj, object_real, target="object")
             return
@@ -3574,6 +3608,16 @@ class SemanticConceptsModule:
         subject = parsed["subject"]
         obj = parsed["object"]
 
+        # 24 december 2026: "baan#2 is een weg" -- een #nummer achter het
+        # subject of het object kiest die betekenis (zie start_relation_flow).
+        subject_nr = obj_nr = None
+        m = re.match(r"^(.+)#(\d+)$", subject)
+        if m:
+            subject, subject_nr = m.group(1).strip(), int(m.group(2))
+        m = re.match(r"^(.+)#(\d+)$", obj)
+        if m:
+            obj, obj_nr = m.group(1).strip(), int(m.group(2))
+
         # BUGFIX (25 juli 2026): voorkom dat losse vraagwoorden/
         # tussenwerpsels/functiewoorden ("lijkt", "oké", "wat", "hoe", ...)
         # als nieuw unknown/auto/0.1-concept in concepts.json belanden.
@@ -3606,7 +3650,8 @@ class SemanticConceptsModule:
         if not object_bestaat_al and self.parser.is_ruiswoord(obj):
             return False
 
-        self.flow_engine.start_relation_flow(subject, detected["relation_type"], obj)
+        self.flow_engine.start_relation_flow(subject, detected["relation_type"], obj,
+                                             subject_nr=subject_nr, object_nr=obj_nr)
         return True
 
     # Confirm-flow

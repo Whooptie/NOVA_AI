@@ -143636,7 +143636,16 @@
         "examples": [
           "Wij wachten bij de ingang van het station."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "gebouw",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:04:12.270971"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -143645,12 +143654,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:17:27.478096",
-      "updated_at": "2026-12-24T20:46:53.274826",
+      "updated_at": "2026-12-24T21:04:12.270984",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-18T19:19:56.689878",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:04:12.270984",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-18T19:17:27.478384",
@@ -143658,6 +143667,10 @@
         },
         {
           "timestamp": "2026-12-18T19:19:56.689878",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:04:12.270984",
           "confidence": 1.0
         }
       ]
@@ -143694,6 +143707,17 @@
         "old_value": null,
         "new_value": "de deur of opening waar je naar binnen gaat",
         "timestamp": "2026-12-18T19:19:56.689873"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "ingang#2",
+        "relation": {
+          "type": "part_of",
+          "target": "gebouw",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:04:12.270977"
       }
     ]
   },
@@ -144739,7 +144763,16 @@
         "examples": [
           "We gaan zaterdag winkelen in het centrum."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "stad",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:04:00.644681"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -144748,12 +144781,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:14:02.206486",
-      "updated_at": "2026-12-24T20:46:05.712075",
+      "updated_at": "2026-12-24T21:04:00.644694",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:14:52.576347",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:04:00.644694",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:14:02.206697",
@@ -144761,6 +144794,10 @@
         },
         {
           "timestamp": "2026-12-24T18:14:52.576347",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:04:00.644694",
           "confidence": 1.0
         }
       ]
@@ -144789,6 +144826,17 @@
         "old_value": null,
         "new_value": "het drukke deel van een stad, met winkels, cafés en restaurants",
         "timestamp": "2026-12-24T18:14:52.576342"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "centrum#2",
+        "relation": {
+          "type": "part_of",
+          "target": "stad",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:04:00.644687"
       }
     ]
   },
@@ -144901,7 +144949,16 @@
         "examples": [
           "De kast staat in de hoek van de kamer."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "kamer",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:04:09.799547"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -144923,12 +144980,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:14:02.908527",
-      "updated_at": "2026-12-24T20:46:47.662906",
+      "updated_at": "2026-12-24T21:04:09.799560",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:14:54.052262",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:04:09.799560",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:14:02.908747",
@@ -144936,6 +144993,10 @@
         },
         {
           "timestamp": "2026-12-24T18:14:54.052262",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:04:09.799560",
           "confidence": 1.0
         }
       ]
@@ -144964,6 +145025,17 @@
         "old_value": null,
         "new_value": "de ruimte tussen twee lijnen die in een punt samenkomen, gemeten in graden",
         "timestamp": "2026-12-24T18:14:54.052256"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "hoek#1",
+        "relation": {
+          "type": "part_of",
+          "target": "kamer",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:04:09.799554"
       }
     ]
   },
@@ -145052,7 +145124,16 @@
         "examples": [
           "Lees de eerste lijn van de tekst nog eens."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "tekst",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:04:21.573819"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -145061,12 +145142,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:14:03.377532",
-      "updated_at": "2026-12-24T20:47:17.042999",
+      "updated_at": "2026-12-24T21:04:21.573832",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:14:53.075410",
-      "usage_count": 3,
+      "last_used_at": "2026-12-24T21:04:21.573832",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:14:03.377769",
@@ -145078,6 +145159,10 @@
         },
         {
           "timestamp": "2026-12-24T18:14:53.075410",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:04:21.573832",
           "confidence": 1.0
         }
       ]
@@ -145114,6 +145199,17 @@
         "old_value": null,
         "new_value": "de regel tekst op een pagina of een scherm",
         "timestamp": "2026-12-24T18:14:53.075404"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "lijn#3",
+        "relation": {
+          "type": "part_of",
+          "target": "tekst",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:04:21.573825"
       }
     ]
   },
@@ -145213,7 +145309,16 @@
         "examples": [
           "De kern van een atoom bestaat uit protonen en neutronen."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "cel",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:04:14.603325"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -145222,12 +145327,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:24:59.953738",
-      "updated_at": "2026-12-24T20:46:58.817076",
+      "updated_at": "2026-12-24T21:04:14.603340",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:25:00.188747",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:04:14.603340",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:24:59.953998",
@@ -145235,6 +145340,10 @@
         },
         {
           "timestamp": "2026-12-24T18:25:00.188747",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:04:14.603340",
           "confidence": 1.0
         }
       ]
@@ -145263,6 +145372,17 @@
         "old_value": null,
         "new_value": "het binnenste deel van een atoom of een cel",
         "timestamp": "2026-12-24T18:25:00.188742"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "kern#2",
+        "relation": {
+          "type": "part_of",
+          "target": "cel",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:04:14.603332"
       }
     ]
   },
@@ -145475,7 +145595,16 @@
         "examples": [
           "Mijn zus heeft een nieuwe baan bij de bank."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "beroep",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:03:55.813548"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -145488,7 +145617,16 @@
         "examples": [
           "De maan volgt een baan om de aarde."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "weg",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:03:05.229782"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -145501,7 +145639,16 @@
         "examples": [
           "De atleten lopen een ronde op de baan."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "used_for",
+            "target": "sport",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:03:58.217179"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -145510,12 +145657,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:25:01.362265",
-      "updated_at": "2026-12-24T20:45:32.063014",
+      "updated_at": "2026-12-24T21:03:58.217191",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:25:01.836602",
-      "usage_count": 3,
+      "last_used_at": "2026-12-24T21:03:58.217191",
+      "usage_count": 6,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:25:01.362551",
@@ -145527,6 +145674,18 @@
         },
         {
           "timestamp": "2026-12-24T18:25:01.836602",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:03:05.229795",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:03:55.813561",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:03:58.217191",
           "confidence": 1.0
         }
       ]
@@ -145563,6 +145722,39 @@
         "old_value": null,
         "new_value": "een afgebakend stuk grond waarop je kunt sporten of racen",
         "timestamp": "2026-12-24T18:25:01.836597"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "baan#2",
+        "relation": {
+          "type": "is_a",
+          "target": "weg",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:03:05.229788"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "baan#1",
+        "relation": {
+          "type": "is_a",
+          "target": "beroep",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:03:55.813555"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "baan#3",
+        "relation": {
+          "type": "used_for",
+          "target": "sport",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:03:58.217185"
       }
     ]
   },
@@ -146221,7 +146413,16 @@
         "examples": [
           "De auto staat in de garage."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "huis",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:04:03.032856"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -146243,12 +146444,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:27:02.965855",
-      "updated_at": "2026-12-24T20:46:28.413539",
+      "updated_at": "2026-12-24T21:04:03.032869",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:27:03.222453",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:04:03.032869",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:27:02.966885",
@@ -146256,6 +146457,10 @@
         },
         {
           "timestamp": "2026-12-24T18:27:03.222453",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:04:03.032869",
           "confidence": 1.0
         }
       ]
@@ -146284,6 +146489,17 @@
         "old_value": null,
         "new_value": "de werkplaats waar auto's worden nagekeken en gerepareerd",
         "timestamp": "2026-12-24T18:27:03.222448"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "garage#1",
+        "relation": {
+          "type": "part_of",
+          "target": "huis",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:04:03.032862"
       }
     ]
   },
@@ -146504,7 +146720,16 @@
         "examples": [
           "De hele klas ging mee op schoolreis."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "groep",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:04:16.880975"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -146517,7 +146742,16 @@
         "examples": [
           "De leraar liep de klas binnen."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "school",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:04:19.216640"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -146526,12 +146760,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:27:04.329464",
-      "updated_at": "2026-12-24T20:47:06.673016",
+      "updated_at": "2026-12-24T21:04:19.216652",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:27:04.585539",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:04:19.216652",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:27:04.329697",
@@ -146539,6 +146773,14 @@
         },
         {
           "timestamp": "2026-12-24T18:27:04.585539",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:04:16.880988",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:04:19.216652",
           "confidence": 1.0
         }
       ]
@@ -146567,6 +146809,28 @@
         "old_value": null,
         "new_value": "het lokaal waar de leerlingen les krijgen",
         "timestamp": "2026-12-24T18:27:04.585535"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "klas#1",
+        "relation": {
+          "type": "is_a",
+          "target": "groep",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:04:16.880981"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "klas#2",
+        "relation": {
+          "type": "part_of",
+          "target": "school",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:04:19.216646"
       }
     ]
   },
@@ -147101,7 +147365,16 @@
         "examples": [
           "Lees de volgende pagina van het boek."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "boek",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:04:23.906048"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -147114,7 +147387,16 @@
         "examples": [
           "Deze pagina op internet laadt langzaam."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "website",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:04:26.341381"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -147123,12 +147405,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:29:38.058179",
-      "updated_at": "2026-12-24T20:48:04.347535",
+      "updated_at": "2026-12-24T21:04:26.341394",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:29:38.310062",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:04:26.341394",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:29:38.058482",
@@ -147136,6 +147418,14 @@
         },
         {
           "timestamp": "2026-12-24T18:29:38.310062",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:04:23.906061",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:04:26.341394",
           "confidence": 1.0
         }
       ]
@@ -147164,6 +147454,28 @@
         "old_value": null,
         "new_value": "een scherm op internet met tekst en plaatjes",
         "timestamp": "2026-12-24T18:29:38.310059"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "pagina#1",
+        "relation": {
+          "type": "part_of",
+          "target": "boek",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:04:23.906054"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "pagina#2",
+        "relation": {
+          "type": "part_of",
+          "target": "website",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:04:26.341387"
       }
     ]
   },
@@ -147593,7 +147905,16 @@
         "examples": [
           "Ik schrijf mijn huiswerk in een schrift."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "used_for",
+            "target": "schrijven",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:04:29.807440"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -147615,12 +147936,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:33:39.024283",
-      "updated_at": "2026-12-24T18:54:04.158092",
+      "updated_at": "2026-12-24T21:04:29.807454",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:33:39.264444",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:04:29.807454",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:33:39.024552",
@@ -147628,6 +147949,10 @@
         },
         {
           "timestamp": "2026-12-24T18:33:39.264444",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:04:29.807454",
           "confidence": 1.0
         }
       ]
@@ -147656,6 +147981,17 @@
         "old_value": null,
         "new_value": "de tekens waarmee een taal wordt opgeschreven",
         "timestamp": "2026-12-24T18:33:39.264440"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "schrift#1",
+        "relation": {
+          "type": "used_for",
+          "target": "schrijven",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:04:29.807447"
       }
     ]
   },
