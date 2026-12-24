@@ -4545,6 +4545,28 @@ aanleert. Een woord meteen als concept opslaan zou rommelwoorden opleveren (`aja
 - Nog open: eventueel een eenmalig script
 - Teststand (9 december 2026, server): 6381 geslaagd, 1 overgeslagen.
 
+## Woorden invullen, kwaliteitsrapport en voorbeeldzinnen per betekenis (24 december 2026)
+
+**Aanleiding:** vanaf 18 december vulde Kevin samen met Claude de ongeveer 150 kandidaatwoorden uit de teller in. Daarbij kwamen drie dingen naar boven: `nieuwe woorden` toonde woorden die al waren aangeleerd, `example` zette een zin altijd bij de eerste betekenis (ook als die afgewezen was), en er was geen overzicht van hoe volledig de kennis eigenlijk is.
+
+**Woorden invullen (18-24 december):** ruim 100 woorden aangeleerd met `teach` (woorden met meerdere betekenissen met meerdere `teach`-regels) en ongeveer 25 werkwoorden, meervouden, bijvoeglijke naamwoorden en functiewoorden met `laat woord N vallen` afgewezen. Een plak zonder Enter aan het eind plakte het volgende commando aan de laatste `teach`-regel (`hemel` en `ingang` kregen een kapotte betekenis); opgelost met `weerleg betekenis: X 1` en opnieuw `teach`.
+
+**Fix `WoordKandidaten.voorstellen()`:** woorden die inmiddels een concept zijn verdwijnen uit `nieuwe woorden`. Nieuwe hulpfunctie `_is_al_concept()` (kijkt ook naar het enkelvoud). 5 nieuwe tests in `tests/test_woord_kandidaten.py` (nu 32); zonder de fix falen er 3.
+
+**Nieuw `tools/kwaliteit_rapport.py`:** leest `data/concepts.json` en wijzigt niets. Telt betekenissen zonder echte definitie, zonder voorbeeldzin, woorden zonder `is_a`, losse woorden, betekenissen zonder onderscheid en relaties per type. Opties `--alles`, `--max N`, `--alleen definitie|voorbeeld|is_a|los|onderscheid`, `--bestand`. Eerste meting (1561 woorden): 140 betekenissen zonder voorbeeldzin, 119 losse woorden, 55% zonder `is_a`, 62% `related_to`, 76 synoniemen. Dat de voorbeeldzinnen en losse woorden zo gegroeid waren, kwam doordat `teach` geen voorbeeldzin en bijna geen relatie maakt.
+
+**`example` per betekenis:** `core/intent_router.py` (`handle_example`) herkent `example woord#2 <zin>` en stuurt `sense_nr` mee; `core/semantic.py` (`_on_teach_example`) zet de zin bij die betekenis, en zonder nummer bij de eerste betekenis die niet afgewezen is (voorheen altijd `senses[0]`). Een onbestaand of afgewezen nummer geeft "heeft geen actieve betekenis N" en slaat niets op. 5 nieuwe tests in `tests/test_example_per_betekenis.py`.
+
+**Geen typewriter-effect meer** bij `nieuwe woorden` (`woord_kandidaten._zeg`) en `wat weet je niet zeker` (`uncertainty._toon_lijst`): beide publiceren nu met `"instant": True`. `gelijkenissen overlopen` deed dat al.
+
+**Gevuld via de chat:** 132 voorbeeldzinnen (van 140 betekenissen zonder zin naar 8) en 24 relaties met `X is onderdeel van Y` / `X is een Y` / `X wordt gebruikt voor Y`, telkens gevolgd door `ja`. Daarna: 94 losse woorden (was 119), 848 woorden zonder `is_a` (was 862), `is_a` 774, `part_of` 352, `used_for` 102. Bevestigd: `bladgroente`, `fruitboom`, `gereedschapskist`, `machine`, `ramp` en vier eerdere automatische `is_a`-afleidingen.
+
+**Les:** een lange plak van ruim 30 regels liep door elkaar (`…aanrecht.zond eten.`); de router ontving daarna toch alle regels goed, maar plak liever blokken tot ongeveer 35 regels en wacht op Nova.
+
+**Nog open:** zie "Volgende stappen" punt 91 in `nova_state.md`.
+
+**Teststand (24 december 2026):** 6469 geslaagd (18 december) plus 5 nieuwe = 6474, 1 overgeslagen. Eerst bevestigen met een volledige run.
+
 ## Welkom-terug-samenvatting niet nog eens naar de gsm (13 december 2026)
 
 **Aanleiding:** na een nacht met vergrendelde laptop kreeg Kevin bij het ontgrendelen op zijn gsm een "welkom terug"-bericht met daarin het 05:50- en het 06:00-bericht. Die twee berichten had de gsm al op die tijden gekregen, dus ze stonden dubbel op de telefoon. Inhoudelijk klopte alles: "8 uur en 7 minuten weg" is de tijd dat de laptop vergrendeld was, en de bewaarde berichten staan met hun tijdstip in de lijst.

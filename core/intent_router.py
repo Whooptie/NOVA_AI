@@ -450,10 +450,15 @@ class IntentRouter:
         word = parts[1]
         sentence = parts[2]
 
-        self.event_bus.publish("teach_example", {
-            "word": word,
-            "sentence": sentence
-        })
+        # 24 december 2026: "example baan#2 <zin>" zet de zin bij betekenis 2
+        # van baan. Zonder #n gaat de zin naar de eerste niet-afgewezen betekenis.
+        payload = {"word": word, "sentence": sentence}
+        m = re.match(r"^(.+)#(\d+)$", word)
+        if m:
+            payload["word"] = m.group(1)
+            payload["sense_nr"] = int(m.group(2))
+
+        self.event_bus.publish("teach_example", payload)
         return True
 
     # ---------------------------------------------------------

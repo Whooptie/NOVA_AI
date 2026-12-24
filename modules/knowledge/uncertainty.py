@@ -75,7 +75,8 @@ class Uncertainty:
         self.event_bus.publish("layer4_response", {"text": tekst})
 
     def _toon_lijst(self, tekst):
-        self.event_bus.publish("chat_response", {"source": "uncertainty", "text": tekst})
+        self.event_bus.publish("chat_response", {"source": "uncertainty", "text": tekst,
+                                                 "instant": True})
 
     def _zin(self, rel_type, s, t, bijzin=False):
         tabel = ZIN_BIJZIN if bijzin else ZIN

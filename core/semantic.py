@@ -3660,7 +3660,24 @@ class SemanticConceptsModule:
             concept = self.store.get_concept(word)
             senses = concept["senses"]
 
-        sense = senses[0]
+        # 24 december 2026: de zin hoort bij de gevraagde betekenis ("baan#2"),
+        # anders bij de eerste die niet afgewezen is (voorheen altijd senses[0],
+        # ook als die afgewezen was).
+        sense = None
+        sense_nr = data.get("sense_nr")
+        if sense_nr:
+            gezocht = f"{word}#{sense_nr}"
+            for s in senses:
+                if s.get("sense_id") == gezocht and s.get("status") != "rejected":
+                    sense = s
+                    break
+            if sense is None:
+                self.event_bus.publish("chat_response", {
+                    "text": f"'{word}' heeft geen actieve betekenis {sense_nr}."
+                })
+                return
+        if sense is None:
+            sense = next((s for s in senses if s.get("status") != "rejected"), senses[0])
         sense.setdefault("examples", [])
 
         if sentence in sense["examples"]:

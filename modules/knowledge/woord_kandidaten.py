@@ -256,7 +256,8 @@ class WoordKandidaten:
         return woorden[:MAX_VOORSTELLEN]
 
     def _zeg(self, tekst):
-        self.event_bus.publish("chat_response", {"source": "woord_kandidaten", "text": tekst})
+        self.event_bus.publish("chat_response", {"source": "woord_kandidaten", "text": tekst,
+                                                 "instant": True})
 
     def _lijst_actueel(self):
         return bool(self._lijst) and (self.nu() - self._lijst_tijd) < LIJST_GELDIG_SECONDEN

@@ -6,9 +6,9 @@
     "warmte": 0.6,
     "spanning": 0.3
   },
-  "last_trigger": "confusion",
-  "last_reaction": "korte_denkpauze_vragen_stellen",
-  "last_recovery_hint": "even_herkaderen",
+  "last_trigger": "kilte",
+  "last_reaction": "neutrale_blik",
+  "last_recovery_hint": "even_afstand_nemen",
   "stability": 0.6,
   "volatility": 0.7,
   "regulation": {
@@ -21,13 +21,13 @@
     "threshold": 0.75,
     "signs_active": [],
     "last_overflow_behavior": "iets_sneller_pratend",
-    "last_trigger_timestamp": 1798137542.0662758,
+    "last_trigger_timestamp": 1798145586.2774312,
     "decay_per_minute": 0.07
   },
   "sync": {
     "sync_with_kevin": 0.55,
     "sync_with_others": 0.2,
-    "last_sync_event": "kevin_positive"
+    "last_sync_event": "kevin_negative"
   },
   "dramatic_flair": {
     "active": false,

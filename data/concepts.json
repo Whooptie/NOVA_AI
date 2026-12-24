@@ -26026,7 +26026,9 @@
           "trappen"
         ],
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Hij hield het stuur stevig vast."
+        ],
         "relations": [
           {
             "type": "part_of",
@@ -26069,7 +26071,7 @@
     ],
     "metadata": {
       "created_at": "2026-07-05T00:00:00.000000",
-      "updated_at": "2026-10-20T17:47:59.989885",
+      "updated_at": "2026-12-24T20:48:35.771455",
       "sources": [
         "user",
         "wikipedia"
@@ -122922,7 +122924,9 @@
         "sense_id": "positie#1",
         "definition": "de plaats waar iets of iemand zich bevindt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Wat is jouw positie op het veld?"
+        ],
         "relations": [
           {
             "type": "related_to",
@@ -122957,7 +122961,7 @@
     ],
     "metadata": {
       "created_at": "2026-10-28T18:45:25.242719",
-      "updated_at": "2026-10-31T19:24:37.382908",
+      "updated_at": "2026-12-24T20:48:11.426651",
       "sources": [
         "auto"
       ],
@@ -123107,7 +123111,9 @@
         "sense_id": "opstel#1",
         "definition": "een geschreven tekst waarin je iets beschrijft, vertelt of uitlegt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Ik schrijf een opstel over mijn vakantie."
+        ],
         "relations": [
           {
             "type": "related_to",
@@ -123136,7 +123142,7 @@
     ],
     "metadata": {
       "created_at": "2026-10-28T18:46:16.414509",
-      "updated_at": "2026-10-31T19:48:21.059641",
+      "updated_at": "2026-12-24T20:48:00.652443",
       "sources": [
         "auto"
       ],
@@ -123242,7 +123248,9 @@
         "sense_id": "herinneren#1",
         "definition": "iets uit het verleden weer in je gedachten terugroepen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Ik kan me mijn eerste schooldag nog herinneren."
+        ],
         "relations": [
           {
             "type": "related_to",
@@ -123280,7 +123288,7 @@
     ],
     "metadata": {
       "created_at": "2026-10-31T19:17:09.447280",
-      "updated_at": "2026-10-31T20:03:20.698559",
+      "updated_at": "2026-12-24T20:46:43.799052",
       "sources": [
         "auto"
       ],
@@ -141635,7 +141643,9 @@
         "sense_id": "toestand#2",
         "definition": "de manier waarop iets of iemand er op een bepaald moment aan toe is",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De toestand van de patiënt is stabiel."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -141645,7 +141655,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-09T18:18:09.116897",
-      "updated_at": "2026-12-09T20:01:45.979212",
+      "updated_at": "2026-12-24T20:48:43.248076",
       "sources": [
         "auto",
         "user"
@@ -141975,7 +141985,16 @@
         "examples": [
           "Door de nieuwe schoenen kreeg ze een blaar op haar hiel."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "huid",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:07.390459"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -141984,15 +142003,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-09T20:02:47.468958",
-      "updated_at": "2026-12-09T20:02:52.062416",
+      "updated_at": "2026-12-24T20:52:07.390473",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-09T20:02:47.469185",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:07.390473",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-09T20:02:47.469185",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:07.390473",
           "confidence": 1.0
         }
       ]
@@ -142013,6 +142036,17 @@
         "old_value": null,
         "new_value": "een met vocht gevulde bult op je huid door wrijving of hitte",
         "timestamp": "2026-12-09T20:02:47.469175"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "blaar#1",
+        "relation": {
+          "type": "part_of",
+          "target": "huid",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:07.390466"
       }
     ]
   },
@@ -142070,28 +142104,44 @@
     "senses": [
       {
         "sense_id": "ramp#1",
-        "definition": "unknown",
+        "definition": "een gebeurtenis die veel schade of slachtoffers maakt",
         "pos": null,
-        "examples": [],
-        "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "examples": [
+          "De overstroming was een grote ramp."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "gebeurtenis",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T18:47:36.771551",
+            "oorspronkelijke_bron": "auto_extract"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-12-09T20:23:00.178609",
-      "updated_at": "2026-12-09T20:23:00.179428",
+      "updated_at": "2026-12-24T20:50:05.126501",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-09T20:23:00.179428",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T18:47:36.674466",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-09T20:23:00.179428",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-24T18:47:36.674466",
+          "confidence": 1.0
         }
       ]
     },
@@ -142111,6 +142161,46 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-12-09T20:23:00.179423"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "ramp#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-24T18:47:25.401349"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "ramp#1",
+        "old_value": "unknown",
+        "new_value": "een gebeurtenis die veel schade of slachtoffers maakt",
+        "timestamp": "2026-12-24T18:47:36.674461"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "ramp#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gebeurtenis",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-24T18:47:36.771583"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "ramp#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gebeurtenis"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-24T20:50:05.126504"
       }
     ]
   },
@@ -142118,28 +142208,44 @@
     "senses": [
       {
         "sense_id": "machine#1",
-        "definition": "unknown",
+        "definition": "een apparaat met bewegende delen dat werk doet",
         "pos": null,
-        "examples": [],
-        "relations": [],
-        "source": "auto",
-        "confidence": 0.1,
-        "status": "unverified",
+        "examples": [
+          "De machine maakt veel lawaai."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "apparaat",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T18:47:41.782685",
+            "oorspronkelijke_bron": "auto_extract"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
         "audit_log": []
       }
     ],
     "metadata": {
       "created_at": "2026-12-09T20:24:31.210433",
-      "updated_at": "2026-12-09T20:24:31.211055",
+      "updated_at": "2026-12-24T20:50:07.267229",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-09T20:24:31.211055",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T18:47:41.683832",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-09T20:24:31.211055",
           "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-24T18:47:41.683832",
+          "confidence": 1.0
         }
       ]
     },
@@ -142159,6 +142265,46 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-12-09T20:24:31.211049"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "machine#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-24T18:47:31.093490"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "machine#1",
+        "old_value": "unknown",
+        "new_value": "een apparaat met bewegende delen dat werk doet",
+        "timestamp": "2026-12-24T18:47:41.683826"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "machine#1",
+        "relation": {
+          "type": "is_a",
+          "target": "apparaat",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-24T18:47:41.782718"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "machine#1",
+        "relation": {
+          "type": "is_a",
+          "target": "apparaat"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-24T20:50:07.267233"
       }
     ]
   },
@@ -142168,7 +142314,9 @@
         "sense_id": "asbak#1",
         "definition": "een toestel waarmee je as opvangt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Hij drukte zijn sigaret uit in de asbak."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -142178,7 +142326,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T14:04:16.362628",
-      "updated_at": "2026-12-12T14:04:16.363258",
+      "updated_at": "2026-12-24T20:45:26.616935",
       "sources": [
         "user"
       ],
@@ -142216,7 +142364,9 @@
         "sense_id": "reeks#1",
         "definition": "een aantal dingen die na elkaar komen in een vaste volgorde",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Een reeks getallen: 1, 2, 3, 4."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -142226,7 +142376,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.089427",
-      "updated_at": "2026-12-12T15:16:42.813762",
+      "updated_at": "2026-12-24T20:48:20.405249",
       "sources": [
         "auto"
       ],
@@ -142276,7 +142426,9 @@
         "sense_id": "glas#1",
         "definition": "een hard, doorzichtig materiaal dat breekt als je er te hard op slaat",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Dit glas breekt als je het laat vallen."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -142286,7 +142438,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.185605",
-      "updated_at": "2026-12-12T15:16:48.424129",
+      "updated_at": "2026-12-24T20:46:36.021139",
       "sources": [
         "auto"
       ],
@@ -142336,7 +142488,9 @@
         "sense_id": "bord#1",
         "definition": "een plat voorwerp om eten op te leggen, of een speelbord voor een spel",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Zet het bord op tafel."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -142346,7 +142500,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.284258",
-      "updated_at": "2026-12-12T15:16:53.213471",
+      "updated_at": "2026-12-24T20:45:45.682551",
       "sources": [
         "auto"
       ],
@@ -142396,7 +142550,9 @@
         "sense_id": "dorp#1",
         "definition": "een kleine plaats met huizen en meestal een kerk",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Mijn oma woont in een klein dorp."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -142406,7 +142562,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.379673",
-      "updated_at": "2026-12-12T15:16:59.687005",
+      "updated_at": "2026-12-24T20:46:12.764055",
       "sources": [
         "auto"
       ],
@@ -142456,7 +142612,9 @@
         "sense_id": "groep#1",
         "definition": "een aantal mensen, dieren of dingen die bij elkaar horen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Een groep kinderen speelt op het plein."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -142466,7 +142624,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.474654",
-      "updated_at": "2026-12-12T15:17:08.008381",
+      "updated_at": "2026-12-24T20:46:40.120462",
       "sources": [
         "auto"
       ],
@@ -142516,7 +142674,9 @@
         "sense_id": "hoeveelheid#1",
         "definition": "hoeveel of hoe veel van iets er is",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Doe een kleine hoeveelheid zout in de soep."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -142526,7 +142686,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.570634",
-      "updated_at": "2026-12-12T15:17:13.041178",
+      "updated_at": "2026-12-24T20:46:49.390257",
       "sources": [
         "auto"
       ],
@@ -142576,7 +142736,9 @@
         "sense_id": "kust#1",
         "definition": "het stuk land langs de zee",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Aan de kust waait het vaak hard."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -142586,7 +142748,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.665984",
-      "updated_at": "2026-12-12T15:17:17.792460",
+      "updated_at": "2026-12-24T20:47:12.006720",
       "sources": [
         "auto"
       ],
@@ -142636,8 +142798,19 @@
         "sense_id": "romp#1",
         "definition": "het lichaam zonder hoofd, armen en benen",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Ze draaide haar romp naar links."
+        ],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "lichaam",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:05.025485"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -142646,12 +142819,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.760647",
-      "updated_at": "2026-12-12T15:17:23.576320",
+      "updated_at": "2026-12-24T20:52:05.025500",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-12T15:17:23.576320",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T20:52:05.025500",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-12T15:16:33.760899",
@@ -142659,6 +142832,10 @@
         },
         {
           "timestamp": "2026-12-12T15:17:23.576320",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:05.025500",
           "confidence": 1.0
         }
       ]
@@ -142687,6 +142864,17 @@
         "old_value": "unknown",
         "new_value": "het lichaam zonder hoofd, armen en benen",
         "timestamp": "2026-12-12T15:17:23.576315"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "romp#1",
+        "relation": {
+          "type": "part_of",
+          "target": "lichaam",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:05.025494"
       }
     ]
   },
@@ -142696,7 +142884,9 @@
         "sense_id": "beschadiging#1",
         "definition": "een plek waar iets kapot of minder goed is gemaakt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Er zit een beschadiging aan de rand van de tafel."
+        ],
         "relations": [
           {
             "type": "is_a",
@@ -142715,7 +142905,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.855375",
-      "updated_at": "2026-12-12T15:18:35.988789",
+      "updated_at": "2026-12-24T20:45:37.523357",
       "sources": [
         "auto"
       ],
@@ -142789,7 +142979,9 @@
         "sense_id": "opening#1",
         "definition": "een gat of ruimte waar je of iets door kan",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Er zit een opening in het hek."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -142799,7 +142991,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.951630",
-      "updated_at": "2026-12-12T15:17:34.131594",
+      "updated_at": "2026-12-24T20:47:58.965420",
       "sources": [
         "auto"
       ],
@@ -142897,8 +143089,19 @@
         "sense_id": "koffer#1",
         "definition": "een plek om kleren in te stoppen",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Ik pak mijn kleren in de koffer."
+        ],
+        "relations": [
+          {
+            "type": "used_for",
+            "target": "kleding",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:20.222222"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -142907,15 +143110,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T19:03:36.221852",
-      "updated_at": "2026-12-12T19:03:36.222329",
+      "updated_at": "2026-12-24T20:52:20.222235",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-12T19:03:36.222329",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:20.222235",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-12T19:03:36.222329",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:20.222235",
           "confidence": 1.0
         }
       ]
@@ -142936,6 +143143,17 @@
         "old_value": null,
         "new_value": "een plek om kleren in te stoppen",
         "timestamp": "2026-12-12T19:03:36.222322"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "koffer#1",
+        "relation": {
+          "type": "used_for",
+          "target": "kleding",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:20.222228"
       }
     ]
   },
@@ -142945,7 +143163,9 @@
         "sense_id": "boterham#1",
         "definition": "een sneetje brood met beleg erop of ertussen, zoals boter of kaas",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Ik eet een boterham met kaas."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -142955,7 +143175,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:16:05.799038",
-      "updated_at": "2026-12-18T19:17:18.165787",
+      "updated_at": "2026-12-24T20:45:48.840840",
       "sources": [
         "user"
       ],
@@ -142997,7 +143217,9 @@
         "sense_id": "massa#1",
         "definition": "de hoeveelheid stof waaruit iets bestaat",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De massa van een appel is ongeveer tweehonderd gram."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143007,7 +143229,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:16:06.041202",
-      "updated_at": "2026-12-18T19:17:18.411567",
+      "updated_at": "2026-12-24T20:47:24.383243",
       "sources": [
         "user"
       ],
@@ -143049,7 +143271,9 @@
         "sense_id": "omgeving#1",
         "definition": "de plekken en dingen die rondom iemand of iets zijn",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Ik woon in een rustige omgeving."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143059,7 +143283,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:16:06.264560",
-      "updated_at": "2026-12-18T19:17:18.630803",
+      "updated_at": "2026-12-24T20:47:49.235982",
       "sources": [
         "user"
       ],
@@ -143101,7 +143325,9 @@
         "sense_id": "verzameling#1",
         "definition": "een groep dingen die bij elkaar horen of bij elkaar gelegd zijn",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Hij heeft een verzameling oude munten."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143111,7 +143337,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:16:06.485028",
-      "updated_at": "2026-12-18T19:17:18.852722",
+      "updated_at": "2026-12-24T20:48:46.958268",
       "sources": [
         "user"
       ],
@@ -143153,7 +143379,9 @@
         "sense_id": "voorkant#1",
         "definition": "de kant van iets die je het eerst ziet",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De voorkant van het huis kijkt op straat."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143163,7 +143391,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:16:06.712567",
-      "updated_at": "2026-12-18T19:17:19.074771",
+      "updated_at": "2026-12-24T20:48:52.483804",
       "sources": [
         "user"
       ],
@@ -143205,7 +143433,9 @@
         "sense_id": "band#1",
         "definition": "wat twee dingen of twee mensen met elkaar verbindt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Tussen die twee vrienden is een sterke band."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143215,7 +143445,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:16:06.948950",
-      "updated_at": "2026-12-18T19:17:19.291266",
+      "updated_at": "2026-12-24T20:45:33.842780",
       "sources": [
         "user"
       ],
@@ -143257,7 +143487,9 @@
         "sense_id": "gewicht#1",
         "definition": "hoe zwaar iets is",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het gewicht van de koffer is twintig kilo."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143267,7 +143499,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:16:07.172025",
-      "updated_at": "2026-12-18T19:17:19.523369",
+      "updated_at": "2026-12-24T20:46:34.103124",
       "sources": [
         "user"
       ],
@@ -143320,7 +143552,9 @@
         "sense_id": "hemel#2",
         "definition": "de lucht boven ons, waar je overdag de zon en 's nachts de sterren ziet",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "'s Nachts zie je de sterren aan de hemel."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143330,7 +143564,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:16:14.501866",
-      "updated_at": "2026-12-18T19:19:45.628609",
+      "updated_at": "2026-12-24T20:46:41.936634",
       "sources": [
         "user"
       ],
@@ -143399,7 +143633,9 @@
         "sense_id": "ingang#2",
         "definition": "de deur of opening waar je naar binnen gaat",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Wij wachten bij de ingang van het station."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143409,7 +143645,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:17:27.478096",
-      "updated_at": "2026-12-18T19:19:56.689878",
+      "updated_at": "2026-12-24T20:46:53.274826",
       "sources": [
         "user"
       ],
@@ -143467,7 +143703,9 @@
         "sense_id": "plank#1",
         "definition": "een dun, plat stuk hout om op te leggen of mee te bouwen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Hij zaagt een plank voor de boekenkast."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143477,7 +143715,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:28:25.269818",
-      "updated_at": "2026-12-18T19:28:25.270588",
+      "updated_at": "2026-12-24T20:48:07.979346",
       "sources": [
         "user"
       ],
@@ -143515,7 +143753,9 @@
         "sense_id": "reis#1",
         "definition": "het gaan van de ene plaats naar een andere plaats, vaak ver weg",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De reis naar Spanje duurde een dag."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143525,7 +143765,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:28:25.516736",
-      "updated_at": "2026-12-18T19:28:25.517003",
+      "updated_at": "2026-12-24T20:48:22.071684",
       "sources": [
         "user"
       ],
@@ -143563,7 +143803,9 @@
         "sense_id": "taart#1",
         "definition": "een zoet gebak dat in stukken wordt gesneden",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Voor mijn verjaardag bak ik een taart."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143573,7 +143815,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:28:25.746691",
-      "updated_at": "2026-12-18T19:28:25.746981",
+      "updated_at": "2026-12-24T20:48:39.656132",
       "sources": [
         "user"
       ],
@@ -143611,7 +143853,9 @@
         "sense_id": "achterkant#1",
         "definition": "de kant van iets die je niet meteen ziet",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Op de achterkant van de foto staat een datum."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143621,7 +143865,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:28:25.970456",
-      "updated_at": "2026-12-18T19:28:25.970700",
+      "updated_at": "2026-12-24T20:45:23.000442",
       "sources": [
         "user"
       ],
@@ -143659,7 +143903,9 @@
         "sense_id": "gebeurtenis#1",
         "definition": "iets wat er gebeurt of gebeurd is",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De verjaardag was een leuke gebeurtenis."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143669,7 +143915,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:28:26.193391",
-      "updated_at": "2026-12-18T19:28:26.193606",
+      "updated_at": "2026-12-24T20:46:30.384201",
       "sources": [
         "user"
       ],
@@ -143707,7 +143953,9 @@
         "sense_id": "prijs#1",
         "definition": "wat je moet betalen om iets te krijgen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De prijs van deze jas is te hoog."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143717,7 +143965,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:28:26.411567",
-      "updated_at": "2026-12-18T19:28:26.411912",
+      "updated_at": "2026-12-24T20:48:13.152488",
       "sources": [
         "user"
       ],
@@ -143755,7 +144003,9 @@
         "sense_id": "schijf#1",
         "definition": "een rond en plat stukje van iets",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Snij de komkommer in een dunne schijf."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143765,7 +144015,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:28:26.634297",
-      "updated_at": "2026-12-18T19:28:26.634526",
+      "updated_at": "2026-12-24T20:48:30.764317",
       "sources": [
         "user"
       ],
@@ -143803,7 +144053,9 @@
         "sense_id": "smaak#1",
         "definition": "wat je proeft als je iets eet of drinkt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Deze soep heeft een pittige smaak."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -143813,7 +144065,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:28:27.330747",
-      "updated_at": "2026-12-18T19:28:27.330955",
+      "updated_at": "2026-12-24T20:48:32.589793",
       "sources": [
         "user"
       ],
@@ -143851,8 +144103,19 @@
         "sense_id": "tegenstander#1",
         "definition": "iemand die tegen jou speelt of strijdt",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Onze tegenstander speelde goed."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "persoon",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:15.048116"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -143861,15 +144124,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:29:18.604310",
-      "updated_at": "2026-12-18T19:29:18.604508",
+      "updated_at": "2026-12-24T20:52:15.048130",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-18T19:29:18.604508",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:15.048130",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-18T19:29:18.604508",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:15.048130",
           "confidence": 1.0
         }
       ]
@@ -143890,6 +144157,17 @@
         "old_value": null,
         "new_value": "iemand die tegen jou speelt of strijdt",
         "timestamp": "2026-12-18T19:29:18.604502"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "tegenstander#1",
+        "relation": {
+          "type": "is_a",
+          "target": "persoon",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:15.048123"
       }
     ]
   },
@@ -143899,8 +144177,19 @@
         "sense_id": "verhaal#1",
         "definition": "een vertelling over echte of verzonnen gebeurtenissen",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Mijn opa vertelt een spannend verhaal."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "tekst",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:57.623278"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -143909,15 +144198,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:29:18.823293",
-      "updated_at": "2026-12-18T19:29:18.823535",
+      "updated_at": "2026-12-24T20:52:57.623291",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-18T19:29:18.823535",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:57.623291",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-18T19:29:18.823535",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:57.623291",
           "confidence": 1.0
         }
       ]
@@ -143938,6 +144231,17 @@
         "old_value": null,
         "new_value": "een vertelling over echte of verzonnen gebeurtenissen",
         "timestamp": "2026-12-18T19:29:18.823528"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "verhaal#1",
+        "relation": {
+          "type": "is_a",
+          "target": "tekst",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:57.623284"
       }
     ]
   },
@@ -143947,8 +144251,19 @@
         "sense_id": "voorjaar#1",
         "definition": "de periode van het jaar na de winter en voor de zomer",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "In het voorjaar bloeien de tulpen."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "seizoen",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:47.761205"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -143957,15 +144272,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:29:19.041006",
-      "updated_at": "2026-12-18T19:29:19.041231",
+      "updated_at": "2026-12-24T20:52:47.761217",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-18T19:29:19.041231",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:47.761217",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-18T19:29:19.041231",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:47.761217",
           "confidence": 1.0
         }
       ]
@@ -143986,6 +144305,17 @@
         "old_value": null,
         "new_value": "de periode van het jaar na de winter en voor de zomer",
         "timestamp": "2026-12-18T19:29:19.041224"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "voorjaar#1",
+        "relation": {
+          "type": "is_a",
+          "target": "seizoen",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:47.761211"
       }
     ]
   },
@@ -143995,7 +144325,9 @@
         "sense_id": "wandeling#1",
         "definition": "een tochtje te voet, om te bewegen of van de omgeving te genieten",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "We maken een wandeling door het bos."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144005,7 +144337,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:29:19.258331",
-      "updated_at": "2026-12-18T19:29:19.258564",
+      "updated_at": "2026-12-24T20:48:56.837217",
       "sources": [
         "user"
       ],
@@ -144043,7 +144375,9 @@
         "sense_id": "beeld#1",
         "definition": "wat je ziet, zoals op een scherm of in een spiegel",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het beeld op de televisie was scherp."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144053,7 +144387,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:29:19.487731",
-      "updated_at": "2026-12-18T19:29:19.487993",
+      "updated_at": "2026-12-24T20:45:35.740911",
       "sources": [
         "user"
       ],
@@ -144091,7 +144425,9 @@
         "sense_id": "binnenkant#1",
         "definition": "de kant van iets die binnen zit",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De binnenkant van de koffer is bekleed met stof."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144101,7 +144437,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:29:19.716745",
-      "updated_at": "2026-12-18T19:29:19.717003",
+      "updated_at": "2026-12-24T20:45:41.473021",
       "sources": [
         "user"
       ],
@@ -144139,7 +144475,9 @@
         "sense_id": "bouwplaats#1",
         "definition": "de plek waar een gebouw of huis wordt gebouwd",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Op de bouwplaats draagt iedereen een helm."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144149,7 +144487,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:29:19.934865",
-      "updated_at": "2026-12-18T19:29:19.935127",
+      "updated_at": "2026-12-24T20:45:50.517105",
       "sources": [
         "user"
       ],
@@ -144187,8 +144525,19 @@
         "sense_id": "bovenlijf#1",
         "definition": "het deel van je lichaam tussen je middel en je hals",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Ze draaide haar bovenlijf naar achteren."
+        ],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "lichaam",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:02.504996"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -144197,15 +144546,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:29:20.161478",
-      "updated_at": "2026-12-18T19:29:20.161752",
+      "updated_at": "2026-12-24T20:52:02.505009",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-18T19:29:20.161752",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:02.505009",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-18T19:29:20.161752",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:02.505009",
           "confidence": 1.0
         }
       ]
@@ -144226,6 +144579,17 @@
         "old_value": null,
         "new_value": "het deel van je lichaam tussen je middel en je hals",
         "timestamp": "2026-12-18T19:29:20.161746"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "bovenlijf#1",
+        "relation": {
+          "type": "part_of",
+          "target": "lichaam",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:02.505002"
       }
     ]
   },
@@ -144235,8 +144599,19 @@
         "sense_id": "brief#1",
         "definition": "een geschreven bericht op papier dat je naar iemand stuurt",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Ik schreef een brief aan mijn oma."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "bericht",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:52.745819"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -144245,15 +144620,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:29:20.933788",
-      "updated_at": "2026-12-18T19:29:20.934118",
+      "updated_at": "2026-12-24T20:52:52.745831",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-18T19:29:20.934118",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:52.745831",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-18T19:29:20.934118",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:52.745831",
           "confidence": 1.0
         }
       ]
@@ -144274,6 +144653,17 @@
         "old_value": null,
         "new_value": "een geschreven bericht op papier dat je naar iemand stuurt",
         "timestamp": "2026-12-18T19:29:20.934113"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "brief#1",
+        "relation": {
+          "type": "is_a",
+          "target": "bericht",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:52.745824"
       }
     ]
   },
@@ -144283,7 +144673,9 @@
         "sense_id": "bundel#1",
         "definition": "een aantal dingen die samengebonden zijn",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Hij droeg een bundel takken naar de schuur."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144293,7 +144685,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:14:01.985235",
-      "updated_at": "2026-12-24T18:14:01.986195",
+      "updated_at": "2026-12-24T20:46:01.840503",
       "sources": [
         "user"
       ],
@@ -144331,7 +144723,9 @@
         "sense_id": "centrum#1",
         "definition": "het midden van iets",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het centrum van de cirkel is rood gekleurd."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144342,7 +144736,9 @@
         "sense_id": "centrum#2",
         "definition": "het drukke deel van een stad, met winkels, cafés en restaurants",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "We gaan zaterdag winkelen in het centrum."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144352,7 +144748,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:14:02.206486",
-      "updated_at": "2026-12-24T18:14:52.576347",
+      "updated_at": "2026-12-24T20:46:05.712075",
       "sources": [
         "user"
       ],
@@ -144402,7 +144798,9 @@
         "sense_id": "doek#1",
         "definition": "een stuk stof om iets mee af te drogen of af te dekken",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Veeg de tafel af met een doek."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144412,7 +144810,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:14:02.418735",
-      "updated_at": "2026-12-24T18:14:02.419019",
+      "updated_at": "2026-12-24T20:46:11.129076",
       "sources": [
         "user"
       ],
@@ -144450,7 +144848,9 @@
         "sense_id": "gedrag#1",
         "definition": "de manier waarop iemand of iets zich gedraagt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Zijn gedrag op school is verbeterd."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144460,7 +144860,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:14:02.656912",
-      "updated_at": "2026-12-24T18:14:02.657179",
+      "updated_at": "2026-12-24T20:46:32.346470",
       "sources": [
         "user"
       ],
@@ -144498,7 +144898,9 @@
         "sense_id": "hoek#1",
         "definition": "de plek waar twee lijnen of twee muren elkaar ontmoeten",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De kast staat in de hoek van de kamer."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144509,7 +144911,9 @@
         "sense_id": "hoek#2",
         "definition": "de ruimte tussen twee lijnen die in een punt samenkomen, gemeten in graden",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Een rechte hoek is negentig graden."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144519,7 +144923,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:14:02.908527",
-      "updated_at": "2026-12-24T18:14:54.052262",
+      "updated_at": "2026-12-24T20:46:47.662906",
       "sources": [
         "user"
       ],
@@ -144569,7 +144973,9 @@
         "sense_id": "hoogte#1",
         "definition": "hoe hoog iets is of hoe ver iets boven de grond zit",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De hoogte van de toren is vijftig meter."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144579,7 +144985,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:14:03.149628",
-      "updated_at": "2026-12-24T18:14:03.149935",
+      "updated_at": "2026-12-24T20:46:51.421144",
       "sources": [
         "user"
       ],
@@ -144617,7 +145023,9 @@
         "sense_id": "lijn#1",
         "definition": "een dunne streep die van het ene punt naar het andere loopt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Teken een rechte lijn met je liniaal."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144628,7 +145036,9 @@
         "sense_id": "lijn#2",
         "definition": "de vaste route van een bus, tram of trein",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Lijn 5 rijdt naar het station."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144639,7 +145049,9 @@
         "sense_id": "lijn#3",
         "definition": "de regel tekst op een pagina of een scherm",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Lees de eerste lijn van de tekst nog eens."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144649,7 +145061,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:14:03.377532",
-      "updated_at": "2026-12-24T18:14:53.075410",
+      "updated_at": "2026-12-24T20:47:17.042999",
       "sources": [
         "user"
       ],
@@ -144711,8 +145123,19 @@
         "sense_id": "medicijn#1",
         "definition": "iets wat je inneemt om beter te worden of een ziekte tegen te gaan",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Neem dit medicijn twee keer per dag."
+        ],
+        "relations": [
+          {
+            "type": "used_for",
+            "target": "ziekte",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:26.229402"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -144721,15 +145144,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:14:04.334687",
-      "updated_at": "2026-12-24T18:14:04.334910",
+      "updated_at": "2026-12-24T20:52:26.229414",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:14:04.334910",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:26.229414",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:14:04.334910",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:26.229414",
           "confidence": 1.0
         }
       ]
@@ -144750,6 +145177,17 @@
         "old_value": null,
         "new_value": "iets wat je inneemt om beter te worden of een ziekte tegen te gaan",
         "timestamp": "2026-12-24T18:14:04.334904"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "medicijn#1",
+        "relation": {
+          "type": "used_for",
+          "target": "ziekte",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:26.229408"
       }
     ]
   },
@@ -144759,7 +145197,9 @@
         "sense_id": "kern#1",
         "definition": "het belangrijkste deel van iets, waar de rest omheen zit",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De kern van het verhaal is vriendschap."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144770,7 +145210,9 @@
         "sense_id": "kern#2",
         "definition": "het binnenste deel van een atoom of een cel",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De kern van een atoom bestaat uit protonen en neutronen."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144780,7 +145222,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:24:59.953738",
-      "updated_at": "2026-12-24T18:25:00.188747",
+      "updated_at": "2026-12-24T20:46:58.817076",
       "sources": [
         "user"
       ],
@@ -144830,7 +145272,9 @@
         "sense_id": "systeem#1",
         "definition": "alle delen samen die met elkaar samenwerken om iets te doen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het lichaam is een systeem van organen die samenwerken."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144840,7 +145284,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:25:00.417950",
-      "updated_at": "2026-12-24T18:25:00.418248",
+      "updated_at": "2026-12-24T20:48:37.462874",
       "sources": [
         "user"
       ],
@@ -144878,7 +145322,9 @@
         "sense_id": "vlies#1",
         "definition": "een dun laagje dat iets bedekt of omhult",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Op de warme melk vormt zich een vlies."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144888,7 +145334,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:25:00.660456",
-      "updated_at": "2026-12-24T18:25:00.660690",
+      "updated_at": "2026-12-24T20:48:48.874855",
       "sources": [
         "user"
       ],
@@ -144926,7 +145372,9 @@
         "sense_id": "aantal#1",
         "definition": "het getal dat zegt hoeveel van iets er is",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Er stonden een aantal fietsen voor de deur."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144936,7 +145384,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:25:00.895685",
-      "updated_at": "2026-12-24T18:25:00.895912",
+      "updated_at": "2026-12-24T20:45:21.066761",
       "sources": [
         "user"
       ],
@@ -144974,7 +145422,9 @@
         "sense_id": "afwas#1",
         "definition": "de borden, glazen en pannen die je na het eten moet schoonmaken",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Wie doet vanavond de afwas?"
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -144984,7 +145434,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:25:01.127865",
-      "updated_at": "2026-12-24T18:25:01.128123",
+      "updated_at": "2026-12-24T20:45:25.041618",
       "sources": [
         "user"
       ],
@@ -145022,7 +145472,9 @@
         "sense_id": "baan#1",
         "definition": "het werk waarvoor je betaald wordt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Mijn zus heeft een nieuwe baan bij de bank."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145033,7 +145485,9 @@
         "sense_id": "baan#2",
         "definition": "de weg of het pad dat iets volgt, zoals een planeet om de zon",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De maan volgt een baan om de aarde."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145044,7 +145498,9 @@
         "sense_id": "baan#3",
         "definition": "een afgebakend stuk grond waarop je kunt sporten of racen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De atleten lopen een ronde op de baan."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145054,7 +145510,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:25:01.362265",
-      "updated_at": "2026-12-24T18:25:01.836602",
+      "updated_at": "2026-12-24T20:45:32.063014",
       "sources": [
         "user"
       ],
@@ -145116,7 +145572,9 @@
         "sense_id": "beslissing#1",
         "definition": "de keuze die je maakt nadat je hebt nagedacht",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het was een moeilijke beslissing."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145126,7 +145584,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:25:02.608558",
-      "updated_at": "2026-12-24T18:25:02.608751",
+      "updated_at": "2026-12-24T20:45:39.685837",
       "sources": [
         "user"
       ],
@@ -145164,7 +145622,9 @@
         "sense_id": "deel#1",
         "definition": "wat samen met andere delen een geheel vormt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Een wiel is een deel van een fiets."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145174,7 +145634,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:25:59.457332",
-      "updated_at": "2026-12-24T18:25:59.457543",
+      "updated_at": "2026-12-24T20:46:07.615403",
       "sources": [
         "user"
       ],
@@ -145212,7 +145672,9 @@
         "sense_id": "stuk#1",
         "definition": "een los gedeelte van iets groters",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Ik eet een stuk taart."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145222,7 +145684,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:25:59.678411",
-      "updated_at": "2026-12-24T18:25:59.678625",
+      "updated_at": "2026-12-24T20:48:34.317847",
       "sources": [
         "user"
       ],
@@ -145260,8 +145722,19 @@
         "sense_id": "bloedcel#1",
         "definition": "een heel kleine cel die in je bloed zit en een taak heeft",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Een rode bloedcel brengt zuurstof door je lichaam."
+        ],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "bloed",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:51:54.989956"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -145270,15 +145743,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:25:59.902156",
-      "updated_at": "2026-12-24T18:25:59.902377",
+      "updated_at": "2026-12-24T20:51:54.989969",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:25:59.902377",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:51:54.989969",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:25:59.902377",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:51:54.989969",
           "confidence": 1.0
         }
       ]
@@ -145299,6 +145776,17 @@
         "old_value": null,
         "new_value": "een heel kleine cel die in je bloed zit en een taak heeft",
         "timestamp": "2026-12-24T18:25:59.902371"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "bloedcel#1",
+        "relation": {
+          "type": "part_of",
+          "target": "bloed",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:51:54.989963"
       }
     ]
   },
@@ -145308,8 +145796,19 @@
         "sense_id": "borstkas#1",
         "definition": "het deel van je lichaam tussen je hals en je middel, met de ribben eromheen, waarin je longen en je hart zitten",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Hij sloeg zich op de borstkas."
+        ],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "lichaam",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:51:57.511165"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -145318,15 +145817,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:26:00.136626",
-      "updated_at": "2026-12-24T18:26:00.136820",
+      "updated_at": "2026-12-24T20:51:57.511177",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:26:00.136820",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:51:57.511177",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:26:00.136820",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:51:57.511177",
           "confidence": 1.0
         }
       ]
@@ -145347,6 +145850,17 @@
         "old_value": null,
         "new_value": "het deel van je lichaam tussen je hals en je middel, met de ribben eromheen, waarin je longen en je hart zitten",
         "timestamp": "2026-12-24T18:26:00.136814"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "borstkas#1",
+        "relation": {
+          "type": "part_of",
+          "target": "lichaam",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:51:57.511171"
       }
     ]
   },
@@ -145356,8 +145870,19 @@
         "sense_id": "bovenarm#1",
         "definition": "het deel van je arm tussen je schouder en je elleboog, met het opperarmbeen en de bovenarmspier",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Hij trainde zijn bovenarm met gewichten."
+        ],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "arm",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:00.005485"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -145366,15 +145891,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:26:00.402596",
-      "updated_at": "2026-12-24T18:26:00.402797",
+      "updated_at": "2026-12-24T20:52:00.005498",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:26:00.402797",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:00.005498",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:26:00.402797",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:00.005498",
           "confidence": 1.0
         }
       ]
@@ -145395,6 +145924,17 @@
         "old_value": null,
         "new_value": "het deel van je arm tussen je schouder en je elleboog, met het opperarmbeen en de bovenarmspier",
         "timestamp": "2026-12-24T18:26:00.402791"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "bovenarm#1",
+        "relation": {
+          "type": "part_of",
+          "target": "arm",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:00.005491"
       }
     ]
   },
@@ -145404,7 +145944,9 @@
         "sense_id": "brandweer#1",
         "definition": "de mensen die branden blussen en mensen in nood helpen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De brandweer was snel ter plaatse."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145414,7 +145956,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:26:00.648261",
-      "updated_at": "2026-12-24T18:26:00.648480",
+      "updated_at": "2026-12-24T20:45:56.330651",
       "sources": [
         "user"
       ],
@@ -145452,7 +145994,9 @@
         "sense_id": "buitenkant#1",
         "definition": "de kant van iets die je van buiten ziet",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De buitenkant van het huis is wit geverfd."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145462,7 +146006,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:26:00.879865",
-      "updated_at": "2026-12-24T18:26:00.880102",
+      "updated_at": "2026-12-24T20:45:59.857891",
       "sources": [
         "user"
       ],
@@ -145500,8 +146044,19 @@
         "sense_id": "deelnemer#1",
         "definition": "iemand die meedoet aan iets",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Elke deelnemer kreeg een medaille."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "persoon",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:12.376298"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -145510,15 +146065,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:26:01.104732",
-      "updated_at": "2026-12-24T18:26:01.104994",
+      "updated_at": "2026-12-24T20:52:12.376311",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:26:01.104994",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:12.376311",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:26:01.104994",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:12.376311",
           "confidence": 1.0
         }
       ]
@@ -145539,6 +146098,17 @@
         "old_value": null,
         "new_value": "iemand die meedoet aan iets",
         "timestamp": "2026-12-24T18:26:01.104988"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "deelnemer#1",
+        "relation": {
+          "type": "is_a",
+          "target": "persoon",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:12.376304"
       }
     ]
   },
@@ -145548,7 +146118,9 @@
         "sense_id": "eenheid#1",
         "definition": "wat je gebruikt om iets te meten, zoals een meter, een kilo of een seconde",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De meter is een eenheid van lengte."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145558,7 +146130,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:26:01.705616",
-      "updated_at": "2026-12-24T18:26:01.705880",
+      "updated_at": "2026-12-24T20:46:16.112289",
       "sources": [
         "user"
       ],
@@ -145596,7 +146168,9 @@
         "sense_id": "kant#1",
         "definition": "de zijde van iets, zoals de linkerkant of de achterkant",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De kat zit aan de linkerkant van de bank."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145606,7 +146180,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:27:02.730203",
-      "updated_at": "2026-12-24T18:27:02.730513",
+      "updated_at": "2026-12-24T20:46:55.173224",
       "sources": [
         "user"
       ],
@@ -145644,7 +146218,9 @@
         "sense_id": "garage#1",
         "definition": "de ruimte bij een huis waar je een auto in zet",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De auto staat in de garage."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145655,7 +146231,9 @@
         "sense_id": "garage#2",
         "definition": "de werkplaats waar auto's worden nagekeken en gerepareerd",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Mijn auto staat bij de garage voor onderhoud."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145665,7 +146243,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:27:02.965855",
-      "updated_at": "2026-12-24T18:27:03.222453",
+      "updated_at": "2026-12-24T20:46:28.413539",
       "sources": [
         "user"
       ],
@@ -145715,7 +146293,9 @@
         "sense_id": "golflengte#1",
         "definition": "de afstand tussen twee toppen van een golf, bijvoorbeeld van licht of geluid",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Rood licht heeft een grotere golflengte dan blauw licht."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145725,7 +146305,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:27:03.465826",
-      "updated_at": "2026-12-24T18:27:03.466099",
+      "updated_at": "2026-12-24T20:46:37.820970",
       "sources": [
         "user"
       ],
@@ -145763,8 +146343,19 @@
         "sense_id": "kerstboom#1",
         "definition": "de versierde boom die mensen met Kerstmis in huis zetten",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "We versieren de kerstboom met lichtjes."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "boom",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:17.668276"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -145773,15 +146364,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:27:03.727947",
-      "updated_at": "2026-12-24T18:27:03.728226",
+      "updated_at": "2026-12-24T20:52:17.668288",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:27:03.728226",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:17.668288",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:27:03.728226",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:17.668288",
           "confidence": 1.0
         }
       ]
@@ -145802,6 +146397,17 @@
         "old_value": null,
         "new_value": "de versierde boom die mensen met Kerstmis in huis zetten",
         "timestamp": "2026-12-24T18:27:03.728219"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "kerstboom#1",
+        "relation": {
+          "type": "is_a",
+          "target": "boom",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:17.668282"
       }
     ]
   },
@@ -145811,7 +146417,9 @@
         "sense_id": "keukenapparaat#1",
         "definition": "een apparaat dat je in de keuken gebruikt om eten te bereiden",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Een blender is een handig keukenapparaat."
+        ],
         "relations": [
           {
             "type": "is_a",
@@ -145831,7 +146439,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:27:03.986611",
-      "updated_at": "2026-12-24T18:36:12.912493",
+      "updated_at": "2026-12-24T20:47:02.877109",
       "sources": [
         "user"
       ],
@@ -145893,7 +146501,9 @@
         "sense_id": "klas#1",
         "definition": "de leerlingen die samen les krijgen van dezelfde leraar",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De hele klas ging mee op schoolreis."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145904,7 +146514,9 @@
         "sense_id": "klas#2",
         "definition": "het lokaal waar de leerlingen les krijgen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De leraar liep de klas binnen."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -145914,7 +146526,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:27:04.329464",
-      "updated_at": "2026-12-24T18:27:04.585539",
+      "updated_at": "2026-12-24T20:47:06.673016",
       "sources": [
         "user"
       ],
@@ -145964,8 +146576,19 @@
         "sense_id": "kramp#1",
         "definition": "de pijn die je voelt als een spier zich plotseling aanspant en niet loslaat",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Ik kreeg kramp in mijn been tijdens het zwemmen."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "pijn",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:53:02.660152"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -145974,15 +146597,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:27:05.967194",
-      "updated_at": "2026-12-24T18:27:05.967466",
+      "updated_at": "2026-12-24T20:53:02.660164",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:27:05.967466",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:53:02.660164",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:27:05.967466",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:53:02.660164",
           "confidence": 1.0
         }
       ]
@@ -146003,6 +146630,17 @@
         "old_value": null,
         "new_value": "de pijn die je voelt als een spier zich plotseling aanspant en niet loslaat",
         "timestamp": "2026-12-24T18:27:05.967459"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "kramp#1",
+        "relation": {
+          "type": "is_a",
+          "target": "pijn",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:53:02.660158"
       }
     ]
   },
@@ -146012,8 +146650,19 @@
         "sense_id": "melodie#1",
         "definition": "de reeks tonen die je kunt zingen of neuriën",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Ik krijg die melodie maar niet uit mijn hoofd."
+        ],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "muziek",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:50.301800"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -146022,15 +146671,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:28:25.506902",
-      "updated_at": "2026-12-24T18:28:25.507155",
+      "updated_at": "2026-12-24T20:52:50.301812",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:28:25.507155",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:50.301812",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:28:25.507155",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:50.301812",
           "confidence": 1.0
         }
       ]
@@ -146051,6 +146704,17 @@
         "old_value": null,
         "new_value": "de reeks tonen die je kunt zingen of neuriën",
         "timestamp": "2026-12-24T18:28:25.507145"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "melodie#1",
+        "relation": {
+          "type": "part_of",
+          "target": "muziek",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:50.301806"
       }
     ]
   },
@@ -146060,7 +146724,9 @@
         "sense_id": "mengsel#1",
         "definition": "wat je krijgt als je twee of meer dingen door elkaar doet",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Verf is een mengsel van kleurstof en vloeistof."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146070,7 +146736,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:28:25.741979",
-      "updated_at": "2026-12-24T18:28:25.742285",
+      "updated_at": "2026-12-24T20:47:43.539776",
       "sources": [
         "user"
       ],
@@ -146108,7 +146774,9 @@
         "sense_id": "mening#1",
         "definition": "wat je denkt of vindt over iets",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Ik wil graag jouw mening horen."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146118,7 +146786,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:28:25.983990",
-      "updated_at": "2026-12-24T18:28:25.984295",
+      "updated_at": "2026-12-24T20:47:45.570241",
       "sources": [
         "user"
       ],
@@ -146156,8 +146824,19 @@
         "sense_id": "museum#1",
         "definition": "het gebouw waar je kunstwerken of oude voorwerpen kunt bekijken",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "We bezochten een museum met oude schilderijen."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "gebouw",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:37.667919"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -146166,15 +146845,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:28:26.224370",
-      "updated_at": "2026-12-24T18:28:26.224622",
+      "updated_at": "2026-12-24T20:52:37.667931",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:28:26.224622",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:37.667931",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:28:26.224622",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:37.667931",
           "confidence": 1.0
         }
       ]
@@ -146195,6 +146878,17 @@
         "old_value": null,
         "new_value": "het gebouw waar je kunstwerken of oude voorwerpen kunt bekijken",
         "timestamp": "2026-12-24T18:28:26.224617"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "museum#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gebouw",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:37.667925"
       }
     ]
   },
@@ -146204,7 +146898,9 @@
         "sense_id": "ondersoort#1",
         "definition": "een groep dieren of planten die binnen één soort net iets anders zijn dan de rest",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Een Siberische tijger is een ondersoort van de tijger."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146214,7 +146910,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:28:26.476621",
-      "updated_at": "2026-12-24T18:28:26.476845",
+      "updated_at": "2026-12-24T20:47:50.979585",
       "sources": [
         "user"
       ],
@@ -146252,7 +146948,9 @@
         "sense_id": "onderzoek#1",
         "definition": "het zoeken naar nieuwe kennis, of het nauwkeurig bekijken van iets",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Wetenschappers doen onderzoek naar het klimaat."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146262,7 +146960,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:28:26.752093",
-      "updated_at": "2026-12-24T18:28:26.752414",
+      "updated_at": "2026-12-24T20:47:53.211776",
       "sources": [
         "user"
       ],
@@ -146300,7 +146998,9 @@
         "sense_id": "ontwikkeling#1",
         "definition": "het langzaam groter, beter of anders worden van iets",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De ontwikkeling van een baby gaat snel."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146310,7 +147010,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:28:26.995887",
-      "updated_at": "2026-12-24T18:28:26.996181",
+      "updated_at": "2026-12-24T20:47:55.278175",
       "sources": [
         "user"
       ],
@@ -146348,7 +147048,9 @@
         "sense_id": "opdracht#1",
         "definition": "wat iemand je vraagt of zegt te doen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De leraar gaf ons een opdracht."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146358,7 +147060,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:28:30.507621",
-      "updated_at": "2026-12-24T18:28:30.507844",
+      "updated_at": "2026-12-24T20:47:57.245582",
       "sources": [
         "user"
       ],
@@ -146396,7 +147098,9 @@
         "sense_id": "pagina#1",
         "definition": "één kant van een blad in een boek, schrift of krant",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Lees de volgende pagina van het boek."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146407,7 +147111,9 @@
         "sense_id": "pagina#2",
         "definition": "een scherm op internet met tekst en plaatjes",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Deze pagina op internet laadt langzaam."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146417,7 +147123,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:29:38.058179",
-      "updated_at": "2026-12-24T18:29:38.310062",
+      "updated_at": "2026-12-24T20:48:04.347535",
       "sources": [
         "user"
       ],
@@ -146467,7 +147173,9 @@
         "sense_id": "perzik#1",
         "definition": "een vrucht met een zachte, behaarde schil, zacht oranje vruchtvlees en een grote pit",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Een rijpe perzik is zacht en sappig."
+        ],
         "relations": [
           {
             "type": "is_a",
@@ -146487,7 +147195,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:29:38.564327",
-      "updated_at": "2026-12-24T18:36:11.229986",
+      "updated_at": "2026-12-24T20:48:06.198567",
       "sources": [
         "user"
       ],
@@ -146549,8 +147257,19 @@
         "sense_id": "plein#1",
         "definition": "een open plek in een stad of dorp, omringd door huizen",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Kinderen spelen op het plein."
+        ],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "stad",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:40.146720"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -146559,15 +147278,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:29:38.923957",
-      "updated_at": "2026-12-24T18:29:38.924223",
+      "updated_at": "2026-12-24T20:52:40.146732",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:29:38.924223",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:40.146732",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:29:38.924223",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:40.146732",
           "confidence": 1.0
         }
       ]
@@ -146588,6 +147311,17 @@
         "old_value": null,
         "new_value": "een open plek in een stad of dorp, omringd door huizen",
         "timestamp": "2026-12-24T18:29:38.924216"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "plein#1",
+        "relation": {
+          "type": "part_of",
+          "target": "stad",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:40.146725"
       }
     ]
   },
@@ -146597,7 +147331,9 @@
         "sense_id": "proces#1",
         "definition": "een reeks stappen of veranderingen die na elkaar gebeuren",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het proces van brood bakken duurt uren."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146607,7 +147343,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:29:39.187150",
-      "updated_at": "2026-12-24T18:29:39.187509",
+      "updated_at": "2026-12-24T20:48:14.863708",
       "sources": [
         "user"
       ],
@@ -146645,7 +147381,9 @@
         "sense_id": "project#1",
         "definition": "wat je plant en in een bepaalde tijd uitvoert om een doel te bereiken",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Voor school maken we een project over water."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146655,7 +147393,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:29:39.448876",
-      "updated_at": "2026-12-24T18:29:39.449128",
+      "updated_at": "2026-12-24T20:48:16.724395",
       "sources": [
         "user"
       ],
@@ -146693,7 +147431,9 @@
         "sense_id": "ruimte#1",
         "definition": "de plek waar iets in past of waar je je kunt bewegen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "In deze kamer is veel ruimte."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146704,7 +147444,9 @@
         "sense_id": "ruimte#2",
         "definition": "het gebied buiten de aarde, waar de sterren en planeten zijn",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Astronauten reizen door de ruimte."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146714,7 +147456,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:29:39.711342",
-      "updated_at": "2026-12-24T18:29:39.963905",
+      "updated_at": "2026-12-24T20:48:27.092785",
       "sources": [
         "user"
       ],
@@ -146764,7 +147506,9 @@
         "sense_id": "salade#1",
         "definition": "een gerecht van rauwe of gekookte groenten, vaak met een saus",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Ik maak een salade met tomaat en komkommer."
+        ],
         "relations": [
           {
             "type": "is_a",
@@ -146784,7 +147528,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:29:40.731861",
-      "updated_at": "2026-12-24T18:36:09.535835",
+      "updated_at": "2026-12-24T20:48:28.841556",
       "sources": [
         "user"
       ],
@@ -146846,7 +147590,9 @@
         "sense_id": "schrift#1",
         "definition": "het boekje met lege bladen waarin je schrijft",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Ik schrijf mijn huiswerk in een schrift."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146857,7 +147603,9 @@
         "sense_id": "schrift#2",
         "definition": "de tekens waarmee een taal wordt opgeschreven",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het Chinese schrift bestaat uit duizenden tekens."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146867,7 +147615,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:33:39.024283",
-      "updated_at": "2026-12-24T18:33:39.264444",
+      "updated_at": "2026-12-24T18:54:04.158092",
       "sources": [
         "user"
       ],
@@ -146917,7 +147665,9 @@
         "sense_id": "symbool#1",
         "definition": "een afbeelding of teken dat voor iets anders staat",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Een hartje is een symbool voor liefde."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -146927,7 +147677,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:33:39.515881",
-      "updated_at": "2026-12-24T18:33:39.516165",
+      "updated_at": "2026-12-24T18:53:48.839182",
       "sources": [
         "user"
       ],
@@ -146965,8 +147715,19 @@
         "sense_id": "vensterbank#1",
         "definition": "de plank onder een raam, aan de binnenkant van het huis",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "De kat zit op de vensterbank."
+        ],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "huis",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:42.590915"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -146975,15 +147736,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:33:39.762055",
-      "updated_at": "2026-12-24T18:33:39.762335",
+      "updated_at": "2026-12-24T20:52:42.590927",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:33:39.762335",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:42.590927",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:33:39.762335",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:42.590927",
           "confidence": 1.0
         }
       ]
@@ -147004,6 +147769,17 @@
         "old_value": null,
         "new_value": "de plank onder een raam, aan de binnenkant van het huis",
         "timestamp": "2026-12-24T18:33:39.762329"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "vensterbank#1",
+        "relation": {
+          "type": "part_of",
+          "target": "huis",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:42.590920"
       }
     ]
   },
@@ -147013,7 +147789,9 @@
         "sense_id": "verbinding#1",
         "definition": "wat twee dingen met elkaar verbindt, zoals een weg of een draad",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Een brug is een verbinding tussen twee oevers."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147024,7 +147802,9 @@
         "sense_id": "verbinding#2",
         "definition": "de manier waarop apparaten met elkaar of met internet contact hebben",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Mijn telefoon heeft geen verbinding met het internet."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147034,7 +147814,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:33:40.020309",
-      "updated_at": "2026-12-24T18:33:40.282119",
+      "updated_at": "2026-12-24T18:53:54.460461",
       "sources": [
         "user"
       ],
@@ -147084,8 +147864,19 @@
         "sense_id": "verdieping#1",
         "definition": "alle kamers van een gebouw die op dezelfde hoogte liggen",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Mijn kamer ligt op de tweede verdieping."
+        ],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "gebouw",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:45.177699"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -147094,15 +147885,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:33:40.552628",
-      "updated_at": "2026-12-24T18:33:40.552908",
+      "updated_at": "2026-12-24T20:52:45.177711",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:33:40.552908",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:45.177711",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:33:40.552908",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:45.177711",
           "confidence": 1.0
         }
       ]
@@ -147123,6 +147918,17 @@
         "old_value": null,
         "new_value": "alle kamers van een gebouw die op dezelfde hoogte liggen",
         "timestamp": "2026-12-24T18:33:40.552902"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "verdieping#1",
+        "relation": {
+          "type": "part_of",
+          "target": "gebouw",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:45.177705"
       }
     ]
   },
@@ -147132,7 +147938,9 @@
         "sense_id": "volgorde#1",
         "definition": "de manier waarop dingen na elkaar komen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Zet de woorden in de juiste volgorde."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147142,7 +147950,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:33:40.811248",
-      "updated_at": "2026-12-24T18:33:40.811477",
+      "updated_at": "2026-12-24T18:53:58.589448",
       "sources": [
         "user"
       ],
@@ -147180,7 +147988,9 @@
         "sense_id": "volk#1",
         "definition": "alle mensen die bij een land of een groep horen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het hele volk juichte toen de koning kwam."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147190,7 +148000,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:33:41.078823",
-      "updated_at": "2026-12-24T18:33:41.079091",
+      "updated_at": "2026-12-24T18:54:00.421495",
       "sources": [
         "user"
       ],
@@ -147228,8 +148038,19 @@
         "sense_id": "aanrecht#1",
         "definition": "het werkblad in de keuken waarop je eten klaarmaakt en afwast",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Ze zet de borden op het aanrecht."
+        ],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "keuken",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:50:15.516696"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -147238,15 +148059,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:33:42.445326",
-      "updated_at": "2026-12-24T18:33:42.445618",
+      "updated_at": "2026-12-24T20:50:15.516710",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:33:42.445618",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:50:15.516710",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:33:42.445618",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:50:15.516710",
           "confidence": 1.0
         }
       ]
@@ -147267,6 +148092,17 @@
         "old_value": null,
         "new_value": "het werkblad in de keuken waarop je eten klaarmaakt en afwast",
         "timestamp": "2026-12-24T18:33:42.445612"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "aanrecht#1",
+        "relation": {
+          "type": "part_of",
+          "target": "keuken",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:50:15.516703"
       }
     ]
   },
@@ -147276,7 +148112,9 @@
         "sense_id": "manier#1",
         "definition": "de wijze waarop iets gebeurt of gedaan wordt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Op die manier lukt het wel."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147286,7 +148124,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:35:06.058558",
-      "updated_at": "2026-12-24T18:35:06.058809",
+      "updated_at": "2026-12-24T18:54:06.219805",
       "sources": [
         "user"
       ],
@@ -147324,7 +148162,9 @@
         "sense_id": "afbeelding#1",
         "definition": "een plaatje, tekening of foto die je kunt bekijken",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Op de afbeelding zie je een berglandschap."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147334,7 +148174,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:35:06.309570",
-      "updated_at": "2026-12-24T18:35:06.309881",
+      "updated_at": "2026-12-24T18:54:07.805303",
       "sources": [
         "user"
       ],
@@ -147372,8 +148212,19 @@
         "sense_id": "artikel#1",
         "definition": "een geschreven stuk tekst in een krant, tijdschrift of op een website",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Ik las een artikel over gezond eten."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "tekst",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:55.182209"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -147382,15 +148233,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:35:06.552853",
-      "updated_at": "2026-12-24T18:35:06.553083",
+      "updated_at": "2026-12-24T20:52:55.182221",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:35:06.553083",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:55.182221",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:35:06.553083",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:55.182221",
           "confidence": 1.0
         }
       ]
@@ -147411,6 +148266,17 @@
         "old_value": null,
         "new_value": "een geschreven stuk tekst in een krant, tijdschrift of op een website",
         "timestamp": "2026-12-24T18:35:06.553077"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "artikel#1",
+        "relation": {
+          "type": "is_a",
+          "target": "tekst",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:55.182215"
       }
     ]
   },
@@ -147420,7 +148286,9 @@
         "sense_id": "basket#1",
         "definition": "de ring met een net waar je de bal in gooit bij basketbal",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De bal viel precies in de basket."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147430,7 +148298,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:35:06.819773",
-      "updated_at": "2026-12-24T18:35:06.820083",
+      "updated_at": "2026-12-24T18:54:11.567590",
       "sources": [
         "user"
       ],
@@ -147468,7 +148336,9 @@
         "sense_id": "bedrijf#1",
         "definition": "een organisatie waar mensen werken om iets te maken of te verkopen",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Mijn buurman werkt bij een groot bedrijf."
+        ],
         "relations": [
           {
             "type": "is_a",
@@ -147488,7 +148358,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:35:07.069684",
-      "updated_at": "2026-12-24T18:36:16.008659",
+      "updated_at": "2026-12-24T18:54:13.285902",
       "sources": [
         "user"
       ],
@@ -147550,8 +148420,19 @@
         "sense_id": "beschrijving#1",
         "definition": "wat je vertelt of schrijft over hoe iets eruitziet of is",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Ze gaf een mooie beschrijving van haar vakantie."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "tekst",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:53:00.182619"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -147560,15 +148441,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:35:07.425060",
-      "updated_at": "2026-12-24T18:35:07.425461",
+      "updated_at": "2026-12-24T20:53:00.182632",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:35:07.425461",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:53:00.182632",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:35:07.425461",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:53:00.182632",
           "confidence": 1.0
         }
       ]
@@ -147589,6 +148474,17 @@
         "old_value": null,
         "new_value": "wat je vertelt of schrijft over hoe iets eruitziet of is",
         "timestamp": "2026-12-24T18:35:07.425453"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "beschrijving#1",
+        "relation": {
+          "type": "is_a",
+          "target": "tekst",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:53:00.182626"
       }
     ]
   },
@@ -147598,7 +148494,9 @@
         "sense_id": "bijenvolk#1",
         "definition": "alle bijen die samen in één nest of kast leven met een koningin",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het bijenvolk woont in een kast in de tuin."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147608,7 +148506,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:35:08.825148",
-      "updated_at": "2026-12-24T18:35:08.825455",
+      "updated_at": "2026-12-24T18:54:17.335545",
       "sources": [
         "user"
       ],
@@ -147646,7 +148544,9 @@
         "sense_id": "bladgroente#1",
         "definition": "een groente met bladeren die je eet, zoals sla of spinazie",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Spinazie is een bladgroente."
+        ],
         "relations": [
           {
             "type": "is_a",
@@ -147666,7 +148566,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:37:19.492743",
-      "updated_at": "2026-12-24T18:37:47.455939",
+      "updated_at": "2026-12-24T18:54:19.308509",
       "sources": [
         "user"
       ],
@@ -147728,7 +148628,9 @@
         "sense_id": "bron#1",
         "definition": "de plek waar water uit de grond komt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het water komt uit een bron in de bergen."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147739,7 +148641,9 @@
         "sense_id": "bron#2",
         "definition": "de plek of persoon waar je informatie vandaan hebt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De krant is mijn bron voor dit nieuws."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147749,7 +148653,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:37:19.843010",
-      "updated_at": "2026-12-24T18:37:20.097360",
+      "updated_at": "2026-12-24T18:54:22.839800",
       "sources": [
         "user"
       ],
@@ -147799,7 +148703,9 @@
         "sense_id": "buidel#1",
         "definition": "de zak aan de buik van een kangoeroe waarin het jong zit",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het jonge kangoeroetje zit in de buidel."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147809,7 +148715,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:37:20.357079",
-      "updated_at": "2026-12-24T18:37:20.357358",
+      "updated_at": "2026-12-24T18:54:24.603911",
       "sources": [
         "user"
       ],
@@ -147847,7 +148753,9 @@
         "sense_id": "deuk#1",
         "definition": "een holle plek in een hard voorwerp na een klap",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Er zit een deuk in de deur van mijn auto."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147857,7 +148765,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:37:20.623588",
-      "updated_at": "2026-12-24T18:37:20.623857",
+      "updated_at": "2026-12-24T18:54:26.456347",
       "sources": [
         "user"
       ],
@@ -147895,7 +148803,9 @@
         "sense_id": "dienst#1",
         "definition": "werk dat je voor iemand doet, of iets wat een bedrijf aanbiedt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Dit bedrijf biedt een goede dienst aan."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147905,7 +148815,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:37:20.888643",
-      "updated_at": "2026-12-24T18:37:20.888915",
+      "updated_at": "2026-12-24T18:54:28.295598",
       "sources": [
         "user"
       ],
@@ -147943,7 +148853,9 @@
         "sense_id": "dijk#1",
         "definition": "een hoge wal van aarde of steen die het water tegenhoudt",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het water stond hoog tegen de dijk."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -147953,7 +148865,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:37:22.248773",
-      "updated_at": "2026-12-24T18:37:22.249026",
+      "updated_at": "2026-12-24T18:54:30.133837",
       "sources": [
         "user"
       ],
@@ -147991,8 +148903,19 @@
         "sense_id": "fietser#1",
         "definition": "iemand die op een fiets rijdt",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Een fietser reed over het fietspad."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "persoon",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:52:09.819090"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -148001,15 +148924,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:38:50.890339",
-      "updated_at": "2026-12-24T18:38:50.890627",
+      "updated_at": "2026-12-24T20:52:09.819104",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:38:50.890627",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:52:09.819104",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:38:50.890627",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:52:09.819104",
           "confidence": 1.0
         }
       ]
@@ -148030,6 +148957,17 @@
         "old_value": null,
         "new_value": "iemand die op een fiets rijdt",
         "timestamp": "2026-12-24T18:38:50.890621"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "fietser#1",
+        "relation": {
+          "type": "is_a",
+          "target": "persoon",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:52:09.819097"
       }
     ]
   },
@@ -148039,7 +148977,9 @@
         "sense_id": "fruitboom#1",
         "definition": "een boom met fruit eraan, zoals een appelboom of perenboom",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "In onze tuin staat een fruitboom."
+        ],
         "relations": [
           {
             "type": "is_a",
@@ -148059,7 +148999,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:38:51.130809",
-      "updated_at": "2026-12-24T18:39:24.962762",
+      "updated_at": "2026-12-24T18:54:33.626680",
       "sources": [
         "user"
       ],
@@ -148121,8 +149061,19 @@
         "sense_id": "gemoedstoestand#1",
         "definition": "hoe je je voelt op een bepaald moment",
         "pos": "noun",
-        "examples": [],
-        "relations": [],
+        "examples": [
+          "Haar gemoedstoestand was vrolijk vandaag."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "gevoel",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T20:53:06.283449"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -148131,15 +149082,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:38:51.480964",
-      "updated_at": "2026-12-24T18:38:51.481251",
+      "updated_at": "2026-12-24T20:53:06.283474",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:38:51.481251",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T20:53:06.283474",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:38:51.481251",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T20:53:06.283474",
           "confidence": 1.0
         }
       ]
@@ -148160,6 +149115,17 @@
         "old_value": null,
         "new_value": "hoe je je voelt op een bepaald moment",
         "timestamp": "2026-12-24T18:38:51.481247"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "gemoedstoestand#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gevoel",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T20:53:06.283459"
       }
     ]
   },
@@ -148169,7 +149135,9 @@
         "sense_id": "gereedschapskist#1",
         "definition": "een kist waarin je gereedschap bewaart",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "De hamer ligt in de gereedschapskist."
+        ],
         "relations": [
           {
             "type": "is_a",
@@ -148189,7 +149157,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:38:51.727804",
-      "updated_at": "2026-12-24T18:39:19.384856",
+      "updated_at": "2026-12-24T18:54:37.461887",
       "sources": [
         "user"
       ],
@@ -148251,7 +149219,9 @@
         "sense_id": "instelling#1",
         "definition": "de stand waarop iets staat ingesteld, zoals bij een apparaat",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Pas de instelling van je camera aan."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -148262,7 +149232,9 @@
         "sense_id": "instelling#2",
         "definition": "een organisatie zoals een school of een ziekenhuis",
         "pos": "noun",
-        "examples": [],
+        "examples": [
+          "Het ziekenhuis is een grote instelling."
+        ],
         "relations": [],
         "source": "user",
         "confidence": 1.0,
@@ -148272,7 +149244,7 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:38:52.088627",
-      "updated_at": "2026-12-24T18:38:54.742634",
+      "updated_at": "2026-12-24T18:54:42.843358",
       "sources": [
         "user"
       ],
