@@ -5,14 +5,14 @@
   },
   "traits": {
     "social_warmth": {
-      "positive_count": 0,
-      "negative_count": 8,
+      "positive_count": 1,
+      "negative_count": 68,
       "total_shifts": 11,
       "last_shift": "2026-12-24T22:04:12.265957",
       "last_shift_direction": "negatief"
     },
     "loyalty": {
-      "positive_count": 62,
+      "positive_count": 63,
       "negative_count": 0,
       "total_shifts": 0,
       "last_shift": null,
@@ -48,9 +48,9 @@
     },
     "expressiveness": {
       "positive_count": 0,
-      "negative_count": 19,
-      "total_shifts": 34,
-      "last_shift": "2026-12-24T21:52:55.177755",
+      "negative_count": 4,
+      "total_shifts": 37,
+      "last_shift": "2026-12-24T22:22:31.985388",
       "last_shift_direction": "negatief"
     },
     "emotional_color_intensity": {

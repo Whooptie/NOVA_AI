@@ -2726,7 +2726,11 @@ class RelationParser:
 
     def detect_relation(self, sentence: str) -> Optional[Dict[str, str]]:
         text = " " + sentence.strip().lower() + " "
-        for pattern, rel_type in self.relation_mapping.items():
+        # 24 december 2026: het LANGSTE patroon eerst. Anders won " is een " altijd
+        # van " is een eigenschap van " (en kenmerk/voorbeeld/instantie), en werd
+        # "golflengte is een eigenschap van golf" gelezen als is_a "eigenschap van golf".
+        for pattern, rel_type in sorted(self.relation_mapping.items(),
+                                        key=lambda kv: len(kv[0]), reverse=True):
             if pattern in text:
                 return {
                     "pattern": pattern,

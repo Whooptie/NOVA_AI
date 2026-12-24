@@ -4545,6 +4545,36 @@ aanleert. Een woord meteen als concept opslaan zou rommelwoorden opleveren (`aja
 - Nog open: eventueel een eenmalig script
 - Teststand (9 december 2026, server): 6381 geslaagd, 1 overgeslagen.
 
+## Relaties per betekenis en het langste patroon eerst (24 december 2026)
+
+**Aanleiding:** de losse woorden uit het kwaliteitsrapport (zie hieronder) kregen relaties via de chat, maar bij een woord met meerdere betekenissen vroeg Nova eerst `Welke bedoel je?`, waardoor een geplakt blok niet werkte.
+
+**`baan#2 is een weg`:** een `#n` achter het subject of het doelwoord kiest die betekenis zonder vraag. `core/semantic.py`: nieuwe `RelationFlowEngine._sense_id_met_nummer()`, `start_relation_flow(..., subject_nr=None, object_nr=None)` en `_detect_relation()` haalt het `#n` uit de zin. Een onbestaande, afgewezen of nog lege betekenis geeft "heeft geen actieve betekenis N" en slaat niets op. Zonder `#n` blijft de vraag `Welke bedoel je?` gewoon bestaan. 7 tests.
+
+**Bug: het kortste patroon won.** `RelationParser.detect_relation()` doorliep `relation_mapping` op volgorde, en `" is een "` kwam vóór `" is een eigenschap van "`, `" is een kenmerk van "`, `" is een voorbeeld van "` en `" is een instantie van "`. Die vier patronen werden dus nooit herkend. `golflengte is een eigenschap van golf` werd `golflengte is_a "eigenschap van golf"` en maakte het onzinwoord `eigenschap van golf` aan. Fix: de patronen worden op lengte gesorteerd (langste eerst). 8 tests erbij (`test_relatie_per_betekenis.py` heeft nu 15). Opruimen: `weerleg: golflengte is_a eigenschap van golf` en `weerleg betekenis: eigenschap van golf 1` (`weerleg concept` weigert een woord met spaties).
+
+**Via de chat vastgelegd (ongeveer 95 relaties):** 24 lichaamsdelen, personen en soorten tekst, 13 voor woorden met meerdere betekenissen, 15 voor andere losse woorden, 2 nieuwe doelwoorden (`gebak`, `materiaal`) met relaties, en 40 `is_a`-relaties uit definities van de vorm "X is een Y" waarvan het doelwoord een zelfstandig naamwoord met één betekenis is. Daarnaast twee `koppel`-keuzes bij `zoek gelijkenissen voor boterham`.
+
+**Stand (24 december 2026, 22:23):**
+
+| | Begin van de avond | Nu |
+|---|---|---|
+| Senses zonder voorbeeldzin | 140 | 8 |
+| Losse woorden | 119 | 56 |
+| Woorden zonder `is_a` | 862 | 798 |
+| Betekenissen zonder onderscheid | 83 | 71 |
+| `is_a` | 760 | 827 |
+| `part_of` | 341 | 366 |
+
+**Sortering van de woorden zonder `is_a`:** van de 846 zijn er 671 zelfstandige naamwoorden, 123 werkwoorden, 30 bijvoeglijke naamwoorden en 22 overige. Van de naamwoorden hebben er 544 een definitie "X is een Y", maar de bestaande extractie in `_auto_extract_is_a` herkent alleen "een X met/die/van/…". Daarvan hadden er 103 een bruikbaar doelwoord; de zekere 42 zijn vastgelegd. Lege doelwoorden als `onderdeel`, `reeks` en `verzameling` zijn bewust weggelaten.
+
+**Lessen:**
+- Een doelwoord kan meerdere betekenissen hebben (`kamer`: een kamer in een huis en de Kamer van het parlement). Controleer het aantal betekenissen van het doelwoord, niet alleen of het bestaat, vóór je een blok plakt.
+- De score van `zoek gelijkenissen` zegt dat woorden bij elkaar passen, niet hoe (`gebak` 0,86 bij `boterham`, maar een boterham is geen gebak).
+- Een relatiezin is geen `example`: `ja` op de vraag `Welke betekenis bedoel je?` is geen nummer.
+
+**Teststand (24 december 2026):** 6474 + 15 = 6489, 1 overgeslagen; nog te bevestigen met een volledige run.
+
 ## Woorden invullen, kwaliteitsrapport en voorbeeldzinnen per betekenis (24 december 2026)
 
 **Aanleiding:** vanaf 18 december vulde Kevin samen met Claude de ongeveer 150 kandidaatwoorden uit de teller in. Daarbij kwamen drie dingen naar boven: `nieuwe woorden` toonde woorden die al waren aangeleerd, `example` zette een zin altijd bij de eerste betekenis (ook als die afgewezen was), en er was geen overzicht van hoe volledig de kennis eigenlijk is.

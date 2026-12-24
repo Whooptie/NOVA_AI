@@ -94,3 +94,29 @@ def test_woord_zonder_nummer_blijft_werken(omgeving):
     sem._detect_relation("weg is een beroep")
     sem.handle_confirm("ja")
     assert ("is_a", "beroep") in _relaties(sem, "weg", "weg#1")
+
+
+# ---- 24 december 2026: langste patroon eerst ----
+@pytest.mark.parametrize("zin, patroon, soort", [
+    ("golflengte is een eigenschap van golf", " is een eigenschap van ", "property_of"),
+    ("rood is een kenmerk van brandweerwagen", " is een kenmerk van ", "property_of"),
+    ("fido is een voorbeeld van hond", " is een voorbeeld van ", "instance_of"),
+    ("fido is een instantie van hond", " is een instantie van ", "instance_of"),
+    ("hond is een soort van dier", " is een soort van ", "is_a"),
+    ("hond is een dier", " is een ", "is_a"),
+    ("kat zijn dieren", " zijn ", "is_a"),
+])
+def test_langste_patroon_wint(zin, patroon, soort):
+    from core.semantic import RelationParser
+    gevonden = RelationParser().detect_relation(zin)
+    assert gevonden == {"pattern": patroon, "relation_type": soort}
+
+
+def test_eigenschap_geeft_geen_nieuw_woord_met_spaties(omgeving):
+    sem, _ = omgeving
+    sem.sense_engine.add_sense("golf", "een golf op het water", source="user", confidence=1.0)
+    sem.sense_engine.add_sense("golflengte", "de afstand tussen twee toppen", source="user", confidence=1.0)
+    sem._detect_relation("golflengte is een eigenschap van golf")
+    sem.handle_confirm("ja")
+    assert _relaties(sem, "golflengte", "golflengte#1") == [("property_of", "golf")]
+    assert sem.store.get_concept("eigenschap van golf") is None

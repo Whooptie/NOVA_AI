@@ -3708,6 +3708,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-31T20:30:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "idee",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:19.914281"
           }
         ],
         "source": "user",
@@ -3718,15 +3726,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-31T20:30:00.000000",
-      "updated_at": "2026-10-31T20:30:00.000000",
+      "updated_at": "2026-12-24T21:21:19.914293",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-31T20:30:00.000000",
-      "usage_count": 0,
+      "last_used_at": "2026-12-24T21:21:19.914293",
+      "usage_count": 1,
       "confidence_history": [
         {
           "timestamp": "2026-10-31T20:30:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:19.914293",
           "confidence": 1.0
         }
       ]
@@ -3747,6 +3759,17 @@
         "old_value": null,
         "new_value": "Een concept is een idee of begrip dat je in gedachten hebt.",
         "timestamp": "2026-10-31T20:30:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "concept#1",
+        "relation": {
+          "type": "is_a",
+          "target": "idee",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:19.914286"
       }
     ]
   },
@@ -8208,6 +8231,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-11-17T19:27:29.327042"
+          },
+          {
+            "type": "is_a",
+            "target": "gebeurtenis",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:21.933819"
           }
         ],
         "source": "user",
@@ -8218,12 +8249,12 @@
     ],
     "metadata": {
       "created_at": "2026-10-31T15:30:00.000000",
-      "updated_at": "2026-11-17T19:27:29.327052",
+      "updated_at": "2026-12-24T21:22:21.933831",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-11-17T19:27:29.327052",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:22:21.933831",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-31T15:30:00.000000",
@@ -8231,6 +8262,10 @@
         },
         {
           "timestamp": "2026-11-17T19:27:29.327052",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:21.933831",
           "confidence": 1.0
         }
       ]
@@ -8262,6 +8297,17 @@
           "confidence": 1.0
         },
         "timestamp": "2026-11-17T19:27:29.327049"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "overstroming#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gebeurtenis",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:21.933825"
       }
     ]
   },
@@ -22957,6 +23003,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-23T20:00:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "lichaamsdeel",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:20:54.566351"
           }
         ],
         "source": "user",
@@ -22967,12 +23021,12 @@
     ],
     "metadata": {
       "created_at": "2026-07-05T00:00:00.000000",
-      "updated_at": "2026-10-20T17:09:55.121298",
+      "updated_at": "2026-12-24T21:20:54.566363",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-20T17:09:55.084750",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:20:54.566363",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-07-05T00:00:00.000000",
@@ -22980,6 +23034,10 @@
         },
         {
           "timestamp": "2026-10-20T17:09:55.084750",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:20:54.566363",
           "confidence": 1.0
         }
       ]
@@ -23024,6 +23082,17 @@
         "new_value": "confirmed",
         "old_confidence": 0.6,
         "timestamp": "2026-10-20T17:09:55.121311"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "hand#1",
+        "relation": {
+          "type": "is_a",
+          "target": "lichaamsdeel",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:20:54.566356"
       }
     ]
   },
@@ -24133,6 +24202,14 @@
             "status": "confirmed",
             "created_at": "2026-10-20T17:21:08.038144",
             "oorspronkelijke_bron": "embedding"
+          },
+          {
+            "type": "is_a",
+            "target": "bord",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:26.936745"
           }
         ],
         "source": "user",
@@ -24143,12 +24220,12 @@
     ],
     "metadata": {
       "created_at": "2026-07-05T00:00:00.000000",
-      "updated_at": "2026-10-20T17:21:08.077338",
+      "updated_at": "2026-12-24T21:22:26.936757",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-20T17:21:08.038158",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:22:26.936757",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-07-05T00:00:00.000000",
@@ -24156,6 +24233,10 @@
         },
         {
           "timestamp": "2026-10-20T17:21:08.038158",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:26.936757",
           "confidence": 1.0
         }
       ]
@@ -24200,6 +24281,17 @@
         "new_value": "confirmed",
         "old_confidence": 0.6,
         "timestamp": "2026-10-20T17:21:08.077349"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "schaakbord#1",
+        "relation": {
+          "type": "is_a",
+          "target": "bord",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:26.936751"
       }
     ]
   },
@@ -25226,6 +25318,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-23T20:00:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "systeem",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:10.273366"
           }
         ],
         "source": "user",
@@ -25236,15 +25336,19 @@
     ],
     "metadata": {
       "created_at": "2026-07-05T00:00:00.000000",
-      "updated_at": "2026-07-05T00:00:00.000000",
+      "updated_at": "2026-12-24T21:21:10.273378",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-07-05T00:00:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:21:10.273378",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-07-05T00:00:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:10.273378",
           "confidence": 1.0
         }
       ]
@@ -25265,6 +25369,17 @@
         "old_value": null,
         "new_value": "Een taal is een systeem van woorden, klanken en regels waarmee mensen communiceren en gedachten uitdrukken.",
         "timestamp": "2026-07-05T00:00:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "taal#1",
+        "relation": {
+          "type": "is_a",
+          "target": "systeem",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:10.273372"
       }
     ]
   },
@@ -28937,6 +29052,14 @@
             "source": "user",
             "created_at": "2026-10-10T10:45:00.000000",
             "status": "confirmed"
+          },
+          {
+            "type": "is_a",
+            "target": "symbool",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:34.372287"
           }
         ],
         "source": "user",
@@ -28947,15 +29070,19 @@
     ],
     "metadata": {
       "created_at": "2026-07-11T00:00:00.000000",
-      "updated_at": "2026-07-11T00:00:00.000000",
+      "updated_at": "2026-12-24T21:22:34.372298",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-07-11T00:00:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:22:34.372298",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-07-11T00:00:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:34.372298",
           "confidence": 1.0
         }
       ]
@@ -28976,6 +29103,17 @@
         "old_value": null,
         "new_value": "Een teken is een symbool of markering die een betekenis of instructie overbrengt.",
         "timestamp": "2026-07-11T00:00:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "teken#1",
+        "relation": {
+          "type": "is_a",
+          "target": "symbool",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:34.372292"
       }
     ]
   },
@@ -29137,6 +29275,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-23T20:00:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "draad",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:58.865338"
           }
         ],
         "source": "user",
@@ -29147,15 +29293,19 @@
     ],
     "metadata": {
       "created_at": "2026-07-11T00:00:00.000000",
-      "updated_at": "2026-07-11T00:00:00.000000",
+      "updated_at": "2026-12-24T21:21:58.865351",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-07-11T00:00:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:21:58.865351",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-07-11T00:00:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:58.865351",
           "confidence": 1.0
         }
       ]
@@ -29176,6 +29326,17 @@
         "old_value": null,
         "new_value": "Een kabel is een draad of bundel draden die gebruikt wordt om elektriciteit of gegevens te transporteren.",
         "timestamp": "2026-07-11T00:00:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "kabel#1",
+        "relation": {
+          "type": "is_a",
+          "target": "draad",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:58.865344"
       }
     ]
   },
@@ -32926,6 +33087,14 @@
             "source": "user",
             "created_at": "2026-07-12T18:33:00.000000",
             "status": "confirmed"
+          },
+          {
+            "type": "is_a",
+            "target": "gereedschap",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:03.898239"
           }
         ],
         "source": "user",
@@ -32936,15 +33105,19 @@
     ],
     "metadata": {
       "created_at": "2026-07-12T18:33:00.000000",
-      "updated_at": "2026-07-12T18:33:00.000000",
+      "updated_at": "2026-12-24T21:22:03.898252",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-07-12T18:33:00.000000",
-      "usage_count": 0,
+      "last_used_at": "2026-12-24T21:22:03.898252",
+      "usage_count": 1,
       "confidence_history": [
         {
           "timestamp": "2026-07-12T18:33:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:03.898252",
           "confidence": 1.0
         }
       ]
@@ -32965,6 +33138,17 @@
         "old_value": null,
         "new_value": "Keukengerei is gereedschap dat gebruikt wordt om eten te bereiden.",
         "timestamp": "2026-07-12T18:33:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "keukengerei#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gereedschap",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:03.898245"
       }
     ]
   },
@@ -45704,6 +45888,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-24T21:30:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "bedrijf",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:12.773414"
           }
         ],
         "source": "user",
@@ -45714,12 +45906,12 @@
     ],
     "metadata": {
       "created_at": "2026-10-15T17:05:00.000000",
-      "updated_at": "2026-10-20T17:59:30.829808",
+      "updated_at": "2026-12-24T21:21:12.773430",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-20T17:59:30.789522",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:21:12.773430",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-15T17:05:00.000000",
@@ -45727,6 +45919,10 @@
         },
         {
           "timestamp": "2026-10-20T17:59:30.789522",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:12.773430",
           "confidence": 1.0
         }
       ]
@@ -45771,6 +45967,17 @@
         "new_value": "confirmed",
         "old_confidence": 0.6,
         "timestamp": "2026-10-20T17:59:30.829815"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "boerderij#1",
+        "relation": {
+          "type": "is_a",
+          "target": "bedrijf",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:12.773420"
       }
     ]
   },
@@ -57308,6 +57515,14 @@
             "source": "embedding",
             "status": "rejected",
             "created_at": "2026-10-22T18:08:45.887796"
+          },
+          {
+            "type": "is_a",
+            "target": "lichaamsdeel",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:20:51.876541"
           }
         ],
         "source": "user",
@@ -57318,12 +57533,12 @@
     ],
     "metadata": {
       "created_at": "2026-10-15T19:40:00.000000",
-      "updated_at": "2026-10-22T18:08:45.929766",
+      "updated_at": "2026-12-24T21:20:51.876554",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-22T18:08:45.887805",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:20:51.876554",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-10-15T19:40:00.000000",
@@ -57335,6 +57550,10 @@
         },
         {
           "timestamp": "2026-10-22T18:08:45.887805",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:20:51.876554",
           "confidence": 1.0
         }
       ]
@@ -57403,6 +57622,17 @@
         "new_value": "rejected",
         "reason": "gelijkenis-voorstel (embedding) afgewezen",
         "timestamp": "2026-10-22T18:08:45.929773"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "arm#1",
+        "relation": {
+          "type": "is_a",
+          "target": "lichaamsdeel",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:20:51.876547"
       }
     ]
   },
@@ -62457,6 +62687,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-15T19:40:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "proces",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:20:59.820098"
           }
         ],
         "source": "user",
@@ -62467,15 +62705,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-15T19:40:00.000000",
-      "updated_at": "2026-10-15T19:40:00.000000",
+      "updated_at": "2026-12-24T21:20:59.820110",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-15T19:40:00.000000",
-      "usage_count": 0,
+      "last_used_at": "2026-12-24T21:20:59.820110",
+      "usage_count": 1,
       "confidence_history": [
         {
           "timestamp": "2026-10-15T19:40:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:20:59.820110",
           "confidence": 1.0
         }
       ]
@@ -62496,6 +62738,17 @@
         "old_value": null,
         "new_value": "Spijsvertering is het proces waarbij het lichaam voedsel afbreekt en voedingsstoffen opneemt.",
         "timestamp": "2026-10-15T19:40:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "spijsvertering#1",
+        "relation": {
+          "type": "is_a",
+          "target": "proces",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:20:59.820104"
       }
     ]
   },
@@ -63896,6 +64149,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-23T20:00:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "bloeding",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:19.114169"
           }
         ],
         "source": "user",
@@ -63906,15 +64167,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-15T19:40:00.000000",
-      "updated_at": "2026-10-15T19:40:00.000000",
+      "updated_at": "2026-12-24T21:22:19.114181",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-15T19:40:00.000000",
-      "usage_count": 0,
+      "last_used_at": "2026-12-24T21:22:19.114181",
+      "usage_count": 1,
       "confidence_history": [
         {
           "timestamp": "2026-10-15T19:40:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:19.114181",
           "confidence": 1.0
         }
       ]
@@ -63935,6 +64200,17 @@
         "old_value": null,
         "new_value": "Menstruatie is de bloeding die bij vrouwen ongeveer elke maand optreedt wanneer de baarmoeder haar slijmvlies afstoot.",
         "timestamp": "2026-10-15T19:40:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "menstruatie#1",
+        "relation": {
+          "type": "is_a",
+          "target": "bloeding",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:19.114175"
       }
     ]
   },
@@ -77519,6 +77795,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-24T21:30:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "gas",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:56.116406"
           }
         ],
         "source": "user",
@@ -77529,15 +77813,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-15T20:00:00.000000",
-      "updated_at": "2026-10-15T20:00:00.000000",
+      "updated_at": "2026-12-24T21:22:56.116418",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-15T20:00:00.000000",
-      "usage_count": 0,
+      "last_used_at": "2026-12-24T21:22:56.116418",
+      "usage_count": 1,
       "confidence_history": [
         {
           "timestamp": "2026-10-15T20:00:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:56.116418",
           "confidence": 1.0
         }
       ]
@@ -77558,6 +77846,17 @@
         "old_value": null,
         "new_value": "Zuurstof is een gas in de lucht dat levende wezens nodig hebben om te ademen.",
         "timestamp": "2026-10-15T20:00:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "zuurstof#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gas",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:56.116412"
       }
     ]
   },
@@ -82270,6 +82569,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-23T20:00:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "proces",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:20:57.157780"
           }
         ],
         "source": "user",
@@ -82280,15 +82587,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-15T20:00:00.000000",
-      "updated_at": "2026-10-15T20:00:00.000000",
+      "updated_at": "2026-12-24T21:20:57.157793",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-15T20:00:00.000000",
-      "usage_count": 0,
+      "last_used_at": "2026-12-24T21:20:57.157793",
+      "usage_count": 1,
       "confidence_history": [
         {
           "timestamp": "2026-10-15T20:00:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:20:57.157793",
           "confidence": 1.0
         }
       ]
@@ -82309,6 +82620,17 @@
         "old_value": null,
         "new_value": "Een bevalling is het proces waarbij een baby ter wereld komt.",
         "timestamp": "2026-10-15T20:00:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "bevalling#1",
+        "relation": {
+          "type": "is_a",
+          "target": "proces",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:20:57.157786"
       }
     ]
   },
@@ -84049,6 +84371,14 @@
             "status": "confirmed",
             "created_at": "2026-10-20T17:09:49.931802",
             "oorspronkelijke_bron": "embedding"
+          },
+          {
+            "type": "is_a",
+            "target": "systeem",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:05.351530"
           }
         ],
         "source": "user",
@@ -84059,12 +84389,12 @@
     ],
     "metadata": {
       "created_at": "2026-10-15T20:00:00.000000",
-      "updated_at": "2026-10-20T17:09:49.972739",
+      "updated_at": "2026-12-24T21:21:05.351542",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-20T17:09:49.931812",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:21:05.351542",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-10-15T20:00:00.000000",
@@ -84076,6 +84406,10 @@
         },
         {
           "timestamp": "2026-10-20T17:09:49.931812",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:05.351542",
           "confidence": 1.0
         }
       ]
@@ -84144,6 +84478,17 @@
         "new_value": "confirmed",
         "old_confidence": 0.6,
         "timestamp": "2026-10-20T17:09:49.972750"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "bloedsomloop#1",
+        "relation": {
+          "type": "is_a",
+          "target": "systeem",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:05.351536"
       }
     ]
   },
@@ -86002,6 +86347,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-24T21:30:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "gebied",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:11.506594"
           }
         ],
         "source": "user",
@@ -86012,15 +86365,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-23T17:30:00.000000",
-      "updated_at": "2026-10-23T17:30:00.000000",
+      "updated_at": "2026-12-24T21:22:11.506607",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-23T17:30:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:22:11.506607",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-23T17:30:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:11.506607",
           "confidence": 1.0
         }
       ]
@@ -86041,6 +86398,17 @@
         "old_value": null,
         "new_value": "Een land is een gebied met een eigen bestuur en vaste grenzen, zoals België of Nederland.",
         "timestamp": "2026-10-23T17:30:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "land#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gebied",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:11.506600"
       }
     ]
   },
@@ -86314,6 +86682,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-23T17:30:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "stemming",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:36.932388"
           }
         ],
         "source": "user",
@@ -86324,15 +86700,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-23T17:30:00.000000",
-      "updated_at": "2026-10-23T17:30:00.000000",
+      "updated_at": "2026-12-24T21:22:36.932400",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-23T17:30:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:22:36.932400",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-23T17:30:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:36.932400",
           "confidence": 1.0
         }
       ]
@@ -86353,6 +86733,17 @@
         "old_value": null,
         "new_value": "Een verkiezing is een stemming waarbij burgers kiezen wie hen mag besturen of vertegenwoordigen.",
         "timestamp": "2026-10-23T17:30:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "verkiezing#1",
+        "relation": {
+          "type": "is_a",
+          "target": "stemming",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:36.932393"
       }
     ]
   },
@@ -87351,6 +87742,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-23T20:00:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "onderzoek",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:38.039001"
           }
         ],
         "source": "user",
@@ -87361,15 +87760,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-23T20:00:00.000000",
-      "updated_at": "2026-10-23T20:00:00.000000",
+      "updated_at": "2026-12-24T21:21:38.039013",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-23T20:00:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:21:38.039013",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-23T20:00:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:38.039013",
           "confidence": 1.0
         }
       ]
@@ -87390,6 +87793,17 @@
         "old_value": null,
         "new_value": "Een echografie is een onderzoek met geluidsgolven waarbij een arts een beeld krijgt van de binnenkant van het lichaam, bijvoorbeeld van een baby in de baarmoeder.",
         "timestamp": "2026-10-23T20:00:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "echografie#1",
+        "relation": {
+          "type": "is_a",
+          "target": "onderzoek",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:38.039006"
       }
     ]
   },
@@ -87435,6 +87849,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-23T20:00:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "hulp",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:08.959777"
           }
         ],
         "source": "user",
@@ -87445,15 +87867,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-23T20:00:00.000000",
-      "updated_at": "2026-10-23T20:00:00.000000",
+      "updated_at": "2026-12-24T21:22:08.959790",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-23T20:00:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:22:08.959790",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-23T20:00:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:08.959790",
           "confidence": 1.0
         }
       ]
@@ -87474,6 +87900,17 @@
         "old_value": null,
         "new_value": "Kraamzorg is de hulp die een kraamverzorgster thuis geeft aan een moeder en haar baby in de eerste dagen na de geboorte.",
         "timestamp": "2026-10-23T20:00:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "kraamzorg#1",
+        "relation": {
+          "type": "is_a",
+          "target": "hulp",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:08.959783"
       }
     ]
   },
@@ -88397,6 +88834,14 @@
             "source": "embedding",
             "status": "rejected",
             "created_at": "2026-11-04T18:46:31.589753"
+          },
+          {
+            "type": "is_a",
+            "target": "moeder",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:56.359467"
           }
         ],
         "source": "user",
@@ -88407,12 +88852,12 @@
     ],
     "metadata": {
       "created_at": "2026-10-23T20:00:00.000000",
-      "updated_at": "2026-11-04T18:46:31.670912",
+      "updated_at": "2026-12-24T21:21:56.359479",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-11-04T18:46:31.589768",
-      "usage_count": 4,
+      "last_used_at": "2026-12-24T21:21:56.359479",
+      "usage_count": 5,
       "confidence_history": [
         {
           "timestamp": "2026-10-23T20:00:00.000000",
@@ -88428,6 +88873,10 @@
         },
         {
           "timestamp": "2026-11-04T18:46:31.589768",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:56.359479",
           "confidence": 1.0
         }
       ]
@@ -88520,6 +88969,17 @@
         "new_value": "rejected",
         "reason": "gelijkenis-voorstel (embedding) afgewezen",
         "timestamp": "2026-11-04T18:46:31.670923"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "grootmoeder#1",
+        "relation": {
+          "type": "is_a",
+          "target": "moeder",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:56.359473"
       }
     ]
   },
@@ -90585,6 +91045,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-23T20:00:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "beeld",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:53.873384"
           }
         ],
         "source": "user",
@@ -90595,15 +91063,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-23T20:00:00.000000",
-      "updated_at": "2026-10-23T20:00:00.000000",
+      "updated_at": "2026-12-24T21:21:53.873397",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-23T20:00:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:21:53.873397",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-23T20:00:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:53.873397",
           "confidence": 1.0
         }
       ]
@@ -90624,6 +91096,17 @@
         "old_value": null,
         "new_value": "Een foto is een beeld dat met een camera is vastgelegd.",
         "timestamp": "2026-10-23T20:00:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "foto#1",
+        "relation": {
+          "type": "is_a",
+          "target": "beeld",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:53.873390"
       }
     ]
   },
@@ -91365,6 +91848,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-23T20:00:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "fout",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:15.205102"
           }
         ],
         "source": "user",
@@ -91375,15 +91866,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-23T20:00:00.000000",
-      "updated_at": "2026-10-23T20:00:00.000000",
+      "updated_at": "2026-12-24T21:21:15.205115",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-23T20:00:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:21:15.205115",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-23T20:00:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:15.205115",
           "confidence": 1.0
         }
       ]
@@ -91404,6 +91899,17 @@
         "old_value": null,
         "new_value": "Een bug is een fout in een programma waardoor het niet goed werkt.",
         "timestamp": "2026-10-23T20:00:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "bug#1",
+        "relation": {
+          "type": "is_a",
+          "target": "fout",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:15.205108"
       }
     ]
   },
@@ -93312,6 +93818,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-23T20:00:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "systeem",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:07.887174"
           }
         ],
         "source": "user",
@@ -93322,15 +93836,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-23T20:00:00.000000",
-      "updated_at": "2026-10-23T20:00:00.000000",
+      "updated_at": "2026-12-24T21:21:07.887186",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-23T20:00:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:21:07.887186",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-23T20:00:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:07.887186",
           "confidence": 1.0
         }
       ]
@@ -93351,6 +93869,17 @@
         "old_value": null,
         "new_value": "GPS is een systeem met satellieten waarmee een apparaat zijn exacte plaats op aarde kan bepalen.",
         "timestamp": "2026-10-23T20:00:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "gps#1",
+        "relation": {
+          "type": "is_a",
+          "target": "systeem",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:07.887180"
       }
     ]
   },
@@ -97549,6 +98078,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-23T20:00:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "eenheid",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:17.512802"
           }
         ],
         "source": "user",
@@ -97559,15 +98096,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-23T20:00:00.000000",
-      "updated_at": "2026-10-23T20:00:00.000000",
+      "updated_at": "2026-12-24T21:21:17.512814",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-23T20:00:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:21:17.512814",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-23T20:00:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:17.512814",
           "confidence": 1.0
         }
       ]
@@ -97588,6 +98129,17 @@
         "old_value": null,
         "new_value": "Een byte is een eenheid van informatie in een computer en bestaat uit acht bits.",
         "timestamp": "2026-10-23T20:00:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "byte#1",
+        "relation": {
+          "type": "is_a",
+          "target": "eenheid",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:17.512808"
       }
     ]
   },
@@ -102624,6 +103176,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-24T21:30:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "orgaan",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:06.521152"
           }
         ],
         "source": "user",
@@ -102634,15 +103194,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-24T21:30:00.000000",
-      "updated_at": "2026-10-24T21:30:00.000000",
+      "updated_at": "2026-12-24T21:22:06.521165",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-24T21:30:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:22:06.521165",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-24T21:30:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:06.521165",
           "confidence": 1.0
         }
       ]
@@ -102663,6 +103227,17 @@
         "old_value": null,
         "new_value": "Een kieuw is een orgaan waarmee een vis zuurstof uit het water haalt.",
         "timestamp": "2026-10-24T21:30:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "kieuw#1",
+        "relation": {
+          "type": "is_a",
+          "target": "orgaan",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:06.521158"
       }
     ]
   },
@@ -103958,6 +104533,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-24T21:30:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "park",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:22.369939"
           }
         ],
         "source": "user",
@@ -103968,15 +104551,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-24T21:30:00.000000",
-      "updated_at": "2026-10-24T21:30:00.000000",
+      "updated_at": "2026-12-24T21:21:22.369951",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-24T21:30:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:21:22.369951",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-24T21:30:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:22.369951",
           "confidence": 1.0
         }
       ]
@@ -103997,6 +104584,17 @@
         "old_value": null,
         "new_value": "Een dierentuin is een park waar wilde dieren worden gehouden en aan bezoekers getoond.",
         "timestamp": "2026-10-24T21:30:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "dierentuin#1",
+        "relation": {
+          "type": "is_a",
+          "target": "park",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:22.369945"
       }
     ]
   },
@@ -104491,6 +105089,14 @@
             "source": "embedding",
             "status": "rejected",
             "created_at": "2026-11-04T18:45:33.837090"
+          },
+          {
+            "type": "is_a",
+            "target": "dier",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:24.532253"
           }
         ],
         "source": "user",
@@ -104501,12 +105107,12 @@
     ],
     "metadata": {
       "created_at": "2026-10-24T21:30:00.000000",
-      "updated_at": "2026-11-04T18:45:33.912937",
+      "updated_at": "2026-12-24T21:22:24.532266",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-11-04T18:45:33.837100",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:22:24.532266",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-10-24T21:30:00.000000",
@@ -104514,6 +105120,10 @@
         },
         {
           "timestamp": "2026-11-04T18:45:33.837100",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:24.532266",
           "confidence": 1.0
         }
       ]
@@ -104558,6 +105168,17 @@
         "new_value": "rejected",
         "reason": "gelijkenis-voorstel (embedding) afgewezen",
         "timestamp": "2026-11-04T18:45:33.912945"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "prooi#1",
+        "relation": {
+          "type": "is_a",
+          "target": "dier",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:24.532259"
       }
     ]
   },
@@ -107822,6 +108443,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-24T21:30:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "mengsel",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:13.906209"
           }
         ],
         "source": "user",
@@ -107832,15 +108461,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-24T21:30:00.000000",
-      "updated_at": "2026-10-24T21:30:00.000000",
+      "updated_at": "2026-12-24T21:22:13.906221",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-24T21:30:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:22:13.906221",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-24T21:30:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:13.906221",
           "confidence": 1.0
         }
       ]
@@ -107861,6 +108494,17 @@
         "old_value": null,
         "new_value": "Lucht is het mengsel van gassen om ons heen dat we inademen.",
         "timestamp": "2026-10-24T21:30:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "lucht#1",
+        "relation": {
+          "type": "is_a",
+          "target": "mengsel",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:13.906214"
       }
     ]
   },
@@ -108895,6 +109539,14 @@
             "source": "embedding",
             "status": "rejected",
             "created_at": "2026-11-04T18:41:38.071139"
+          },
+          {
+            "type": "is_a",
+            "target": "vrucht",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:41.965651"
           }
         ],
         "source": "user",
@@ -108905,12 +109557,12 @@
     ],
     "metadata": {
       "created_at": "2026-10-25T20:30:00.000000",
-      "updated_at": "2026-11-04T18:41:38.147782",
+      "updated_at": "2026-12-24T21:21:41.965673",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-11-04T18:41:38.071151",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:21:41.965673",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-10-25T20:30:00.000000",
@@ -108918,6 +109570,10 @@
         },
         {
           "timestamp": "2026-11-04T18:41:38.071151",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:41.965673",
           "confidence": 1.0
         }
       ]
@@ -108962,6 +109618,17 @@
         "new_value": "rejected",
         "reason": "gelijkenis-voorstel (embedding) afgewezen",
         "timestamp": "2026-11-04T18:41:38.147794"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "eikel#1",
+        "relation": {
+          "type": "is_a",
+          "target": "vrucht",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:41.965660"
       }
     ]
   },
@@ -112917,6 +113584,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-25T20:30:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "organisme",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:29.528697"
           }
         ],
         "source": "user",
@@ -112962,15 +113637,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-25T20:30:00.000000",
-      "updated_at": "2026-10-25T20:30:00.000000",
+      "updated_at": "2026-12-24T21:22:29.528710",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-25T20:30:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:22:29.528710",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-25T20:30:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:29.528710",
           "confidence": 1.0
         }
       ]
@@ -112999,6 +113678,17 @@
         "old_value": null,
         "new_value": "Een schimmel is een wit of lichtgrijs paard.",
         "timestamp": "2026-10-25T20:30:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "schimmel#1",
+        "relation": {
+          "type": "is_a",
+          "target": "organisme",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:29.528703"
       }
     ]
   },
@@ -121473,6 +122163,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-10-26T20:30:00.000000"
+          },
+          {
+            "type": "is_a",
+            "target": "beschadiging",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:02.582432"
           }
         ],
         "source": "user",
@@ -121483,15 +122181,19 @@
     ],
     "metadata": {
       "created_at": "2026-10-26T20:30:00.000000",
-      "updated_at": "2026-10-26T20:30:00.000000",
+      "updated_at": "2026-12-24T21:21:02.582446",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-26T20:30:00.000000",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:21:02.582446",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-10-26T20:30:00.000000",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:02.582446",
           "confidence": 1.0
         }
       ]
@@ -121512,6 +122214,17 @@
         "old_value": null,
         "new_value": "Een blessure is een beschadiging van je lichaam, bijvoorbeeld van een spier of gewricht, vaak door sport.",
         "timestamp": "2026-10-26T20:30:00.000000"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "blessure#1",
+        "relation": {
+          "type": "is_a",
+          "target": "beschadiging",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:02.582439"
       }
     ]
   },
@@ -121967,6 +122680,14 @@
             "status": "confirmed",
             "created_at": "2026-10-31T19:49:01.574661",
             "oorspronkelijke_bron": "embedding"
+          },
+          {
+            "type": "is_a",
+            "target": "toestand",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:30.425068"
           }
         ],
         "source": "user",
@@ -121977,12 +122698,12 @@
     ],
     "metadata": {
       "created_at": "2026-10-26T20:30:00.000000",
-      "updated_at": "2026-10-31T19:49:01.651978",
+      "updated_at": "2026-12-24T21:21:30.425080",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-10-31T19:49:01.574674",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:21:30.425080",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-10-26T20:30:00.000000",
@@ -121990,6 +122711,10 @@
         },
         {
           "timestamp": "2026-10-31T19:49:01.574674",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:30.425080",
           "confidence": 1.0
         }
       ]
@@ -122034,6 +122759,17 @@
         "new_value": "confirmed",
         "old_confidence": 0.6,
         "timestamp": "2026-10-31T19:49:01.651987"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "gezondheid#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestand",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:30.425074"
       }
     ]
   },
@@ -123751,7 +124487,16 @@
         "examples": [
           "Haar naam staat op de deur."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "woord",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:09:03.677562"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -123760,12 +124505,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-03T12:27:10.229481",
-      "updated_at": "2026-12-09T19:59:17.584736",
+      "updated_at": "2026-12-24T21:09:03.677575",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-09T19:59:13.084515",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:09:03.677575",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-11-03T12:27:10.231842",
@@ -123773,6 +124518,10 @@
         },
         {
           "timestamp": "2026-12-09T19:59:13.084515",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:09:03.677575",
           "confidence": 1.0
         }
       ]
@@ -123801,6 +124550,17 @@
         "old_value": "unknown",
         "new_value": "het woord waarmee je iemand of iets noemt",
         "timestamp": "2026-12-09T19:59:13.084509"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "naam#1",
+        "relation": {
+          "type": "is_a",
+          "target": "woord",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:09:03.677569"
       }
     ]
   },
@@ -129628,7 +130388,16 @@
           "De arts ontdekte kanker in een vroeg stadium.",
           "Er wordt veel onderzoek gedaan naar kanker."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "ziekte",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:01.268927"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -129637,12 +130406,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:35:45.140360",
-      "updated_at": "2026-11-27T20:43:04.749240",
+      "updated_at": "2026-12-24T21:22:01.268941",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-27T20:40:31.237535",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:22:01.268941",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:35:45.140657",
@@ -129650,6 +130419,10 @@
         },
         {
           "timestamp": "2026-11-27T20:40:31.237535",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:01.268941",
           "confidence": 1.0
         }
       ]
@@ -129678,6 +130451,17 @@
         "old_value": "unknown",
         "new_value": "Kanker is een ziekte waarbij cellen ongecontroleerd groeien en gezond weefsel aantasten.",
         "timestamp": "2026-11-27T20:40:31.237533"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "kanker#1",
+        "relation": {
+          "type": "is_a",
+          "target": "ziekte",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:01.268933"
       }
     ]
   },
@@ -129786,6 +130570,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-11-21T19:06:02.671865"
+          },
+          {
+            "type": "is_a",
+            "target": "gevoel",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:39.623681"
           }
         ],
         "source": "user",
@@ -129796,12 +130588,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:35:52.859826",
-      "updated_at": "2026-11-27T20:26:27.085676",
+      "updated_at": "2026-12-24T21:22:39.623693",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-27T20:23:55.195996",
-      "usage_count": 3,
+      "last_used_at": "2026-12-24T21:22:39.623693",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:35:52.860190",
@@ -129813,6 +130605,10 @@
         },
         {
           "timestamp": "2026-11-27T20:23:55.195996",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:39.623693",
           "confidence": 1.0
         }
       ]
@@ -129852,6 +130648,17 @@
         "old_value": "unknown",
         "new_value": "Vermoeidheid is het gevoel van weinig energie, waardoor je rust nodig hebt.",
         "timestamp": "2026-11-27T20:23:55.195994"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "vermoeidheid#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gevoel",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:39.623686"
       }
     ]
   },
@@ -129952,7 +130759,16 @@
           "Dronkenschap achter het stuur is gevaarlijk.",
           "Hij sliep zijn dronkenschap uit."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "toestand",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:25.019478"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -129961,12 +130777,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-17T19:35:59.595842",
-      "updated_at": "2026-11-27T20:42:33.731207",
+      "updated_at": "2026-12-24T21:21:25.019491",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-27T20:38:36.228130",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:21:25.019491",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-11-17T19:35:59.596286",
@@ -129974,6 +130790,10 @@
         },
         {
           "timestamp": "2026-11-27T20:38:36.228130",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:25.019491",
           "confidence": 1.0
         }
       ]
@@ -130002,6 +130822,17 @@
         "old_value": "unknown",
         "new_value": "Dronkenschap is de toestand waarin iemand door alcohol zijn controle over zichzelf verliest.",
         "timestamp": "2026-11-27T20:38:36.228128"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "dronkenschap#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestand",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:25.019484"
       }
     ]
   },
@@ -133097,7 +133928,16 @@
           "Door gladheid gebeurden veel ongelukken.",
           "Er werd zout gestrooid tegen de gladheid."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "toestand",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:33.063820"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -133106,12 +133946,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T18:54:17.013660",
-      "updated_at": "2026-11-27T20:42:45.697547",
+      "updated_at": "2026-12-24T21:21:33.063832",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-27T20:39:14.875619",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:21:33.063832",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:54:17.013992",
@@ -133119,6 +133959,10 @@
         },
         {
           "timestamp": "2026-11-27T20:39:14.875619",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:33.063832",
           "confidence": 1.0
         }
       ]
@@ -133147,6 +133991,17 @@
         "old_value": "unknown",
         "new_value": "Gladheid is de toestand waarin een oppervlak glad is, waardoor je makkelijk uitglijdt.",
         "timestamp": "2026-11-27T20:39:14.875616"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "gladheid#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestand",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:33.063826"
       }
     ]
   },
@@ -133698,6 +134553,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-11-21T18:55:19.845277"
+          },
+          {
+            "type": "is_a",
+            "target": "wond",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:22:31.989972"
           }
         ],
         "source": "user",
@@ -133708,12 +134571,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T18:55:17.485903",
-      "updated_at": "2026-11-27T20:20:10.600387",
+      "updated_at": "2026-12-24T21:22:31.989984",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-27T20:18:46.831646",
-      "usage_count": 3,
+      "last_used_at": "2026-12-24T21:22:31.989984",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T18:55:17.486235",
@@ -133725,6 +134588,10 @@
         },
         {
           "timestamp": "2026-11-27T20:18:46.831646",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:22:31.989984",
           "confidence": 1.0
         }
       ]
@@ -133764,6 +134631,17 @@
         "old_value": "unknown",
         "new_value": "Een snee is een wond door een scherp voorwerp.",
         "timestamp": "2026-11-27T20:18:46.831644"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "snee#1",
+        "relation": {
+          "type": "is_a",
+          "target": "wond",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:22:31.989977"
       }
     ]
   },
@@ -136055,6 +136933,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-11-21T19:03:13.836641"
+          },
+          {
+            "type": "is_a",
+            "target": "doek",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:35.520628"
           }
         ],
         "source": "user",
@@ -136065,12 +136951,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:03:11.122796",
-      "updated_at": "2026-11-22T19:16:10.103296",
+      "updated_at": "2026-12-24T21:21:35.520641",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-22T19:10:11.309015",
-      "usage_count": 3,
+      "last_used_at": "2026-12-24T21:21:35.520641",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:03:11.123203",
@@ -136082,6 +136968,10 @@
         },
         {
           "timestamp": "2026-11-22T19:10:11.309015",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:35.520641",
           "confidence": 1.0
         }
       ]
@@ -136121,6 +137011,17 @@
         "old_value": "unknown",
         "new_value": "Een dweil is een doek aan een steel, waarmee je de vloer nat schoonmaakt.",
         "timestamp": "2026-11-22T19:10:11.309012"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "dweil#1",
+        "relation": {
+          "type": "is_a",
+          "target": "doek",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:35.520634"
       }
     ]
   },
@@ -139157,6 +140058,14 @@
             "source": "user",
             "status": "confirmed",
             "created_at": "2026-11-21T19:07:57.426030"
+          },
+          {
+            "type": "is_a",
+            "target": "botsing",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:20:49.273549"
           }
         ],
         "source": "user",
@@ -139167,12 +140076,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:07:55.492108",
-      "updated_at": "2026-11-27T20:19:01.949348",
+      "updated_at": "2026-12-24T21:20:49.273562",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-27T20:12:55.761949",
-      "usage_count": 3,
+      "last_used_at": "2026-12-24T21:20:49.273562",
+      "usage_count": 4,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:07:55.492551",
@@ -139184,6 +140093,10 @@
         },
         {
           "timestamp": "2026-11-27T20:12:55.761949",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:20:49.273562",
           "confidence": 1.0
         }
       ]
@@ -139223,6 +140136,17 @@
         "old_value": "unknown",
         "new_value": "Een aanrijding is een botsing tussen voertuigen of tussen een voertuig en een persoon of voorwerp.",
         "timestamp": "2026-11-27T20:12:55.761946"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "aanrijding#1",
+        "relation": {
+          "type": "is_a",
+          "target": "botsing",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:20:49.273555"
       }
     ]
   },
@@ -140475,7 +141399,16 @@
           "In de duisternis zag ik niets.",
           "De duisternis viel snel in de winter."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "toestand",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:21:27.735540"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -140484,12 +141417,12 @@
     ],
     "metadata": {
       "created_at": "2026-11-21T19:09:18.469142",
-      "updated_at": "2026-11-27T20:42:37.275305",
+      "updated_at": "2026-12-24T21:21:27.735552",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-11-27T20:38:50.869479",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:21:27.735552",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-11-21T19:09:18.469433",
@@ -140497,6 +141430,10 @@
         },
         {
           "timestamp": "2026-11-27T20:38:50.869479",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:21:27.735552",
           "confidence": 1.0
         }
       ]
@@ -140525,6 +141462,17 @@
         "old_value": "unknown",
         "new_value": "Duisternis is de toestand waarin er geen of heel weinig licht is.",
         "timestamp": "2026-11-27T20:38:50.869476"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "duisternis#1",
+        "relation": {
+          "type": "is_a",
+          "target": "toestand",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:21:27.735546"
       }
     ]
   },
@@ -141391,7 +142339,16 @@
         "examples": [
           "Ik heb trek in iets lekkers."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "gevoel",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:09:08.797192"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -141400,12 +142357,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-04T19:34:49.785971",
-      "updated_at": "2026-12-09T20:07:55.173132",
+      "updated_at": "2026-12-24T21:09:08.797205",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-09T20:07:50.511899",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:09:08.797205",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-04T19:34:49.787078",
@@ -141413,6 +142370,10 @@
         },
         {
           "timestamp": "2026-12-09T20:07:50.511899",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:09:08.797205",
           "confidence": 1.0
         }
       ]
@@ -141441,6 +142402,17 @@
         "old_value": "unknown",
         "new_value": "het gevoel dat je zin hebt in eten of drinken",
         "timestamp": "2026-12-09T20:07:50.511894"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "trek#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gevoel",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:09:08.797198"
       }
     ]
   },
@@ -141453,7 +142425,16 @@
         "examples": [
           "Ze trok een schone slip aan."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "kledingstuk",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:09:06.185175"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -141462,12 +142443,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-04T19:34:58.854612",
-      "updated_at": "2026-12-09T20:00:02.315673",
+      "updated_at": "2026-12-24T21:09:06.185187",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-09T19:59:55.557982",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:09:06.185187",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-04T19:34:58.855541",
@@ -141475,6 +142456,10 @@
         },
         {
           "timestamp": "2026-12-09T19:59:55.557982",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:09:06.185187",
           "confidence": 1.0
         }
       ]
@@ -141503,6 +142488,17 @@
         "old_value": "unknown",
         "new_value": "een kort kledingstuk dat je onder je andere kleren draagt",
         "timestamp": "2026-12-09T19:59:55.557976"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "slip#1",
+        "relation": {
+          "type": "is_a",
+          "target": "kledingstuk",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:09:06.185181"
       }
     ]
   },
@@ -141571,7 +142567,16 @@
         "examples": [
           "De bouw van het huis zit in de laatste fase."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "ontwikkeling",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:08:55.711290"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -141580,12 +142585,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-08T19:03:02.195145",
-      "updated_at": "2026-12-09T19:59:35.626717",
+      "updated_at": "2026-12-24T21:08:55.711303",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-09T19:59:30.910694",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:08:55.711303",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-08T19:03:02.196187",
@@ -141593,6 +142598,10 @@
         },
         {
           "timestamp": "2026-12-09T19:59:30.910694",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:08:55.711303",
           "confidence": 1.0
         }
       ]
@@ -141621,6 +142630,17 @@
         "old_value": "unknown",
         "new_value": "een periode of stap in een ontwikkeling",
         "timestamp": "2026-12-09T19:59:30.910687"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "fase#1",
+        "relation": {
+          "type": "part_of",
+          "target": "ontwikkeling",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:08:55.711297"
       }
     ]
   },
@@ -141935,7 +142955,16 @@
         "examples": [
           "Bij laag getij kun je ver over het strand lopen."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "zee",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:08:58.156010"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -141944,15 +142973,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-09T20:02:38.781034",
-      "updated_at": "2026-12-09T20:02:42.902063",
+      "updated_at": "2026-12-24T21:08:58.156023",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-09T20:02:38.781263",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:08:58.156023",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-09T20:02:38.781263",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:08:58.156023",
           "confidence": 1.0
         }
       ]
@@ -141973,6 +143006,17 @@
         "old_value": null,
         "new_value": "het stijgen en dalen van de zee door de aantrekkingskracht van de maan",
         "timestamp": "2026-12-09T20:02:38.781258"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "getij#1",
+        "relation": {
+          "type": "part_of",
+          "target": "zee",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:08:58.156016"
       }
     ]
   },
@@ -142429,7 +143473,16 @@
         "examples": [
           "Dit glas breekt als je het laat vallen."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "materiaal",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:09:36.578484"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -142438,12 +143491,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.185605",
-      "updated_at": "2026-12-24T20:46:36.021139",
+      "updated_at": "2026-12-24T21:09:36.578496",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-12T15:16:48.424129",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:09:36.578496",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-12T15:16:33.185951",
@@ -142451,6 +143504,10 @@
         },
         {
           "timestamp": "2026-12-12T15:16:48.424129",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:09:36.578496",
           "confidence": 1.0
         }
       ]
@@ -142479,6 +143536,17 @@
         "old_value": "unknown",
         "new_value": "een hard, doorzichtig materiaal dat breekt als je er te hard op slaat",
         "timestamp": "2026-12-12T15:16:48.424124"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "glas#1",
+        "relation": {
+          "type": "is_a",
+          "target": "materiaal",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:09:36.578490"
       }
     ]
   },
@@ -142491,7 +143559,16 @@
         "examples": [
           "Zet het bord op tafel."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "used_for",
+            "target": "eten",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:08:45.729528"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -142500,12 +143577,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.284258",
-      "updated_at": "2026-12-24T20:45:45.682551",
+      "updated_at": "2026-12-24T21:08:45.729540",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-12T15:16:53.213471",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:08:45.729540",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-12T15:16:33.284673",
@@ -142513,6 +143590,10 @@
         },
         {
           "timestamp": "2026-12-12T15:16:53.213471",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:08:45.729540",
           "confidence": 1.0
         }
       ]
@@ -142541,6 +143622,17 @@
         "old_value": "unknown",
         "new_value": "een plat voorwerp om eten op te leggen, of een speelbord voor een spel",
         "timestamp": "2026-12-12T15:16:53.213465"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "bord#1",
+        "relation": {
+          "type": "used_for",
+          "target": "eten",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:08:45.729534"
       }
     ]
   },
@@ -142553,7 +143645,16 @@
         "examples": [
           "Mijn oma woont in een klein dorp."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "plaats",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:08:53.204646"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -142562,12 +143663,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-12T15:16:33.379673",
-      "updated_at": "2026-12-24T20:46:12.764055",
+      "updated_at": "2026-12-24T21:08:53.204658",
       "sources": [
         "auto"
       ],
-      "last_used_at": "2026-12-12T15:16:59.687005",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:08:53.204658",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-12T15:16:33.379985",
@@ -142575,6 +143676,10 @@
         },
         {
           "timestamp": "2026-12-12T15:16:59.687005",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:08:53.204658",
           "confidence": 1.0
         }
       ]
@@ -142603,6 +143708,17 @@
         "old_value": "unknown",
         "new_value": "een kleine plaats met huizen en meestal een kerk",
         "timestamp": "2026-12-12T15:16:59.686999"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "dorp#1",
+        "relation": {
+          "type": "is_a",
+          "target": "plaats",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:08:53.204652"
       }
     ]
   },
@@ -143166,7 +144282,74 @@
         "examples": [
           "Ik eet een boterham met kaas."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "brood",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:15:41.153770",
+            "oorspronkelijke_bron": "embedding"
+          },
+          {
+            "type": "related_to",
+            "target": "boter",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:15:41.502673",
+            "oorspronkelijke_bron": "embedding"
+          },
+          {
+            "type": "related_to",
+            "target": "gebak",
+            "confidence": 0.6,
+            "source": "embedding",
+            "status": "rejected",
+            "created_at": "2026-12-24T21:15:42.620224"
+          },
+          {
+            "type": "related_to",
+            "target": "broodrooster",
+            "confidence": 0.6,
+            "source": "embedding",
+            "status": "rejected",
+            "created_at": "2026-12-24T21:15:42.812606"
+          },
+          {
+            "type": "related_to",
+            "target": "bakken",
+            "confidence": 0.6,
+            "source": "embedding",
+            "status": "rejected",
+            "created_at": "2026-12-24T21:15:43.008919"
+          },
+          {
+            "type": "related_to",
+            "target": "taart",
+            "confidence": 0.6,
+            "source": "embedding",
+            "status": "rejected",
+            "created_at": "2026-12-24T21:15:43.208101"
+          },
+          {
+            "type": "related_to",
+            "target": "bakker",
+            "confidence": 0.6,
+            "source": "embedding",
+            "status": "rejected",
+            "created_at": "2026-12-24T21:15:43.412802"
+          },
+          {
+            "type": "related_to",
+            "target": "eten",
+            "confidence": 0.6,
+            "source": "embedding",
+            "status": "rejected",
+            "created_at": "2026-12-24T21:15:43.630967"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -143175,12 +144358,12 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:16:05.799038",
-      "updated_at": "2026-12-24T20:45:48.840840",
+      "updated_at": "2026-12-24T21:15:43.726707",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-18T19:17:18.165787",
-      "usage_count": 2,
+      "last_used_at": "2026-12-24T21:15:43.630981",
+      "usage_count": 10,
       "confidence_history": [
         {
           "timestamp": "2026-12-18T19:16:05.799712",
@@ -143188,6 +144371,38 @@
         },
         {
           "timestamp": "2026-12-18T19:17:18.165787",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:15:41.153781",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:15:41.502685",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:15:42.620236",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:15:42.812619",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:15:43.008934",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:15:43.208116",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:15:43.412818",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:15:43.630981",
           "confidence": 1.0
         }
       ]
@@ -143208,6 +144423,198 @@
         "old_value": null,
         "new_value": "een sneetje brood met beleg erop of ertussen, zoals boter of kaas",
         "timestamp": "2026-12-18T19:16:05.799703"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "embedding",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "part_of",
+          "target": "brood",
+          "confidence": 0.6
+        },
+        "timestamp": "2026-12-24T21:15:41.153776"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "part_of",
+          "target": "brood"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.6,
+        "timestamp": "2026-12-24T21:15:41.249386"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "embedding",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "boter",
+          "confidence": 0.6
+        },
+        "timestamp": "2026-12-24T21:15:41.502678"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "boter"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.6,
+        "timestamp": "2026-12-24T21:15:41.603488"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "embedding",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "gebak",
+          "confidence": 0.6
+        },
+        "timestamp": "2026-12-24T21:15:42.620230"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "gebak"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "gelijkenis-voorstel (embedding) afgewezen",
+        "timestamp": "2026-12-24T21:15:42.717198"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "embedding",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "broodrooster",
+          "confidence": 0.6
+        },
+        "timestamp": "2026-12-24T21:15:42.812613"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "broodrooster"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "gelijkenis-voorstel (embedding) afgewezen",
+        "timestamp": "2026-12-24T21:15:42.909587"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "embedding",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "bakken",
+          "confidence": 0.6
+        },
+        "timestamp": "2026-12-24T21:15:43.008928"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "bakken"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "gelijkenis-voorstel (embedding) afgewezen",
+        "timestamp": "2026-12-24T21:15:43.108872"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "embedding",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "taart",
+          "confidence": 0.6
+        },
+        "timestamp": "2026-12-24T21:15:43.208109"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "taart"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "gelijkenis-voorstel (embedding) afgewezen",
+        "timestamp": "2026-12-24T21:15:43.311612"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "embedding",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "bakker",
+          "confidence": 0.6
+        },
+        "timestamp": "2026-12-24T21:15:43.412811"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "bakker"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "gelijkenis-voorstel (embedding) afgewezen",
+        "timestamp": "2026-12-24T21:15:43.514199"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "embedding",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "eten",
+          "confidence": 0.6
+        },
+        "timestamp": "2026-12-24T21:15:43.630974"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "boterham#1",
+        "relation": {
+          "type": "related_to",
+          "target": "eten"
+        },
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "reason": "gelijkenis-voorstel (embedding) afgewezen",
+        "timestamp": "2026-12-24T21:15:43.726713"
       }
     ]
   },
@@ -143830,7 +145237,16 @@
         "examples": [
           "Voor mijn verjaardag bak ik een taart."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "gebak",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:09:33.600359"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -143839,15 +145255,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:28:25.746691",
-      "updated_at": "2026-12-24T20:48:39.656132",
+      "updated_at": "2026-12-24T21:09:33.600380",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-18T19:28:25.746981",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:09:33.600380",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-18T19:28:25.746981",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:09:33.600380",
           "confidence": 1.0
         }
       ]
@@ -143868,6 +145288,17 @@
         "old_value": null,
         "new_value": "een zoet gebak dat in stukken wordt gesneden",
         "timestamp": "2026-12-18T19:28:25.746975"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "taart#1",
+        "relation": {
+          "type": "is_a",
+          "target": "gebak",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:09:33.600368"
       }
     ]
   },
@@ -144352,7 +145783,16 @@
         "examples": [
           "We maken een wandeling door het bos."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "activiteit",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:09:14.400376"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -144361,15 +145801,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-18T19:29:19.258331",
-      "updated_at": "2026-12-24T20:48:56.837217",
+      "updated_at": "2026-12-24T21:09:14.400389",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-18T19:29:19.258564",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:09:14.400389",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-18T19:29:19.258564",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:09:14.400389",
           "confidence": 1.0
         }
       ]
@@ -144390,6 +145834,17 @@
         "old_value": null,
         "new_value": "een tochtje te voet, om te bewegen of van de omgeving te genieten",
         "timestamp": "2026-12-18T19:29:19.258558"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "wandeling#1",
+        "relation": {
+          "type": "is_a",
+          "target": "activiteit",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:09:14.400382"
       }
     ]
   },
@@ -146139,7 +147594,16 @@
         "examples": [
           "De brandweer was snel ter plaatse."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "groep",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:08:48.186629"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -146148,15 +147612,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:26:00.648261",
-      "updated_at": "2026-12-24T20:45:56.330651",
+      "updated_at": "2026-12-24T21:08:48.186642",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:26:00.648480",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:08:48.186642",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:26:00.648480",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:08:48.186642",
           "confidence": 1.0
         }
       ]
@@ -146177,6 +147645,17 @@
         "old_value": null,
         "new_value": "de mensen die branden blussen en mensen in nood helpen",
         "timestamp": "2026-12-24T18:26:00.648475"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "brandweer#1",
+        "relation": {
+          "type": "is_a",
+          "target": "groep",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:08:48.186636"
       }
     ]
   },
@@ -146512,7 +147991,24 @@
         "examples": [
           "Rood licht heeft een grotere golflengte dan blauw licht."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "eigenschap van golf",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "rejected",
+            "created_at": "2026-12-24T21:09:00.958412"
+          },
+          {
+            "type": "property_of",
+            "target": "golf",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:14:34.405941"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -146521,15 +148017,23 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:27:03.465826",
-      "updated_at": "2026-12-24T20:46:37.820970",
+      "updated_at": "2026-12-24T21:14:34.405955",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:27:03.466099",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:14:34.405955",
+      "usage_count": 3,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:27:03.466099",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:09:00.958432",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:14:34.405955",
           "confidence": 1.0
         }
       ]
@@ -146550,6 +148054,40 @@
         "old_value": null,
         "new_value": "de afstand tussen twee toppen van een golf, bijvoorbeeld van licht of geluid",
         "timestamp": "2026-12-24T18:27:03.466093"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "golflengte#1",
+        "relation": {
+          "type": "is_a",
+          "target": "eigenschap van golf",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:09:00.958418"
+      },
+      {
+        "event_type": "relation_rejected",
+        "source": "user",
+        "sense_id": "golflengte#1",
+        "relation": {
+          "type": "is_a",
+          "target": "eigenschap van golf"
+        },
+        "old_value": "confirmed",
+        "new_value": "rejected",
+        "timestamp": "2026-12-24T21:14:29.802099"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "golflengte#1",
+        "relation": {
+          "type": "property_of",
+          "target": "golf",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:14:34.405948"
       }
     ]
   },
@@ -148327,7 +149865,16 @@
         "examples": [
           "Het hele volk juichte toen de koning kwam."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "groep",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:09:11.138427"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -148336,15 +149883,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:33:41.078823",
-      "updated_at": "2026-12-24T18:54:00.421495",
+      "updated_at": "2026-12-24T21:09:11.138441",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:33:41.079091",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:09:11.138441",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:33:41.079091",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:09:11.138441",
           "confidence": 1.0
         }
       ]
@@ -148365,6 +149916,17 @@
         "old_value": null,
         "new_value": "alle mensen die bij een land of een groep horen",
         "timestamp": "2026-12-24T18:33:41.079086"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "volk#1",
+        "relation": {
+          "type": "is_a",
+          "target": "groep",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:09:11.138434"
       }
     ]
   },
@@ -148625,7 +150187,16 @@
         "examples": [
           "De bal viel precies in de basket."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "basketbal",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:08:40.736877"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -148634,15 +150205,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:35:06.819773",
-      "updated_at": "2026-12-24T18:54:11.567590",
+      "updated_at": "2026-12-24T21:08:40.736890",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:35:06.820083",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:08:40.736890",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:35:06.820083",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:08:40.736890",
           "confidence": 1.0
         }
       ]
@@ -148663,6 +150238,17 @@
         "old_value": null,
         "new_value": "de ring met een net waar je de bal in gooit bij basketbal",
         "timestamp": "2026-12-24T18:35:06.820075"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "basket#1",
+        "relation": {
+          "type": "part_of",
+          "target": "basketbal",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:08:40.736884"
       }
     ]
   },
@@ -148833,7 +150419,16 @@
         "examples": [
           "Het bijenvolk woont in een kast in de tuin."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "groep",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:08:43.275229"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -148842,15 +150437,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:35:08.825148",
-      "updated_at": "2026-12-24T18:54:17.335545",
+      "updated_at": "2026-12-24T21:08:43.275242",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:35:08.825455",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:08:43.275242",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:35:08.825455",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:08:43.275242",
           "confidence": 1.0
         }
       ]
@@ -148871,6 +150470,17 @@
         "old_value": null,
         "new_value": "alle bijen die samen in één nest of kast leven met een koningin",
         "timestamp": "2026-12-24T18:35:08.825448"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "bijenvolk#1",
+        "relation": {
+          "type": "is_a",
+          "target": "groep",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:08:43.275235"
       }
     ]
   },
@@ -149042,7 +150652,16 @@
         "examples": [
           "Het jonge kangoeroetje zit in de buidel."
         ],
-        "relations": [],
+        "relations": [
+          {
+            "type": "part_of",
+            "target": "kangoeroe",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-24T21:08:50.740988"
+          }
+        ],
         "source": "user",
         "confidence": 1.0,
         "status": "confirmed",
@@ -149051,15 +150670,19 @@
     ],
     "metadata": {
       "created_at": "2026-12-24T18:37:20.357079",
-      "updated_at": "2026-12-24T18:54:24.603911",
+      "updated_at": "2026-12-24T21:08:50.741001",
       "sources": [
         "user"
       ],
-      "last_used_at": "2026-12-24T18:37:20.357358",
-      "usage_count": 1,
+      "last_used_at": "2026-12-24T21:08:50.741001",
+      "usage_count": 2,
       "confidence_history": [
         {
           "timestamp": "2026-12-24T18:37:20.357358",
+          "confidence": 1.0
+        },
+        {
+          "timestamp": "2026-12-24T21:08:50.741001",
           "confidence": 1.0
         }
       ]
@@ -149080,6 +150703,17 @@
         "old_value": null,
         "new_value": "de zak aan de buik van een kangoeroe waarin het jong zit",
         "timestamp": "2026-12-24T18:37:20.357352"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "user",
+        "sense_id": "buidel#1",
+        "relation": {
+          "type": "part_of",
+          "target": "kangoeroe",
+          "confidence": 1.0
+        },
+        "timestamp": "2026-12-24T21:08:50.740995"
       }
     ]
   },
@@ -149621,6 +151255,162 @@
         "old_value": null,
         "new_value": "een organisatie zoals een school of een ziekenhuis",
         "timestamp": "2026-12-24T18:38:54.742628"
+      }
+    ]
+  },
+  "eigenschap van golf": {
+    "senses": [
+      {
+        "sense_id": "eigenschap van golf#1",
+        "definition": "unknown",
+        "pos": null,
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "rejected",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T21:08:59.235748",
+      "updated_at": "2026-12-24T21:17:18.052334",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-24T21:08:59.236402",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T21:08:59.236402",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "eigenschap van golf"
+        },
+        "timestamp": "2026-12-24T21:08:59.235753"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "eigenschap van golf#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-24T21:08:59.236396"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "eigenschap van golf#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-24T21:17:18.052339"
+      }
+    ]
+  },
+  "gebak": {
+    "senses": [
+      {
+        "sense_id": "gebak#1",
+        "definition": "een zoet baksel van meel, suiker en boter, zoals een taart of een koek",
+        "pos": "noun",
+        "examples": [
+          "Mijn oma bakt elke zondag gebak."
+        ],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T21:09:27.894086",
+      "updated_at": "2026-12-24T21:09:28.446004",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T21:09:27.894374",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T21:09:27.894374",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "gebak"
+        },
+        "timestamp": "2026-12-24T21:09:27.894091"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "gebak#1",
+        "old_value": null,
+        "new_value": "een zoet baksel van meel, suiker en boter, zoals een taart of een koek",
+        "timestamp": "2026-12-24T21:09:27.894370"
+      }
+    ]
+  },
+  "materiaal": {
+    "senses": [
+      {
+        "sense_id": "materiaal#1",
+        "definition": "wat je gebruikt om iets van te maken, zoals hout, glas of steen",
+        "pos": "noun",
+        "examples": [
+          "Hout is een mooi materiaal om een tafel van te maken."
+        ],
+        "relations": [],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T21:09:28.178701",
+      "updated_at": "2026-12-24T21:09:30.135266",
+      "sources": [
+        "user"
+      ],
+      "last_used_at": "2026-12-24T21:09:28.178929",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T21:09:28.178929",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "materiaal"
+        },
+        "timestamp": "2026-12-24T21:09:28.178707"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "user",
+        "sense_id": "materiaal#1",
+        "old_value": null,
+        "new_value": "wat je gebruikt om iets van te maken, zoals hout, glas of steen",
+        "timestamp": "2026-12-24T21:09:28.178924"
       }
     ]
   }
