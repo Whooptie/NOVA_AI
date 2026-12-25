@@ -151413,5 +151413,53 @@
         "timestamp": "2026-12-24T21:09:28.178924"
       }
     ]
+  },
+  "graaf": {
+    "senses": [
+      {
+        "sense_id": "graaf#1",
+        "definition": "unknown",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "unverified",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-24T21:34:36.022350",
+      "updated_at": "2026-12-24T21:34:36.024161",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-24T21:34:36.024161",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-24T21:34:36.024161",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "graaf"
+        },
+        "timestamp": "2026-12-24T21:34:36.022362"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "graaf#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-24T21:34:36.024157"
+      }
+    ]
   }
 }
