@@ -3166,6 +3166,25 @@ class IntentRouter:
     _WK_NEEM_ALLES = re.compile(r"^neem alle (?:nieuwe )?woorden over$")
     _WK_VALLEN = re.compile(r"^laat woord (\d{1,3}) vallen$")
 
+    # Is_a-voorstellen uit definities (punt 91, 26 december 2026). De zoekregels
+    # staan in core/definitie_is_a.py, het klaarzetten in
+    # modules/knowledge/definitie_voorstellen.py; hier staat alleen het commando.
+    _DV_COMMANDO = re.compile(
+        r"^(?:definities lezen|lees (?:de )?definities|voorstellen uit definities)"
+        r"(?: (\d{1,2}))?$")
+
+    def detect_definitie_voorstellen(self, text):
+        if self.event_bus.modules.get("definitie_voorstellen") is None:
+            return False
+        t = text.lower().strip().rstrip("?.! ")
+        m = self._DV_COMMANDO.match(t)
+        if not m:
+            return False
+        dbg(f"{C_BLUE}→ intent_definitie_voorstellen{C_RESET}")
+        self.event_bus.publish("intent_definitie_voorstellen",
+                               {"aantal": int(m.group(1)) if m.group(1) else None})
+        return True
+
     def detect_woord_kandidaten(self, text):
         if self.event_bus.modules.get("woord_kandidaten") is None:
             return False
@@ -3490,7 +3509,8 @@ class IntentRouter:
         re.compile(r"^(?:wat|welke \w+) is er onzeker(?: (?:over|van) (?:een |de |het )?([\w\s]+))?$"),
         re.compile(r"^(?:toon|geef|laat) (?:me |mij )?(?:je )?onzekere (?:kennis|relaties|dingen)(?: (?:over|van) (?:een |de |het )?([\w\s]+))?$"),
     ]
-    _ONZEKER_KEUZE = re.compile(r"^(bevestig|wijs af)\s+(?:nummer |nr\.? )?(\d{1,2})$")
+    _ONZEKER_KEUZE = re.compile(
+        r"^(bevestig|wijs af)\s+(?:nummer |nr\.? )?(\d{1,2})(?:\s+(?:met|betekenis)\s+(?:betekenis )?(\d{1,2}))?$")
 
     def detect_uncertainty_lijst(self, text):
         t = text.lower().strip().rstrip("?.! ").strip()
@@ -3514,8 +3534,10 @@ class IntentRouter:
             return False
         actie = "bevestig" if m.group(1) == "bevestig" else "wijs_af"
         dbg(f"{C_BLUE}→ uncertainty-keuze ({actie} {m.group(2)}){C_RESET}")
-        self.event_bus.publish("intent_uncertainty_keuze", {
-            "actie": actie, "nummer": int(m.group(2))})
+        data = {"actie": actie, "nummer": int(m.group(2))}
+        if m.group(3):
+            data["doel_nummer"] = int(m.group(3))  # punt 65: 'bevestig 3 met 1'
+        self.event_bus.publish("intent_uncertainty_keuze", data)
         return True
 
     # ---------------------------------------------------------
@@ -6298,6 +6320,10 @@ class IntentRouter:
 
         # 2E4 Woordkandidaten (punt 83) -- "nieuwe woorden", "neem woord 2 over".
         if self.detect_woord_kandidaten(text):
+            return True
+
+        # 2E5 Is_a-voorstellen uit definities (punt 91) -- "definities lezen".
+        if self.detect_definitie_voorstellen(text):
             return True
 
         # 2F Causale check (Semantic Fase 8.2, 11 oktober 2026) -- MOET

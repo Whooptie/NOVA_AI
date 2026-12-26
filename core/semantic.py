@@ -1075,7 +1075,8 @@ class RelationEngine:
 
     def add_relation(self, subject: str, relation_type: str,
                      target: str, sense_id: Optional[str] = None,
-                     source: str = "user", confidence: float = 1.0) -> bool:
+                     source: str = "user", confidence: float = 1.0,
+                     target_sense_id: Optional[str] = None) -> bool:
 
         subject = subject.lower().strip()
         target = target.lower().strip()
@@ -1118,6 +1119,10 @@ class RelationEngine:
             "status": "confirmed" if source == "user" else "unverified",
             "created_at": datetime.utcnow().isoformat()
         }
+        # Punt 65 (26 december 2026): welke betekenis van het doelwoord bedoeld is
+        # (bv. "ruimte#1"). Optioneel; oude relaties zonder dit veld blijven werken.
+        if target_sense_id:
+            rel_obj["target_sense_id"] = target_sense_id
         sense["relations"].append(rel_obj)
 
         concept["metadata"]["updated_at"] = datetime.utcnow().isoformat()
@@ -1176,7 +1181,7 @@ class RelationEngine:
         return None
 
     def confirm_relation(self, word: str, sense_id: str, relation_type: str,
-                         target: str) -> dict | None:
+                         target: str, target_sense_id: str | None = None) -> dict | None:
         """
         Zet een bestaande relatie op "confirmed" (Semantic Fase 10.1).
         Tegenhanger van reject_relation(): de gebruiker bevestigt zelf.
@@ -1204,6 +1209,8 @@ class RelationEngine:
                 rel["confidence"] = 1.0
                 rel.setdefault("oorspronkelijke_bron", old_src)
                 rel["source"] = "user"
+                if target_sense_id:
+                    rel["target_sense_id"] = target_sense_id  # punt 65
                 concept.setdefault("metadata", {})["updated_at"] = datetime.utcnow().isoformat()
                 concept.setdefault("audit_log", []).append({
                     "event_type": "relation_confirmed",
@@ -3475,10 +3482,11 @@ class SemanticConceptsModule:
 
 
     def add_relation(self, subject, relation_type, target, sense_id=None,
-                     source="user", confidence=1.0):
+                     source="user", confidence=1.0, target_sense_id=None):
+        extra = {"target_sense_id": target_sense_id} if target_sense_id else {}
         return self.relation_engine.add_relation(
             subject, relation_type, target,
-            sense_id=sense_id, source=source, confidence=confidence
+            sense_id=sense_id, source=source, confidence=confidence, **extra
         )
 
     def get_relations(self, word, relation_type=None):
@@ -3550,8 +3558,10 @@ class SemanticConceptsModule:
     def reject_relation(self, word, sense_id, relation_type, target, reason=""):
         return self.relation_engine.reject_relation(word, sense_id, relation_type, target, reason)
 
-    def confirm_relation(self, word, sense_id, relation_type, target):
-        return self.relation_engine.confirm_relation(word, sense_id, relation_type, target)
+    def confirm_relation(self, word, sense_id, relation_type, target, target_sense_id=None):
+        extra = {"target_sense_id": target_sense_id} if target_sense_id else {}
+        return self.relation_engine.confirm_relation(
+            word, sense_id, relation_type, target, **extra)
 
     def hard_delete_relation(self, word, sense_id, relation_type, target):
         return self.relation_engine.hard_delete_relation(word, sense_id, relation_type, target)

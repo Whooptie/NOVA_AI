@@ -361,11 +361,47 @@ class Uncertainty:
                         "sense_id": sense.get("sense_id"),
                         "relation_type": rel.get("type"),
                         "target": rel.get("target"),
+                        "target_sense_id": rel.get("target_sense_id"),
                         "confidence": rel.get("confidence", 0) or 0,
                         "source": rel.get("source"),
                     })
         items.sort(key=lambda i: (i["confidence"], i["word"], i["target"]))
         return items
+
+    def _woord_met_betekenis(self, item):
+        """"hal" of, als het woord meer dan één echte betekenis heeft,
+        "hal (betekenis 2)". Zonder dit zie je in de lijst twee keer
+        "hal is een ruimte" en weet je niet welke betekenis het is."""
+        woord = item["word"]
+        concept = self.sem.store.get_concept(woord)
+        sense_id = item.get("sense_id") or ""
+        if not concept or "#" not in sense_id:
+            return woord
+        echte = [
+            s for s in concept.get("senses", [])
+            if s.get("status") != "rejected" and s.get("definition") != "unknown"
+        ]
+        if len(echte) < 2:
+            return woord
+        return f"{woord} (betekenis {sense_id.rsplit('#', 1)[1]})"
+
+    def _doelbetekenissen(self, item):
+        """De echte (niet afgewezen) betekenissen van het doelwoord, in volgorde.
+        Leeg als het doelwoord niet als concept bestaat."""
+        concept = self.sem.store.get_concept((item.get("target") or "").lower())
+        if not concept:
+            return []
+        return [
+            s for s in concept.get("senses", [])
+            if s.get("status") != "rejected" and s.get("definition") not in (None, "", "unknown")
+        ]
+
+    def _kies_doelbetekenis_nodig(self, item):
+        """Punt 65: True als het doelwoord meerdere betekenissen heeft en nog niet
+        vaststaat welke bedoeld is (bv. 'hal is een ruimte': ruimte#1 of ruimte#2)."""
+        if item.get("relation_type") != "is_a" or item.get("target_sense_id"):
+            return False
+        return len(self._doelbetekenissen(item)) > 1
 
     def on_lijst(self, data, event_type=None):
         woord = (data.get("word") or "").strip() or None
@@ -392,13 +428,18 @@ class Uncertainty:
 
         regels = []
         for n, i in enumerate(getoond, 1):
-            zin = self._zin(i["relation_type"], i["word"], i["target"])
+            zin = self._zin(i["relation_type"], self._woord_met_betekenis(i), i["target"])
+            if self._kies_doelbetekenis_nodig(i):
+                zin += "*"
             regels.append(f"{n}. {zin} ({i['confidence']:.2f}, {self._bronnaam(i)})")
         if len(items) > len(getoond):
             regels.append(f"... en nog {len(items) - len(getoond)} meer")
 
         kop = f"Dit weet ik niet zeker{over} ({len(items)} onbevestigd, onzekerste eerst):"
         voet = "Typ 'bevestig 3' om er één te bevestigen of 'wijs af 3' om hem af te wijzen."
+        if any(self._kies_doelbetekenis_nodig(i) for i in getoond):
+            voet += (" Bij een * heeft het laatste woord meerdere betekenissen: "
+                     "'bevestig 3' vraagt dan eerst welke, daarna typ je bv. 'bevestig 3 met 1'.")
         self._toon_lijst(kop + "\n" + "\n".join(regels) + "\n" + voet)
 
     # ---------- 10.2: keuze uit de lijst ----------
@@ -421,11 +462,44 @@ class Uncertainty:
             return
 
         zin = self._zin(item["relation_type"], item["word"], item["target"])
+        doel_sense_id = item.get("target_sense_id")
+        gekozen_def = None
         if actie == "bevestig":
+            betekenissen = self._doelbetekenissen(item)
+            doel_nummer = data.get("doel_nummer")
+            if doel_nummer is not None and betekenissen:
+                if doel_nummer < 1 or doel_nummer > len(betekenissen):
+                    self._zeg(f"'{item['target']}' heeft {len(betekenissen)} betekenissen; "
+                              f"kies een nummer van 1 t/m {len(betekenissen)}.")
+                    return
+                if len(betekenissen) > 1 or not doel_sense_id:
+                    gekozen = betekenissen[doel_nummer - 1]
+                    doel_sense_id = gekozen.get("sense_id")
+                    gekozen_def = gekozen.get("definition") if len(betekenissen) > 1 else None
+            elif self._kies_doelbetekenis_nodig(item):
+                regels = [f"'{item['target']}' heeft meer dan één betekenis. "
+                          f"Welke bedoel je bij {zin}?"]
+                for n, s in enumerate(betekenissen, 1):
+                    regels.append(f"{n}. {s.get('definition')}")
+                regels.append(f"Typ 'bevestig {nummer} met 1' (of 2, ...), "
+                              f"of 'wijs af {nummer}' als het niet klopt.")
+                self._zeg("\n".join(regels))
+                return
+            elif len(betekenissen) == 1 and not doel_sense_id:
+                doel_sense_id = betekenissen[0].get("sense_id")
             r = self.sem.confirm_relation(item["word"], item["sense_id"],
-                                          item["relation_type"], item["target"])
+                                          item["relation_type"], item["target"],
+                                          **({"target_sense_id": doel_sense_id}
+                                             if doel_sense_id else {}))
             if r:
-                self._zeg(f"Bevestigd: {zin}. Nu staat het op zeker.")
+                nieuw = self._maak_doelwoord_aan(item["target"])
+                extra = ""
+                if gekozen_def:
+                    extra += f" Bedoeld: {item['target']} = {gekozen_def}."
+                if nieuw:
+                    extra += (f" '{nieuw}' kende ik nog niet; ik heb het als nieuw woord "
+                             f"aangemaakt. Leer het met 'teach {nieuw} <betekenis>'.")
+                self._zeg(f"Bevestigd: {zin}. Nu staat het op zeker.{extra}")
             else:
                 self._zeg(f"Dat lukte niet: ik kon {zin} niet meer vinden.")
         else:
@@ -438,6 +512,27 @@ class Uncertainty:
                 self._zeg(f"Dat lukte niet: ik kon {zin} niet meer vinden.")
         if r:
             self._lijst[nummer - 1] = None  # nummers verschuiven niet
+
+    def _maak_doelwoord_aan(self, target):
+        """Na bevestigen: bestaat het doelwoord nog niet als concept (bv. "bouwwerk"
+        uit "een brug is een bouwwerk waarmee ..."), dan wordt het als leeg nieuw
+        woord aangemaakt. Zo hangt de relatie niet aan een woord dat Nova niet kent
+        en verschijnt het woord in het kwaliteitsrapport onder "zonder definitie".
+        Geeft het aangemaakte woord terug, of None als er niets aangemaakt is."""
+        target = (target or "").strip().lower()
+        if not target or " " in target:
+            return None
+        store = getattr(self.sem, "store", None)
+        auto_learn = getattr(self.sem, "auto_learn", None)
+        if store is None or auto_learn is None or store.get_concept(target):
+            return None
+        try:
+            resultaat = auto_learn(target)
+        except Exception:
+            return None
+        if isinstance(resultaat, dict) and resultaat.get("geweigerd"):
+            return None
+        return target if store.get_concept(target) else None
 
     def _keten_na_bevestiging(self, keten):
         """Korte update over de keten waaruit de bevestigde schakel kwam."""
