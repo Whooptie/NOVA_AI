@@ -1,14 +1,14 @@
 {
   "current_mood": "positief_speels",
-  "current_energy": 0.5157142857142858,
+  "current_energy": 0.5309242857142857,
   "current_focus": "interaction",
   "emotional_tone": "warm_en_enthousiast",
   "emotional_history": [],
   "mood_shift_tendency": "snel_met_herstel",
   "overstimulation_level": 0.0,
   "puberaal_traits_active": true,
-  "expressive_intensity": 0.0,
-  "impulsivity_modulation": 0.49,
+  "expressive_intensity": 0.16,
+  "impulsivity_modulation": 0.46,
   "dramatic_flair_state": 0.6,
   "context_flags": {
     "is_in_deep_conversation": false,

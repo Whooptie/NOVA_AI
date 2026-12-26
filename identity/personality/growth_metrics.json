@@ -5,14 +5,14 @@
   },
   "traits": {
     "social_warmth": {
-      "positive_count": 1,
-      "negative_count": 71,
-      "total_shifts": 11,
-      "last_shift": "2026-12-24T22:04:12.265957",
+      "positive_count": 2,
+      "negative_count": 0,
+      "total_shifts": 12,
+      "last_shift": "2026-12-26T21:53:24.759005",
       "last_shift_direction": "negatief"
     },
     "loyalty": {
-      "positive_count": 63,
+      "positive_count": 65,
       "negative_count": 0,
       "total_shifts": 0,
       "last_shift": null,
@@ -33,7 +33,7 @@
       "last_shift_direction": "positief"
     },
     "reflection_depth": {
-      "positive_count": 13,
+      "positive_count": 23,
       "negative_count": 0,
       "total_shifts": 4,
       "last_shift": "2026-12-24T19:16:31.869402",
@@ -48,7 +48,7 @@
     },
     "expressiveness": {
       "positive_count": 0,
-      "negative_count": 7,
+      "negative_count": 12,
       "total_shifts": 37,
       "last_shift": "2026-12-24T22:22:31.985388",
       "last_shift_direction": "negatief"
@@ -83,9 +83,9 @@
     },
     "impulsivity": {
       "positive_count": 0,
-      "negative_count": 6,
-      "total_shifts": 7,
-      "last_shift": "2026-12-26T14:13:46.385227",
+      "negative_count": 4,
+      "total_shifts": 8,
+      "last_shift": "2026-12-26T21:50:39.905836",
       "last_shift_direction": "negatief"
     },
     "chaotic_variability": {

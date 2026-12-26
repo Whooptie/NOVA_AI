@@ -4545,6 +4545,16 @@ aanleert. Een woord meteen als concept opslaan zou rommelwoorden opleveren (`aja
 - Nog open: eventueel een eenmalig script
 - Teststand (9 december 2026, server): 6381 geslaagd, 1 overgeslagen.
 
+## Is-een-voorstellen beoordeeld: ongeveer 55% goed (26 december 2026)
+- Alle ~140 voorstellen van `definities lezen` zijn beoordeeld met `wat weet je niet zeker`, `bevestig N` en `wijs af N`, in rondes van 10, hoogste nummer eerst. Daarna staan er 0 onbevestigde relaties meer in de kennis.
+- Resultaat: ongeveer 55% bleek goed. Veel fouten zaten in een vaag doelwoord (`toegang`, `feit`, `overzicht`), een synoniem als doelwoord (`bewustzijn is een besef`, `muur is een wand`), een meervoud (`draadjes`, `tekens`) of een orgaan/lichaamsdeel met een te algemeen doelwoord (`amandel is een weefsel`).
+- Bij het bevestigen zijn ruim 35 nieuwe lege woorden aangemaakt (`werkblad`, `boodschap`, `betaalmiddel`, `bassin`, `borstel`, `kaart`, ...). Die staan in het kwaliteitsrapport onder "zonder definitie" en krijgen later een definitie.
+- Handmatig toegevoegd: `amandel`, `blindedarm` en `wang` zijn een soort `orgaan` of `lichaamsdeel`; `trap is een pedaal` (betekenis 1, de fietstrap) is herstelt via `concepts.json`.
+- Les 1: twee regels in één paste kunnen aan elkaar kleven (`amandel is een orgaanamandel is een orgaan`), waardoor Nova een rommelwoord aanmaakt. Dat ruim je op met `weerleg:` en `weerleg betekenis:`. Plak dus losse commando's met `ja` ertussen één voor één.
+- Les 2: een afgewezen voorstel komt niet terug, ook niet als je het opnieuw intypt (de duplicaatcontrole in `add_relation` ziet het als bestaand). Herstellen kan nu alleen met de hand in `concepts.json`.
+- Nog open: een chatcommando om een afgewezen voorstel te herstellen; de ruim 35 lege doelwoorden invullen.
+- Teststand (26 december 2026): 6594 geslaagd, 1 overgeslagen (geen codewijzigingen).
+
 ## Punt 65 afgerond: het veld wordt overal gevuld (26 december 2026)
 - Aanleiding: na stap 3 volgden de ketens en de graaf `target_sense_id`, maar het veld stond alleen bij `definities lezen` en `bevestig N`. De chatvraag "welke betekenis van toren?" en gewone zinnen bewaarden het nog niet, en bestaande relaties hadden het niet.
 - `core/semantic.py`: nieuwe `ConceptStore.enige_betekenis(woord)` (de `sense_id` als het woord precies 1 echte betekenis heeft, anders `None`). `RelationEngine.add_relation()` en `ConceptStore.add_auto_relation()` vullen daarmee het veld zelf in als er niets is meegegeven; een expliciete keuze wint altijd. Dat geldt dus ook voor `teach`, `extraheer` (Wikipedia) en de gelijkenisvoorstellen.

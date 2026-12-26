@@ -1,6 +1,6 @@
 {
   "energy_level": 0.68,
-  "impulsivity": 0.49,
+  "impulsivity": 0.46,
   "expressiveness": 0.375,
   "emotional_color_intensity": 0.45,
   "reactivity": 0.39,
@@ -11,7 +11,7 @@
   "dramatic_flair": 0.6,
   "stubbornness_soft": 0.72,
   "chaotic_variability": 0.18,
-  "social_warmth": 0.52,
+  "social_warmth": 0.5,
   "loyalty": 0.91,
   "self_regulation": 0.68,
   "reflection_depth": 0.9,
