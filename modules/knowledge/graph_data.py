@@ -78,6 +78,8 @@ def _verzamel_relaties(concepten, relatietypes=None, toon_afgewezen=False):
                     "confidence": rel.get("confidence", 1.0),
                     "sense_id": sense.get("sense_id", ""),
                     "eigenaar": _kaal_woord(woord),
+                    "doel_sense_id": rel.get("target_sense_id") or "",
+                    "doel_woord": _kaal_woord(doel),
                 })
     return resultaat
 
@@ -108,7 +110,7 @@ def _ontdubbel(relaties):
         sleutel = (van, rel_type, naar)
         if sleutel not in uniek:
             uniek[sleutel] = {**rel, "van": van, "type": rel_type, "naar": naar, "gericht": gericht,
-                              "eigenaren": {}}
+                              "eigenaren": {}, "doel_senses": {}}
         elif rel["status"] != "confirmed":
             uniek[sleutel]["status"] = rel["status"]
         # Onthoud op welke betekenis(sen) van welk woord deze relatie is opgeslagen: nodig voor
@@ -118,6 +120,13 @@ def _ontdubbel(relaties):
             lijst = uniek[sleutel]["eigenaren"].setdefault(rel.get("eigenaar", rel["van"]), [])
             if sid not in lijst:
                 lijst.append(sid)
+        # Punt 65 stap 3: staat er bij de relatie welke betekenis van het doelwoord bedoeld
+        # is (target_sense_id), dan hangt de edge aan die tak van het doelwoord.
+        doel_sid = rel.get("doel_sense_id", "")
+        if doel_sid:
+            lijst = uniek[sleutel]["doel_senses"].setdefault(rel.get("doel_woord", rel["naar"]), [])
+            if doel_sid not in lijst:
+                lijst.append(doel_sid)
     return list(uniek.values())
 
 
@@ -325,7 +334,8 @@ def volledige_graaf(concepten, toon_afgewezen=False, per_betekenis=False):
             woord = r[sleutel]
             opties = [woord]
             if woord in vertakt:
-                gevonden = [tak_ids[woord][sid] for sid in r["eigenaren"].get(woord, [])
+                bekende = list(r["eigenaren"].get(woord, [])) + list(r.get("doel_senses", {}).get(woord, []))
+                gevonden = [tak_ids[woord][sid] for sid in dict.fromkeys(bekende)
                             if sid in tak_ids[woord]]
                 if gevonden:
                     opties = gevonden

@@ -94,6 +94,21 @@ class ConceptStore:
             extra={k: v for k, v in entry.items() if k not in ("event_type", "source", "timestamp")}
         )
 
+    def enige_betekenis(self, word: str) -> Optional[str]:
+        """sense_id van het woord als het precies 1 echte (niet afgewezen, niet "unknown")
+        betekenis heeft, anders None. Punt 65: bij zo'n doelwoord is meteen duidelijk welke
+        betekenis een relatie bedoelt."""
+        concept = self.get_concept((word or "").lower().strip())
+        if not concept:
+            return None
+        echte = [
+            s for s in concept.get("senses", [])
+            if s.get("status") != "rejected"
+            and s.get("definition") not in (None, "", "unknown")
+            and s.get("sense_id")
+        ]
+        return echte[0]["sense_id"] if len(echte) == 1 else None
+
     def add_auto_relation(self, word: str, sense: Dict[str, Any], rel: Dict[str, Any]) -> bool:
         """Centrale schrijfroute voor relaties die NIET via add_relation()
         lopen (automatische bronnen: auto_extract, wikipedia).
@@ -111,6 +126,12 @@ class ConceptStore:
             return False
         if any(r.get("target") == target for r in sense.get("relations", [])):
             return False
+
+        # Punt 65: heeft het doelwoord precies 1 betekenis, dan staat die meteen vast.
+        if not rel.get("target_sense_id"):
+            doel_sense = self.enige_betekenis(target)
+            if doel_sense:
+                rel["target_sense_id"] = doel_sense
 
         sense.setdefault("relations", []).append(rel)
 
@@ -1121,6 +1142,10 @@ class RelationEngine:
         }
         # Punt 65 (26 december 2026): welke betekenis van het doelwoord bedoeld is
         # (bv. "ruimte#1"). Optioneel; oude relaties zonder dit veld blijven werken.
+        # Heeft het doelwoord precies 1 betekenis en is er niets meegegeven, dan vult
+        # Nova die zelf in.
+        if not target_sense_id:
+            target_sense_id = self.store.enige_betekenis(target)
         if target_sense_id:
             rel_obj["target_sense_id"] = target_sense_id
         sense["relations"].append(rel_obj)
@@ -1309,6 +1334,46 @@ class RelationEngine:
 
         return list(dict.fromkeys(results))
 
+    def get_relatie_doelen(self, word: str, relation_type: Optional[str] = None,
+                           sense_id: Optional[str] = None) -> list:
+        """Zoals get_relations(), maar geeft paren (doelwoord, target_sense_id) terug.
+
+        Punt 65 stap 3 (26 december 2026): de redeneerketens volgen zo een relatie
+        naar de betekenis die bedoeld is (bv. hal -> ruimte#1) en niet ook naar de
+        andere betekenissen van het doelwoord. target_sense_id is None als de relatie
+        dat veld niet heeft (oude relaties, hypotheses): dan geldt het hele woord.
+
+        sense_id=None: alle (niet afgewezen) betekenissen van `word`, plus de extra
+        relaties van de overlay (zoals get_relations()). Met een sense_id alleen de
+        relaties van die ene betekenis; is die onbekend of afgewezen, dan valt dit
+        terug op het hele woord."""
+        word = word.lower().strip()
+        concept = self.store.get_concept(word)
+        senses = concept["senses"] if concept else []
+        if sense_id is not None and not any(
+                s.get("sense_id") == sense_id and s.get("status") != "rejected" for s in senses):
+            sense_id = None
+
+        paren = []
+        for sense in senses:
+            if sense.get("status") == "rejected":
+                continue
+            if sense_id is not None and sense.get("sense_id") != sense_id:
+                continue
+            for rel in sense["relations"]:
+                if rel.get("status") == "rejected":
+                    continue
+                if relation_type is None or rel["type"] == relation_type:
+                    paren.append((rel["target"], rel.get("target_sense_id")))
+
+        if sense_id is None:
+            bekend = {doel for doel, _ in paren}
+            for doel in self.get_relations(word, relation_type):
+                if doel not in bekend:
+                    paren.append((doel, None))
+                    bekend.add(doel)
+        return list(dict.fromkeys(paren))
+
     def is_afgewezen(self, subject: str, relation_type: str, target: str) -> bool:
         """True als deze relatie ooit is afgewezen (status 'rejected')."""
         concept = self.store.get_concept(subject.lower().strip())
@@ -1415,19 +1480,35 @@ class ReasoningEngine:
     ]
     SYNONIEMEN = {"meubelstuk": "meubel", "voedingsmiddel": "voedsel"}
 
+    def _doelen(self, woord: str, relation_type: str, sense_id=None) -> list:
+        """Paren (doelwoord, target_sense_id) van `woord` (punt 65 stap 3). Valt terug op
+        get_relations() als de relation_engine de betekenis-versie niet heeft."""
+        functie = getattr(self.relation_engine, "get_relatie_doelen", None)
+        if functie is None:
+            return [(d, None) for d in
+                    self.relation_engine.get_relations(woord, relation_type=relation_type)]
+        return functie(woord, relation_type, sense_id)
+
     def _is_a_voorouders(self, woord: str) -> list:
-        """Alle voorouders via is_a (breadth-first, begrensd door MAX_DEPTH)."""
+        """Alle voorouders via is_a (breadth-first, begrensd door MAX_DEPTH).
+        Volgt target_sense_id: na hal -> ruimte#1 gaat het verder met de ouders van
+        ruimte#1 en niet ook met die van ruimte#2."""
         woord = woord.lower().strip()
         gezien = []
-        wachtrij = [(woord, 0)]
+        knopen = {(woord, None)}
+        wachtrij = [(woord, None, 0)]
         while wachtrij:
-            huidig, diepte = wachtrij.pop(0)
+            huidig, huidige_sense, diepte = wachtrij.pop(0)
             if diepte >= self.MAX_DEPTH:
                 continue
-            for ouder in self.relation_engine.get_relations(huidig, relation_type="is_a"):
-                if ouder != woord and ouder not in gezien:
+            for ouder, ouder_sense in self._doelen(huidig, "is_a", huidige_sense):
+                if ouder == woord:
+                    continue
+                if ouder not in gezien:
                     gezien.append(ouder)
-                    wachtrij.append((ouder, diepte + 1))
+                if (ouder, ouder_sense) not in knopen:
+                    knopen.add((ouder, ouder_sense))
+                    wachtrij.append((ouder, ouder_sense, diepte + 1))
         return gezien
 
     def _botst_is_a(self, source: str, target: str):
@@ -1458,7 +1539,8 @@ class ReasoningEngine:
     # ---------------------------------------------------------
     # 7.1 Chaining — is A via tussenstappen een B?
     # ---------------------------------------------------------
-    def is_a_chained(self, source: str, target: str, _visited: set = None) -> tuple[bool, list]:
+    def is_a_chained(self, source: str, target: str, _visited: set = None,
+                     _sense_id: str = None) -> tuple[bool, list]:
         """
         Zoekt of source → target bestaat via is_a ketens.
         Geeft terug: (gevonden: bool, pad: list)
@@ -1473,16 +1555,16 @@ class ReasoningEngine:
         if source == target:
             return True, [source]
 
-        if source in _visited or len(_visited) >= self.MAX_DEPTH:
+        if (source, _sense_id) in _visited or len(_visited) >= self.MAX_DEPTH:
             return False, []
 
-        _visited.add(source)
+        _visited.add((source, _sense_id))
 
-        direct = self.relation_engine.get_relations(source, relation_type="is_a")
-        for parent in direct:
+        direct = self._doelen(source, "is_a", _sense_id)
+        for parent, parent_sense in direct:
             if parent == target:
                 return True, [source, target]
-            found, pad = self.is_a_chained(parent, target, _visited)
+            found, pad = self.is_a_chained(parent, target, _visited, parent_sense)
             if found:
                 return True, [source] + pad
 
@@ -1491,7 +1573,8 @@ class ReasoningEngine:
     # ---------------------------------------------------------
     # 7.1b Chaining — is A onderdeel van B, via tussenstappen?
     # ---------------------------------------------------------
-    def part_of_chained(self, source: str, target: str, _visited: set = None) -> tuple[bool, list]:
+    def part_of_chained(self, source: str, target: str, _visited: set = None,
+                        _sense_id: str = None) -> tuple[bool, list]:
         """
         Zoekt of source → target bestaat via part_of ketens.
         Geeft terug: (gevonden: bool, pad: list)
@@ -1508,16 +1591,16 @@ class ReasoningEngine:
         if source == target:
             return True, [source]
 
-        if source in _visited or len(_visited) >= self.MAX_DEPTH:
+        if (source, _sense_id) in _visited or len(_visited) >= self.MAX_DEPTH:
             return False, []
 
-        _visited.add(source)
+        _visited.add((source, _sense_id))
 
-        direct = self.relation_engine.get_relations(source, relation_type="part_of")
-        for parent in direct:
+        direct = self._doelen(source, "part_of", _sense_id)
+        for parent, parent_sense in direct:
             if parent == target:
                 return True, [source, target]
-            found, pad = self.part_of_chained(parent, target, _visited)
+            found, pad = self.part_of_chained(parent, target, _visited, parent_sense)
             if found:
                 return True, [source] + pad
 
@@ -1526,7 +1609,8 @@ class ReasoningEngine:
     # ---------------------------------------------------------
     # 7.2 Inference — oorzaak-ketens doordenken
     # ---------------------------------------------------------
-    def causes_chained(self, source: str, target: str, _visited: set = None) -> tuple[bool, list]:
+    def causes_chained(self, source: str, target: str, _visited: set = None,
+                       _sense_id: str = None) -> tuple[bool, list]:
         """
         Zoekt of source via causes-ketens target bereikt.
         Voorbeeld: regen → modder → uitglijden
@@ -1540,16 +1624,16 @@ class ReasoningEngine:
         if source == target:
             return True, [source]
 
-        if source in _visited or len(_visited) >= self.MAX_DEPTH:
+        if (source, _sense_id) in _visited or len(_visited) >= self.MAX_DEPTH:
             return False, []
 
-        _visited.add(source)
+        _visited.add((source, _sense_id))
 
-        direct = self.relation_engine.get_relations(source, relation_type="causes")
-        for effect in direct:
+        direct = self._doelen(source, "causes", _sense_id)
+        for effect, effect_sense in direct:
             if effect == target:
                 return True, [source, target]
-            found, pad = self.causes_chained(effect, target, _visited)
+            found, pad = self.causes_chained(effect, target, _visited, effect_sense)
             if found:
                 return True, [source] + pad
 
@@ -2082,27 +2166,30 @@ class ReasoningEngine:
             max_depth = self.MAX_DEPTH_CAUSAL
 
         resultaat = []
-        bezocht = {source}
-        wachtrij = [(source, [source])]
+        bezocht = {source}                  # woorden die al in het resultaat staan
+        knopen = {(source, None)}           # (woord, betekenis) die al doorzocht worden
+        wachtrij = [(source, None, [source])]
 
         while wachtrij:
-            huidig, pad = wachtrij.pop(0)
+            huidig, huidige_sense, pad = wachtrij.pop(0)
 
             if len(pad) - 1 >= max_depth:
                 continue
 
-            gevolgen = self.relation_engine.get_relations(huidig, relation_type="causes")
-            for gevolg in gevolgen:
-                if gevolg in bezocht:
+            gevolgen = self._doelen(huidig, "causes", huidige_sense)
+            for gevolg, gevolg_sense in gevolgen:
+                if (gevolg, gevolg_sense) in knopen:
                     continue
-                bezocht.add(gevolg)
+                knopen.add((gevolg, gevolg_sense))
                 nieuw_pad = pad + [gevolg]
-                resultaat.append({
-                    "woord": gevolg,
-                    "diepte": len(nieuw_pad) - 1,
-                    "pad": nieuw_pad,
-                })
-                wachtrij.append((gevolg, nieuw_pad))
+                if gevolg not in bezocht:
+                    bezocht.add(gevolg)
+                    resultaat.append({
+                        "woord": gevolg,
+                        "diepte": len(nieuw_pad) - 1,
+                        "pad": nieuw_pad,
+                    })
+                wachtrij.append((gevolg, gevolg_sense, nieuw_pad))
 
         return resultaat
 
@@ -3017,11 +3104,17 @@ class RelationFlowEngine:
             # Nova in beide gevallen "Oké, ik onthoud..." terwijl er niets
             # veranderde.
             sense_id = self.pending_relation["subject_sense_id"]
+            # Punt 65: de betekenis van het doelwoord die Kevin koos ("welke betekenis van
+            # toren?") of die vaststond, wordt mee bewaard. Een betekenis zonder echte
+            # definitie (nieuw woord) telt niet: daar is nog niets te kiezen.
+            doel_sense_id = self._echte_doelbetekenis(
+                obj, self.pending_relation.get("object_sense_id"))
             opgeslagen = self.relation_engine.add_relation(
                 subject,
                 rel_type,
                 obj,
-                sense_id=sense_id
+                sense_id=sense_id,
+                target_sense_id=doel_sense_id
             )
             if opgeslagen:
                 self._send_chat(f"Oké, ik onthoud: '{subject}' {self._rel_tekst(rel_type)} '{obj}'.")
@@ -3036,6 +3129,16 @@ class RelationFlowEngine:
             return
 
         self._send_chat("Kun je dat beantwoorden met 'ja' of 'nee'?")
+
+    def _echte_doelbetekenis(self, woord, sense_id):
+        """sense_id als die bij `woord` hoort en een echte definitie heeft, anders None."""
+        if not sense_id:
+            return None
+        for s in self.sense_engine.get_senses(woord):
+            if (s.get("sense_id") == sense_id and s.get("status") != "rejected"
+                    and s.get("definition") not in (None, "", "unknown")):
+                return sense_id
+        return None
 
     # Nederlandse zinsdelen per relatietype (Fase 8.2, 11 oktober 2026).
     # Voorheen stond dit lokaal in _ask_confirm() en ontbrak "causes",

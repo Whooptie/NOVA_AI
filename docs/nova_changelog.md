@@ -4545,6 +4545,28 @@ aanleert. Een woord meteen als concept opslaan zou rommelwoorden opleveren (`aja
 - Nog open: eventueel een eenmalig script
 - Teststand (9 december 2026, server): 6381 geslaagd, 1 overgeslagen.
 
+## Punt 65 afgerond: het veld wordt overal gevuld (26 december 2026)
+- Aanleiding: na stap 3 volgden de ketens en de graaf `target_sense_id`, maar het veld stond alleen bij `definities lezen` en `bevestig N`. De chatvraag "welke betekenis van toren?" en gewone zinnen bewaarden het nog niet, en bestaande relaties hadden het niet.
+- `core/semantic.py`: nieuwe `ConceptStore.enige_betekenis(woord)` (de `sense_id` als het woord precies 1 echte betekenis heeft, anders `None`). `RelationEngine.add_relation()` en `ConceptStore.add_auto_relation()` vullen daarmee het veld zelf in als er niets is meegegeven; een expliciete keuze wint altijd. Dat geldt dus ook voor `teach`, `extraheer` (Wikipedia) en de gelijkenisvoorstellen.
+- `RelationFlowEngine.handle_confirm()` geeft de betekenis van het doelwoord mee die Kevin koos bij "welke betekenis van …?" (of die vaststond, ook bij `pion is een toren#2`). Een betekenis zonder echte definitie (nieuw woord) telt niet.
+- Nieuw: `core/doelbetekenis.py` (`vul_doelbetekenissen`, pure functie met proefrun) en `tools/doelbetekenis_vullen.py` (eenmalig; proefrun standaard, `--schrijf` schrijft met reservekopie `concepts.json.voor_doelbetekenis` en atomisch, `--toon-dubbelzinnig` toont wat leeg blijft). Nova eerst stoppen, want ze overschrijft `concepts.json`.
+- Gemeten op Kevins data (26 december 2026): 4929 relaties; 4614 ingevuld (doelwoord met 1 betekenis), 12 hadden het al, 204 blijven leeg omdat het doelwoord meerdere betekenissen heeft (vooral `kamer` 16, `oog` 15, `been` 15, `licht` 14, `blad` 13, `hart` 12; 137 daarvan `related_to`, 24 `part_of`, 19 `has_part`, 13 `is_a`), 86 met een onbekend doelwoord en 13 met een doelwoord zonder echte betekenis.
+- Controle vóór het schrijven op een kopie van de data: voor alle 1606 woorden dezelfde voorouders (`is_a`) en voor 400 woorden dezelfde gevolgen vóór en na het invullen, want een eenduidig doelwoord verandert de redenering niet.
+- Bewust open gelaten: de 204 dubbelzinnige relaties blijven op woordniveau werken (zoals voor punt 65); wie ze wil vastleggen ziet ze met `python tools/doelbetekenis_vullen.py --toon-dubbelzinnig`. Ook `related_to`-ketens, synoniemen, `compare_concepts`, uitleg en omgekeerde vragen (`get_all_subtypes`, `get_all_causes`, `get_all_parts`) werken op woordniveau.
+- Tests: `tests/test_doelbetekenis_vullen.py` (16): de pure functie (tellen, vullen, proefrun, afgewezen, tweede run), automatisch invullen bij `add_relation` en `add_auto_relation`, de chat-flow (gekozen betekenis, eenduidig doelwoord, nieuw woord, `#2` achter het doelwoord) en het script (proefrun, `--schrijf`, reservekopie, geen tijdelijk bestand over).
+- Live bevestigd: na `--schrijf` laadt `concepts.json` (1606 woorden), `toon graaf van zolder` klopt en `wat is een kelder` antwoordt gewoon.
+- Teststand (26 december 2026, server): 6594 geslaagd, 1 overgeslagen.
+
+## Punt 65 stap 3: ketens en graaf volgen de betekenis van het doelwoord (26 december 2026)
+- Aanleiding: na `bevestig N met 1` stond `target_sense_id` wel in `concepts.json`, maar het redeneren negeerde het: `hal is een ruimte` werd nog steeds ook via de ouders, onderdelen en gevolgen van `ruimte#2` gevolgd.
+- `core/semantic.py`: nieuwe `RelationEngine.get_relatie_doelen(woord, type, sense_id=None)` (paren `(doelwoord, target_sense_id)`; met een `sense_id` alleen de relaties van die betekenis, bij een onbekende of afgewezen betekenis het hele woord) en `ReasoningEngine._doelen()` (valt terug op `get_relations()` voor een engine zonder die methode).
+- Aangepast: `_is_a_voorouders` (ook gebruikt bij het controleren van tegenstrijdigheden), `is_a_chained`, `part_of_chained`, `causes_chained` en `get_all_effects`. De bezochte knopen zijn nu `(woord, betekenis)`; zonder het veld is dat gelijk aan het oude gedrag. Het begin van een keten blijft op woordniveau, want daar is niet bekend welke betekenis van het eerste woord bedoeld is.
+- `modules/knowledge/graph_data.py`: bij de vertakking per betekenis hangt een edge aan de tak van het doelwoord die in `target_sense_id` staat (`hal → ruimte 1` in plaats van `hal → ruimte`). Relaties zonder het veld blijven aan de stam hangen.
+- Bewust niet aangepast: `related_to`-ketens, synoniemen, `compare_concepts`, uitleg en de omgekeerde vragen (`get_all_subtypes`, `get_all_causes`, `get_all_parts`); die gaan over een heel woord.
+- Tests: `tests/test_doelbetekenis_redeneren.py` (15): paren per betekenis, terugval bij onbekende betekenis, `is_a`/`part_of`/`causes`/`get_all_effects` met en zonder het veld, cirkel zonder oneindige lus, een engine zonder de nieuwe methode, en de graaf met en zonder het veld.
+- Live bevestigd: `toon graaf van zolder` toont onder "is een" nu `ruimte 1`.
+- Teststand (26 december 2026, server): 6578 geslaagd, 1 overgeslagen.
+
 ## Is-een-voorstellen uit definities en de betekenis van het doelwoord (26 december 2026)
 - Aanleiding: punt 91. De bestaande extractie (`TeachEngine._auto_extract_is_a`) leest alleen een `is_a` als het doelwoord meteen na "is een" komt, dus definities als "Een plotselinge beweging …" of "Een kleine waterloop …" leverden niets op.
 - Nieuw: `core/definitie_is_a.py` (`vind_doelwoord`, `verzamel_voorstellen`): slaat tot 3 bijvoeglijke woorden over, weigert vage doelwoorden (`stuk`, `deel`, `onderdeel`, `verzameling`, ...), werkwoordachtige woorden en woorden korter dan 4 letters, en slaat zinnen over die al een `is_a` hebben. Op Kevins data 140 voorstellen (66 met een bekend doelwoord, 74 met een nieuw).
