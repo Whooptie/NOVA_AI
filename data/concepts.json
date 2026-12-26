@@ -146201,6 +146201,18 @@
       {
         "sense_id": "centrum#1",
         "definition": "het midden van iets",
+        "signaalwoorden": [
+          "midden",
+          "cirkel",
+          "middelpunt",
+          "rond",
+          "kern",
+          "straal",
+          "omtrek",
+          "bol",
+          "draaipunt",
+          "symmetrie"
+        ],
         "pos": "noun",
         "examples": [
           "Het centrum van de cirkel is rood gekleurd."
@@ -146214,6 +146226,18 @@
       {
         "sense_id": "centrum#2",
         "definition": "het drukke deel van een stad, met winkels, cafés en restaurants",
+        "signaalwoorden": [
+          "stad",
+          "winkelen",
+          "winkels",
+          "cafés",
+          "restaurants",
+          "horeca",
+          "markt",
+          "straat",
+          "dorp",
+          "uitgaan"
+        ],
         "pos": "noun",
         "examples": [
           "We gaan zaterdag winkelen in het centrum."
@@ -146400,6 +146424,18 @@
       {
         "sense_id": "hoek#1",
         "definition": "de plek waar twee lijnen of twee muren elkaar ontmoeten",
+        "signaalwoorden": [
+          "kamer",
+          "muur",
+          "muren",
+          "kast",
+          "staan",
+          "straat",
+          "tafel",
+          "hoekje",
+          "plint",
+          "plafond"
+        ],
         "pos": "noun",
         "examples": [
           "De kast staat in de hoek van de kamer."
@@ -146422,6 +146458,18 @@
       {
         "sense_id": "hoek#2",
         "definition": "de ruimte tussen twee lijnen die in een punt samenkomen, gemeten in graden",
+        "signaalwoorden": [
+          "graden",
+          "lijnen",
+          "driehoek",
+          "meetkunde",
+          "rechte",
+          "scherp",
+          "stomp",
+          "gradenboog",
+          "punt",
+          "wiskunde"
+        ],
         "pos": "noun",
         "examples": [
           "Een rechte hoek is negentig graden."
@@ -146549,6 +146597,18 @@
       {
         "sense_id": "lijn#1",
         "definition": "een dunne streep die van het ene punt naar het andere loopt",
+        "signaalwoorden": [
+          "streep",
+          "tekenen",
+          "potlood",
+          "liniaal",
+          "rechte",
+          "krom",
+          "diagonaal",
+          "horizontaal",
+          "verticaal",
+          "trekken"
+        ],
         "pos": "noun",
         "examples": [
           "Teken een rechte lijn met je liniaal."
@@ -146562,6 +146622,18 @@
       {
         "sense_id": "lijn#2",
         "definition": "de vaste route van een bus, tram of trein",
+        "signaalwoorden": [
+          "bus",
+          "tram",
+          "trein",
+          "metro",
+          "route",
+          "halte",
+          "station",
+          "overstappen",
+          "dienstregeling",
+          "lijndienst"
+        ],
         "pos": "noun",
         "examples": [
           "Lijn 5 rijdt naar het station."
@@ -146575,6 +146647,18 @@
       {
         "sense_id": "lijn#3",
         "definition": "de regel tekst op een pagina of een scherm",
+        "signaalwoorden": [
+          "regel",
+          "tekst",
+          "scherm",
+          "code",
+          "document",
+          "typen",
+          "alinea",
+          "programma",
+          "bestand",
+          "schrijven"
+        ],
         "pos": "noun",
         "examples": [
           "Lees de eerste lijn van de tekst nog eens."
@@ -146747,6 +146831,18 @@
       {
         "sense_id": "kern#1",
         "definition": "het belangrijkste deel van iets, waar de rest omheen zit",
+        "signaalwoorden": [
+          "verhaal",
+          "belangrijkste",
+          "essentie",
+          "hoofdzaak",
+          "probleem",
+          "boodschap",
+          "draait",
+          "samengevat",
+          "gedachte",
+          "idee"
+        ],
         "pos": "noun",
         "examples": [
           "De kern van het verhaal is vriendschap."
@@ -146760,6 +146856,18 @@
       {
         "sense_id": "kern#2",
         "definition": "het binnenste deel van een atoom of een cel",
+        "signaalwoorden": [
+          "atoom",
+          "cel",
+          "protonen",
+          "neutronen",
+          "celkern",
+          "biologie",
+          "natuurkunde",
+          "elektronen",
+          "splijting",
+          "kernenergie"
+        ],
         "pos": "noun",
         "examples": [
           "De kern van een atoom bestaat uit protonen en neutronen."
@@ -147046,6 +147154,18 @@
       {
         "sense_id": "baan#1",
         "definition": "het werk waarvoor je betaald wordt",
+        "signaalwoorden": [
+          "werk",
+          "loon",
+          "salaris",
+          "betaald",
+          "contract",
+          "werkgever",
+          "collega",
+          "solliciteren",
+          "ontslag",
+          "kantoor"
+        ],
         "pos": "noun",
         "examples": [
           "Mijn zus heeft een nieuwe baan bij de bank."
@@ -147068,6 +147188,18 @@
       {
         "sense_id": "baan#2",
         "definition": "de weg of het pad dat iets volgt, zoals een planeet om de zon",
+        "signaalwoorden": [
+          "planeet",
+          "maan",
+          "aarde",
+          "zon",
+          "omloop",
+          "satelliet",
+          "ruimte",
+          "traject",
+          "koers",
+          "cirkel"
+        ],
         "pos": "noun",
         "examples": [
           "De maan volgt een baan om de aarde."
@@ -147090,6 +147222,18 @@
       {
         "sense_id": "baan#3",
         "definition": "een afgebakend stuk grond waarop je kunt sporten of racen",
+        "signaalwoorden": [
+          "atleten",
+          "atletiek",
+          "racen",
+          "circuit",
+          "sporten",
+          "ronde",
+          "piste",
+          "renbaan",
+          "stadion",
+          "tennisbaan"
+        ],
         "pos": "noun",
         "examples": [
           "De atleten lopen een ronde op de baan."
@@ -147888,6 +148032,18 @@
       {
         "sense_id": "garage#1",
         "definition": "de ruimte bij een huis waar je een auto in zet",
+        "signaalwoorden": [
+          "auto",
+          "huis",
+          "inrit",
+          "parkeren",
+          "poort",
+          "oprit",
+          "fiets",
+          "schuur",
+          "afsluiten",
+          "carport"
+        ],
         "pos": "noun",
         "examples": [
           "De auto staat in de garage."
@@ -147910,6 +148066,18 @@
       {
         "sense_id": "garage#2",
         "definition": "de werkplaats waar auto's worden nagekeken en gerepareerd",
+        "signaalwoorden": [
+          "onderhoud",
+          "reparatie",
+          "monteur",
+          "apk",
+          "herstellen",
+          "keuring",
+          "olie",
+          "banden",
+          "nagekeken",
+          "pech"
+        ],
         "pos": "noun",
         "examples": [
           "Mijn auto staat bij de garage voor onderhoud."
@@ -148254,6 +148422,18 @@
       {
         "sense_id": "klas#1",
         "definition": "de leerlingen die samen les krijgen van dezelfde leraar",
+        "signaalwoorden": [
+          "klasgenoot",
+          "klasgenoten",
+          "leraar",
+          "juf",
+          "meester",
+          "samen",
+          "leerlingen",
+          "schooljaar",
+          "klasfoto",
+          "uitstap"
+        ],
         "pos": "noun",
         "examples": [
           "De hele klas ging mee op schoolreis."
@@ -148276,6 +148456,18 @@
       {
         "sense_id": "klas#2",
         "definition": "het lokaal waar de leerlingen les krijgen",
+        "signaalwoorden": [
+          "lokaal",
+          "bord",
+          "schoolbord",
+          "schoolbank",
+          "banken",
+          "lesgeven",
+          "deur",
+          "tafels",
+          "gang",
+          "binnen"
+        ],
         "pos": "noun",
         "examples": [
           "De leraar liep de klas binnen."
@@ -148899,6 +149091,18 @@
       {
         "sense_id": "pagina#1",
         "definition": "één kant van een blad in een boek, schrift of krant",
+        "signaalwoorden": [
+          "boek",
+          "krant",
+          "blad",
+          "bladzijde",
+          "omslaan",
+          "lezen",
+          "hoofdstuk",
+          "tijdschrift",
+          "bladeren",
+          "nummer"
+        ],
         "pos": "noun",
         "examples": [
           "Lees de volgende pagina van het boek."
@@ -148921,6 +149125,18 @@
       {
         "sense_id": "pagina#2",
         "definition": "een scherm op internet met tekst en plaatjes",
+        "signaalwoorden": [
+          "internet",
+          "website",
+          "browser",
+          "link",
+          "klikken",
+          "online",
+          "site",
+          "laden",
+          "surfen",
+          "webpagina"
+        ],
         "pos": "noun",
         "examples": [
           "Deze pagina op internet laadt langzaam."
@@ -149280,6 +149496,18 @@
       {
         "sense_id": "ruimte#1",
         "definition": "de plek waar iets in past of waar je je kunt bewegen",
+        "signaalwoorden": [
+          "plek",
+          "past",
+          "bewegen",
+          "kamer",
+          "opbergen",
+          "krap",
+          "ruim",
+          "vrij",
+          "binnen",
+          "opruimen"
+        ],
         "pos": "noun",
         "examples": [
           "In deze kamer is veel ruimte."
@@ -149293,6 +149521,18 @@
       {
         "sense_id": "ruimte#2",
         "definition": "het gebied buiten de aarde, waar de sterren en planeten zijn",
+        "signaalwoorden": [
+          "sterren",
+          "planeten",
+          "heelal",
+          "astronaut",
+          "raket",
+          "ruimtevaart",
+          "satelliet",
+          "melkweg",
+          "universum",
+          "zwaartekracht"
+        ],
         "pos": "noun",
         "examples": [
           "Astronauten reizen door de ruimte."
@@ -149439,6 +149679,18 @@
       {
         "sense_id": "schrift#1",
         "definition": "het boekje met lege bladen waarin je schrijft",
+        "signaalwoorden": [
+          "boekje",
+          "bladen",
+          "schrijven",
+          "potlood",
+          "pen",
+          "school",
+          "huiswerk",
+          "notities",
+          "schriftje",
+          "lijntjes"
+        ],
         "pos": "noun",
         "examples": [
           "Ik schrijf mijn huiswerk in een schrift."
@@ -149461,6 +149713,18 @@
       {
         "sense_id": "schrift#2",
         "definition": "de tekens waarmee een taal wordt opgeschreven",
+        "signaalwoorden": [
+          "tekens",
+          "taal",
+          "letters",
+          "alfabet",
+          "opschrijven",
+          "hiërogliefen",
+          "chinees",
+          "arabisch",
+          "spijkerschrift",
+          "runen"
+        ],
         "pos": "noun",
         "examples": [
           "Het Chinese schrift bestaat uit duizenden tekens."
@@ -149662,6 +149926,18 @@
       {
         "sense_id": "verbinding#1",
         "definition": "wat twee dingen met elkaar verbindt, zoals een weg of een draad",
+        "signaalwoorden": [
+          "weg",
+          "draad",
+          "kabel",
+          "brug",
+          "tunnel",
+          "leiding",
+          "aansluiting",
+          "koppelen",
+          "verbinden",
+          "twee"
+        ],
         "pos": "noun",
         "examples": [
           "Een brug is een verbinding tussen twee oevers."
@@ -149675,6 +149951,18 @@
       {
         "sense_id": "verbinding#2",
         "definition": "de manier waarop apparaten met elkaar of met internet contact hebben",
+        "signaalwoorden": [
+          "internet",
+          "wifi",
+          "apparaten",
+          "netwerk",
+          "bluetooth",
+          "signaal",
+          "verbroken",
+          "telefoon",
+          "router",
+          "online"
+        ],
         "pos": "noun",
         "examples": [
           "Mijn telefoon heeft geen verbinding met het internet."
@@ -150573,6 +150861,18 @@
       {
         "sense_id": "bron#1",
         "definition": "de plek waar water uit de grond komt",
+        "signaalwoorden": [
+          "water",
+          "grond",
+          "bergen",
+          "rivier",
+          "beek",
+          "drinkwater",
+          "opwellen",
+          "ontspringen",
+          "mineraalwater",
+          "bronwater"
+        ],
         "pos": "noun",
         "examples": [
           "Het water komt uit een bron in de bergen."
@@ -150586,6 +150886,18 @@
       {
         "sense_id": "bron#2",
         "definition": "de plek of persoon waar je informatie vandaan hebt",
+        "signaalwoorden": [
+          "informatie",
+          "nieuws",
+          "krant",
+          "bronvermelding",
+          "citeren",
+          "betrouwbaar",
+          "onderzoek",
+          "getuige",
+          "document",
+          "internet"
+        ],
         "pos": "noun",
         "examples": [
           "De krant is mijn bron voor dit nieuws."
@@ -151188,6 +151500,18 @@
       {
         "sense_id": "instelling#1",
         "definition": "de stand waarop iets staat ingesteld, zoals bij een apparaat",
+        "signaalwoorden": [
+          "camera",
+          "apparaat",
+          "knop",
+          "menu",
+          "aanpassen",
+          "standaard",
+          "telefoon",
+          "configuratie",
+          "stand",
+          "opties"
+        ],
         "pos": "noun",
         "examples": [
           "Pas de instelling van je camera aan."
@@ -151201,6 +151525,18 @@
       {
         "sense_id": "instelling#2",
         "definition": "een organisatie zoals een school of een ziekenhuis",
+        "signaalwoorden": [
+          "ziekenhuis",
+          "school",
+          "organisatie",
+          "overheid",
+          "stichting",
+          "opvang",
+          "gesticht",
+          "bestuur",
+          "dienst",
+          "maatschappelijk"
+        ],
         "pos": "noun",
         "examples": [
           "Het ziekenhuis is een grote instelling."
@@ -151459,6 +151795,214 @@
         "old_value": null,
         "new_value": "unknown",
         "timestamp": "2026-12-24T21:34:36.024157"
+      }
+    ]
+  },
+  "monteur": {
+    "senses": [
+      {
+        "sense_id": "monteur#1",
+        "definition": "een persoon die machines of voertuigen onderhoudt en repareert",
+        "pos": "noun",
+        "examples": [
+          "De monteur herstelt de motor van mijn auto."
+        ],
+        "relations": [
+          {
+            "type": "is_a",
+            "target": "persoon",
+            "confidence": 1.0,
+            "source": "user",
+            "status": "confirmed",
+            "created_at": "2026-12-26T09:58:32.881578",
+            "oorspronkelijke_bron": "auto_extract"
+          }
+        ],
+        "source": "user",
+        "confidence": 1.0,
+        "status": "confirmed",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-26T09:35:52.757967",
+      "updated_at": "2026-12-26T09:59:24.387243",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-26T09:58:32.780237",
+      "usage_count": 2,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-26T09:35:52.758955",
+          "confidence": 0.1
+        },
+        {
+          "timestamp": "2026-12-26T09:58:32.780237",
+          "confidence": 1.0
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "monteur"
+        },
+        "timestamp": "2026-12-26T09:35:52.757980"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "monteur#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-26T09:35:52.758951"
+      },
+      {
+        "event_type": "sense_upgrade",
+        "source": "user",
+        "sense_id": "monteur#1",
+        "old_value": "unknown",
+        "new_value": "een persoon die machines of voertuigen onderhoudt en repareert",
+        "timestamp": "2026-12-26T09:58:32.780231"
+      },
+      {
+        "event_type": "relation_add",
+        "source": "auto_extract",
+        "sense_id": "monteur#1",
+        "relation": {
+          "type": "is_a",
+          "target": "persoon",
+          "confidence": 0.9
+        },
+        "timestamp": "2026-12-26T09:58:32.881606"
+      },
+      {
+        "event_type": "relation_confirmed",
+        "source": "user",
+        "sense_id": "monteur#1",
+        "relation": {
+          "type": "is_a",
+          "target": "persoon"
+        },
+        "old_value": "unverified",
+        "new_value": "confirmed",
+        "old_confidence": 0.9,
+        "timestamp": "2026-12-26T09:59:24.387248"
+      }
+    ]
+  },
+  "zet": {
+    "senses": [
+      {
+        "sense_id": "zet#1",
+        "definition": "unknown",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "rejected",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-26T09:36:11.350282",
+      "updated_at": "2026-12-26T09:58:29.413238",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-26T09:36:11.351216",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-26T09:36:11.351216",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "zet"
+        },
+        "timestamp": "2026-12-26T09:36:11.350292"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "zet#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-26T09:36:11.351212"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "zet#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-26T09:58:29.413234"
+      }
+    ]
+  },
+  "volgt": {
+    "senses": [
+      {
+        "sense_id": "volgt#1",
+        "definition": "unknown",
+        "pos": "noun",
+        "examples": [],
+        "relations": [],
+        "source": "auto",
+        "confidence": 0.1,
+        "status": "rejected",
+        "audit_log": []
+      }
+    ],
+    "metadata": {
+      "created_at": "2026-12-26T09:36:22.687540",
+      "updated_at": "2026-12-26T09:58:31.070488",
+      "sources": [
+        "auto"
+      ],
+      "last_used_at": "2026-12-26T09:36:22.688566",
+      "usage_count": 1,
+      "confidence_history": [
+        {
+          "timestamp": "2026-12-26T09:36:22.688566",
+          "confidence": 0.1
+        }
+      ]
+    },
+    "audit_log": [
+      {
+        "event_type": "concept_created",
+        "source": "system",
+        "new_value": {
+          "word": "volgt"
+        },
+        "timestamp": "2026-12-26T09:36:22.687548"
+      },
+      {
+        "event_type": "sense_created",
+        "source": "auto",
+        "sense_id": "volgt#1",
+        "old_value": null,
+        "new_value": "unknown",
+        "timestamp": "2026-12-26T09:36:22.688562"
+      },
+      {
+        "event_type": "sense_rejected",
+        "source": "user",
+        "sense_id": "volgt#1",
+        "old_value": "unverified",
+        "new_value": "rejected",
+        "timestamp": "2026-12-26T09:58:31.070482"
       }
     ]
   }

@@ -33,7 +33,7 @@
       "last_shift_direction": "positief"
     },
     "reflection_depth": {
-      "positive_count": 5,
+      "positive_count": 6,
       "negative_count": 0,
       "total_shifts": 4,
       "last_shift": "2026-12-24T19:16:31.869402",
@@ -83,7 +83,7 @@
     },
     "impulsivity": {
       "positive_count": 0,
-      "negative_count": 10,
+      "negative_count": 11,
       "total_shifts": 6,
       "last_shift": "2026-12-09T21:29:02.118836",
       "last_shift_direction": "negatief"

@@ -4545,6 +4545,17 @@ aanleert. Een woord meteen als concept opslaan zou rommelwoorden opleveren (`aja
 - Nog open: eventueel een eenmalig script
 - Teststand (9 december 2026, server): 6381 geslaagd, 1 overgeslagen.
 
+## Signaalwoorden voor 13 woorden en de chat gebruikt het woord van de router (26 december 2026)
+- Aanleiding: Kevin merkte dat er bij veel woorden met meerdere betekenissen geen `signaalwoorden` stonden. Meting op de nieuwste `concepts.json`: van 62 woorden met meerdere betekenissen misten er 13 (28 betekenissen): `baan`, `bron`, `centrum`, `garage`, `hoek`, `instelling`, `kern`, `klas`, `lijn`, `pagina`, `ruimte`, `schrift` en `verbinding`. Dat zijn precies de woorden die op 24 december zijn ingevuld.
+- Aangevuld in `data/concepts.json` met de hand (zoek/vervang op de `"definition"`-regel, 6 à 10 signaalwoorden per betekenis, 28 betekenissen). Nova overschreef de eerste keer het bestand omdat ze draaide tijdens het plakken; Nova dus eerst stoppen.
+- Live bevestigd: `wat is garage onderhoud` geeft de werkplaats, `wat is garage inrit` de ruimte bij het huis, `wat is lijn trein` de route, `wat is lijn tekenen` de streep, `wat is pagina internet` het scherm op internet en `wat is ruimte astronaut` het gebied buiten de aarde. De andere woorden staan in het bestand, maar zijn nog niet live bekeken.
+- **Gat gevonden:** `modules/chat/chat.py` (`on_definition`) leidde het woord opnieuw af uit de ruwe zin (`garage onderhoud`) in plaats van het woord te gebruiken dat de router al geknipt had (`garage`). Daardoor ging `wat is garage onderhoud` naar Wikipedia en kwamen de signaalwoorden niet aan bod. Dit gold ook voor `wat is kraan lekken`; de bestaande tests testten alleen de router. Opgelost: als het zelf afgeleide woord begint met het woord van de router, wint dat van de router.
+- Tests: `tests/test_definitie_woord_router.py` (4); samen met `tests/test_definitie_keuze.py` 26 geslaagd.
+- Les: een test die alleen de router controleert, bewijst niet dat de chat dat woord ook gebruikt; een test over beide samen vond het gat meteen.
+- `tools/kwaliteit_rapport.py`: nieuwe lijst en optie `--alleen signaal` (betekenissen van woorden met meerdere betekenissen zonder `signaalwoorden`; telt dezelfde betekenissen als `detect_sense()`, dus alleen met een echte definitie en niet afgewezen) en een regel "Betekenissen zonder signaalwoorden" in de samenvatting. Tests: `tests/test_kwaliteit_rapport_signaal.py` (7).
+- Stand na het invullen: 0 betekenissen zonder signaalwoorden (voorheen 28). Het rapport vond ze op de GitHub-versie van vóór het plakken; na het plakken stond het op 0.
+- Teststand (26 december 2026, server): 6493 geslaagd, 1 overgeslagen vóór de 7 rapporttests; verwacht totaal 6500.
+
 ## Relaties per betekenis en het langste patroon eerst (24 december 2026)
 
 **Aanleiding:** de losse woorden uit het kwaliteitsrapport (zie hieronder) kregen relaties via de chat, maar bij een woord met meerdere betekenissen vroeg Nova eerst `Welke bedoel je?`, waardoor een geplakt blok niet werkte.

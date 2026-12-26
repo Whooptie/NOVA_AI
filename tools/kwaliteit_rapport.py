@@ -20,6 +20,8 @@ Wat wordt geteld (senses met status "rejected" worden genegeerd):
      synoniem, is_a of antoniem heeft (Nova kan ze dan moeilijk uit elkaar houden)
   6. relaties die nog onbevestigd zijn
   7. hoeveel relaties van elk type er zijn
+  8. betekenissen van woorden met meerdere betekenissen zonder
+     "signaalwoorden" (daarmee kiest Nova de bedoelde betekenis uit de zin)
 """
 
 import argparse
@@ -66,6 +68,7 @@ def analyseer(data):
         "zonder_is_a": [],           # woord
         "los": [],                   # woord
         "meerdere_zonder_onderscheid": [],  # (woord, sense_id)
+        "meerdere_zonder_signaal": [],      # (woord, sense_id)
         "onbevestigd": 0,
         "relatie_types": Counter(),
         "meerdere_betekenissen": 0,
@@ -109,6 +112,16 @@ def analyseer(data):
         if aantal_relaties == 0 and doelwitten[woord.lower()] == 0:
             res["los"].append(woord)
 
+        # Zelfde telling als detect_sense() in core/semantic.py: alleen
+        # betekenissen met een echte definitie tellen mee.
+        echte = [s for s in senses if heeft_echte_definitie(s)]
+        if len(echte) > 1:
+            for sense in echte:
+                if not sense.get("signaalwoorden"):
+                    res["meerdere_zonder_signaal"].append(
+                        (woord, sense.get("sense_id", woord))
+                    )
+
         if len(senses) > 1:
             res["meerdere_betekenissen"] += 1
             for sense in senses:
@@ -139,7 +152,7 @@ def main():
     parser.add_argument("--bestand", default=STANDAARD_BESTAND)
     parser.add_argument("--max", type=int, default=8)
     parser.add_argument("--alles", action="store_true")
-    parser.add_argument("--alleen", choices=["definitie", "voorbeeld", "is_a", "los", "onderscheid"],
+    parser.add_argument("--alleen", choices=["definitie", "voorbeeld", "is_a", "los", "onderscheid", "signaal"],
                         help="toon enkel deze lijst, volledig")
     args = parser.parse_args()
 
@@ -170,6 +183,7 @@ def main():
     print(f"Woorden zonder is_a           : {len(r['zonder_is_a']):5d} ({pct(len(r['zonder_is_a']), woorden)})")
     print(f"Losse woorden (geen relaties) : {len(r['los']):5d} ({pct(len(r['los']), woorden)})")
     print(f"Betekenissen zonder onderscheid: {len(r['meerdere_zonder_onderscheid']):4d}")
+    print(f"Betekenissen zonder signaalwoorden: {len(r['meerdere_zonder_signaal']):2d}")
 
     print("\nRelaties per type")
     print("-" * 40)
@@ -184,6 +198,8 @@ def main():
         "los": ("Losse woorden", r["los"]),
         "onderscheid": ("Betekenissen zonder synoniem/is_a/antoniem/part_of",
                         r["meerdere_zonder_onderscheid"]),
+        "signaal": ("Betekenissen van meerduidige woorden zonder signaalwoorden",
+                    r["meerdere_zonder_signaal"]),
     }
     for sleutel, (titel, items) in lijsten.items():
         if args.alleen and args.alleen != sleutel:

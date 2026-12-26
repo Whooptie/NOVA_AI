@@ -101,6 +101,14 @@ class ChatModule:
         # bestand het zelf apart moet stripping.
         word = word.strip(".,!?;:")
 
+        # Het woord dat de router al uit de zin geknipt heeft ("wat is
+        # garage onderhoud" -> "garage") wint van het zelf afgeleide woord.
+        # Zonder dit zocht Nova naar "garage onderhoud" en belandde ze bij
+        # Wikipedia; de signaalwoorden kwamen nooit aan bod.
+        router_woord = (data.get("word") or "").lower().strip(".,!?;:")
+        if router_woord and word.startswith(router_woord + " "):
+            word = router_woord
+
         # Meerduidig woord (30 oktober 2026): de router zet "betekenis_keuze"
         # als het woord meerdere betekenissen heeft. Dan stellen we de
         # keuzevraag i.p.v. stil één betekenis te kiezen.
